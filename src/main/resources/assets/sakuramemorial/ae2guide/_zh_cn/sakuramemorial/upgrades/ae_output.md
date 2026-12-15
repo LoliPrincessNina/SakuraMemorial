@@ -11,7 +11,7 @@ navigation:
 
 ## 效果说明
 - **自动输出至 ME 网络**：配方完成时自动将产物物品、流体与化学品（化学品需安装 `appmek`）送入已连接的 ME 网络；网络空间不足时自动保留在机器输出槽内。
-- **手动导出按钮**：在机器界面右上角解锁 `I^`（导出输入栏）与 `O^`（导出输出栏）按钮。
+- **手动导出按钮**：在机器界面右上角解锁 Blue-tray Export Input icon button（导出输入栏）与 Orange-tray Export Output icon button（导出输出栏）按钮。
 
 ## 合成配方
 

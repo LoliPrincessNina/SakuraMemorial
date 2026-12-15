@@ -17,36 +17,47 @@ navigation:
 - **深度跨模组生态联动**：通过动态 Tag 扫描与专属联动模块，无缝整合 **Mekanism、Ender IO、Actually Additions、Powah、AllTheOres**，以及 **ExtendedAE、EAEP、AdvancedAE、ECO、ECOP、AE2 Crystal Science、AppGen、AE2LT、AE2 GVT、Data Energistics、AE2TS、Molecular Manipulator** 等众多科技与 AE2 附属模组。
 - **完善的游戏内指引**：完整支持 **JEI** 配方查询与催化器显示、**Jade** 状态提示，以及 **GuideME** 游戏内图文指南（悬停机器或模块按 `G` 键即可快速跳转）。
 
-## 基础材料与工具
+## 材料
 - [基础材料、流体、硬币与工具](materials.md)
 - [水晶系列](crystals.md)
 - [繁樱系列与繁樱染料](sakura_materials.md)
 - [星宇系列](astral_materials.md)
 - [繁樱幻忆合金系列](sakura_memorial_alloy.md)
 - [电路板、处理器与压印模板](circuits_and_presses.md)
+
+## 工具
 - [幻忆手杖](memorial_staff.md)
 
-## 机器指南
-- [繁樱嬗变仪](machines/sakura_phasor.md)
-- [繁樱锻冶仪](machines/sakura_calciner.md)
-- [繁樱培育仪](machines/sakura_germinator.md)
-- [繁樱坍缩仪](machines/sakura_collapsor.md)
-- [繁樱模造仪](machines/sakura_synthesizer.md)
-- [繁樱解络仪](machines/sakura_disintegrator.md)
-- [繁樱汇铸仪](machines/sakura_polymerizer.md)
-- [繁樱回流仪](machines/sakura_refluentor.md)
-- [万象凝能仪](machines/omni_galvanizer.md)
-- [繁樱幻忆驱动器](machines/sakura_memorial_drive.md)
-- [繁樱发电仪](machines/sakura_generator.md)
-- [繁樱幻忆能源元件](machines/sakura_energy_cells.md)
-
-## 升级卡与功能模块
+## 升级卡
 - [加速卡系列](upgrades/acceleration.md)
 - [并行卡系列](upgrades/parallel.md)
 - [能量卡系列](upgrades/energy.md)
 - [容量卡系列](upgrades/capacity.md)
 - [AE 输出卡](upgrades/ae_output.md)
+
+## 模块与模具
 - [功能模块、模具与压印模板](upgrades/modules_and_molds.md)
+
+## 机器操作指南
+- [机器 IO 与按钮功能指南](io_configuration.md)
+- [流体与化学品储罐交互](tank_interaction.md)
+
+## 机器
+- [繁樱嬗变仪](machines/sakura_phasor.md)
+- [繁樱锻冶仪](machines/sakura_calciner.md)
+- [繁樱培育仪](machines/sakura_germinator.md)
+- [繁樱坍缩仪](machines/sakura_collapsor.md)
+- [繁樱塑形仪](machines/sakura_synthesizer.md)
+- [繁樱解络仪](machines/sakura_disintegrator.md)
+- [繁樱汇铸仪](machines/sakura_polymerizer.md)
+- [繁樱回流仪](machines/sakura_refluentor.md)
+- [繁樱混合仪](machines/sakura_mixer.md)
+- [繁樱灌装站](machines/sakura_bottling_station.md)
+- [繁樱聚合核心](machines/sakura_fusion_core.md)
+- [全域充能仪](machines/omni_galvanizer.md)
+- [繁樱发电机](machines/sakura_generator.md)
+- [繁樱幻忆驱动器](machines/sakura_memorial_drive.md)
+- [繁樱幻忆能源元件](machines/sakura_energy_cells.md)
 
 ## 制作团队（Credits）
 - **拥有者**：`LoliPrincessNina`

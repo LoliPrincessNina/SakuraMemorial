@@ -46,12 +46,12 @@ authors="LoliPrincessNina"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-A Sakura & Enlightened Astral-themed high-performance Applied Energistics 2 (AE2) addon featuring modular ME-networked machines, a 40-slot Drive, 24-slot AE/FE Omni Galvanizer, 4-tier upgrade cards, Budding Sakura Crystals, molten fluid & coin casting, the AE-powered Memorial Staff, and deep cross-mod integration with JEI, Jade, and GuideME.
+A Sakura Blossom & Enlightened Astral-themed high-performance Applied Energistics 2 (AE2) addon for NeoForge 1.21.1. Features 13 unified Sakura-pink ME-networked machines (including Sakura Mixer, Sakura Bottling Station, Draconic Evolution Sakura Fusion Core, 32-slot Omni Galvanizer with Armor/Offhand slots, and 32-slot Sakura Generator), a 40-slot ME Drive with Priority UI, 4-tier Sakura Energy Cells, per-machine AE/FE battery slots, AE Export Priority toggle, direct fluid/chemical tank interaction, 4-tier upgrade cards, Nether world-height Annihilation Plane Astral Dust generation, Budding Sakura Crystals, the AE-powered Memorial Staff, mold-ID KubeJS-ready JSON recipes, and deep soft-dependency integration with JEI, Jade, GuideME, Mekanism, Ender IO, Draconic Evolution, and major AE2 addons.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
-#[[mixins]]
-#config="${mod_id}.mixins.json"
+[[mixins]]
+config="${mod_id}.mixins.json"
 
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
@@ -90,20 +90,6 @@ A Sakura & Enlightened Astral-themed high-performance Applied Energistics 2 (AE2
     modId="ae2"
     type="required"
     versionRange="[${ae2_version},)"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="mekanism"
-    type="optional"
-    versionRange="[10.7.15,)"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="mekmm"
-    type="optional"
-    versionRange="[1.4.1,)"
     ordering="AFTER"
     side="BOTH"
 

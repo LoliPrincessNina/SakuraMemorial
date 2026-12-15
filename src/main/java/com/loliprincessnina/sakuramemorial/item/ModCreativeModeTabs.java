@@ -75,6 +75,10 @@ public class ModCreativeModeTabs {
                 ModItems.UNPACKING_MOLD,
                 ModItems.PACKING_MOLD_2X2,
                 ModItems.PACKING_MOLD_3X3,
+                ModItems.BASIC_FUSION_MOLD,
+                ModItems.WYVERN_FUSION_MOLD,
+                ModItems.DRACONIC_FUSION_MOLD,
+                ModItems.CHAOTIC_FUSION_MOLD,
 
                 // 3. Modules (strictly grouped by target machine)
                 ModItems.BLANK_MODULE,
@@ -88,6 +92,8 @@ public class ModCreativeModeTabs {
                 ModItems.REACTION_CHAMBER_MODULE,
                 ModItems.ENTROPY_REACTION_CHAMBER_MODULE,
                 ModItems.GENESIS_SYNTHESIZER_MODULE,
+                ModItems.ECO_WORKING_STATION_MODULE,
+                ModItems.ECO_LARGE_WORKING_STATION_MODULE,
                 ModItems.METALLURGIC_INFUSER_MODULE,
                 ModItems.OSMIUM_COMPRESSOR_MODULE,
                 ModItems.PURIFICATION_CHAMBER_MODULE,
@@ -113,6 +119,8 @@ public class ModCreativeModeTabs {
                 ModItems.BLAST_FURNACE_MODULE,
                 ModItems.SMOKER_MODULE,
                 ModItems.CAMPFIRE_MODULE,
+                ModItems.MEKANISM_SMELTING_MODULE,
+                ModItems.ENDERIO_SMELTING_MODULE,
                 // Germinator
                 ModItems.CRYSTAL_MODULE,
                 ModItems.CRYSTAL_DUST_MODULE,
@@ -161,7 +169,6 @@ public class ModCreativeModeTabs {
                 ModItems.CRYSTAL_FIXER_MODULE,
                 ModItems.CRYSTAL_ASSEMBLER_MODULE,
                 ModItems.CRYSTAL_ASSEMBLER_PLUS_MODULE,
-                ModItems.ECO_WORKING_STATION_MODULE,
                 ModItems.CRYSTAL_INFUSER_MODULE,
                 ModItems.SLICE_N_SPLICE_MODULE,
                 ModItems.SOUL_BINDER_MODULE,
@@ -186,10 +193,12 @@ public class ModCreativeModeTabs {
                         }
 
                         for (DeferredBlock<? extends Block> block : ModBlocks.ALL_BLOCKS) {
-                            output.accept(block);
+                            if (ModItems.isCompatModuleAvailable(block.asItem())) {
+                                output.accept(block);
+                            }
                         }
                         for (DeferredItem<? extends Item> item : ModItems.ALL_ITEMS) {
-                            if (!excludedFromMain.contains(item.get())) {
+                            if (!excludedFromMain.contains(item.get()) && ModItems.isCompatModuleAvailable(item.get())) {
                                 output.accept(item);
                             }
                         }

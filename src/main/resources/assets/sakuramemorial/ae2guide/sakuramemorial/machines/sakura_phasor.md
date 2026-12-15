@@ -3,7 +3,7 @@ navigation:
   title: Sakura Phasor
   icon: sakuramemorial:sakura_phasor
   parent: sakuramemorial/index.md
-  position: 10
+  position: 40
 item_ids:
   - sakuramemorial:sakura_phasor
   - sakuramemorial:melting_module
@@ -13,6 +13,8 @@ item_ids:
   - sakuramemorial:sublimation_module
   - sakuramemorial:deposition_module
   - sakuramemorial:reaction_chamber_module
+  - sakuramemorial:eco_working_station_module
+  - sakuramemorial:eco_large_working_station_module
   - sakuramemorial:entropy_reaction_chamber_module
   - sakuramemorial:genesis_synthesizer_module
   - sakuramemorial:metallurgic_infuser_module
@@ -52,6 +54,8 @@ Phase-transition machine with mirrored input/output layout: **Fluid Tank → Che
 | <ItemLink id="sakuramemorial:sublimation_module" /> | Solid → Gas (Chemical Oxidizing) | Mekanism |
 | <ItemLink id="sakuramemorial:deposition_module" /> | Gas → Solid (Chemical Crystallizing) | Mekanism |
 | <ItemLink id="sakuramemorial:reaction_chamber_module" /> | Reaction Chamber recipes | AdvancedAE |
+| <ItemLink id="sakuramemorial:eco_working_station_module" /> | ECO Small Integrated Working Station recipes | ECO |
+| <ItemLink id="sakuramemorial:eco_large_working_station_module" /> | ECO Large Integrated Working Station pure recipes (without `neoforge:mod_loaded` conditions) | ECO |
 | <ItemLink id="sakuramemorial:entropy_reaction_chamber_module" /> | Entropy Variation Reaction Chamber recipes | AE2 Crystal Science |
 | <ItemLink id="sakuramemorial:metallurgic_infuser_module" /> | Metallurgic Infusing | Mekanism |
 | <ItemLink id="sakuramemorial:osmium_compressor_module" /> | Osmium Compressing | Mekanism |
@@ -86,7 +90,7 @@ This machine has **1 dedicated AE Output Card slot** and **4 general upgrade slo
 | **Energy** | 16K AE (500 AE/t) | 400K AE (4K AE/t) | 4M AE (40K AE/t) | 32M AE (320K AE/t) | 256M AE (2.56M AE/t) |
 | **Capacity** | 64 items / 64B tank | 128 items / 128B tank | 512 items / 512B tank | 2,048 items / 2,048B tank | 8,192 items / 8,192B tank |
 
-**AE Output Card** (Dedicated Slot): Automatically exports completed items, fluids & chemicals (requires `appmek`) to the connected ME network and unlocks manual `I^`/`O^` export buttons.
+**AE Output Card** (Dedicated Slot): Automatically exports completed items, fluids & chemicals (requires `appmek`) to the connected ME network and unlocks the top-right manual export icon buttons (Blue tray = Export Inputs, Orange tray = Export Outputs).
 
 ## Crafting Recipe
 

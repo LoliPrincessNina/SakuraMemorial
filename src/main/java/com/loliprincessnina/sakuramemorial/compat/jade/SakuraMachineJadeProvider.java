@@ -38,19 +38,18 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
         if (accessor.getBlockEntity() instanceof SakuraMachineBlockEntity be) {
-            ItemStack fn = be.getFunctionItem();
-            if (!fn.isEmpty()) {
-                data.putString("FunctionItemKey", fn.getItem().getDescriptionId());
+            if (be.getMachineType().hasFunctionSlot()) {
+                data.putBoolean("HasFunctionSlot", true);
+                ItemStack fn = be.getFunctionItem();
+                if (!fn.isEmpty()) {
+                    data.putString("FunctionItemKey", fn.getItem().getDescriptionId());
+                }
             }
             data.putInt("Progress", be.getProgress());
             data.putInt("MaxProgress", be.getMaxProgress());
             data.putLong("StoredEnergy", be.getStoredEnergy());
             data.putLong("MaxEnergy", be.getMaxEnergy());
             data.putBoolean("GridOnline", be.isGridPowered());
-            String activeCat = be.getActiveRecipeCategoryKey();
-            if (!activeCat.isEmpty()) {
-                data.putString("ActiveCategoryKey", activeCat);
-            }
             if (be.getMachineType() == com.loliprincessnina.sakuramemorial.machine.SakuraMachineType.SAKURA_GENERATOR) {
                 data.putBoolean("IsGenerator", true);
                 data.putLong("GenAePerTick", be.getGeneratorAePerTick());
@@ -96,21 +95,20 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
                     MachineUpgradeStats.formatCompactNumber(stored),
                     MachineUpgradeStats.formatCompactNumber(max)
             ).withStyle(ChatFormatting.AQUA));
+            boolean online = data.getBoolean("GridOnline");
+            tooltip.add(Component.translatable(online
+                    ? "gui.sakuramemorial.grid_online"
+                    : "gui.sakuramemorial.grid_offline")
+                    .withStyle(online ? ChatFormatting.GREEN : ChatFormatting.RED));
             return;
         }
 
         // 1. Installed Function Module / Mold
-        Component moduleText = data.contains("FunctionItemKey")
-                ? Component.translatable(data.getString("FunctionItemKey")).withStyle(ChatFormatting.LIGHT_PURPLE)
-                : Component.translatable("gui.sakuramemorial.jade.none").withStyle(ChatFormatting.GRAY);
-        tooltip.add(Component.translatable("gui.sakuramemorial.jade.module", moduleText));
-
-        // 1b. Active Recipe Category (or Idle when not processing)
-        if (data.contains("ActiveCategoryKey")) {
-            Component catName = Component.translatable(data.getString("ActiveCategoryKey")).withStyle(ChatFormatting.GOLD);
-            tooltip.add(Component.translatable("gui.sakuramemorial.jade.active_recipe", catName));
-        } else {
-            tooltip.add(Component.translatable("gui.sakuramemorial.jade.idle").withStyle(ChatFormatting.GRAY));
+        if (data.getBoolean("HasFunctionSlot")) {
+            Component moduleText = data.contains("FunctionItemKey")
+                    ? Component.translatable(data.getString("FunctionItemKey")).withStyle(ChatFormatting.LIGHT_PURPLE)
+                    : Component.translatable("gui.sakuramemorial.jade.none").withStyle(ChatFormatting.GRAY);
+            tooltip.add(Component.translatable("gui.sakuramemorial.jade.module", moduleText));
         }
 
         // 2. Progress Bar (%)

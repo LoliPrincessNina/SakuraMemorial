@@ -54,6 +54,11 @@ public final class Ae2LtCompat {
     private static final ResourceLocation TYPE_LIGHTNING_STRIKE = ResourceLocation.parse("ae2lt:lightning_strike");
     private static final ResourceLocation TYPE_LIGHTNING_TRANSFORM = ResourceLocation.parse("ae2lt:lightning_transform");
     private static final ResourceLocation TYPE_FIRMAMENT_CONVERSION = ResourceLocation.parse("ae2lt:firmament_conversion");
+    private static final ResourceLocation ITEM_OVERLOAD_TNT = ResourceLocation.parse("ae2lt:overload_tnt");
+    private static final ResourceLocation ITEM_COLLAPSE_MATRIX = ResourceLocation.parse("ae2lt:lightning_collapse_matrix");
+    private static final ResourceLocation ITEM_RESEARCH_NOTE_PIGMEE = ResourceLocation.parse("pigmeecraft:research_note");
+    private static final ResourceLocation ITEM_RESEARCH_NOTE_LEGACY = ResourceLocation.parse("ae2lt:research_note");
+    private static final int OVERLOAD_MATRIX_COUNT = 1000;
 
     private Ae2LtCompat() {
     }
@@ -61,7 +66,8 @@ public final class Ae2LtCompat {
     private enum TriggerKind {
         NORMAL_LIGHTNING,   // lightning_module (requires_natural_lightning == false / absent)
         NATURAL_LIGHTNING,  // natural_lightning_module (requires_natural_lightning == true)
-        FIRMAMENT_CORE      // firmament_conversion_module
+        FIRMAMENT_CORE,     // firmament_conversion_module
+        OVERLOAD_TNT        // ae2lt:overload_tnt (requires ae2lt >= 2.1.5 && pigmeecraft)
     }
 
     public static Optional<MachineDynamicMatch> matchLightning(
@@ -85,6 +91,8 @@ public final class Ae2LtCompat {
             triggerKind = TriggerKind.NATURAL_LIGHTNING;
         } else if (fn == ModItems.LIGHTNING_MODULE.get()) {
             triggerKind = TriggerKind.NORMAL_LIGHTNING;
+        } else if (SakuraMachineType.isAe2LtOverloadTnt(fn)) {
+            triggerKind = TriggerKind.OVERLOAD_TNT;
         } else {
             return Optional.empty();
         }
@@ -124,6 +132,7 @@ public final class Ae2LtCompat {
                         case NORMAL_LIGHTNING -> 4000.0;
                         case NATURAL_LIGHTNING -> 8000.0;
                         case FIRMAMENT_CORE -> 6000.0;
+                        case OVERLOAD_TNT -> 16000.0;
                     };
                     return Optional.of(new MachineDynamicMatch(
                             energy,
@@ -188,12 +197,15 @@ public final class Ae2LtCompat {
         List<LightningRecipeEntry> strikeAndTransform = new ArrayList<>();
         collectForType(level, TYPE_LIGHTNING_STRIKE, false, true, strikeAndTransform);
         collectForType(level, TYPE_LIGHTNING_TRANSFORM, false, false, strikeAndTransform);
+        collectOverloadTntRecipe(strikeAndTransform);
 
+        Item overloadTntItem = BuiltInRegistries.ITEM.get(ITEM_OVERLOAD_TNT);
         for (LightningRecipeEntry entry : strikeAndTransform) {
             Ingredient trigger = switch (entry.triggerKind()) {
                 case NORMAL_LIGHTNING -> Ingredient.of(ModItems.LIGHTNING_MODULE.get());
                 case NATURAL_LIGHTNING -> Ingredient.of(ModItems.NATURAL_LIGHTNING_MODULE.get());
                 case FIRMAMENT_CORE -> Ingredient.EMPTY;
+                case OVERLOAD_TNT -> overloadTntItem != Items.AIR ? Ingredient.of(overloadTntItem) : Ingredient.EMPTY;
             };
             if (trigger.isEmpty()) {
                 continue;
@@ -205,7 +217,11 @@ public final class Ae2LtCompat {
             for (int i = 0; i < entry.nonConsumedIngredients().size(); i++) {
                 inputs.add(new SizedIngredient(entry.nonConsumedIngredients().get(i), Math.max(1, entry.nonConsumedCounts().get(i))));
             }
-            double energy = entry.triggerKind() == TriggerKind.NATURAL_LIGHTNING ? 8000.0 : 4000.0;
+            double energy = switch (entry.triggerKind()) {
+                case NATURAL_LIGHTNING -> 8000.0;
+                case OVERLOAD_TNT -> 16000.0;
+                default -> 4000.0;
+            };
             List<ItemStack> outs = entry.outputs().stream().map(ItemStack::copy).toList();
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_REFLUENTOR,
@@ -241,7 +257,49 @@ public final class Ae2LtCompat {
         collectForType(level, TYPE_LIGHTNING_STRIKE, false, true, entries);
         collectForType(level, TYPE_LIGHTNING_TRANSFORM, false, false, entries);
         collectForType(level, TYPE_FIRMAMENT_CONVERSION, true, false, entries);
+        collectOverloadTntRecipe(entries);
         return entries;
+    }
+
+    /**
+     * Adds the Overload TNT processing recipe in Sakura Refluentor:
+     * - ae2lt >= 2.1.5 + pigmeecraft: 1,000x ae2lt:lightning_collapse_matrix -> 1x pigmeecraft:research_note
+     * - legacy ae2lt < 2.1.5:         1,000x ae2lt:lightning_collapse_matrix -> 1x ae2lt:research_note
+     */
+    private static void collectOverloadTntRecipe(List<LightningRecipeEntry> outList) {
+        if (!SakuraMachineType.isAe2LtOverloadTntIntegrationActive()) {
+            return;
+        }
+        Item overloadTnt = BuiltInRegistries.ITEM.get(ITEM_OVERLOAD_TNT);
+        Item collapseMatrix = BuiltInRegistries.ITEM.get(ITEM_COLLAPSE_MATRIX);
+        Item researchNote = resolveResearchNoteItem();
+        if (overloadTnt == Items.AIR || collapseMatrix == Items.AIR || researchNote == Items.AIR) {
+            return;
+        }
+        outList.add(new LightningRecipeEntry(
+                TriggerKind.OVERLOAD_TNT,
+                List.of(Ingredient.of(collapseMatrix)),
+                List.of(OVERLOAD_MATRIX_COUNT),
+                List.of(),
+                List.of(),
+                List.of(new ItemStack(researchNote, 1)),
+                100
+        ));
+    }
+
+    private static Item resolveResearchNoteItem() {
+        if (SakuraMachineType.isAe2LtAtLeast215()) {
+            Item pigmee = BuiltInRegistries.ITEM.get(ITEM_RESEARCH_NOTE_PIGMEE);
+            if (pigmee != Items.AIR) {
+                return pigmee;
+            }
+            return BuiltInRegistries.ITEM.get(ITEM_RESEARCH_NOTE_LEGACY);
+        }
+        Item legacy = BuiltInRegistries.ITEM.get(ITEM_RESEARCH_NOTE_LEGACY);
+        if (legacy != Items.AIR) {
+            return legacy;
+        }
+        return BuiltInRegistries.ITEM.get(ITEM_RESEARCH_NOTE_PIGMEE);
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

@@ -1,6 +1,5 @@
 package com.loliprincessnina.sakuramemorial.block;
 
-import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 

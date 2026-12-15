@@ -36,7 +36,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
         ModItems.ALL_ITEMS.forEach(item -> {
             String path = item.getId().getPath();
-            add(item.get(), toDisplayName(path));
+            add(item.get(), toItemDisplayName(path));
         });
 
         ModBlocks.ALL_BLOCKS.forEach(block -> {
@@ -56,6 +56,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.priority", "Priority");
         add("gui.sakuramemorial.export_input_ae", "Export Inputs to ME Network");
         add("gui.sakuramemorial.export_output_ae", "Export Outputs to ME Network");
+        add("gui.sakuramemorial.ae_export_priority.ae_first", "Export Priority: ME Network First");
+        add("gui.sakuramemorial.ae_export_priority.io_first", "Export Priority: Machine Side IO First");
+        add("gui.sakuramemorial.ae_export_priority.hint", "Click to switch export priority");
         add("gui.sakuramemorial.clear_tank", "Clear Tank");
         add("gui.sakuramemorial.exact_count", "Amount: %s");
         add("jei.sakuramemorial.collapsor.any_item", "Any Item (excluding Matter Ball, Singularity, Singularity Cube)");
@@ -106,6 +109,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.mode.lightning_transform", "Lightning Transform");
         add("gui.sakuramemorial.mode.data_conversion", "Data Energistics Conversion");
         add("gui.sakuramemorial.mode.crystal_fixer", "Crystal Fixer");
+        add("gui.sakuramemorial.mode.brewing", "Brewing");
+        add("gui.sakuramemorial.mode.fusion_crafting", "Fusion Crafting");
+        add("gui.sakuramemorial.mode.bottling", "Bottling");
         add("gui.sakuramemorial.jade.active_recipe", "Recipe: %s");
         add("gui.sakuramemorial.jade.idle", "Idle");
         add("gui.sakuramemorial.jade.cat_processor", "Inscriber Processor");
@@ -220,6 +226,10 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.unpacking_mold", "模具：拆解");
         translations.put("item.sakuramemorial.packing_mold_2x2", "模具：打包 2x2");
         translations.put("item.sakuramemorial.packing_mold_3x3", "模具：打包 3x3");
+        translations.put("item.sakuramemorial.basic_fusion_mold", "基础聚合模具");
+        translations.put("item.sakuramemorial.wyvern_fusion_mold", "飞龙聚合模具");
+        translations.put("item.sakuramemorial.draconic_fusion_mold", "神龙聚合模具");
+        translations.put("item.sakuramemorial.chaotic_fusion_mold", "混沌聚合模具");
         translations.put("item.sakuramemorial.carpet_mold", "模具：地毯");
         translations.put("item.sakuramemorial.pane_mold", "模具：玻璃板");
         translations.put("item.sakuramemorial.ladder_mold", "模具：梯子");
@@ -380,6 +390,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.blast_furnace_module", "高炉模块");
         translations.put("item.sakuramemorial.smoker_module", "烟熏炉模块");
         translations.put("item.sakuramemorial.campfire_module", "营火模块");
+        translations.put("item.sakuramemorial.mekanism_smelting_module", "通用机械熔炼模块");
+        translations.put("item.sakuramemorial.enderio_smelting_module", "末影接口熔炼模块");
         translations.put("item.sakuramemorial.crystal_module", "水晶模块");
         translations.put("item.sakuramemorial.crystal_dust_module", "水晶粉模块");
         translations.put("item.sakuramemorial.crystal_cluster_module", "水晶簇模块");
@@ -416,6 +428,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.crystal_assembler_plus_module", "超级水晶装配器模块");
         translations.put("item.sakuramemorial.reaction_chamber_module", "反应室模块");
         translations.put("item.sakuramemorial.eco_working_station_module", "ECO工作站模块");
+        translations.put("item.sakuramemorial.eco_large_working_station_module", "ECO大工作站模块");
         translations.put("item.sakuramemorial.ecop_processor_assembler_module", "ECOP处理器组装机模块");
         translations.put("item.sakuramemorial.meteorite_dissociator_module", "陨石解离机模块");
         translations.put("item.sakuramemorial.circuit_etcher_module", "电路蚀刻机模块");
@@ -453,6 +466,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.memorial_staff", "幻忆手杖");
         translations.put("block.sakuramemorial.omni_galvanizer", "万象凝能仪");
         translations.put("block.sakuramemorial.sakura_generator", "繁樱发电仪");
+        translations.put("block.sakuramemorial.sakura_mixer", "繁樱混合仪");
+        translations.put("block.sakuramemorial.sakura_bottling_station", "繁樱灌装站");
+        translations.put("block.sakuramemorial.sakura_fusion_core", "繁樱聚合核心");
         translations.put("block.sakuramemorial.basic_sakura_memorial_energy_cell", "基础繁樱幻忆能源元件");
         translations.put("block.sakuramemorial.advanced_sakura_memorial_energy_cell", "高级繁樱幻忆能源元件");
         translations.put("block.sakuramemorial.elite_sakura_memorial_energy_cell", "精英繁樱幻忆能源元件");
@@ -490,6 +506,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.priority", "优先级");
         translations.put("gui.sakuramemorial.export_input_ae", "将输入栏输出至 AE 网络");
         translations.put("gui.sakuramemorial.export_output_ae", "将输出栏输出至 AE 网络");
+        translations.put("gui.sakuramemorial.ae_export_priority.ae_first", "导出优先：优先输出至 ME 网络");
+        translations.put("gui.sakuramemorial.ae_export_priority.io_first", "导出优先：优先尊重机器侧面 IO");
+        translations.put("gui.sakuramemorial.ae_export_priority.hint", "点击切换导出优先级");
         translations.put("gui.sakuramemorial.clear_tank", "清空槽位");
         translations.put("gui.sakuramemorial.exact_count", "精确数量: %s");
         translations.put("jei.sakuramemorial.collapsor.any_item", "任意物品（排除物质球、奇点、奇点立方）");
@@ -538,6 +557,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.mode.lightning_transform", "闪电交互");
         translations.put("gui.sakuramemorial.mode.data_conversion", "数据能源转化");
         translations.put("gui.sakuramemorial.mode.crystal_fixer", "水晶修复");
+        translations.put("gui.sakuramemorial.mode.brewing", "药水酿造");
+        translations.put("gui.sakuramemorial.mode.fusion_crafting", "聚合合成");
+        translations.put("gui.sakuramemorial.mode.bottling", "灌装");
         translations.put("gui.sakuramemorial.jade.active_recipe", "当前配方: %s");
         translations.put("gui.sakuramemorial.jade.idle", "闲置");
         translations.put("gui.sakuramemorial.jade.cat_processor", "压印器处理器");
@@ -571,6 +593,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.io.dir.west", "西");
         translations.put("gui.sakuramemorial.io.dir.east", "东");
 
+        formatChineseModuleAndMoldNames(translations, false);
         translations.forEach(this::add);
     }
 
@@ -614,6 +637,10 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.unpacking_mold", "模具：拆解");
         translations.put("item.sakuramemorial.packing_mold_2x2", "模具：打包 2x2");
         translations.put("item.sakuramemorial.packing_mold_3x3", "模具：打包 3x3");
+        translations.put("item.sakuramemorial.basic_fusion_mold", "基礎聚合模具");
+        translations.put("item.sakuramemorial.wyvern_fusion_mold", "飛龍聚合模具");
+        translations.put("item.sakuramemorial.draconic_fusion_mold", "神龍聚合模具");
+        translations.put("item.sakuramemorial.chaotic_fusion_mold", "混沌聚合模具");
         translations.put("item.sakuramemorial.carpet_mold", "模具：地毯");
         translations.put("item.sakuramemorial.pane_mold", "模具：玻璃板");
         translations.put("item.sakuramemorial.ladder_mold", "模具：梯子");
@@ -774,6 +801,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.blast_furnace_module", "高爐模塊");
         translations.put("item.sakuramemorial.smoker_module", "煙熏爐模塊");
         translations.put("item.sakuramemorial.campfire_module", "營火模塊");
+        translations.put("item.sakuramemorial.mekanism_smelting_module", "通用機械熔煉模塊");
+        translations.put("item.sakuramemorial.enderio_smelting_module", "末影接口熔煉模塊");
         translations.put("item.sakuramemorial.crystal_module", "水晶模塊");
         translations.put("item.sakuramemorial.crystal_dust_module", "水晶粉模塊");
         translations.put("item.sakuramemorial.crystal_cluster_module", "水晶簇模塊");
@@ -810,6 +839,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.crystal_assembler_plus_module", "超級水晶裝配器模塊");
         translations.put("item.sakuramemorial.reaction_chamber_module", "反應室模塊");
         translations.put("item.sakuramemorial.eco_working_station_module", "ECO工作站模塊");
+        translations.put("item.sakuramemorial.eco_large_working_station_module", "ECO大工作站模塊");
         translations.put("item.sakuramemorial.ecop_processor_assembler_module", "ECOP處理器組裝機模塊");
         translations.put("item.sakuramemorial.meteorite_dissociator_module", "隕石解離機模塊");
         translations.put("item.sakuramemorial.circuit_etcher_module", "電路蝕刻機模塊");
@@ -847,6 +877,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.memorial_staff", "幻憶手杖");
         translations.put("block.sakuramemorial.omni_galvanizer", "萬象凝能儀");
         translations.put("block.sakuramemorial.sakura_generator", "繁櫻發電儀");
+        translations.put("block.sakuramemorial.sakura_mixer", "繁櫻混合儀");
+        translations.put("block.sakuramemorial.sakura_bottling_station", "繁櫻灌裝站");
+        translations.put("block.sakuramemorial.sakura_fusion_core", "繁櫻聚合核心");
         translations.put("block.sakuramemorial.basic_sakura_memorial_energy_cell", "基礎繁櫻幻憶能源元件");
         translations.put("block.sakuramemorial.advanced_sakura_memorial_energy_cell", "高級繁櫻幻憶能源元件");
         translations.put("block.sakuramemorial.elite_sakura_memorial_energy_cell", "精英繁櫻幻憶能源元件");
@@ -884,6 +917,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.priority", "優先級");
         translations.put("gui.sakuramemorial.export_input_ae", "將輸入欄輸出至 AE 網路");
         translations.put("gui.sakuramemorial.export_output_ae", "將輸出欄輸出至 AE 網路");
+        translations.put("gui.sakuramemorial.ae_export_priority.ae_first", "匯出優先：優先輸出至 ME 網路");
+        translations.put("gui.sakuramemorial.ae_export_priority.io_first", "匯出優先：優先尊重機器側面 IO");
+        translations.put("gui.sakuramemorial.ae_export_priority.hint", "點擊切換匯出優先級");
         translations.put("gui.sakuramemorial.clear_tank", "清空槽位");
         translations.put("gui.sakuramemorial.exact_count", "精確數量: %s");
         translations.put("jei.sakuramemorial.collapsor.any_item", "任意物品（排除物質球、奇點、奇點立方）");
@@ -932,6 +968,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.mode.lightning_transform", "閃電交互");
         translations.put("gui.sakuramemorial.mode.data_conversion", "數據能源轉化");
         translations.put("gui.sakuramemorial.mode.crystal_fixer", "水晶修復");
+        translations.put("gui.sakuramemorial.mode.brewing", "藥水釀造");
+        translations.put("gui.sakuramemorial.mode.fusion_crafting", "聚合合成");
+        translations.put("gui.sakuramemorial.mode.bottling", "灌裝");
         translations.put("gui.sakuramemorial.jade.active_recipe", "當前配方: %s");
         translations.put("gui.sakuramemorial.jade.idle", "閒置");
         translations.put("gui.sakuramemorial.jade.cat_processor", "壓印器處理器");
@@ -965,7 +1004,54 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.io.dir.west", "西");
         translations.put("gui.sakuramemorial.io.dir.east", "東");
 
+        formatChineseModuleAndMoldNames(translations, true);
         translations.forEach(this::add);
+    }
+
+    private static void formatChineseModuleAndMoldNames(Map<String, String> translations, boolean traditional) {
+        String modLabel = traditional ? "模塊" : "模块";
+        String moldLabel = "模具";
+        for (Map.Entry<String, String> entry : translations.entrySet()) {
+            String key = entry.getKey();
+            if (!key.startsWith("item.sakuramemorial.")) {
+                continue;
+            }
+            String path = key.substring("item.sakuramemorial.".length());
+            if ("blank_module".equals(path) || "blank_mold".equals(path)) {
+                continue;
+            }
+            String val = entry.getValue();
+            if (path.endsWith("_module") || path.contains("_module_")) {
+                String stripped = val.replace(modLabel, "").replaceFirst("^[\\s:：]+", "").trim();
+                entry.setValue(modLabel + ": " + stripped);
+            } else if (path.endsWith("_mold") || path.contains("_mold_")) {
+                String stripped = val.replace(moldLabel, "").replaceFirst("^[\\s:：]+", "").trim();
+                entry.setValue(moldLabel + ": " + stripped);
+            }
+        }
+    }
+
+    private String toItemDisplayName(String path) {
+        if ("blank_module".equals(path) || "blank_mold".equals(path)) {
+            return toDisplayName(path);
+        }
+        if (path.endsWith("_module")) {
+            String base = path.substring(0, path.length() - "_module".length());
+            return "Module: " + toDisplayName(base);
+        }
+        if (path.contains("_module_")) {
+            String base = path.replace("_module_", "_");
+            return "Module: " + toDisplayName(base);
+        }
+        if (path.endsWith("_mold")) {
+            String base = path.substring(0, path.length() - "_mold".length());
+            return "Mold: " + toDisplayName(base);
+        }
+        if (path.contains("_mold_")) {
+            String base = path.replace("_mold_", "_");
+            return "Mold: " + toDisplayName(base);
+        }
+        return toDisplayName(path);
     }
 
     private String toDisplayName(String path) {

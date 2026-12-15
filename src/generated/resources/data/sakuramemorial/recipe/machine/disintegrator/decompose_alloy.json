@@ -22,6 +22,6 @@
     }
   ],
   "machine": "sakura_disintegrator",
-  "mode": "decompose",
+  "mold": "sakuramemorial:decomposition_module",
   "time": 150
 }

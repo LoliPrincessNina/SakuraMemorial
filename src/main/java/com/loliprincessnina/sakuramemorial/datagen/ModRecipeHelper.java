@@ -1,11 +1,6 @@
 package com.loliprincessnina.sakuramemorial.datagen;
 
-import com.jerry.mekmm.api.datagen.recipe.builder.StamperRecipeBuilder;
-import com.jerry.mekmm.api.datagen.recipe.builder.TripleItemToItemRecipeBuilder;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
-import mekanism.api.recipes.basic.BasicCrushingRecipe;
-import mekanism.api.recipes.basic.BasicEnrichingRecipe;
-import mekanism.api.recipes.ingredients.ItemStackIngredient;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -19,12 +14,9 @@ import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 public class ModRecipeHelper {
 
@@ -280,180 +272,6 @@ public class ModRecipeHelper {
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "stonecutting/" + resultName + "_from_" + ingredientName));
     }
 
-    // ====== Mekanism 粉碎 ======
-
-    public static void crushing(ItemLike result, int outputCount, ItemLike ingredient, int inputCount,
-                                RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getItemName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/crushing/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = new BasicCrushingRecipe(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                new ItemStack(result, outputCount)
-        );
-
-        output = output.withConditions(conditions);
-        output.accept(id, recipe, null);
-    }
-
-    public static void crushing(ItemLike result, int outputCount, TagKey<Item> ingredient, int inputCount,
-                                RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getTagName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/crushing/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = new BasicCrushingRecipe(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                new ItemStack(result, outputCount)
-        );
-
-        output = output.withConditions(conditions);
-        output.accept(id, recipe, null);
-    }
-
-    // ====== Mekanism 富集 ======
-
-    public static void enriching(ItemLike result, int outputCount, ItemLike ingredient, int inputCount,
-                                 RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getItemName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/enriching/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = new BasicEnrichingRecipe(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                new ItemStack(result, outputCount)
-        );
-
-        output = output.withConditions(conditions);
-        output.accept(id, recipe, null);
-    }
-
-    public static void enriching(ItemLike result, int outputCount, TagKey<Item> ingredient, int inputCount,
-                                 RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getTagName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/enriching/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = new BasicEnrichingRecipe(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                new ItemStack(result, outputCount)
-        );
-
-        output = output.withConditions(conditions);
-        output.accept(id, recipe, null);
-    }
-
-    // ====== Mekanism 沖壓 ======
-
-    public static void stamping(ItemLike result, int outputCount, ItemLike ingredient, int inputCount,
-                                ItemLike mold, int moldCount, RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getItemName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/stamping/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = StamperRecipeBuilder.stamping(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                ItemStackIngredient.of(SizedIngredient.of(mold, moldCount)),
-                new ItemStack(result, outputCount)
-        );
-        for (ICondition condition : conditions) {
-            recipe.addCondition(condition);
-        }
-        recipe.build(output, id);
-    }
-
-    public static void stamping(ItemLike result, int outputCount, TagKey<Item> ingredient, int inputCount,
-                                ItemLike mold, int moldCount, RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-        String ingredientName = getTagName(ingredient);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/stamping/" + ingredientName + "_to_" + resultName
-        );
-
-        var recipe = StamperRecipeBuilder.stamping(
-                ItemStackIngredient.of(SizedIngredient.of(ingredient, inputCount)),
-                ItemStackIngredient.of(SizedIngredient.of(mold, moldCount)),
-                new ItemStack(result, outputCount)
-        );
-        for (ICondition condition : conditions) {
-            recipe.addCondition(condition);
-        }
-        recipe.build(output, id);
-    }
-
-    // ====== MekMM 合金 ======
-
-    public static void alloying(ItemLike result, int outputCount,
-                                ItemLike input0, int input0Count,
-                                ItemLike input1, int input1Count,
-                                ItemLike input2, int input2Count,
-                                String extraText, RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/alloying/" + extraText + "/" + resultName
-        );
-
-        var recipe = TripleItemToItemRecipeBuilder.pressing(
-                ItemStackIngredient.of(SizedIngredient.of(input0, input0Count)),
-                ItemStackIngredient.of(SizedIngredient.of(input1, input1Count)),
-                ItemStackIngredient.of(SizedIngredient.of(input2, input2Count)),
-                new ItemStack(result, outputCount)
-        );
-        for (ICondition condition : conditions) {
-            recipe.addCondition(condition);
-        }
-        recipe.build(output, id);
-    }
-
-    public static void alloying(ItemLike result, int outputCount,
-                                TagKey<Item> input0, int input0Count,
-                                TagKey<Item> input1, int input1Count,
-                                TagKey<Item> input2, int input2Count,
-                                String extraText, RecipeOutput output, ICondition... conditions) {
-        String resultName = getItemName(result);
-
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                SakuraMemorial.MOD_ID,
-                "mekanism/alloying/" + extraText + "/" + resultName
-        );
-
-        var recipe = TripleItemToItemRecipeBuilder.pressing(
-                ItemStackIngredient.of(SizedIngredient.of(input0, input0Count)),
-                ItemStackIngredient.of(SizedIngredient.of(input1, input1Count)),
-                ItemStackIngredient.of(SizedIngredient.of(input2, input2Count)),
-                new ItemStack(result, outputCount)
-        );
-        for (ICondition condition : conditions) {
-            recipe.addCondition(condition);
-        }
-        recipe.build(output, id);
-    }
-
     // ====== 木材配方 ======
 
     /**
@@ -516,37 +334,6 @@ public class ModRecipeHelper {
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "shaped/" + resultName + "_from_" + ingredientName));
     }
 
-    /**
-     * 完整的木材配方組
-     */
-    public static void woodSet(
-            ItemLike log, ItemLike strippedLog,
-            ItemLike wood, ItemLike strippedWood,
-            ItemLike planks,
-            ItemLike stairs, ItemLike slab,
-            ItemLike door, ItemLike trapdoor,
-            ItemLike pressurePlate, ItemLike boat,
-            RecipeOutput output, ICondition... conditions) {
-
-        // 原木 ⇄ 去皮原木
-        enriching(log, 1, strippedLog, 1, output, conditions);
-        crushing(strippedLog, 1, log, 1, output, conditions);
-        // 木材 ⇄ 去皮木材
-        enriching(wood, 1, strippedWood, 1, output, conditions);
-        crushing(strippedWood, 1, wood, 1, output, conditions);
-        // 去皮原木 → 木材 x8
-        enriching(strippedLog, 1, planks, 8, output, conditions);
-        // 木材衍生品
-        stonecutting(stairs, 1, planks, output);
-        stonecutting(slab, 2, planks, output);
-        door(door, log, output);
-        trapdoor(trapdoor, log, output);
-        pressurePlates(pressurePlate, log, output);
-        if (boat != null) {
-            // boat(boat, log, output);
-        }
-    }
-
     // ====== 輔助方法 ======
 
     private static Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike item) {
@@ -560,11 +347,11 @@ public class ModRecipeHelper {
     }
 
     private static String getItemName(ItemLike item) {
-        return item.asItem().builtInRegistryHolder().key().location().getPath();
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
     }
 
     private static String getItemName(Item item) {
-        return item.builtInRegistryHolder().key().location().getPath();
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
     }
 
     private static String getTagName(TagKey<Item> tag) {

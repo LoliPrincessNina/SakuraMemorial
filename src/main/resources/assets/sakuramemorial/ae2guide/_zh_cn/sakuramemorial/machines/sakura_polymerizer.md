@@ -3,7 +3,7 @@ navigation:
   title: 繁樱汇铸仪
   icon: sakuramemorial:sakura_polymerizer
   parent: sakuramemorial/index.md
-  position: 16
+  position: 46
 ---
 # 繁樱汇铸仪
 
@@ -31,7 +31,7 @@ navigation:
 | **能量卡** | 16K AE（500 AE/t） | 400K AE（4K AE/t） | 4M AE（40K AE/t） | 32M AE（320K AE/t） | 256M AE（2.56M AE/t） |
 | **容量卡** | 64 物品 / 64B 储罐 | 128 物品 / 128B 储罐 | 512 物品 / 512B 储罐 | 2,048 物品 / 2,048B 储罐 | 8,192 物品 / 8,192B 储罐 |
 
-**AE 输出卡**（专用槽位）：配方完成后自动将输出物品、流体与化学品（需安装 `appmek`）送入 ME 网络，并解锁界面手动 `I^`/`O^` 导出按钮。
+**AE 输出卡**（专用槽位）：配方完成后自动将输出物品、流体与化学品（需安装 `appmek`）送入 ME 网络，并解锁界面手动 manual input/output export icon buttons (Blue = Inputs, Orange = Outputs) 导出按钮。
 
 ## 合成配方
 

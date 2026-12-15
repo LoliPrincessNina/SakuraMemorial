@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "enderio:alloy_smelter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:enderio_smelting_module"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:item/eco_large_working_station_module"
+  }
+}

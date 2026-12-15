@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻發電儀
   icon: sakuramemorial:sakura_generator
   parent: sakuramemorial/index.md
-  position: 18
+  position: 52
 item_ids:
   - sakuramemorial:sakura_generator
 ---

@@ -17,6 +17,6 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "mode": "dyeing",
+  "mold": "sakuramemorial:dyeing_module",
   "time": 80
 }

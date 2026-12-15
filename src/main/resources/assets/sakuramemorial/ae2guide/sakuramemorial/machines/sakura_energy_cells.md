@@ -3,7 +3,7 @@ navigation:
   title: Sakura Memorial Energy Cells
   icon: sakuramemorial:ultimate_sakura_memorial_energy_cell
   parent: sakuramemorial/index.md
-  position: 19
+  position: 54
 item_ids:
   - sakuramemorial:basic_sakura_memorial_energy_cell
   - sakuramemorial:advanced_sakura_memorial_energy_cell

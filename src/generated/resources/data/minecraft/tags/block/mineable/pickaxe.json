@@ -27,6 +27,9 @@
     "sakuramemorial:sakura_refluentor",
     "sakuramemorial:omni_galvanizer",
     "sakuramemorial:sakura_generator",
+    "sakuramemorial:sakura_mixer",
+    "sakuramemorial:sakura_bottling_station",
+    "sakuramemorial:sakura_fusion_core",
     "sakuramemorial:sakura_memorial_drive"
   ]
 }

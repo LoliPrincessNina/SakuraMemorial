@@ -3,7 +3,7 @@ navigation:
   title: Sakura Germinator
   icon: sakuramemorial:sakura_germinator
   parent: sakuramemorial/index.md
-  position: 12
+  position: 42
 item_ids:
   - sakuramemorial:sakura_germinator
   - sakuramemorial:crystal_module
@@ -43,7 +43,7 @@ This machine has **1 dedicated AE Output Card slot** and **4 general upgrade slo
 | **Energy** | 16K AE (500 AE/t) | 400K AE (4K AE/t) | 4M AE (40K AE/t) | 32M AE (320K AE/t) | 256M AE (2.56M AE/t) |
 | **Capacity** | 64 items / 64B tank | 128 items / 128B tank | 512 items / 512B tank | 2,048 items / 2,048B tank | 8,192 items / 8,192B tank |
 
-**AE Output Card** (Dedicated Slot): Automatically exports completed items, fluids & chemicals (requires `appmek`) to the connected ME network and unlocks manual `I^`/`O^` export buttons.
+**AE Output Card** (Dedicated Slot): Automatically exports completed items, fluids & chemicals (requires `appmek`) to the connected ME network and unlocks the top-right manual export icon buttons (Blue tray = Export Inputs, Orange tray = Export Outputs).
 
 ## Crafting Recipe
 

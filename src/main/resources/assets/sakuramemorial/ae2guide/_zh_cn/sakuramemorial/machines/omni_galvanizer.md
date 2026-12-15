@@ -3,11 +3,11 @@ navigation:
   title: 万象凝能仪
   icon: sakuramemorial:omni_galvanizer
   parent: sakuramemorial/index.md
-  position: 18
+  position: 51
 ---
 # 万象凝能仪
 
-拥有 **8×3 = 24 格** 并行充电网格的专用充电机器，同时兼容 **AE2 能量物品**（直接充 AE）与所有 **FE / NeoForge 能量物品**（按 `1 AE = 2 FE` 转换充能）。
+拥有 **8×4 = 32 格** 并行充电网格的专用充电机器，同时兼容 **AE2 能量物品**（直接充 AE）与所有 **FE / NeoForge 能量物品**（按 `1 AE = 2 FE` 转换充能）。
 
 ### 智能 IO 过滤规则
 - **输入**：仅接受「支持充电且未满电」的物品。

@@ -158,6 +158,16 @@ public class ModItems {
         public static final DeferredItem<Item> PACKING_MOLD_3X3 = registerItem("packing_mold_3x3",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
+        // Draconic Evolution 聚合模具 (4 階)
+        public static final DeferredItem<Item> BASIC_FUSION_MOLD = registerItem("basic_fusion_mold",
+                        () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+        public static final DeferredItem<Item> WYVERN_FUSION_MOLD = registerItem("wyvern_fusion_mold",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+        public static final DeferredItem<Item> DRACONIC_FUSION_MOLD = registerItem("draconic_fusion_mold",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+        public static final DeferredItem<Item> CHAOTIC_FUSION_MOLD = registerItem("chaotic_fusion_mold",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+
         // 各機器專用功能模塊
         public static final DeferredItem<Item> BLANK_MODULE = registerItem("blank_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -183,6 +193,10 @@ public class ModItems {
         public static final DeferredItem<Item> SMOKER_MODULE = registerItem("smoker_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> CAMPFIRE_MODULE = registerItem("campfire_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+        public static final DeferredItem<Item> MEKANISM_SMELTING_MODULE = registerItem("mekanism_smelting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+        public static final DeferredItem<Item> ENDERIO_SMELTING_MODULE = registerItem("enderio_smelting_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
         // Sakura Germinator 繁櫻培育儀
@@ -270,6 +284,8 @@ public class ModItems {
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> ECO_WORKING_STATION_MODULE = registerItem("eco_working_station_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+        public static final DeferredItem<Item> ECO_LARGE_WORKING_STATION_MODULE = registerItem("eco_large_working_station_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
         public static final DeferredItem<Item> ECOP_PROCESSOR_ASSEMBLER_MODULE = registerItem("ecop_processor_assembler_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> METEORITE_DISSOCIATOR_MODULE = registerItem("meteorite_dissociator_module",
@@ -372,13 +388,15 @@ public class ModItems {
                                 || item == PIGMENT_MIXER_MODULE.get()
                                 || item == THERMAL_EVAPORATION_MODULE.get()
                                 || item == SPS_MODULE.get()
-                                || item == PRECISION_SAWMILL_MODULE.get()) {
+                                || item == PRECISION_SAWMILL_MODULE.get()
+                                || item == MEKANISM_SMELTING_MODULE.get()) {
                         return "mekanism";
                 }
                 if (item == RECYCLER_MODULE.get()) {
                         return "mekmm";
                 }
                 if (item == ENDERIO_CRUSHING_MODULE.get()
+                                || item == ENDERIO_SMELTING_MODULE.get()
                                 || item == SLICE_N_SPLICE_MODULE.get()
                                 || item == SOUL_BINDER_MODULE.get()) {
                         return "enderio";
@@ -420,7 +438,8 @@ public class ModItems {
                 if (item == REACTION_CHAMBER_MODULE.get()) {
                         return "advanced_ae";
                 }
-                if (item == ECO_WORKING_STATION_MODULE.get()) {
+                if (item == ECO_WORKING_STATION_MODULE.get()
+                                || item == ECO_LARGE_WORKING_STATION_MODULE.get()) {
                         return "neoecoae";
                 }
                 if (item == ECOP_PROCESSOR_ASSEMBLER_MODULE.get()
@@ -437,6 +456,13 @@ public class ModItems {
                 }
                 if (item == GENESIS_SYNTHESIZER_MODULE.get()) {
                         return "appgen";
+                }
+                if (item == BASIC_FUSION_MOLD.get()
+                                || item == WYVERN_FUSION_MOLD.get()
+                                || item == DRACONIC_FUSION_MOLD.get()
+                                || item == CHAOTIC_FUSION_MOLD.get()
+                                || item == com.loliprincessnina.sakuramemorial.block.ModBlocks.SAKURA_FUSION_CORE.asItem()) {
+                        return "draconicevolution";
                 }
                 return null;
         }

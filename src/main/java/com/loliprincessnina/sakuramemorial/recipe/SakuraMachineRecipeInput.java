@@ -1,6 +1,5 @@
 package com.loliprincessnina.sakuramemorial.recipe;
 
-import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -10,10 +9,12 @@ import java.util.List;
 
 /**
  * Input snapshot passed to {@link SakuraMachineRecipe#matches} when evaluating machine crafting.
+ * Carries the installed Function Slot item ({@code functionItem}, matched against the recipe's {@code mold} item ID),
+ * the optional dedicated catalyst slot item, all input slot stacks, and the input fluid tank contents.
  */
 public record SakuraMachineRecipeInput(
         SakuraMachineType machineType,
-        SakuraMachineMode mode,
+        ItemStack functionItem,
         ItemStack catalyst,
         List<ItemStack> itemInputs,
         FluidStack fluidInput
@@ -34,7 +35,7 @@ public record SakuraMachineRecipeInput(
 
     @Override
     public boolean isEmpty() {
-        if (!catalyst.isEmpty() || !fluidInput.isEmpty()) {
+        if (!functionItem.isEmpty() || !catalyst.isEmpty() || !fluidInput.isEmpty()) {
             return false;
         }
         for (ItemStack stack : itemInputs) {

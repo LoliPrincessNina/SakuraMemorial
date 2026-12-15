@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻嬗變儀
   icon: sakuramemorial:sakura_phasor
   parent: sakuramemorial/index.md
-  position: 10
+  position: 40
 ---
 # 繁櫻嬗變儀
 
@@ -21,6 +21,8 @@ navigation:
 | <ItemLink id="sakuramemorial:sublimation_module" /> | 固體 → 氣體（化學氧化） | Mekanism |
 | <ItemLink id="sakuramemorial:deposition_module" /> | 氣體 → 固體（化學結晶） | Mekanism |
 | <ItemLink id="sakuramemorial:reaction_chamber_module" /> | 反應室配方 | AdvancedAE |
+| <ItemLink id="sakuramemorial:eco_working_station_module" /> | ECO 小工作站配方 | ECO |
+| <ItemLink id="sakuramemorial:eco_large_working_station_module" /> | ECO 大工作站純淨配方（不含第三方聯動條件） | ECO |
 | <ItemLink id="sakuramemorial:entropy_reaction_chamber_module" /> | 熵變反應室配方 | AE2 Crystal Science |
 | <ItemLink id="sakuramemorial:metallurgic_infuser_module" /> | 冶金灌注配方 | Mekanism |
 | <ItemLink id="sakuramemorial:osmium_compressor_module" /> | 鋨壓縮配方 | Mekanism |
@@ -55,7 +57,7 @@ navigation:
 | **能量卡** | 16K AE（500 AE/t） | 400K AE（4K AE/t） | 4M AE（40K AE/t） | 32M AE（320K AE/t） | 256M AE（2.56M AE/t） |
 | **容量卡** | 64 物品 / 64B 儲罐 | 128 物品 / 128B 儲罐 | 512 物品 / 512B 儲罐 | 2,048 物品 / 2,048B 儲罐 | 8,192 物品 / 8,192B 儲罐 |
 
-**AE 輸出卡**（專用槽位）：配方完成後自動將輸出物品、流體與化學品（需安裝 `appmek`）送入 ME 網路，並解鎖介面手動 `I^`/`O^` 匯出按鈕。
+**AE 輸出卡**（專用槽位）：配方完成後自動將輸出物品、流體與化學品（需安裝 `appmek`）送入 ME 網路，並解鎖介面手動 manual input/output export icon buttons (Blue = Inputs, Orange = Outputs) 匯出按鈕。
 
 ## 合成配方
 

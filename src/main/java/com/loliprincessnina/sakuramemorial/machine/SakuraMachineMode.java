@@ -59,7 +59,16 @@ public enum SakuraMachineMode implements StringRepresentable {
     GRAVITY_TRANSFORM("gravity_transform"),
     LIGHTNING_TRANSFORM("lightning_transform"),
     DATA_CONVERSION("data_conversion"),
-    CRYSTAL_FIXER("crystal_fixer");
+    CRYSTAL_FIXER("crystal_fixer"),
+
+    // Sakura Mixer mode
+    BREWING("brewing"),
+
+    // Sakura Fusion Core mode (Draconic Evolution)
+    FUSION_CRAFTING("fusion_crafting"),
+
+    // Sakura Bottling Station mode
+    BOTTLING("bottling");
 
     public static final Codec<SakuraMachineMode> CODEC = StringRepresentable.fromEnum(SakuraMachineMode::values);
     public static final IntFunction<SakuraMachineMode> BY_ID = ByIdMap.continuous(

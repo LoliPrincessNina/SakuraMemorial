@@ -87,9 +87,13 @@ public final class ModFluids {
         ));
 
         // Holder references populated lazily via BaseFlowingFluid.Properties
+        @SuppressWarnings("unchecked")
         final DeferredHolder<Fluid, FlowingFluid>[] sourceRef = new DeferredHolder[1];
+        @SuppressWarnings("unchecked")
         final DeferredHolder<Fluid, FlowingFluid>[] flowingRef = new DeferredHolder[1];
+        @SuppressWarnings("unchecked")
         final DeferredBlock<LiquidBlock>[] blockRef = new DeferredBlock[1];
+        @SuppressWarnings("unchecked")
         final DeferredItem<BucketItem>[] bucketRef = new DeferredItem[1];
 
         Supplier<BaseFlowingFluid.Properties> props = () -> new BaseFlowingFluid.Properties(

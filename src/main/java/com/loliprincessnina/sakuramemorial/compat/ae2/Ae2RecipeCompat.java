@@ -8,7 +8,6 @@ import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import com.loliprincessnina.sakuramemorial.recipe.SakuraMachineRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,9 +22,12 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Reflection-safe adapter for AE2 Inscriber (ae2:inscriber) and Charger (ae2:charger) recipes.
@@ -174,8 +176,10 @@ public final class Ae2RecipeCompat {
     }
 
     /**
-     * Sakura Refluentor (Fluid Bucket or AE2 Tiny TNT in Function Slot):
+     * Sakura Refluentor (Any Fluid Bucket or AE2 Tiny TNT in Function Slot):
      * Matches AE2 In-World Transformation recipes (ae2:transform) without consuming the bucket or Tiny TNT.
+     * Resolves methods via the public TransformCircumstance superclass so private subclasses (FluidType)
+     * never throw IllegalAccessException, and supports Water, Lava, and any modded fluid tag in modpacks.
      */
     public static Optional<MachineDynamicMatch> matchTransform(
             Level level,
@@ -189,24 +193,23 @@ public final class Ae2RecipeCompat {
         }
         Item fnItem = functionStack.getItem();
         boolean isTinyTnt = SakuraMachineType.isTinyTnt(fnItem);
-        Fluid bucketFluid = (fnItem instanceof BucketItem bucket && bucket.content != Fluids.EMPTY)
-                ? bucket.content
-                : Fluids.EMPTY;
+        Fluid bucketFluid = isTinyTnt ? Fluids.EMPTY : SakuraMachineType.extractBucketFluid(functionStack);
         if (!isTinyTnt && bucketFluid == Fluids.EMPTY) {
             return Optional.empty();
         }
 
         for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
             try {
-                Object circumstance = recipe.getClass().getMethod("getCircumstance").invoke(recipe);
+                Object circumstance = invokePublic(recipe, "getCircumstance");
                 if (circumstance == null) {
                     continue;
                 }
                 boolean matchesTrigger;
                 if (isTinyTnt) {
-                    matchesTrigger = Boolean.TRUE.equals(circumstance.getClass().getMethod("isExplosion").invoke(circumstance));
+                    matchesTrigger = Boolean.TRUE.equals(invokePublic(circumstance, "isExplosion"));
                 } else {
-                    matchesTrigger = Boolean.TRUE.equals(circumstance.getClass().getMethod("isFluid", Fluid.class).invoke(circumstance, bucketFluid));
+                    matchesTrigger = Boolean.TRUE.equals(invokePublic(circumstance, "isFluid"))
+                            && Boolean.TRUE.equals(invokePublic(circumstance, "isFluid", new Class<?>[]{Fluid.class}, bucketFluid));
                 }
                 if (!matchesTrigger) {
                     continue;
@@ -238,8 +241,40 @@ public final class Ae2RecipeCompat {
     }
 
     /**
+     * Collects all unique filled fluid buckets referenced by loaded ae2:transform fluid recipes
+     * (Water, Lava, and any modpack-added fluid tags) for JEI catalyst registration.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<ItemStack> collectTransformTriggerBuckets(Level level) {
+        if (level == null) {
+            return List.of();
+        }
+        Set<Item> seen = new LinkedHashSet<>();
+        List<ItemStack> buckets = new ArrayList<>();
+        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+            try {
+                Object circumstance = invokePublic(recipe, "getCircumstance");
+                if (circumstance == null || !Boolean.TRUE.equals(invokePublic(circumstance, "isFluid"))) {
+                    continue;
+                }
+                List<Fluid> fluids = (List<Fluid>) invokePublic(circumstance, "getFluidsForRendering");
+                if (fluids != null) {
+                    for (Fluid fluid : fluids) {
+                        Item bucket = fluid.getBucket();
+                        if (bucket != Items.AIR && seen.add(bucket)) {
+                            buckets.add(new ItemStack(bucket));
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return buckets;
+    }
+
+    /**
      * Collects all AE2 In-World Transformation recipes for display in Sakura Refluentor's JEI category,
-     * showing the corresponding Fluid Bucket or AE2 Tiny TNT in the Function Slot.
+     * showing the corresponding Fluid Bucket(s) or AE2 Tiny TNT in the Function Slot.
      */
     @SuppressWarnings("unchecked")
     public static List<SakuraJeiRecipe> collectTransformJeiRecipes(Level level) {
@@ -247,22 +282,23 @@ public final class Ae2RecipeCompat {
         Item tinyTnt = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:tiny_tnt"));
         for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
             try {
-                Object circumstance = recipe.getClass().getMethod("getCircumstance").invoke(recipe);
+                Object circumstance = invokePublic(recipe, "getCircumstance");
                 if (circumstance == null) {
                     continue;
                 }
                 Ingredient trigger = Ingredient.EMPTY;
-                if (Boolean.TRUE.equals(circumstance.getClass().getMethod("isExplosion").invoke(circumstance))) {
+                if (Boolean.TRUE.equals(invokePublic(circumstance, "isExplosion"))) {
                     if (tinyTnt != Items.AIR) {
                         trigger = Ingredient.of(tinyTnt);
                     }
-                } else if (Boolean.TRUE.equals(circumstance.getClass().getMethod("isFluid").invoke(circumstance))) {
-                    List<Fluid> fluids = (List<Fluid>) circumstance.getClass().getMethod("getFluidsForRendering").invoke(circumstance);
+                } else if (Boolean.TRUE.equals(invokePublic(circumstance, "isFluid"))) {
+                    List<Fluid> fluids = (List<Fluid>) invokePublic(circumstance, "getFluidsForRendering");
+                    Set<Item> seen = new LinkedHashSet<>();
                     List<ItemStack> buckets = new ArrayList<>();
                     if (fluids != null) {
                         for (Fluid f : fluids) {
                             Item bucket = f.getBucket();
-                            if (bucket != Items.AIR) {
+                            if (bucket != Items.AIR && seen.add(bucket)) {
                                 buckets.add(new ItemStack(bucket));
                             }
                         }
@@ -303,6 +339,41 @@ public final class Ae2RecipeCompat {
             }
         }
         return results;
+    }
+
+    private static Object invokePublic(Object target, String methodName) throws Exception {
+        return invokePublic(target, methodName, new Class<?>[0]);
+    }
+
+    /**
+     * Walks up the class hierarchy to find a public superclass/interface declaring the method
+     * so invoking methods on private subclasses (such as AE2's TransformCircumstance$FluidType)
+     * never fails with IllegalAccessException.
+     */
+    private static Object invokePublic(Object target, String methodName, Class<?>[] paramTypes, Object... args) throws Exception {
+        Class<?> cls = target.getClass();
+        while (cls != null) {
+            if (Modifier.isPublic(cls.getModifiers())) {
+                try {
+                    Method m = cls.getMethod(methodName, paramTypes);
+                    return m.invoke(target, args);
+                } catch (NoSuchMethodException ignored) {
+                }
+            }
+            for (Class<?> iface : cls.getInterfaces()) {
+                if (Modifier.isPublic(iface.getModifiers())) {
+                    try {
+                        Method m = iface.getMethod(methodName, paramTypes);
+                        return m.invoke(target, args);
+                    } catch (NoSuchMethodException ignored) {
+                    }
+                }
+            }
+            cls = cls.getSuperclass();
+        }
+        Method fallback = target.getClass().getMethod(methodName, paramTypes);
+        fallback.setAccessible(true);
+        return fallback.invoke(target, args);
     }
 
     /**

@@ -72,7 +72,7 @@ public class ModBlockEntities {
                 event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, SakuraMachineBlockEntity::getExternalFluidHandler);
             }
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.getEnergyStorage());
-            if (machineType == SakuraMachineType.SAKURA_PHASOR) {
+            if (machineType.hasChemicalSlots()) {
                 PhasorChemicalBridge.registerCapabilities(event, type);
             }
         }

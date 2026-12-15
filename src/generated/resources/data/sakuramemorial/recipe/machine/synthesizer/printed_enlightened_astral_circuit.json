@@ -1,8 +1,5 @@
 {
   "type": "sakuramemorial:machine_processing",
-  "catalyst": {
-    "item": "sakuramemorial:enlightened_astral_press"
-  },
   "energy": 2000.0,
   "item_inputs": [
     {
@@ -17,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "mode": "inscribe",
+  "mold": "sakuramemorial:enlightened_astral_press",
   "time": 150
 }

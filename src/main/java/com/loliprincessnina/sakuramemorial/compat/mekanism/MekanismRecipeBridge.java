@@ -110,4 +110,16 @@ public final class MekanismRecipeBridge {
         }
         return MekanismRecipeCompat.matchCrushing(level, inputItems, maxParallel, sink);
     }
+
+    public static Optional<MachineDynamicMatch> matchSmeltingSimultaneous(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (!ModList.get().isLoaded(MEKANISM_MOD_ID)) {
+            return Optional.empty();
+        }
+        return MekanismRecipeCompat.matchSmeltingSimultaneous(level, inputItems, maxParallel, sink);
+    }
 }

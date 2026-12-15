@@ -22,5 +22,5 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "mode": "fluid_infusion"
+  "mold": "sakuramemorial:blank_module"
 }

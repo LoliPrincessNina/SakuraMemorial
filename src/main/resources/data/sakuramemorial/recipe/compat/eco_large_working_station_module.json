@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neoecoae"
+    }
+  ],
+  "type": "neoecoae:integrated_working_station",
+  "energy": 640000,
+  "inputFluid": {
+    "amount": 16000,
+    "fluid": "neoecoae:cryotheum_solution"
+  },
+  "inputItems": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:eco_working_station_module"
+    },
+    {
+      "count": 1,
+      "item": "neoecoae:integrated_working_station_module_empty"
+    },
+    {
+      "count": 7,
+      "item": "neoecoae:large_integrated_working_station_casing"
+    },
+    {
+      "count": 1,
+      "item": "neoecoae:large_integrated_working_station_interface"
+    },
+    {
+      "count": 1,
+      "item": "neoecoae:large_integrated_working_station_input_hatch"
+    },
+    {
+      "count": 1,
+      "item": "neoecoae:large_integrated_working_station_output_hatch"
+    },
+    {
+      "count": 1,
+      "item": "neoecoae:large_integrated_working_station_smart_cooling_module"
+    }
+  ],
+  "itemOutput": {
+    "count": 1,
+    "id": "sakuramemorial:eco_large_working_station_module"
+  }
+}

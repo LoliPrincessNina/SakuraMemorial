@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "mode": "enlightening",
+  "mold": "sakuramemorial:enlightening_module",
   "time": 120
 }

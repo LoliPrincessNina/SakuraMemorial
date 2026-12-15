@@ -4,14 +4,20 @@ import com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity
 import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.Nullable;
@@ -34,6 +40,16 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
     private final SakuraMachineType machineType;
     private final ContainerData data;
 
+    private static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[]{
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
+    };
+    private static final ResourceLocation[] ARMOR_EMPTY_ICONS = new ResourceLocation[]{
+            InventoryMenu.EMPTY_ARMOR_SLOT_HELMET,
+            InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE,
+            InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS,
+            InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS
+    };
+
     private final int functionSlotIndex;
     private final int inputStartIndex;
     private final int inputEndIndex;
@@ -41,6 +57,9 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
     private final int outputEndIndex;
     private final int upgradeStartIndex;
     private final int upgradeEndIndex;
+    private final int batterySlotIndex;
+    private final int equipmentStartIndex;
+    private final int equipmentEndIndex;
     private final int playerInvStartIndex;
     private final int playerInvEndIndex;
 
@@ -76,28 +95,29 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         // 1. Item Inputs (supports large stack sizes via Capacity Cards)
         this.inputStartIndex = this.slots.size();
-        int inCols = Math.max(1, machineType.getItemInputCols());
         for (int i = 0; i < machineType.getItemInputCount(); i++) {
-            int col = i % inCols;
-            int row = i / inCols;
-            addSlot(new LargeStackSlot(
-                    blockEntity,
-                    blockEntity.getInputItems(),
-                    i,
-                    machineType.getInputX() + col * 18 + 1,
-                    machineType.getInputY() + row * 18 + 1
-            ));
+            int sx = machineType.getInputSlotX(i) + 1;
+            int sy = machineType.getInputSlotY(i) + 1;
+            if (machineType == SakuraMachineType.SAKURA_MIXER) {
+                if (i == 0) {
+                    addSlot(new MixerReagentSlot(blockEntity, blockEntity.getInputItems(), i, sx, sy));
+                } else {
+                    addSlot(new MixerBottleSlot(blockEntity, blockEntity.getInputItems(), i, sx, sy));
+                }
+            } else {
+                addSlot(new LargeStackSlot(blockEntity, blockEntity.getInputItems(), i, sx, sy));
+            }
         }
         this.inputEndIndex = this.slots.size();
 
-        // 2. Catalyst Slot (unconsumed, e.g. Germinator budding/sapling)
-        if (machineType.hasCatalystSlot()) {
+        // 2. Catalyst Slot(s) (unconsumed, e.g. Germinator 4 vertical budding/sapling slots)
+        for (int i = 0; i < machineType.getCatalystSlotCount(); i++) {
             addSlot(new LargeStackSlot(
                     blockEntity,
                     blockEntity.getCatalystItems(),
-                    0,
+                    i,
                     machineType.getCatalystX() + 1,
-                    machineType.getCatalystY() + 1
+                    machineType.getCatalystY() + i * 18 + 1
             ));
         }
         this.catalystEndIndex = this.slots.size();
@@ -132,6 +152,33 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
             ));
         }
         this.upgradeEndIndex = this.slots.size();
+
+        // 4a. Energy / Battery Discharge Slot (below energy bar on all energy-consuming machines)
+        if (machineType.hasBatterySlot()) {
+            this.batterySlotIndex = this.slots.size();
+            addSlot(new BatterySlot(
+                    blockEntity,
+                    blockEntity.getBatterySlot(),
+                    0,
+                    machineType.getBatterySlotX() + 1,
+                    machineType.getBatterySlotY() + 1
+            ));
+        } else {
+            this.batterySlotIndex = -1;
+        }
+
+        // 4b. Player Armor (4 vertical right of energy bar) + Offhand (1 above energy bar) on Omni Galvanizer
+        this.equipmentStartIndex = this.slots.size();
+        if (machineType == SakuraMachineType.OMNI_GALVANIZER) {
+            for (int i = 0; i < 4; i++) {
+                EquipmentSlot equipSlot = ARMOR_SLOTS[i];
+                ResourceLocation emptyIcon = ARMOR_EMPTY_ICONS[i];
+                int invIndex = 39 - i; // 39=Head, 38=Chest, 37=Legs, 36=Feet
+                addSlot(new PlayerArmorSlot(playerInventory, playerInventory.player, equipSlot, emptyIcon, invIndex, 29 + 1, 18 + i * 18 + 1));
+            }
+            addSlot(new PlayerOffhandSlot(playerInventory, 40, 7 + 1, 18 + 1));
+        }
+        this.equipmentEndIndex = this.slots.size();
 
         // 5. Player Inventory
         this.playerInvStartIndex = this.slots.size();
@@ -199,6 +246,10 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         return functionSlotIndex;
     }
 
+    public int getBatterySlotIndex() {
+        return batterySlotIndex;
+    }
+
     public int getUpgradeStartIndex() {
         return upgradeStartIndex;
     }
@@ -243,8 +294,32 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         ItemStack slotStack = slot.getItem();
         ItemStack copy = slotStack.copy();
 
-        if (index < playerInvStartIndex) {
-            if (!moveItemStackTo(slotStack, playerInvStartIndex, playerInvEndIndex, true)) {
+        if (index >= equipmentStartIndex && index < equipmentEndIndex) {
+            // Equipment (Armor/Offhand) on Omni Galvanizer: shift-click chargeable items into charging slots, else player inventory
+            boolean moved = false;
+            if (SakuraMachineBlockEntity.isChargeableAndNotFull(slotStack)
+                    && inputEndIndex > inputStartIndex) {
+                moved = moveItemStackTo(slotStack, inputStartIndex, inputEndIndex, false);
+            }
+            if (!moved && !moveItemStackTo(slotStack, playerInvStartIndex, playerInvEndIndex, true)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (index < playerInvStartIndex) {
+            // Machine slots -> on Omni Galvanizer, try equipping fully charged armor back into its empty armor slot first
+            boolean moved = false;
+            if (machineType == SakuraMachineType.OMNI_GALVANIZER
+                    && index >= inputStartIndex && index < inputEndIndex
+                    && equipmentEndIndex > equipmentStartIndex) {
+                EquipmentSlot eq = player.getEquipmentSlotForItem(slotStack);
+                if (eq.isArmor()) {
+                    int armorSlotIdx = equipmentStartIndex + (3 - eq.getIndex());
+                    if (armorSlotIdx >= equipmentStartIndex && armorSlotIdx < equipmentStartIndex + 4
+                            && !this.slots.get(armorSlotIdx).hasItem()) {
+                        moved = moveItemStackTo(slotStack, armorSlotIdx, armorSlotIdx + 1, false);
+                    }
+                }
+            }
+            if (!moved && !moveItemStackTo(slotStack, playerInvStartIndex, playerInvEndIndex, true)) {
                 return ItemStack.EMPTY;
             }
         } else {
@@ -264,6 +339,32 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
                         return ItemStack.EMPTY;
                     }
                 }
+            } else if (machineType == SakuraMachineType.OMNI_GALVANIZER) {
+                boolean moved = false;
+                if (SakuraMachineBlockEntity.isChargeableAndNotFull(slotStack)) {
+                    moved = tryMoveIntoInputsOrCatalyst(slotStack);
+                }
+                if (!moved && equipmentEndIndex > equipmentStartIndex) {
+                    EquipmentSlot eq = player.getEquipmentSlotForItem(slotStack);
+                    if (eq.isArmor()) {
+                        int armorSlotIdx = equipmentStartIndex + (3 - eq.getIndex());
+                        if (armorSlotIdx >= equipmentStartIndex && armorSlotIdx < equipmentStartIndex + 4
+                                && !this.slots.get(armorSlotIdx).hasItem()) {
+                            moved = moveItemStackTo(slotStack, armorSlotIdx, armorSlotIdx + 1, false);
+                        }
+                    }
+                }
+                if (!moved && !tryMoveIntoInputsOrCatalyst(slotStack)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (batterySlotIndex >= 0
+                    && machineType != SakuraMachineType.OMNI_GALVANIZER
+                    && SakuraMachineBlockEntity.isBatterySlotAllowed(machineType, slotStack)) {
+                if (!moveItemStackTo(slotStack, batterySlotIndex, batterySlotIndex + 1, false)) {
+                    if (!tryMoveIntoInputsOrCatalyst(slotStack)) {
+                        return ItemStack.EMPTY;
+                    }
+                }
             } else if (!tryMoveIntoInputsOrCatalyst(slotStack)) {
                 return ItemStack.EMPTY;
             }
@@ -279,6 +380,19 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
     }
 
     private boolean tryMoveIntoInputsOrCatalyst(ItemStack stack) {
+        if (machineType == SakuraMachineType.SAKURA_MIXER) {
+            if (blockEntity.isMixerBottleValidForSlot(stack)) {
+                ItemStack remainder = blockEntity.insertMixerBottleBalanced(stack, false);
+                if (remainder.getCount() < stack.getCount()) {
+                    stack.setCount(remainder.getCount());
+                    return true;
+                }
+            }
+            if (blockEntity.isMixerReagentValidForSlot(stack)) {
+                return moveItemStackTo(stack, inputStartIndex, inputStartIndex + 1, false);
+            }
+            return false;
+        }
         if (inputEndIndex > inputStartIndex && moveItemStackTo(stack, inputStartIndex, inputEndIndex, false)) {
             return true;
         }
@@ -352,14 +466,66 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         }
     }
 
+    private static class MixerReagentSlot extends LargeStackSlot {
+        private final SakuraMachineBlockEntity mixerBe;
+
+        MixerReagentSlot(SakuraMachineBlockEntity blockEntity, IItemHandler itemHandler, int index, int xPosition, int yPosition) {
+            super(blockEntity, itemHandler, index, xPosition, yPosition);
+            this.mixerBe = blockEntity;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return mixerBe.isMixerReagentValidForSlot(stack);
+        }
+    }
+
+    private static class MixerBottleSlot extends LargeStackSlot {
+        private final SakuraMachineBlockEntity mixerBe;
+
+        MixerBottleSlot(SakuraMachineBlockEntity blockEntity, IItemHandler itemHandler, int index, int xPosition, int yPosition) {
+            super(blockEntity, itemHandler, index, xPosition, yPosition);
+            this.mixerBe = blockEntity;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return mixerBe.isMixerBottleValidForSlot(stack);
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return mixerBe.getMixerBottleStackLimit(stack);
+        }
+
+        @Override
+        public void setByPlayer(ItemStack newStack, ItemStack oldStack) {
+            super.setByPlayer(newStack, oldStack);
+            if (!newStack.isEmpty() && (oldStack.isEmpty() || newStack.getCount() > oldStack.getCount())) {
+                mixerBe.rebalanceMixerBottleSlots();
+            }
+        }
+    }
+
     private static class OutputSlot extends LargeStackSlot {
+        private final SakuraMachineBlockEntity outBe;
+
         OutputSlot(SakuraMachineBlockEntity blockEntity, IItemHandler itemHandler, int index, int xPosition, int yPosition) {
             super(blockEntity, itemHandler, index, xPosition, yPosition);
+            this.outBe = blockEntity;
         }
 
         @Override
         public boolean mayPlace(ItemStack stack) {
             return false;
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            if (outBe.getMachineType() == SakuraMachineType.SAKURA_MIXER) {
+                return outBe.getMixerBottleStackLimit(stack);
+            }
+            return super.getMaxStackSize(stack);
         }
     }
 
@@ -389,6 +555,82 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         public void setChanged() {
             super.setChanged();
             blockEntity.onMenuSlotChanged(false, true);
+        }
+    }
+
+    private static class PlayerArmorSlot extends Slot {
+        private final Player owner;
+        private final EquipmentSlot equipmentSlot;
+        private final ResourceLocation emptyIcon;
+
+        PlayerArmorSlot(Inventory playerInv, Player owner, EquipmentSlot equipmentSlot, ResourceLocation emptyIcon, int slot, int x, int y) {
+            super(playerInv, slot, x, y);
+            this.owner = owner;
+            this.equipmentSlot = equipmentSlot;
+            this.emptyIcon = emptyIcon;
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return 1;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return stack.canEquip(equipmentSlot, owner);
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            ItemStack stack = getItem();
+            return (stack.isEmpty() || player.isCreative() || !EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE))
+                    && super.mayPickup(player);
+        }
+
+        @Override
+        public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
+            return Pair.of(InventoryMenu.BLOCK_ATLAS, emptyIcon);
+        }
+    }
+
+    private static class PlayerOffhandSlot extends Slot {
+        PlayerOffhandSlot(Inventory playerInv, int slot, int x, int y) {
+            super(playerInv, slot, x, y);
+        }
+
+        @Override
+        public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
+            return Pair.of(InventoryMenu.BLOCK_ATLAS, InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);
+        }
+    }
+
+    private static class BatterySlot extends SlotItemHandler {
+        private final SakuraMachineBlockEntity be;
+
+        BatterySlot(SakuraMachineBlockEntity be, IItemHandler handler, int index, int x, int y) {
+            super(handler, index, x, y);
+            this.be = be;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return SakuraMachineBlockEntity.isBatterySlotAllowed(be.getMachineType(), stack);
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return 1;
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return 1;
+        }
+
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            be.setChanged();
         }
     }
 

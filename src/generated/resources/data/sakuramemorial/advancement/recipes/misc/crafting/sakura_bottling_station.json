@@ -1,17 +1,11 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "mekanism"
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_item": {
+    "has_core": {
       "conditions": {
         "items": [
           {
-            "items": "sakuramemorial:blank_module"
+            "items": "sakuramemorial:sakura_machine_core"
           }
         ]
       },
@@ -19,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sakuramemorial:crafting/mekanism_crushing_module"
+        "recipe": "sakuramemorial:crafting/sakura_bottling_station"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -27,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_item"
+      "has_core"
     ]
   ],
   "rewards": {
     "recipes": [
-      "sakuramemorial:crafting/mekanism_crushing_module"
+      "sakuramemorial:crafting/sakura_bottling_station"
     ]
   }
 }

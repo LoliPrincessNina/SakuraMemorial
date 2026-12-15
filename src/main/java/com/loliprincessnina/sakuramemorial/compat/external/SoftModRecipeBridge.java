@@ -181,6 +181,25 @@ public final class SoftModRecipeBridge {
         return EnderIoRecipeCompat.collectAlloySmelterJeiRecipes(level);
     }
 
+    public static Optional<MachineDynamicMatch> matchEnderIoSingleSmelting(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (!ModList.get().isLoaded("enderio")) {
+            return Optional.empty();
+        }
+        return EnderIoRecipeCompat.matchSingleItemSmeltingSimultaneous(level, inputItems, maxParallel, sink);
+    }
+
+    public static List<SakuraJeiRecipe> collectEnderIoSingleSmeltingJeiRecipes(Level level) {
+        if (!ModList.get().isLoaded("enderio")) {
+            return List.of();
+        }
+        return EnderIoRecipeCompat.collectSingleItemSmeltingJeiRecipes(level);
+    }
+
     public static List<SakuraJeiRecipe> collectPowahJeiRecipes(Level level) {
         if (!ModList.get().isLoaded("powah")) {
             return List.of();
@@ -314,5 +333,47 @@ public final class SoftModRecipeBridge {
         return Ae2AddonsRecipeCompat.matchGenericAddonRecipe(
                 level, recipeTypeIds, inputItems, inputFluidTank, maxParallel, sink
         );
+    }
+
+    public static Optional<MachineDynamicMatch> matchEcoLargeWorkingStation(
+            Level level,
+            ItemStackHandler inputItems,
+            @Nullable FluidTank inputFluidTank,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (!ModList.get().isLoaded("neoecoae")) {
+            return Optional.empty();
+        }
+        return Ae2AddonsRecipeCompat.matchEcoLargeWorkingStation(
+                level, inputItems, inputFluidTank, maxParallel, sink
+        );
+    }
+
+    public static List<SakuraJeiRecipe> collectEcoLargeWorkingStationJeiRecipes(Level level) {
+        if (!ModList.get().isLoaded("neoecoae")) {
+            return List.of();
+        }
+        return Ae2AddonsRecipeCompat.collectEcoLargeWorkingStationJeiRecipes(level);
+    }
+
+    public static Optional<MachineDynamicMatch> matchDraconicFusion(
+            Level level,
+            ItemStack functionStack,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (!ModList.get().isLoaded(DraconicEvolutionCompat.MOD_ID)) {
+            return Optional.empty();
+        }
+        return DraconicEvolutionCompat.matchFusion(level, functionStack, inputItems, maxParallel, sink);
+    }
+
+    public static List<SakuraJeiRecipe> collectDraconicFusionJeiRecipes(Level level) {
+        if (!ModList.get().isLoaded(DraconicEvolutionCompat.MOD_ID)) {
+            return List.of();
+        }
+        return DraconicEvolutionCompat.collectJeiRecipes(level);
     }
 }

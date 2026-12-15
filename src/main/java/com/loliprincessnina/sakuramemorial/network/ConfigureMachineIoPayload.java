@@ -21,6 +21,7 @@ public record ConfigureMachineIoPayload(int containerId, int action, int directi
     public static final int ACTION_CYCLE_SIDE_NEXT = 2;
     public static final int ACTION_CYCLE_SIDE_PREV = 3;
     public static final int ACTION_RESET_ALL = 4;
+    public static final int ACTION_TOGGLE_AE_EXPORT_PRIORITY = 5;
 
     public static final Type<ConfigureMachineIoPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "configure_machine_io")
@@ -62,6 +63,7 @@ public record ConfigureMachineIoPayload(int containerId, int action, int directi
                     be.cycleSideMode(dir, false);
                 }
                 case ACTION_RESET_ALL -> be.resetSideIoConfig();
+                case ACTION_TOGGLE_AE_EXPORT_PRIORITY -> be.setAeExportFirst(!be.isAeExportFirst());
                 default -> {}
             }
         });

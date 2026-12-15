@@ -3,7 +3,7 @@ navigation:
   title: Memorial Staff
   icon: sakuramemorial:memorial_staff
   parent: sakuramemorial/index.md
-  position: 7
+  position: 10
 item_ids:
   - sakuramemorial:memorial_staff
 ---

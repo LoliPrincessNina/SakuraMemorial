@@ -30,6 +30,11 @@ public final class ModNetwork {
                 ClearMachineTankPayload::handle
         );
         registrar.playToServer(
+                InteractMachineTankPayload.TYPE,
+                InteractMachineTankPayload.STREAM_CODEC,
+                InteractMachineTankPayload::handle
+        );
+        registrar.playToServer(
                 ConfigureMachineIoPayload.TYPE,
                 ConfigureMachineIoPayload.STREAM_CODEC,
                 ConfigureMachineIoPayload::handle

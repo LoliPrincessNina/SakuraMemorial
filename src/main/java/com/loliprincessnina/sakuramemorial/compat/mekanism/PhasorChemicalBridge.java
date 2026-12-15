@@ -97,4 +97,33 @@ public final class PhasorChemicalBridge {
         }
         handler.dumpRadiation(level, pos);
     }
+
+    public static java.util.Optional<com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch> matchChemicalContainerBottling(
+            net.neoforged.neoforge.items.ItemStackHandler inputItems,
+            @Nullable IPhasorChemicalHandler handler,
+            int maxParallel,
+            com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch.OutputSink sink
+    ) {
+        if (handler == null || !isMekanismLoaded()) {
+            return java.util.Optional.empty();
+        }
+        return PhasorChemicalCompat.matchChemicalContainerBottling(inputItems, handler, maxParallel, sink);
+    }
+
+    public static void interactChemicalTankWithCarriedItem(
+            @Nullable IPhasorChemicalHandler handler,
+            int tankIndex,
+            boolean isOutputTank,
+            boolean hasDualChemicalTanks,
+            net.minecraft.server.level.ServerPlayer player,
+            net.minecraft.world.inventory.AbstractContainerMenu menu,
+            boolean isExtract,
+            boolean isShift
+    ) {
+        if (handler == null || !isMekanismLoaded()) {
+            return;
+        }
+        PhasorChemicalCompat.interactChemicalTankWithCarriedItem(
+                handler, tankIndex, isOutputTank, hasDualChemicalTanks, player, menu, isExtract, isShift);
+    }
 }

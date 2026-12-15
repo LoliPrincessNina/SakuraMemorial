@@ -1,8 +1,5 @@
 {
   "type": "sakuramemorial:machine_processing",
-  "catalyst": {
-    "item": "sakuramemorial:gem_mold"
-  },
   "fluid_input": {
     "amount": 90,
     "fluid": "sakuramemorial:molten_sakura"
@@ -14,6 +11,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "mode": "fluid_to_solid",
+  "mold": "sakuramemorial:gem_mold",
   "time": 60
 }

@@ -179,6 +179,12 @@ public class ModBlocks {
             registerMachine(SakuraMachineType.OMNI_GALVANIZER);
     public static final DeferredBlock<SakuraMachineBlock> SAKURA_GENERATOR =
             registerMachine(SakuraMachineType.SAKURA_GENERATOR);
+    public static final DeferredBlock<SakuraMachineBlock> SAKURA_MIXER =
+            registerMachine(SakuraMachineType.SAKURA_MIXER);
+    public static final DeferredBlock<SakuraMachineBlock> SAKURA_BOTTLING_STATION =
+            registerMachine(SakuraMachineType.SAKURA_BOTTLING_STATION);
+    public static final DeferredBlock<SakuraMachineBlock> SAKURA_FUSION_CORE =
+            registerMachine(SakuraMachineType.SAKURA_FUSION_CORE);
 
     public static final DeferredBlock<SakuraMemorialDriveBlock> SAKURA_MEMORIAL_DRIVE =
             registerBlock("sakura_memorial_drive", SakuraMemorialDriveBlock::new);

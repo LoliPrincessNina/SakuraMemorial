@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "T": {
+      "item": "ae2:sky_stone_tank"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "GCG",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_bottling_station"
+  }
+}

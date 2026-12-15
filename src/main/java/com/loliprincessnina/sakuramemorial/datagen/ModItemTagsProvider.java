@@ -8,6 +8,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -73,6 +75,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                                 .add(ModItems.ENLIGHTENED_ASTRAL_PRESS.get())
                                 .add(ModItems.SAKURA_MEMORIAL_PRESS.get())
                                 .add(ModItems.COSMILITE_PRESS.get());
+
+                var modulesTag = tag(ModTags.Items.MODULES);
+                for (var deferredItem : ModItems.ALL_ITEMS) {
+                        String path = deferredItem.getId().getPath();
+                        if (path.endsWith("_module") || path.contains("_module_")) {
+                                modulesTag.add(deferredItem.get());
+                        }
+                }
+                modulesTag.add(Items.WATER_BUCKET)
+                                .add(Items.LAVA_BUCKET)
+                                .addOptional(ResourceLocation.parse("ae2:tiny_tnt"))
+                                .addOptional(ResourceLocation.parse("ae2lt:overload_tnt"));
 
                 tag(Tags.Items.DUSTS)
                                 .add(ModItems.ASTRAL_DUST.get())

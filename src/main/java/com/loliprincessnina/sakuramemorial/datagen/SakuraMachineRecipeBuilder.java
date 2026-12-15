@@ -1,9 +1,9 @@
 package com.loliprincessnina.sakuramemorial.datagen;
 
-import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.SakuraMachineRecipe;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -26,13 +26,13 @@ import java.util.Optional;
 
 /**
  * Fluent builder for defining custom {@link SakuraMachineRecipe} instances with customizable
- * item/fluid inputs, unconsumed catalyst/template, item/fluid outputs, required machine mode,
- * AE energy cost, and processing ticks.
+ * required Function Slot mold item ID, item/fluid inputs, unconsumed catalyst (e.g. Germinator),
+ * item/fluid outputs, AE energy cost, and processing ticks.
  */
 public class SakuraMachineRecipeBuilder implements RecipeBuilder {
 
     private final SakuraMachineType machine;
-    private Optional<SakuraMachineMode> mode = Optional.empty();
+    private Optional<ResourceLocation> mold = Optional.empty();
     private Optional<Ingredient> catalyst = Optional.empty();
     private final List<SizedIngredient> itemInputs = new ArrayList<>();
     private Optional<SizedFluidIngredient> fluidInput = Optional.empty();
@@ -49,8 +49,13 @@ public class SakuraMachineRecipeBuilder implements RecipeBuilder {
         return new SakuraMachineRecipeBuilder(machine);
     }
 
-    public SakuraMachineRecipeBuilder mode(SakuraMachineMode mode) {
-        this.mode = Optional.of(mode);
+    public SakuraMachineRecipeBuilder mold(ItemLike moldItem) {
+        this.mold = Optional.of(BuiltInRegistries.ITEM.getKey(moldItem.asItem()));
+        return this;
+    }
+
+    public SakuraMachineRecipeBuilder mold(ResourceLocation moldItemId) {
+        this.mold = Optional.of(moldItemId);
         return this;
     }
 
@@ -148,7 +153,7 @@ public class SakuraMachineRecipeBuilder implements RecipeBuilder {
     public void save(RecipeOutput output, ResourceLocation id) {
         SakuraMachineRecipe recipe = new SakuraMachineRecipe(
                 machine,
-                mode,
+                mold,
                 catalyst,
                 List.copyOf(itemInputs),
                 fluidInput,
@@ -163,7 +168,7 @@ public class SakuraMachineRecipeBuilder implements RecipeBuilder {
     public void save(RecipeOutput output, ResourceLocation id, ICondition... conditions) {
         SakuraMachineRecipe recipe = new SakuraMachineRecipe(
                 machine,
-                mode,
+                mold,
                 catalyst,
                 List.copyOf(itemInputs),
                 fluidInput,

@@ -3,7 +3,7 @@ navigation:
   title: 繁樱回流仪
   icon: sakuramemorial:sakura_refluentor
   parent: sakuramemorial/index.md
-  position: 17
+  position: 47
 ---
 # 繁樱回流仪
 
@@ -25,11 +25,11 @@ navigation:
 | <ItemLink id="sakuramemorial:lightning_module" /> | 闪电转换配方 | AE2 Lightning Tech |
 | <ItemLink id="sakuramemorial:natural_lightning_module" /> | 自然雷击配方 | AE2 Lightning Tech |
 | <ItemLink id="sakuramemorial:firmament_conversion_module" /> | 天穹转换配方 | AE2 Lightning Tech |
+| **过载TNT**（`ae2lt:overload_tnt`） | 1,000× 闪电塌缩矩阵 → 1× 研究笔记 | AE2 Lightning Tech（< 2.1.5，或 ≥ 2.1.5 + Pigmee Craft） |
 | <ItemLink id="sakuramemorial:data_energistics_conversion_module" /> | 焚毁 / 时间推移 / 右键世界交互转化配方 | Data Energistics |
 | <ItemLink id="sakuramemorial:crystal_fixer_module" /> | 水晶修复器（Crystal Fixer）配方 | ExtendedAE |
 | <ItemLink id="sakuramemorial:crystal_assembler_module" /> | 水晶装配器配方 | ExtendedAE |
 | <ItemLink id="sakuramemorial:crystal_assembler_plus_module" /> | 超级水晶装配器配方 | ExtendedAE Plus |
-| <ItemLink id="sakuramemorial:eco_working_station_module" /> | ECO 小工作站配方 | ECO |
 | <ItemLink id="sakuramemorial:crystal_infuser_module" /> | 水晶注能机配方 | AE2 Crystal Science |
 | <ItemLink id="sakuramemorial:slice_n_splice_module" /> | 头颅切片机配方（免斧头与剪刀消耗） | Ender IO |
 | <ItemLink id="sakuramemorial:soul_binder_module" /> | 灵魂绑定机配方（经验转为 AE 能量） | Ender IO |
@@ -46,7 +46,7 @@ navigation:
 | **能量卡** | 16K AE（500 AE/t） | 400K AE（4K AE/t） | 4M AE（40K AE/t） | 32M AE（320K AE/t） | 256M AE（2.56M AE/t） |
 | **容量卡** | 64 物品 / 64B 储罐 | 128 物品 / 128B 储罐 | 512 物品 / 512B 储罐 | 2,048 物品 / 2,048B 储罐 | 8,192 物品 / 8,192B 储罐 |
 
-**AE 输出卡**（专用槽位）：配方完成后自动将输出物品、流体与化学品（需安装 `appmek`）送入 ME 网络，并解锁界面手动 `I^`/`O^` 导出按钮。
+**AE 输出卡**（专用槽位）：配方完成后自动将输出物品、流体与化学品（需安装 `appmek`）送入 ME 网络，并解锁界面手动 manual input/output export icon buttons (Blue = Inputs, Orange = Outputs) 导出按钮。
 
 ## 合成配方
 

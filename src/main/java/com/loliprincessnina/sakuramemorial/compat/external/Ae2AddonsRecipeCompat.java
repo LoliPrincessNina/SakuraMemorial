@@ -1,12 +1,24 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
+import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
@@ -16,27 +28,40 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 /**
  * Reflection-isolated generic adapter for the 7 AE2 addon mods:
  * - extendedae: circuit_cutter, crystal_assembler
  * - extendedae_plus: circuit_cutter_plus / super_circuit_cutter, crystal_assembler_plus / super_crystal_assembler
  * - advanced_ae: reaction
- * - neoecoae: integrated_working_station (Small Workstation ONLY)
+ * - neoecoae: integrated_working_station, large_integrated_working_station (pure recipes without neoforge:mod_loaded)
  * - neoecoprototype: processor_assembler, dissociation
  * - ae2cs: circuit_etcher, crystal_aggregator, crystal_infuser, crystal_pulverizer,
  *          entropy_variation_reaction_chamber, pulse_centrifuge
  * - appgen: synthesizing (Genesis Synthesizer)
  */
 public final class Ae2AddonsRecipeCompat {
+
+    private static final Map<RecipeManager, Map<ResourceLocation, Boolean>> MOD_LOADED_CONDITION_CACHE =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     private Ae2AddonsRecipeCompat() {
     }
@@ -49,13 +74,154 @@ public final class Ae2AddonsRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        List<Recipe<?>> recipes = new ArrayList<>();
+        return matchGenericAddonRecipe(level, candidateRecipeTypeIds, inputItems, inputFluidTank, maxParallel, sink, holder -> true);
+    }
+
+    /**
+     * Checks whether a {@code neoecoae:large_integrated_working_station} recipe should be adapted
+     * by the ECO Large Working Station Module:
+     * - Pure recipes (no {@code neoforge:mod_loaded} condition)
+     * - All Large Working Station upgrade cards ({@code neoecoae:integrated_working_station_module_*})
+     * - Large Working Station Smart Cooling Controller ({@code neoecoae:large_integrated_working_station_smart_cooling_module})
+     */
+    private static boolean isAllowedEcoLargeWorkingStationRecipe(Level level, RecipeHolder<?> holder) {
+        if (!hasModLoadedCondition(level, holder.id())) {
+            return true;
+        }
+        ResourceLocation id = holder.id();
+        if ("neoecoae".equals(id.getNamespace())) {
+            String path = id.getPath();
+            if (path.contains("integrated_working_station_module_")
+                    || path.contains("smart_cooling_module")
+                    || path.contains("workstation_card")) {
+                return true;
+            }
+        }
+        try {
+            Recipe<?> recipe = unwrapRecipe(holder.value());
+            for (ItemStack out : extractItemOutputs(recipe, level)) {
+                if (out.isEmpty()) {
+                    continue;
+                }
+                ResourceLocation outId = BuiltInRegistries.ITEM.getKey(out.getItem());
+                if ("neoecoae".equals(outId.getNamespace())
+                        && (outId.getPath().startsWith("integrated_working_station_module_")
+                        || "large_integrated_working_station_smart_cooling_module".equals(outId.getPath()))) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    /**
+     * Matches ECO Large Integrated Working Station recipes, including pure recipes,
+     * all Large Working Station upgrade cards, and the Smart Cooling Controller.
+     */
+    public static Optional<MachineDynamicMatch> matchEcoLargeWorkingStation(
+            Level level,
+            ItemStackHandler inputItems,
+            @Nullable FluidTank inputFluidTank,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        return matchGenericAddonRecipe(
+                level,
+                List.of("neoecoae:large_integrated_working_station"),
+                inputItems,
+                inputFluidTank,
+                maxParallel,
+                sink,
+                holder -> isAllowedEcoLargeWorkingStationRecipe(level, holder)
+        );
+    }
+
+    /**
+     * Collects JEI display entries for Sakura Phasor showing pure ECO Large Integrated Working Station
+     * recipes, all Large Working Station upgrade cards, and the Smart Cooling Controller.
+     */
+    public static List<SakuraJeiRecipe> collectEcoLargeWorkingStationJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        List<RecipeHolder<?>> holders = getRecipeHoldersOfType(
+                level, ResourceLocation.parse("neoecoae:large_integrated_working_station"));
+        int maxInputs = SakuraMachineType.SAKURA_PHASOR.getItemInputCount();
+        Ingredient moduleFn = Ingredient.of(ModItems.ECO_LARGE_WORKING_STATION_MODULE.get());
+
+        for (RecipeHolder<?> holder : holders) {
+            try {
+                if (!isAllowedEcoLargeWorkingStationRecipe(level, holder)) {
+                    continue;
+                }
+                Recipe<?> recipe = unwrapRecipe(holder.value());
+
+                List<Ingredient> itemIngs = new ArrayList<>();
+                List<Integer> itemCounts = new ArrayList<>();
+                extractItemInputs(recipe, itemIngs, itemCounts);
+                if (itemIngs.size() > maxInputs) {
+                    continue;
+                }
+
+                Optional<FluidReq> fluidReq = extractFluidInput(recipe);
+                List<ItemStack> itemOutputs = extractItemOutputs(recipe, level);
+                Optional<FluidStack> fluidOutput = extractFluidOutput(recipe);
+
+                if (itemIngs.isEmpty() && fluidReq.isEmpty()) {
+                    continue;
+                }
+                if (itemOutputs.isEmpty() && fluidOutput.isEmpty()) {
+                    continue;
+                }
+
+                List<SizedIngredient> sizedInputs = new ArrayList<>(itemIngs.size());
+                for (int i = 0; i < itemIngs.size(); i++) {
+                    sizedInputs.add(new SizedIngredient(itemIngs.get(i), Math.max(1, itemCounts.get(i))));
+                }
+
+                Optional<SizedFluidIngredient> jeiFluidIn = fluidReq.flatMap(FluidReq::toSizedFluidIngredient);
+                double energy = extractEnergy(recipe, 2000.0);
+                int time = extractTime(recipe, 100);
+
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_PHASOR,
+                        null,
+                        moduleFn,
+                        Optional.empty(),
+                        sizedInputs,
+                        jeiFluidIn,
+                        itemOutputs,
+                        fluidOutput,
+                        energy,
+                        time,
+                        null,
+                        null
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        return results;
+    }
+
+    public static Optional<MachineDynamicMatch> matchGenericAddonRecipe(
+            Level level,
+            List<String> candidateRecipeTypeIds,
+            ItemStackHandler inputItems,
+            @Nullable FluidTank inputFluidTank,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink,
+            Predicate<RecipeHolder<?>> holderFilter
+    ) {
+        List<RecipeHolder<?>> holders = new ArrayList<>();
         for (String idStr : candidateRecipeTypeIds) {
-            recipes.addAll(getRecipesOfType(level, ResourceLocation.parse(idStr)));
+            holders.addAll(getRecipeHoldersOfType(level, ResourceLocation.parse(idStr)));
         }
 
-        for (Recipe<?> recipe : recipes) {
+        for (RecipeHolder<?> holder : holders) {
             try {
+                if (!holderFilter.test(holder)) {
+                    continue;
+                }
+                Recipe<?> recipe = unwrapRecipe(holder.value());
                 List<Ingredient> itemIngs = new ArrayList<>();
                 List<Integer> itemCounts = new ArrayList<>();
                 extractItemInputs(recipe, itemIngs, itemCounts);
@@ -260,6 +426,16 @@ public final class Ae2AddonsRecipeCompat {
             }
             return false;
         }
+
+        Optional<SizedFluidIngredient> toSizedFluidIngredient() {
+            if (sized != null) {
+                return Optional.of(sized);
+            }
+            if (exactFluid != null && !exactFluid.isEmpty()) {
+                return Optional.of(SizedFluidIngredient.of(exactFluid.getFluid(), Math.max(1, amount)));
+            }
+            return Optional.empty();
+        }
     }
 
     private static Optional<FluidReq> extractFluidInput(Recipe<?> recipe) {
@@ -281,7 +457,9 @@ public final class Ae2AddonsRecipeCompat {
             return opt.isPresent() ? parseFluidReq(opt.get()) : Optional.empty();
         }
         if (raw instanceof SizedFluidIngredient sfi) {
-            return sfi.amount() > 0 ? Optional.of(new FluidReq(sfi.amount(), sfi, null, null)) : Optional.empty();
+            return (!sfi.ingredient().isEmpty() && sfi.amount() > 0)
+                    ? Optional.of(new FluidReq(sfi.amount(), sfi, null, null))
+                    : Optional.empty();
         }
         if (raw instanceof FluidStack fs) {
             return !fs.isEmpty() ? Optional.of(new FluidReq(fs.getAmount(), null, fs, null)) : Optional.empty();
@@ -379,13 +557,110 @@ public final class Ae2AddonsRecipeCompat {
     }
 
     private static int extractTime(Recipe<?> recipe, int fallback) {
-        for (String m : List.of("getTime", "time", "ticks", "getTicks", "getDuration")) {
+        for (String m : List.of("getTime", "time", "ticks", "getTicks", "processingTicks", "getDuration")) {
             Object v = invokeRaw(recipe, m);
             if (v instanceof Number n && n.intValue() > 0) {
                 return n.intValue();
             }
         }
         return fallback;
+    }
+
+    private static Recipe<?> unwrapRecipe(Recipe<?> recipe) {
+        // LargeIntegratedWorkingStationRecipe wraps its inner IntegratedWorkingStationRecipe in display()
+        Object display = invokeRaw(recipe, "display");
+        if (display instanceof Recipe<?> inner) {
+            return inner;
+        }
+        return recipe;
+    }
+
+    private static boolean hasModLoadedCondition(Level level, ResourceLocation recipeId) {
+        Map<ResourceLocation, Boolean> perManagerCache = MOD_LOADED_CONDITION_CACHE.computeIfAbsent(
+                level.getRecipeManager(),
+                ignored -> new ConcurrentHashMap<>()
+        );
+        return perManagerCache.computeIfAbsent(recipeId, id -> inspectRecipeJsonForModLoaded(level, id));
+    }
+
+    private static boolean inspectRecipeJsonForModLoaded(Level level, ResourceLocation recipeId) {
+        ResourceManager resourceManager = null;
+        if (level instanceof ServerLevel serverLevel) {
+            resourceManager = serverLevel.getServer().getResourceManager();
+        } else {
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            if (server != null) {
+                resourceManager = server.getResourceManager();
+            }
+        }
+
+        if (resourceManager != null) {
+            ResourceLocation jsonLoc = ResourceLocation.fromNamespaceAndPath(
+                    recipeId.getNamespace(),
+                    "recipe/" + recipeId.getPath() + ".json"
+            );
+            Optional<Resource> resOpt = resourceManager.getResource(jsonLoc);
+            if (resOpt.isPresent()) {
+                try (Reader reader = resOpt.get().openAsReader()) {
+                    return parseModLoadedCondition(reader);
+                } catch (Throwable ignored) {
+                    return false;
+                }
+            }
+        }
+
+        // Client fallback for dedicated servers where server ResourceManager is unavailable:
+        // inspect the mod's bundled recipe JSON from the classpath.
+        String classpathPath = "data/" + recipeId.getNamespace() + "/recipe/" + recipeId.getPath() + ".json";
+        try (InputStream is = Ae2AddonsRecipeCompat.class.getClassLoader().getResourceAsStream(classpathPath)) {
+            if (is == null) {
+                return false;
+            }
+            try (Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
+                return parseModLoadedCondition(reader);
+            }
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean parseModLoadedCondition(Reader reader) {
+        JsonElement parsed = JsonParser.parseReader(reader);
+        if (!parsed.isJsonObject()) {
+            return false;
+        }
+        JsonElement conditions = parsed.getAsJsonObject().get("neoforge:conditions");
+        return containsModLoadedCondition(conditions);
+    }
+
+    private static boolean containsModLoadedCondition(@Nullable JsonElement element) {
+        if (element == null || element.isJsonNull()) {
+            return false;
+        }
+        if (element.isJsonArray()) {
+            JsonArray arr = element.getAsJsonArray();
+            for (JsonElement child : arr) {
+                if (containsModLoadedCondition(child)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (element.isJsonObject()) {
+            JsonObject obj = element.getAsJsonObject();
+            JsonElement typeEl = obj.get("type");
+            if (typeEl != null && typeEl.isJsonPrimitive()
+                    && "neoforge:mod_loaded".equals(typeEl.getAsString())) {
+                return true;
+            }
+            if (obj.has("values") && containsModLoadedCondition(obj.get("values"))) {
+                return true;
+            }
+            if (obj.has("value") && containsModLoadedCondition(obj.get("value"))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static Object invokeRaw(Object target, String name) {
@@ -431,16 +706,11 @@ public final class Ae2AddonsRecipeCompat {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
+    private static List<RecipeHolder<?>> getRecipeHoldersOfType(Level level, ResourceLocation typeId) {
         RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
         if (type == null) {
             return List.of();
         }
-        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
-        List<Recipe<?>> result = new ArrayList<>(holders.size());
-        for (RecipeHolder<?> holder : holders) {
-            result.add(holder.value());
-        }
-        return result;
+        return level.getRecipeManager().getAllRecipesFor(type);
     }
 }

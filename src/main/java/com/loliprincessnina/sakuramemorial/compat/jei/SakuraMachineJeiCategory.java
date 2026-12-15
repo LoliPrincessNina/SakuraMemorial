@@ -42,14 +42,13 @@ import java.util.Locale;
 public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe> {
 
     private static final int CROP_TOP = 14;
-    private static final int AE_BORDER = 0xFF413F54;
-    private static final int AE_HIGHLIGHT = 0xFFF2F2F2;
-    private static final int AE_SHADOW = 0xFF878FA5;
+    private static final int AE_BORDER = 0xFF624252;
+    private static final int AE_HIGHLIGHT = 0xFFFFF2F7;
+    private static final int AE_SHADOW = 0xFFCE98AE;
 
     private final SakuraMachineType machineType;
     private final RecipeType<SakuraJeiRecipe> recipeType;
     private final ResourceLocation guiTexture;
-    private final IDrawable background;
     private final IDrawable icon;
     private final int width;
     private final int height;
@@ -59,8 +58,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
         this.recipeType = recipeType;
         this.guiTexture = machineType.getGuiTexture();
         this.width = machineType.getGuiWidth();
-        this.height = (machineType == SakuraMachineType.SAKURA_COLLAPSOR) ? 84 : 70;
-        this.background = guiHelper.createBlankDrawable(width, height);
+        this.height = 84;
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(machineType.getBlock()));
     }
 
@@ -96,7 +94,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SakuraJeiRecipe recipe, IFocusGroup focuses) {
         // 1. Required Function Slot item (module / mold / press)
-        if (!recipe.functionItem().isEmpty()) {
+        if (!recipe.functionItem().isEmpty() && machineType.getFunctionSlotX() >= 0) {
             builder.addSlot(RecipeIngredientRole.CATALYST,
                             machineType.getFunctionSlotX() + 1,
                             machineType.getFunctionSlotY() - CROP_TOP + 1)
@@ -112,7 +110,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
             IRecipeSlotBuilder fluidSlot = builder.addSlot(RecipeIngredientRole.INPUT,
                             machineType.getFluidInX() + 1,
                             machineType.getFluidInY() - CROP_TOP + 1)
-                    .setFluidRenderer(tankCapacity, false, tankInnerW, 52)
+                    .setFluidRenderer(tankCapacity, false, tankInnerW, SakuraMachineType.TANK_INNER_HEIGHT)
                     .addIngredients(NeoForgeTypes.FLUID_STACK, stacks);
             if (recipe.extraRequiresHint() != null && !recipe.extraRequiresHint().isEmpty()) {
                 String hintKey = recipe.extraRequiresHint();
@@ -127,7 +125,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                     builder,
                     RecipeIngredientRole.INPUT,
                     machineType.getChemicalInX() + 1,
-                    machineType.getChemicalInY() - CROP_TOP + 19,
+                    machineType.getChemicalInY() - CROP_TOP + 27,
                     recipe.chemicalInput()
             );
         }
@@ -141,15 +139,15 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
         }
 
         // 5. Item inputs (aligned to real machine input grid)
-        int inCols = Math.max(1, machineType.getItemInputCols());
         int maxInSlots = machineType.getItemInputCount();
         List<SizedIngredient> inputs = recipe.itemInputs();
         for (int i = 0; i < Math.min(inputs.size(), maxInSlots); i++) {
-            int col = i % inCols;
-            int row = i / inCols;
-            int sx = machineType.getInputX() + col * 18 + 1;
-            int sy = machineType.getInputY() - CROP_TOP + row * 18 + 1;
             SizedIngredient sized = inputs.get(i);
+            if (sized.ingredient().isEmpty()) {
+                continue;
+            }
+            int sx = machineType.getInputSlotX(i) + 1;
+            int sy = machineType.getInputSlotY(i) - CROP_TOP + 1;
             List<ItemStack> stacks = Arrays.stream(sized.getItems())
                     .map(s -> s.copyWithCount(sized.count()))
                     .toList();
@@ -183,7 +181,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                     builder,
                     RecipeIngredientRole.OUTPUT,
                     machineType.getChemicalOutX() + 1,
-                    machineType.getChemicalOutY() - CROP_TOP + 19,
+                    machineType.getChemicalOutY() - CROP_TOP + 27,
                     recipe.chemicalOutput()
             );
         }
@@ -194,7 +192,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
             builder.addSlot(RecipeIngredientRole.OUTPUT,
                             machineType.getFluidOutX() + 1,
                             machineType.getFluidOutY() - CROP_TOP + 1)
-                    .setFluidRenderer(SakuraMachineType.FLUID_TANK_CAPACITY, false, tankInnerW, 52)
+                    .setFluidRenderer(SakuraMachineType.FLUID_TANK_CAPACITY, false, tankInnerW, SakuraMachineType.TANK_INNER_HEIGHT)
                     .addFluidStack(outFluid.getFluid(), outFluid.getAmount());
         }
     }

@@ -25,7 +25,6 @@ import java.util.Optional;
  */
 public final class Ae2GvtCompat {
 
-    private static final ResourceLocation BLACK_HOLE_ID = ResourceLocation.parse("ae2_gvt:black_hole");
     private static final ResourceLocation ANTI_SINGULARITY_ID = ResourceLocation.parse("ae2_gvt:anti_singularity");
     private static final ResourceLocation SINGULARITY_ID = ResourceLocation.parse("ae2:singularity");
 

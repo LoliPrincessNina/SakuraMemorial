@@ -3,7 +3,6 @@ package com.loliprincessnina.sakuramemorial.compat.jade;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier;
 import com.loliprincessnina.sakuramemorial.block.entity.SakuraEnergyCellBlockEntity;
-import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

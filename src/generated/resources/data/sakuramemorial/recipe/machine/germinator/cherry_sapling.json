@@ -27,6 +27,6 @@
     }
   ],
   "machine": "sakura_germinator",
-  "mode": "plant_growth",
+  "mold": "sakuramemorial:planting_module",
   "time": 150
 }

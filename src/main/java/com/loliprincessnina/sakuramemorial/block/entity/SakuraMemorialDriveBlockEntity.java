@@ -63,6 +63,8 @@ public class SakuraMemorialDriveBlockEntity extends BlockEntity
     private final StorageCell[] mountedCells = new StorageCell[CELL_COUNT];
     private boolean isCached = false;
     private boolean wasOnline = false;
+    private boolean clientOnline = false;
+    private int clientCellCount = 0;
     private int priority = 0;
 
     private final ItemStackHandler cellInventory = new ItemStackHandler(CELL_COUNT) {
@@ -88,18 +90,22 @@ public class SakuraMemorialDriveBlockEntity extends BlockEntity
     public final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
+            boolean isClient = level != null && level.isClientSide;
             return switch (index) {
-                case 0 -> mainNode.isOnline() ? 1 : 0;
+                case 0 -> (isClient ? clientOnline : mainNode.isOnline()) ? 1 : 0;
                 case 1 -> priority;
-                case 2 -> countInstalledCells();
+                case 2 -> isClient ? clientCellCount : countInstalledCells();
                 default -> 0;
             };
         }
 
         @Override
         public void set(int index, int value) {
-            if (index == 1) {
-                priority = value;
+            switch (index) {
+                case 0 -> clientOnline = value != 0;
+                case 1 -> priority = value;
+                case 2 -> clientCellCount = value;
+                default -> {}
             }
         }
 

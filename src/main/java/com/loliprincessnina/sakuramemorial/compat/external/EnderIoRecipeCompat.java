@@ -217,6 +217,121 @@ public final class EnderIoRecipeCompat {
         return Optional.empty();
     }
 
+    /**
+     * Ender IO single-item Alloy Smelter recipes (inputs.size() == 1) for Sakura Calciner:
+     * processes all 16 input slots independently and simultaneously in one cycle.
+     */
+    public static Optional<MachineDynamicMatch> matchSingleItemSmeltingSimultaneous(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        record SingleRecipeEntry(Ingredient ingredient, int reqCount, ItemStack output, double energy) {}
+        List<SingleRecipeEntry> singleRecipes = new ArrayList<>();
+        for (Recipe<?> recipe : getRecipesOfType(level, ALLOY_SMELTER_TYPE_ID)) {
+            try {
+                List<Ingredient> ingredients = new ArrayList<>();
+                List<Integer> counts = new ArrayList<>();
+                Object rawInputs = invokeRaw(recipe, "inputs");
+                if (rawInputs instanceof List<?> list && !list.isEmpty()) {
+                    for (Object entry : list) {
+                        if (entry instanceof SizedIngredient sized) {
+                            ingredients.add(sized.ingredient());
+                            counts.add(sized.count());
+                        } else if (entry instanceof Ingredient ing && !ing.isEmpty()) {
+                            ingredients.add(ing);
+                            counts.add(1);
+                        }
+                    }
+                } else {
+                    for (Ingredient ing : recipe.getIngredients()) {
+                        if (!ing.isEmpty()) {
+                            ingredients.add(ing);
+                            counts.add(1);
+                        }
+                    }
+                }
+                if (ingredients.size() != 1) {
+                    continue;
+                }
+                ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+                if (result.isEmpty()) {
+                    Object rawOut = invokeRaw(recipe, "output");
+                    if (rawOut instanceof ItemStack st) {
+                        result = st.copy();
+                    }
+                }
+                if (result.isEmpty()) {
+                    continue;
+                }
+                singleRecipes.add(new SingleRecipeEntry(
+                        ingredients.getFirst(),
+                        Math.max(1, counts.getFirst()),
+                        result,
+                        extractEnergy(recipe, 2000.0)
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        if (singleRecipes.isEmpty()) {
+            return Optional.empty();
+        }
+
+        record SlotPlan(int slot, int consumeCount, ItemStack singleOut, int batch) {}
+        List<SlotPlan> plans = new ArrayList<>();
+        List<ItemStack> accumulatedOutputs = new ArrayList<>();
+        double totalBaseEnergy = 0.0;
+
+        for (int slot = 0; slot < inputItems.getSlots(); slot++) {
+            ItemStack stack = inputItems.getStackInSlot(slot);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            for (SingleRecipeEntry entry : singleRecipes) {
+                if (!entry.ingredient().test(stack) || stack.getCount() < entry.reqCount()) {
+                    continue;
+                }
+                int maxBatch = Math.min(maxParallel, stack.getCount() / entry.reqCount());
+                int fitBatch = 0;
+                for (int b = maxBatch; b >= 1; b--) {
+                    List<ItemStack> slotOuts = MachineDynamicMatch.scaleOutputs(List.of(entry.output()), b);
+                    List<ItemStack> candidateAll = new ArrayList<>(accumulatedOutputs.size() + slotOuts.size());
+                    candidateAll.addAll(accumulatedOutputs);
+                    candidateAll.addAll(slotOuts);
+                    if (sink.canFit(candidateAll, Optional.empty())) {
+                        fitBatch = b;
+                        accumulatedOutputs.addAll(slotOuts);
+                        break;
+                    }
+                }
+                if (fitBatch > 0) {
+                    plans.add(new SlotPlan(slot, entry.reqCount() * fitBatch, entry.output().copy(), fitBatch));
+                    totalBaseEnergy += entry.energy() * fitBatch;
+                    break;
+                }
+            }
+        }
+
+        if (plans.isEmpty()) {
+            return Optional.empty();
+        }
+        final List<SlotPlan> finalPlans = List.copyOf(plans);
+        return Optional.of(new MachineDynamicMatch(
+                totalBaseEnergy,
+                80,
+                1,
+                () -> {
+                    List<ItemStack> allDeliver = new ArrayList<>();
+                    for (SlotPlan plan : finalPlans) {
+                        inputItems.extractItem(plan.slot(), plan.consumeCount(), false);
+                        allDeliver.addAll(MachineDynamicMatch.scaleOutputs(List.of(plan.singleOut().copy()), plan.batch()));
+                    }
+                    sink.deliver(allDeliver, Optional.empty());
+                }
+        ));
+    }
+
     private static final ResourceLocation SLICING_TYPE_ID = ResourceLocation.parse("enderio:slicing");
     private static final ResourceLocation SOUL_BINDING_TYPE_ID = ResourceLocation.parse("enderio:soul_binding");
 
@@ -530,6 +645,61 @@ public final class EnderIoRecipeCompat {
                         SakuraMachineType.SAKURA_POLYMERIZER,
                         SakuraMachineMode.POLYMERIZE,
                         inputs.size() == 2 ? mod2x : mod3x,
+                        Optional.empty(),
+                        inputs,
+                        Optional.empty(),
+                        List.of(out),
+                        Optional.empty(),
+                        extractEnergy(recipe, 2000.0),
+                        80,
+                        null,
+                        null
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        return results;
+    }
+
+    public static List<SakuraJeiRecipe> collectSingleItemSmeltingJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient module = Ingredient.of(ModItems.ENDERIO_SMELTING_MODULE.get());
+        for (Recipe<?> recipe : getRecipesOfType(level, ALLOY_SMELTER_TYPE_ID)) {
+            try {
+                List<SizedIngredient> inputs = new ArrayList<>();
+                Object rawInputs = invokeRaw(recipe, "inputs");
+                if (rawInputs instanceof List<?> list && !list.isEmpty()) {
+                    for (Object entry : list) {
+                        if (entry instanceof SizedIngredient sized) {
+                            inputs.add(sized);
+                        } else if (entry instanceof Ingredient ing && !ing.isEmpty()) {
+                            inputs.add(new SizedIngredient(ing, 1));
+                        }
+                    }
+                } else {
+                    for (Ingredient ing : recipe.getIngredients()) {
+                        if (!ing.isEmpty()) {
+                            inputs.add(new SizedIngredient(ing, 1));
+                        }
+                    }
+                }
+                if (inputs.size() != 1) {
+                    continue;
+                }
+                ItemStack out = recipe.getResultItem(level.registryAccess()).copy();
+                if (out.isEmpty()) {
+                    Object rawOut = invokeRaw(recipe, "output");
+                    if (rawOut instanceof ItemStack st) {
+                        out = st.copy();
+                    }
+                }
+                if (out.isEmpty()) {
+                    continue;
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_CALCINER,
+                        SakuraMachineMode.SMELTING,
+                        module,
                         Optional.empty(),
                         inputs,
                         Optional.empty(),

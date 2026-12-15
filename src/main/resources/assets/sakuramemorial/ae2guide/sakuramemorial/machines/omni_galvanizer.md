@@ -3,13 +3,13 @@ navigation:
   title: Omni Galvanizer
   icon: sakuramemorial:omni_galvanizer
   parent: sakuramemorial/index.md
-  position: 18
+  position: 51
 item_ids:
   - sakuramemorial:omni_galvanizer
 ---
 # Omni Galvanizer
 
-Dedicated 24-slot (8×3 grid) parallel charging machine supporting both **AE2 power items** (`IAEItemPowerStorage`, direct AE) and **FE / NeoForge energy items** (`1 AE = 2 FE`).
+Dedicated 32-slot (8×4 grid) parallel charging machine supporting both **AE2 power items** (`IAEItemPowerStorage`, direct AE) and **FE / NeoForge energy items** (`1 AE = 2 FE`).
 
 ### Smart IO & Filtering Rules
 - **Input**: Only accepts chargeable items that are **not yet full**.

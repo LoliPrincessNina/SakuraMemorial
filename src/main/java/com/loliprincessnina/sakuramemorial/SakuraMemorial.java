@@ -60,6 +60,7 @@ public class SakuraMemorial {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info("[Sakura Memorial] Hello from the other side ~");
+        SakuraMachineType.logAe2LtOverloadTntStatus();
         event.enqueueWork(ModUpgrades::register);
     }
 

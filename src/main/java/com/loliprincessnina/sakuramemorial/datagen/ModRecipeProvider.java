@@ -4,7 +4,6 @@ import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
 import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
-import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.util.ModTags;
 import net.minecraft.core.HolderLookup;
@@ -15,16 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.concurrent.CompletableFuture;
 
 import static com.loliprincessnina.sakuramemorial.datagen.ModRecipeHelper.*;
 
 public class ModRecipeProvider extends RecipeProvider {
-
-    public static final ModLoadedCondition MEK_LOADED = new ModLoadedCondition("mekanism");
-    public static final ModLoadedCondition MEKMM_LOADED = new ModLoadedCondition("mekmm");
 
     public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider);
@@ -48,49 +43,49 @@ public class ModRecipeProvider extends RecipeProvider {
         // ====== 1. Sakura Phasor (繁櫻嬗變儀) ======
         // Solid -> Liquid
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.ICE, 1)
                 .fluidOutput(Fluids.WATER, 1000)
                 .energy(1000.0).time(60)
                 .save(output, machineRecipeId("phasor/water_from_ice"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.PACKED_ICE, 1)
                 .fluidOutput(Fluids.WATER, 9000)
                 .energy(2000.0).time(80)
                 .save(output, machineRecipeId("phasor/water_from_packed_ice"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.BLUE_ICE, 1)
                 .fluidOutput(Fluids.WATER, 81000)
                 .energy(4000.0).time(120)
                 .save(output, machineRecipeId("phasor/water_from_blue_ice"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.SNOW_BLOCK, 1)
                 .fluidOutput(Fluids.WATER, 1000)
                 .energy(1000.0).time(60)
                 .save(output, machineRecipeId("phasor/water_from_snow_block"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.SNOWBALL, 1)
                 .fluidOutput(Fluids.WATER, 250)
                 .energy(400.0).time(40)
                 .save(output, machineRecipeId("phasor/water_from_snowball"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Tags.Items.COBBLESTONES, 4)
                 .fluidOutput(Fluids.LAVA, 1000)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("phasor/lava_from_cobblestone"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(Items.OBSIDIAN, 1)
                 .fluidOutput(Fluids.LAVA, 1000)
                 .energy(AE).time(120)
@@ -98,35 +93,35 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // Liquid -> Solid
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.WATER, 250)
                 .output(Items.SNOWBALL, 1)
                 .energy(400.0).time(40)
                 .save(output, machineRecipeId("phasor/snowball_from_water"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.WATER, 1000)
                 .output(Items.SNOW_BLOCK, 1)
                 .energy(1000.0).time(60)
                 .save(output, machineRecipeId("phasor/snow_block_from_water"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.WATER, 1000)
                 .output(Items.ICE, 1)
                 .energy(1000.0).time(60)
                 .save(output, machineRecipeId("phasor/ice_from_water"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.LAVA, 1000)
                 .output(Items.OBSIDIAN, 1)
                 .energy(AE).time(120)
                 .save(output, machineRecipeId("phasor/obsidian_from_lava"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.WATER, 250)
                 .input(ModTags.Items.DUSTS_SAKURA_CRYSTAL, 1)
                 .output(ModItems.SAKURA_CRYSTAL.get(), 1)
@@ -134,7 +129,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("phasor/sakura_crystal_from_water"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.WATER, 250)
                 .input(ModTags.Items.DUSTS_SAKURA_PEARL, 1)
                 .output(ModItems.SAKURA_PEARL.get(), 1)
@@ -142,7 +137,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("phasor/sakura_pearl_from_water"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.LAVA, 250)
                 .input(ModTags.Items.DUSTS_SAKURA, 1)
                 .output(ModItems.SAKURA_INGOT.get(), 1)
@@ -150,7 +145,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("phasor/sakura_ingot_from_lava"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.LAVA, 250)
                 .input(ModTags.Items.DUSTS_ASTRAL, 1)
                 .output(ModItems.ASTRAL_INGOT.get(), 1)
@@ -158,7 +153,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("phasor/astral_ingot_from_lava"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
+                .mold(ModItems.SOLIDIFICATION_MODULE.get())
                 .fluidInput(Fluids.LAVA, 250)
                 .input(ModTags.Items.DUSTS_SAKURA_MEMORIAL, 1)
                 .output(ModItems.SAKURA_MEMORIAL_ALLOY.get(), 1)
@@ -207,16 +202,14 @@ public class ModRecipeProvider extends RecipeProvider {
         // ====== 5. Sakura Synthesizer (繁櫻模造儀) ======
         // Presses (also registered as AE2 Inscriber JSON recipes)
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.ENLIGHTENED_ASTRAL_PRESS.get())
+                .mold(ModItems.ENLIGHTENED_ASTRAL_PRESS.get())
                 .input(ModTags.Items.INGOTS_ENLIGHTENED_ASTRAL, 1)
                 .output(ModItems.PRINTED_ENLIGHTENED_ASTRAL_CIRCUIT.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("synthesizer/printed_enlightened_astral_circuit"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.SAKURA_MEMORIAL_PRESS.get())
+                .mold(ModItems.SAKURA_MEMORIAL_PRESS.get())
                 .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 1)
                 .output(ModItems.PRINTED_SAKURA_MEMORIAL_CIRCUIT.get(), 1)
                 .energy(AE).time(TICKS)
@@ -224,16 +217,14 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // Rod Mold vanilla recipes
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.ROD_MOLD.get())
+                .mold(ModItems.ROD_MOLD.get())
                 .input(Items.BLAZE_POWDER, 4)
                 .output(Items.BLAZE_ROD, 1)
                 .energy(800.0).time(60)
                 .save(output, machineRecipeId("synthesizer/blaze_rod_from_mold"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.ROD_MOLD.get())
+                .mold(ModItems.ROD_MOLD.get())
                 .input(Items.WIND_CHARGE, 6)
                 .output(Items.BREEZE_ROD, 1)
                 .energy(800.0).time(60)
@@ -253,63 +244,63 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // ====== 6. Sakura Disintegrator (繁櫻解絡儀) ======
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(ModTags.Items.INGOTS_ASTRAL, 1)
                 .output(ModItems.ASTRAL_DUST.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/astral_dust"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(ModTags.Items.INGOTS_SAKURA, 1)
                 .output(ModItems.SAKURA_DUST.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/sakura_dust"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(ModTags.Items.GEMS_SAKURA_CRYSTAL, 1)
                 .output(ModItems.SAKURA_CRYSTAL_DUST.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/sakura_crystal_dust"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(ModTags.Items.GEMS_SAKURA_PEARL, 1)
                 .output(ModItems.SAKURA_PEARL_DUST.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/sakura_pearl_dust"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 1)
                 .output(ModItems.SAKURA_MEMORIAL_DUST.get(), 1)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/sakura_memorial_dust"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(Items.PINK_PETALS, 2)
                 .output(ModItems.SAKURA_DYE.get(), 2)
                 .energy(AE).time(TICKS)
                 .save(output, machineRecipeId("disintegrator/sakura_dye_from_petals"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(Items.BLAZE_ROD, 1)
                 .output(Items.BLAZE_POWDER, 4)
                 .energy(800.0).time(60)
                 .save(output, machineRecipeId("disintegrator/blaze_powder_from_rod"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.CRUSHING)
+                .mold(ModItems.AE_CRUSHING_MODULE.get())
                 .input(Items.BREEZE_ROD, 1)
                 .output(Items.WIND_CHARGE, 6)
                 .energy(800.0).time(60)
                 .save(output, machineRecipeId("disintegrator/wind_charge_from_rod"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
-                .mode(SakuraMachineMode.DECOMPOSE)
+                .mold(ModItems.DECOMPOSITION_MODULE.get())
                 .input(ModItems.SAKURA_MEMORIAL_ALLOY.get(), 1)
                 .output(ModItems.GALVANIZED_SAKURA_CRYSTAL.get(), 4)
                 .output(ModItems.GALVANIZED_SAKURA_INGOT.get(), 4)
@@ -321,7 +312,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Processor Module dynamically adapts AE2 3-input Inscriber recipes.
         // Alloying Module 3x: Sakura Memorial Alloy
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_POLYMERIZER)
-                .mode(SakuraMachineMode.POLYMERIZE)
+                .mold(ModItems.ALLOYING_MODULE_3X.get())
                 .input(ModTags.Items.INGOTS_GALVANIZED_SAKURA, 4)
                 .input(ModTags.Items.GEMS_GALVANIZED_SAKURA_CRYSTAL, 4)
                 .input(ModTags.Items.GEMS_GALVANIZED_SAKURA_PEARL, 4)
@@ -332,7 +323,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // ====== 8. Sakura Refluentor (繁櫻迴流儀) ======
         // Dyeing Module
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.GLASS, 1)
                 .output(ModBlocks.SAKURA_RIURI.get(), 1)
@@ -340,7 +331,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_riuri"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.QUARTZ, 1)
                 .output(ModItems.SAKURA_CRYSTAL.get(), 1)
@@ -348,7 +339,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_crystal_nether"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:certus_quartz_crystal")), 1)
                 .output(ModItems.SAKURA_CRYSTAL.get(), 1)
@@ -356,7 +347,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_crystal_certus"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.ENDER_PEARL, 1)
                 .output(ModItems.SAKURA_PEARL.get(), 1)
@@ -364,7 +355,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_pearl"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.GOLD_INGOT, 1)
                 .output(ModItems.SAKURA_INGOT.get(), 1)
@@ -372,7 +363,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_ingot_gold"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.IRON_INGOT, 2)
                 .output(ModItems.SAKURA_INGOT.get(), 1)
@@ -380,7 +371,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_ingot_iron"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(Items.COPPER_INGOT, 4)
                 .output(ModItems.SAKURA_INGOT.get(), 1)
@@ -388,7 +379,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("refluentor/dye_sakura_ingot_copper"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(ModBlocks.SAKURA_RIURI.get(), 1)
                 .input(ModItems.SAKURA_MEMORIAL_ALLOY.get(), 4)
@@ -404,7 +395,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // Enlightening Module
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.ENLIGHTENING)
+                .mold(ModItems.ENLIGHTENING_MODULE.get())
                 .input(ModItems.ASTRAL_INGOT.get(), 1)
                 .output(ModItems.ENLIGHTENED_ASTRAL_INGOT.get(), 1)
                 .energy(4000.0).time(120)
@@ -412,7 +403,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // Blank Module (Fluid Infusion: Astral Ingot)
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.FLUID_INFUSION)
+                .mold(ModItems.BLANK_MODULE.get())
                 .fluidInput(Fluids.LAVA, 1000)
                 .input(ModItems.ASTRAL_DUST.get(), 1)
                 .input(Items.IRON_INGOT, 1)
@@ -424,7 +415,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void addGerminatorPlantingRecipes(RecipeOutput output, double ae, int ticks) {
         // ---- Vanilla Saplings ----
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.CHERRY_SAPLING)
                 .fluidInput(Fluids.WATER, 1000)
                 .output(Items.CHERRY_LOG, 4)
@@ -446,7 +437,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // ---- Vanilla Seeds ----
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.WHEAT_SEEDS)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.WHEAT, 4)
@@ -455,7 +446,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/wheat_seeds"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.MELON_SEEDS)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.MELON, 2)
@@ -465,7 +456,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/melon_seeds"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.PUMPKIN_SEEDS)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.PUMPKIN, 2)
@@ -474,7 +465,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/pumpkin_seeds"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.BEETROOT_SEEDS)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.BEETROOT, 4)
@@ -483,7 +474,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/beetroot_seeds"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.TORCHFLOWER_SEEDS)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.TORCHFLOWER, 2)
@@ -492,7 +483,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/torchflower_seeds"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.PITCHER_POD)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.PITCHER_PLANT, 2)
@@ -511,7 +502,7 @@ public class ModRecipeProvider extends RecipeProvider {
         for (var flower : vanillaFlowers) {
             String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(flower).getPath();
             SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                    .mode(SakuraMachineMode.PLANT_GROWTH)
+                    .mold(ModItems.PLANTING_MODULE.get())
                     .catalyst(flower)
                     .fluidInput(Fluids.WATER, 250)
                     .output(flower, 4)
@@ -520,7 +511,7 @@ public class ModRecipeProvider extends RecipeProvider {
         }
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.WITHER_ROSE)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.WITHER_ROSE, 2)
@@ -528,7 +519,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, machineRecipeId("germinator/flower_wither_rose"));
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(Items.CHORUS_FLOWER)
                 .fluidInput(Fluids.WATER, 500)
                 .output(Items.CHORUS_FRUIT, 4)
@@ -546,7 +537,7 @@ public class ModRecipeProvider extends RecipeProvider {
             double ae, int ticks
     ) {
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_GERMINATOR)
-                .mode(SakuraMachineMode.PLANT_GROWTH)
+                .mold(ModItems.PLANTING_MODULE.get())
                 .catalyst(sapling)
                 .fluidInput(Fluids.WATER, 1000)
                 .output(log, logCount)
@@ -584,26 +575,11 @@ public class ModRecipeProvider extends RecipeProvider {
         packing3x3(ModBlocks.SAKURA_MEMORIAL_BLOCK.get(), ModTags.Items.INGOTS_SAKURA_MEMORIAL, output);
         unpacking3x3(ModItems.SAKURA_MEMORIAL_ALLOY.get(), ModTags.Items.STORAGE_BLOCKS_SAKURA_MEMORIAL, output);
 
-        // 粉 ⇄ 錠/水晶/珍珠 (原版燒煉與 Mekanism 條件配方)
-        crushing(ModItems.SAKURA_CRYSTAL_DUST.get(), 1, ModTags.Items.GEMS_SAKURA_CRYSTAL, 1, output, MEK_LOADED);
-        enriching(ModItems.SAKURA_CRYSTAL.get(), 1, ModTags.Items.DUSTS_SAKURA_CRYSTAL, 1, output, MEK_LOADED);
-        crushing(ModItems.SAKURA_PEARL_DUST.get(), 1, ModTags.Items.GEMS_SAKURA_PEARL, 1, output, MEK_LOADED);
-        enriching(ModItems.SAKURA_PEARL.get(), 1, ModTags.Items.DUSTS_SAKURA_PEARL, 1, output, MEK_LOADED);
-        crushing(ModItems.ASTRAL_DUST.get(), 1, ModTags.Items.INGOTS_ASTRAL, 1, output, MEK_LOADED);
+        // 粉 ⇄ 錠/水晶/珍珠 (原版燒煉；Mekanism/MekMM 條件配方位於 src/main/resources/data/sakuramemorial/recipe/mekanism/)
         smelting(ModItems.SAKURA_INGOT.get(), ModTags.Items.DUSTS_SAKURA, output, 0.7f, 200);
         blasting(ModItems.SAKURA_INGOT.get(), ModTags.Items.DUSTS_SAKURA, output, 0.7f, 100);
-        crushing(ModItems.SAKURA_DUST.get(), 1, ModTags.Items.INGOTS_SAKURA, 1, output, MEK_LOADED);
         smelting(ModItems.SAKURA_MEMORIAL_ALLOY.get(), ModTags.Items.DUSTS_SAKURA_MEMORIAL, output, 0.7f, 200);
         blasting(ModItems.SAKURA_MEMORIAL_ALLOY.get(), ModTags.Items.DUSTS_SAKURA_MEMORIAL, output, 0.7f, 100);
-        crushing(ModItems.SAKURA_MEMORIAL_DUST.get(), 1, ModTags.Items.INGOTS_SAKURA_MEMORIAL, 1, output, MEK_LOADED);
-
-        alloying(
-                ModItems.SAKURA_MEMORIAL_ALLOY.get(), 1,
-                ModTags.Items.GEMS_GALVANIZED_SAKURA_CRYSTAL, 4,
-                ModTags.Items.INGOTS_GALVANIZED_SAKURA, 4,
-                ModTags.Items.GEMS_GALVANIZED_SAKURA_PEARL, 4,
-                "ingot", output, MEKMM_LOADED
-        );
     }
 
     private void buildStage1CraftingRecipes(RecipeOutput output) {
@@ -779,6 +755,28 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_core", has(ModBlocks.SAKURA_MACHINE_CORE.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_generator"));
 
+        // 22c2. 繁櫻混合儀 (Sakura Mixer)
+        net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.MISC, ModBlocks.SAKURA_MIXER.get())
+                .pattern("IBI").pattern("GCG").pattern("ITI")
+                .define('I', ModItems.ASTRAL_INGOT.get())
+                .define('C', ModBlocks.SAKURA_MACHINE_CORE.get())
+                .define('B', Items.BREWING_STAND)
+                .define('G', Items.GLASS_BOTTLE)
+                .define('T', net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:sky_stone_tank")))
+                .unlockedBy("has_core", has(ModBlocks.SAKURA_MACHINE_CORE.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_mixer"));
+
+        // 22c3. 繁櫻灌裝站 (Sakura Bottling Station)
+        net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.MISC, ModBlocks.SAKURA_BOTTLING_STATION.get())
+                .pattern("IBI").pattern("GCG").pattern("ITI")
+                .define('I', ModItems.ASTRAL_INGOT.get())
+                .define('C', ModBlocks.SAKURA_MACHINE_CORE.get())
+                .define('B', Items.BUCKET)
+                .define('G', Items.GLASS_BOTTLE)
+                .define('T', net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:sky_stone_tank")))
+                .unlockedBy("has_core", has(ModBlocks.SAKURA_MACHINE_CORE.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_bottling_station"));
+
         // 22d. 4 階繁櫻幻憶能源元件 (8 × 上一級元件 圍繞 1 × 繁櫻幻憶處理器)
         net.minecraft.world.item.Item denseEnergyCell = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:dense_energy_cell"));
         if (denseEnergyCell != Items.AIR) {
@@ -948,39 +946,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(net.minecraft.tags.ItemTags.FLOWERS)
                 .unlockedBy("has_blank_module", has(ModItems.BLANK_MODULE.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/planting_module"));
-
-        // Mekanism 條件模塊配方 (neoforge:mod_loaded = mekanism)
-        RecipeOutput mekOut = output.withConditions(MEK_LOADED);
-        var mekRotary = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:rotary_condensentrator"));
-        var mekChemTank = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:basic_chemical_tank"));
-        var mekFluidTank = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:basic_fluid_tank"));
-        var mekOxidizer = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:chemical_oxidizer"));
-        var mekCrystallizer = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:chemical_crystallizer"));
-        var mekCrusher = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:crusher"));
-
-        if (mekRotary != Items.AIR && mekChemTank != Items.AIR) {
-            net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.VAPORIZATION_MODULE.get())
-                    .requires(ModItems.BLANK_MODULE.get()).requires(mekRotary).requires(mekChemTank)
-                    .unlockedBy("has_blank_module", has(ModItems.BLANK_MODULE.get()))
-                    .save(mekOut, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/vaporization_module"));
-        }
-        if (mekRotary != Items.AIR && mekFluidTank != Items.AIR) {
-            net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.CONDENSATION_MODULE.get())
-                    .requires(ModItems.BLANK_MODULE.get()).requires(mekRotary).requires(mekFluidTank)
-                    .unlockedBy("has_blank_module", has(ModItems.BLANK_MODULE.get()))
-                    .save(mekOut, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/condensation_module"));
-        }
-        // 固體 => 氣體（昇華模塊）：空白模塊 + Mekanism Chemical Oxidizer (化學氧化機)
-        if (mekOxidizer != Items.AIR) {
-            shapelessRecipe(mekOut, "crafting/sublimation_module", ModItems.SUBLIMATION_MODULE.get(), ModItems.BLANK_MODULE.get(), 1, mekOxidizer, 1);
-        }
-        // 氣體 => 固體（凝華模塊）：空白模塊 + Mekanism Chemical Crystallizer (化學結晶器)
-        if (mekCrystallizer != Items.AIR) {
-            shapelessRecipe(mekOut, "crafting/deposition_module", ModItems.DEPOSITION_MODULE.get(), ModItems.BLANK_MODULE.get(), 1, mekCrystallizer, 1);
-        }
-        if (mekCrusher != Items.AIR) {
-            shapelessRecipe(mekOut, "crafting/mekanism_crushing_module", ModItems.MEKANISM_CRUSHING_MODULE.get(), ModItems.BLANK_MODULE.get(), 1, mekCrusher, 1);
-        }
     }
 
     private void upgradeCardSurround(RecipeOutput output, String path, net.minecraft.world.level.ItemLike result,
@@ -1007,8 +972,7 @@ public class ModRecipeProvider extends RecipeProvider {
                                     net.minecraft.world.level.ItemLike castMold) {
         addPhasorMeltOnly(output, name, solid, fluid, amountMb);
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.FLUID_TO_SOLID)
-                .catalyst(castMold)
+                .mold(castMold)
                 .fluidInput(fluid, amountMb)
                 .output(solid, 1)
                 .energy(1000.0).time(60)
@@ -1018,7 +982,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void addPhasorMeltOnly(RecipeOutput output, String name, net.minecraft.world.level.ItemLike solid,
                                    net.minecraft.world.level.material.Fluid fluid, int amountMb) {
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
-                .mode(SakuraMachineMode.SOLID_TO_FLUID)
+                .mold(ModItems.MELTING_MODULE.get())
                 .input(solid, 1)
                 .fluidOutput(fluid, amountMb)
                 .energy(1000.0).time(60)
@@ -1028,8 +992,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void addCoinStampIngot(RecipeOutput output, String name, net.minecraft.tags.TagKey<net.minecraft.world.item.Item> inputTag,
                                    net.minecraft.world.level.ItemLike coin) {
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.COIN_MOLD.get())
+                .mold(ModItems.COIN_MOLD.get())
                 .input(inputTag, 1)
                 .output(coin, 3)
                 .energy(800.0).time(60)
@@ -1039,8 +1002,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void addCoinStampNugget(RecipeOutput output, String name, net.minecraft.tags.TagKey<net.minecraft.world.item.Item> nuggetTag,
                                     net.minecraft.world.level.ItemLike coin) {
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_SYNTHESIZER)
-                .mode(SakuraMachineMode.INSCRIBE)
-                .catalyst(ModItems.COIN_MOLD.get())
+                .mold(ModItems.COIN_MOLD.get())
                 .input(nuggetTag, 3)
                 .output(coin, 1)
                 .energy(800.0).time(60)
@@ -1050,7 +1012,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void addBuddingDyeRecipe(RecipeOutput output, String tier, String ae2BuddingId,
                                      net.minecraft.world.level.ItemLike result) {
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
-                .mode(SakuraMachineMode.DYEING)
+                .mold(ModItems.DYEING_MODULE.get())
                 .input(ModTags.Items.DYES_SAKURA, 1)
                 .input(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(ae2BuddingId)), 1)
                 .output(result, 1)

@@ -1,23 +1,13 @@
 package com.loliprincessnina.sakuramemorial.util;
 
-import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 
 public class ModTags {
 
     public static class Blocks {
-        private static TagKey<Block> tag(String namespace, String path) {
-            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
-        }
-
-        private static TagKey<Block> tag(String name) {
-            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, name));
-        }
     }
 
     public static class Items {
@@ -31,6 +21,7 @@ public class ModTags {
         public static final TagKey<Item> GLASS_BLOCKS_SAKURA = tag("c", "glass_blocks/sakura");
 
         public static final TagKey<Item> MOLDS = tag("c", "molds");
+        public static final TagKey<Item> MODULES = tag("c", "modules");
         public static final TagKey<Item> PRESSES = tag("c", "presses");
 
         public static final TagKey<Item> DUSTS_ASTRAL = tag("c", "dusts/astral");
@@ -73,11 +64,6 @@ public class ModTags {
         private static TagKey<Item> tag(String namespace, String path) {
             return TagKey.create(Registries.ITEM,
                     ResourceLocation.fromNamespaceAndPath(namespace, path));
-        }
-
-        private static TagKey<Item> tag(String name) {
-            return TagKey.create(Registries.ITEM,
-                    ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, name));
         }
     }
 }

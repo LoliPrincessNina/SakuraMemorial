@@ -33,6 +33,13 @@ public final class ClientTooltipHandler {
         if (stack.isEmpty()) {
             return;
         }
+        if (SakuraMachineType.isAe2LtOverloadTnt(stack.getItem())) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.sakuramemorial.module.compatible_machines",
+                    SakuraMachineType.SAKURA_REFLUENTOR.getDisplayName().copy().withStyle(ChatFormatting.AQUA)
+            ).withStyle(ChatFormatting.GOLD));
+            return;
+        }
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (!SakuraMemorial.MOD_ID.equals(id.getNamespace())) {
             return;
@@ -42,7 +49,8 @@ public final class ClientTooltipHandler {
         if (MachineUpgradeStats.isAeOutputCard(stack) || MachineUpgradeStats.isGeneralUpgradeCard(stack)) {
             List<SakuraMachineType> supported = new ArrayList<>();
             for (SakuraMachineType type : SakuraMachineType.values()) {
-                if (type.isUpgradeAllowed(stack)) {
+                if (type.isUpgradeAllowed(stack)
+                        && com.loliprincessnina.sakuramemorial.item.ModItems.isCompatModuleAvailable(type.getBlock().asItem())) {
                     supported.add(type);
                 }
             }
