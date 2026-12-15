@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "enderio:sag_mill"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:enderio_crushing_module"
+  }
+}

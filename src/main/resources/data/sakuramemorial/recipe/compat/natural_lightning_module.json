@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2lt"
+    }
+  ],
+  "type": "ae2lt:lightning_simulation",
+  "priority": 0,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "sakuramemorial:blank_module"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ae2lt:thunderstorm_condensate"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "sakuramemorial:natural_lightning_module",
+    "count": 1
+  },
+  "totalEnergy": 200000,
+  "lightningCost": 256,
+  "lightningTier": "extreme_high_voltage"
+}

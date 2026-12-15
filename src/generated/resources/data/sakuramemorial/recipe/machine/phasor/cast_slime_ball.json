@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:ball_mold"
+  },
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "sakuramemorial:slime"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:slime_ball"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 60
+}

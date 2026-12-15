@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "mekanism:rotary_condensentrator"
+    },
+    {
+      "item": "mekanism:basic_fluid_tank"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:condensation_module"
+  }
+}

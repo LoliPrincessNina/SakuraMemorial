@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:galvanized_sakura_crystal"
+    },
+    {
+      "count": 4,
+      "id": "sakuramemorial:galvanized_sakura_ingot"
+    },
+    {
+      "count": 4,
+      "id": "sakuramemorial:galvanized_sakura_pearl"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "mode": "decompose",
+  "time": 150
+}

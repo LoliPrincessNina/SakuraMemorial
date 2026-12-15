@@ -1,9 +1,32 @@
 {
   "values": [
     "sakuramemorial:astral_block",
+    "sakuramemorial:enlightened_astral_block",
     "sakuramemorial:sakura_block",
+    "sakuramemorial:galvanized_sakura_block",
     "sakuramemorial:sakura_crystal_block",
+    "sakuramemorial:damaged_budding_sakura_crystal",
+    "sakuramemorial:chipped_budding_sakura_crystal",
+    "sakuramemorial:flawed_budding_sakura_crystal",
+    "sakuramemorial:flawless_budding_sakura_crystal",
+    "sakuramemorial:small_sakura_crystal_bud",
+    "sakuramemorial:medium_sakura_crystal_bud",
+    "sakuramemorial:large_sakura_crystal_bud",
+    "sakuramemorial:sakura_crystal_cluster",
     "sakuramemorial:sakura_pearl_block",
-    "sakuramemorial:sakura_memorial_block"
+    "sakuramemorial:sakura_memorial_block",
+    "sakuramemorial:sakura_machine_core",
+    "sakuramemorial:sakura_memorial_machine_core",
+    "sakuramemorial:sakura_phasor",
+    "sakuramemorial:sakura_calciner",
+    "sakuramemorial:sakura_germinator",
+    "sakuramemorial:sakura_collapsor",
+    "sakuramemorial:sakura_synthesizer",
+    "sakuramemorial:sakura_disintegrator",
+    "sakuramemorial:sakura_polymerizer",
+    "sakuramemorial:sakura_refluentor",
+    "sakuramemorial:omni_galvanizer",
+    "sakuramemorial:sakura_generator",
+    "sakuramemorial:sakura_memorial_drive"
   ]
 }

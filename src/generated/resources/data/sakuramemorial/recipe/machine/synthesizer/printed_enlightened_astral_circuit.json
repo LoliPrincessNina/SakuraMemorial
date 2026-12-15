@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:enlightened_astral_press"
+  },
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:ingots/enlightened_astral"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:printed_enlightened_astral_circuit"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "mode": "inscribe",
+  "time": 150
+}

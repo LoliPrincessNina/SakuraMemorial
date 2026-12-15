@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "powah"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "powah:energizing_orb"
+    },
+    {
+      "item": "powah:energizing_rod_basic"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:energizing_orb_module"
+  }
+}

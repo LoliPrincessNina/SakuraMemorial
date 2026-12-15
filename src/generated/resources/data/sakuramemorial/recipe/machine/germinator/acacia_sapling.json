@@ -1,0 +1,28 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:acacia_sapling"
+  },
+  "energy": 2000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 6,
+      "id": "minecraft:acacia_log"
+    },
+    {
+      "count": 8,
+      "id": "minecraft:acacia_leaves"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:acacia_sapling"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth",
+  "time": 150
+}

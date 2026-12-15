@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2cs"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "ae2cs:circuit_etcher"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:circuit_etcher_module"
+  }
+}

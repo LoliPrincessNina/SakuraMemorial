@@ -1,0 +1,28 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:azalea"
+  },
+  "energy": 2000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:oak_log"
+    },
+    {
+      "count": 6,
+      "id": "minecraft:azalea_leaves"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:azalea"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth",
+  "time": 150
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2lt"
+    }
+  ],
+  "type": "ae2lt:firmament_conversion",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "sakuramemorial:blank_module"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ae2lt:firmament_alloy_ingot"
+      },
+      "count": 64
+    }
+  ],
+  "results": [
+    {
+      "id": "sakuramemorial:firmament_conversion_module",
+      "count": 1
+    }
+  ],
+  "processTime": 6000
+}

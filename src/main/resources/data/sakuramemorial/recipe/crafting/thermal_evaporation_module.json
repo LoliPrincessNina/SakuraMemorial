@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "mekanism:thermal_evaporation_controller"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:thermal_evaporation_module"
+  }
+}

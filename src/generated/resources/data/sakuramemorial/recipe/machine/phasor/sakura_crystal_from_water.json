@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1200.0,
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dusts/sakura_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_crystal"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 80
+}

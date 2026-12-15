@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:ingot_mold"
+  },
+  "fluid_input": {
+    "amount": 90,
+    "fluid": "sakuramemorial:molten_sakura"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 60
+}

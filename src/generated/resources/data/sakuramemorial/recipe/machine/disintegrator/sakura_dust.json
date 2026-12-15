@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:ingots/sakura"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_dust"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "mode": "crushing",
+  "time": 150
+}

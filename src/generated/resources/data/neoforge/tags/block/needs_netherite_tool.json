@@ -1,6 +1,8 @@
 {
   "values": [
     "sakuramemorial:astral_block",
-    "sakuramemorial:sakura_memorial_block"
+    "sakuramemorial:enlightened_astral_block",
+    "sakuramemorial:sakura_memorial_block",
+    "sakuramemorial:sakura_memorial_machine_core"
   ]
 }

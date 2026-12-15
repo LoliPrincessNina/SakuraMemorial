@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:chests"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "BCB",
+    "IHI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_polymerizer"
+  }
+}

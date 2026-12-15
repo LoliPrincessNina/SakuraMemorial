@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:sakura_card"
+    },
+    {
+      "item": "ae2:energy_card"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:energy_card"
+  }
+}

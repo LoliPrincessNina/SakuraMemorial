@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    "D": {
+      "item": "ae2:drive"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    }
+  },
+  "pattern": [
+    "IDI",
+    "DCD",
+    "IDI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_memorial_drive"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:beetroot_seeds"
+  },
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:beetroot"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:beetroot_seeds"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth"
+}

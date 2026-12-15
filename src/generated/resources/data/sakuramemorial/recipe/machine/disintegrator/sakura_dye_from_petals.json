@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "minecraft:pink_petals"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:sakura_dye"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "mode": "crushing",
+  "time": 150
+}

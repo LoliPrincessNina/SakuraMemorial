@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sakura_dye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_dye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:crafting/sakura_riuri"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sakura_dye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:crafting/sakura_riuri"
+    ]
+  }
+}

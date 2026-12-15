@@ -1,0 +1,20 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:red_tulip"
+  },
+  "energy": 800.0,
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:red_tulip"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth",
+  "time": 80
+}

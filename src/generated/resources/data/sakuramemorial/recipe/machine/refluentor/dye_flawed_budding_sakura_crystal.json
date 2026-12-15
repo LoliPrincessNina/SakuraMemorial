@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dyes/sakura"
+    },
+    {
+      "count": 1,
+      "item": "ae2:flawed_budding_quartz"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:flawed_budding_sakura_crystal"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "mode": "dyeing"
+}

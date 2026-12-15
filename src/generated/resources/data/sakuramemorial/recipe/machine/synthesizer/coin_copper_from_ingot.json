@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:coin_mold"
+  },
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 3,
+      "id": "sakuramemorial:copper_coin"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "mode": "inscribe",
+  "time": 60
+}

@@ -1,0 +1,20 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:pink_petals"
+  },
+  "energy": 800.0,
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:pink_petals"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth",
+  "time": 80
+}

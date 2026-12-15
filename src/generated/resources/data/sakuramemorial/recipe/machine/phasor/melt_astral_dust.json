@@ -1,0 +1,16 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "fluid_output": {
+    "amount": 90,
+    "id": "sakuramemorial:molten_astral"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_dust"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "solid_to_fluid",
+  "time": 60
+}

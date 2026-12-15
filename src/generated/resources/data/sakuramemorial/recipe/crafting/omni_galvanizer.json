@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "G": {
+      "item": "ae2:charger"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "ECE",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:omni_galvanizer"
+  }
+}

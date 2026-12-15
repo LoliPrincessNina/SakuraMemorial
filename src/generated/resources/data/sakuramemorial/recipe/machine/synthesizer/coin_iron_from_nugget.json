@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:coin_mold"
+  },
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 3,
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:iron_coin"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "mode": "inscribe",
+  "time": 60
+}

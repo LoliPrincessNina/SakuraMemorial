@@ -1,13 +1,26 @@
 package com.loliprincessnina.sakuramemorial;
 
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
+import com.loliprincessnina.sakuramemorial.block.entity.ModBlockEntities;
+import com.loliprincessnina.sakuramemorial.client.screen.SakuraMachineScreen;
+import com.loliprincessnina.sakuramemorial.client.screen.SakuraMemorialDriveScreen;
+import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
 import com.loliprincessnina.sakuramemorial.item.ModCreativeModeTabs;
+import com.loliprincessnina.sakuramemorial.item.ModDataComponents;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.loot.ModLootModifiers;
+import com.loliprincessnina.sakuramemorial.machine.ModUpgrades;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.menu.ModMenus;
+import com.loliprincessnina.sakuramemorial.network.ModNetwork;
+import com.loliprincessnina.sakuramemorial.recipe.ModRecipes;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,14 +44,23 @@ public class SakuraMemorial {
         NeoForge.EVENT_BUS.register(this);
 
         ModCreativeModeTabs.register(modEventBus);
+        ModDataComponents.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModFluids.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModMenus.register(modEventBus);
+        ModRecipes.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(ModBlockEntities::registerCapabilities);
+        modEventBus.addListener(ModNetwork::register);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info("[Sakura Memorial] Hello from the other side ~");
+        event.enqueueWork(ModUpgrades::register);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -58,7 +80,32 @@ public class SakuraMemorial {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
+            for (SakuraMachineType machineType : SakuraMachineType.values()) {
+                event.register(ModMenus.getType(machineType), SakuraMachineScreen::new);
+            }
+            event.register(ModMenus.SAKURA_MEMORIAL_DRIVE.get(), SakuraMemorialDriveScreen::new);
+        }
 
+        @SubscribeEvent
+        public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+            for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
+                event.registerFluidType(new IClientFluidTypeExtensions() {
+                    @Override
+                    public net.minecraft.resources.ResourceLocation getStillTexture() {
+                        return entry.stillTexture();
+                    }
+
+                    @Override
+                    public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                        return entry.flowTexture();
+                    }
+
+                    @Override
+                    public int getTintColor() {
+                        return entry.tintColor();
+                    }
+                }, entry.type().get());
+            }
         }
     }
 }

@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dyes/sakura"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "mode": "dyeing",
+  "time": 80
+}

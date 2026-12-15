@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:rod_mold"
+  },
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 6,
+      "item": "minecraft:wind_charge"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:breeze_rod"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "mode": "inscribe",
+  "time": 60
+}

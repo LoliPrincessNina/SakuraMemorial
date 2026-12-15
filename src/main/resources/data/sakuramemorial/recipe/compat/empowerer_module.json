@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "actuallyadditions"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "actuallyadditions:empowerer"
+    },
+    {
+      "item": "actuallyadditions:display_stand"
+    },
+    {
+      "item": "actuallyadditions:display_stand"
+    },
+    {
+      "item": "actuallyadditions:display_stand"
+    },
+    {
+      "item": "actuallyadditions:display_stand"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:empowerer_module"
+  }
+}

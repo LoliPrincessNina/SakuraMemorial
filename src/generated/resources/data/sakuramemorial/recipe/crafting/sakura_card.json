@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:basic_card"
+    },
+    {
+      "item": "sakuramemorial:sakura_ingot"
+    },
+    {
+      "item": "sakuramemorial:sakura_ingot"
+    },
+    {
+      "item": "sakuramemorial:sakura_ingot"
+    },
+    {
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_card"
+  }
+}

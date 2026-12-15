@@ -1,0 +1,16 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:ice"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 60
+}

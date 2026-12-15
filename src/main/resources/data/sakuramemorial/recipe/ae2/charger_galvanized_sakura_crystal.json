@@ -1,0 +1,10 @@
+{
+  "type": "ae2:charger",
+  "ingredient": {
+    "item": "sakuramemorial:sakura_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:galvanized_sakura_crystal"
+  }
+}

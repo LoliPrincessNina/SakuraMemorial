@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:block_mold"
+  },
+  "fluid_input": {
+    "amount": 810,
+    "fluid": "sakuramemorial:molten_astral"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_block"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 60
+}

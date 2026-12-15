@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "P": {
+      "item": "minecraft:flower_pot"
+    },
+    "Q": {
+      "item": "ae2:quartz_block"
+    }
+  },
+  "pattern": [
+    "IQI",
+    "PCP",
+    "IQI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_germinator"
+  }
+}

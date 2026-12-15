@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "fluid_output": {
+    "amount": 1000,
+    "id": "minecraft:lava"
+  },
+  "item_inputs": [
+    {
+      "count": 4,
+      "tag": "c:cobblestones"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "solid_to_fluid",
+  "time": 150
+}

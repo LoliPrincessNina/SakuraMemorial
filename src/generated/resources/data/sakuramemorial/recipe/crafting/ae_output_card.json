@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:sakura_memorial_card"
+    },
+    {
+      "item": "ae2:wireless_receiver"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "item": "ae2:storage_bus"
+    },
+    {
+      "item": "ae2:interface"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:ae_output_card"
+  }
+}

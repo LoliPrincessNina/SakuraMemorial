@@ -23,7 +23,8 @@ sourceSets.main.resources {
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
-    exclude("src/generated/**/.cache") // datagen cache files
+    exclude(".cache/**") // datagen cache files
+    exclude("**/.cache/**")
 }
 
 repositories {
@@ -34,6 +35,21 @@ repositories {
     mavenCentral()
     maven {
         url "https://cursemaven.com"
+    }
+    maven {
+        name = "Jared's maven"
+        url = "https://maven.blamejared.com/"
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
     }
 }
 
@@ -81,8 +97,8 @@ neoForge {
 
         data {
             data()
-            // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
-            // gameDirectory = project.file('run-data')
+            // Use an isolated run-data directory so test mods placed in run/mods do not break datagen.
+            gameDirectory = project.file('run-data')
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
@@ -145,8 +161,18 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
     compileOnly "mekanism:Mekanism:${mekanism_version}:api"
+    localRuntime "mekanism:Mekanism:${mekanism_version}"
     compileOnly "org.appliedenergistics:appliedenergistics2:${ae2_version}:api"
+    localRuntime "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+    compileOnly "org.appliedenergistics:guideme:21.1.22"
+    localRuntime "org.appliedenergistics:guideme:21.1.22"
+    compileOnly "maven.modrinth:jade:15.10.6+neoforge"
+    implementation "io.github.llamalad7:mixinextras-neoforge:0.5.5"
     implementation "curse.maven:mekanism-more-machine-1275257:8724947"
 }
 
@@ -162,6 +188,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            ae2_version            : ae2_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

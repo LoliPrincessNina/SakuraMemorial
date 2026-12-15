@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  },
+  "pattern": [
+    "  P",
+    " A ",
+    "A  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:memorial_staff"
+  }
+}

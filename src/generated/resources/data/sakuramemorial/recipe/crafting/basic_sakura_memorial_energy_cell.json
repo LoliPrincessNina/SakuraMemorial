@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    "L": {
+      "item": "ae2:dense_energy_cell"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:basic_sakura_memorial_energy_cell"
+  }
+}

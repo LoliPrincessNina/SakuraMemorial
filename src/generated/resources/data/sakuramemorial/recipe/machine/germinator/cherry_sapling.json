@@ -1,0 +1,32 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:cherry_sapling"
+  },
+  "energy": 2000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:cherry_log"
+    },
+    {
+      "count": 8,
+      "id": "minecraft:cherry_leaves"
+    },
+    {
+      "count": 4,
+      "id": "minecraft:pink_petals"
+    },
+    {
+      "count": 2,
+      "id": "sakuramemorial:sakura_dye"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth",
+  "time": 150
+}

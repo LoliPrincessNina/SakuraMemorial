@@ -1,0 +1,138 @@
+package com.loliprincessnina.sakuramemorial.fluid;
+
+import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.block.ModBlocks;
+import com.loliprincessnina.sakuramemorial.item.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+public final class ModFluids {
+
+    public static final DeferredRegister<FluidType> FLUID_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, SakuraMemorial.MOD_ID);
+    public static final DeferredRegister<Fluid> FLUIDS =
+            DeferredRegister.create(Registries.FLUID, SakuraMemorial.MOD_ID);
+
+    public static final List<FluidEntry> ALL_FLUIDS = new ArrayList<>();
+
+    public record FluidEntry(
+            String name,
+            DeferredHolder<FluidType, FluidType> type,
+            DeferredHolder<Fluid, FlowingFluid> source,
+            DeferredHolder<Fluid, FlowingFluid> flowing,
+            DeferredBlock<LiquidBlock> block,
+            DeferredItem<BucketItem> bucket,
+            ResourceLocation stillTexture,
+            ResourceLocation flowTexture,
+            int tintColor
+    ) {
+    }
+
+    public static final FluidEntry MAGMA = registerFluid(
+            "magma", 1300, 15, 3000, 6000, Rarity.COMMON, 0xFFFFFFFF);
+    public static final FluidEntry SLIME = registerFluid(
+            "slime", 310, 0, 1500, 3500, Rarity.COMMON, 0xFFFFFFFF);
+    public static final FluidEntry MOLTEN_SAKURA = registerFluid(
+            "molten_sakura", 1200, 12, 2500, 4500, Rarity.RARE, 0xFFFFFFFF);
+    public static final FluidEntry MOLTEN_ASTRAL = registerFluid(
+            "molten_astral", 1400, 15, 2500, 4500, Rarity.EPIC, 0xFFFFFFFF);
+    public static final FluidEntry MOLTEN_SAKURA_MEMORIAL = registerFluid(
+            "molten_sakura_memorial", 1500, 15, 2500, 4500, Rarity.EPIC, 0xFFFFFFFF);
+
+    private ModFluids() {
+    }
+
+    private static FluidEntry registerFluid(
+            String name,
+            int temperature,
+            int lightLevel,
+            int density,
+            int viscosity,
+            Rarity rarity,
+            int tintColor
+    ) {
+        DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(name, () -> new FluidType(
+                FluidType.Properties.create()
+                        .descriptionId("fluid_type." + SakuraMemorial.MOD_ID + "." + name)
+                        .temperature(temperature)
+                        .lightLevel(lightLevel)
+                        .density(density)
+                        .viscosity(viscosity)
+                        .rarity(rarity)
+                        .sound(SoundActions.BUCKET_FILL, temperature >= 1000 ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL)
+                        .sound(SoundActions.BUCKET_EMPTY, temperature >= 1000 ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY)
+        ));
+
+        // Holder references populated lazily via BaseFlowingFluid.Properties
+        final DeferredHolder<Fluid, FlowingFluid>[] sourceRef = new DeferredHolder[1];
+        final DeferredHolder<Fluid, FlowingFluid>[] flowingRef = new DeferredHolder[1];
+        final DeferredBlock<LiquidBlock>[] blockRef = new DeferredBlock[1];
+        final DeferredItem<BucketItem>[] bucketRef = new DeferredItem[1];
+
+        Supplier<BaseFlowingFluid.Properties> props = () -> new BaseFlowingFluid.Properties(
+                type,
+                sourceRef[0],
+                flowingRef[0]
+        )
+                .slopeFindDistance(2)
+                .levelDecreasePerBlock(2)
+                .tickRate(temperature >= 1000 ? 20 : 10)
+                .block(blockRef[0])
+                .bucket(bucketRef[0]);
+
+        sourceRef[0] = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(props.get()));
+        flowingRef[0] = FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(props.get()));
+
+        blockRef[0] = ModBlocks.BLOCKS.register(name + "_fluid_block", () -> new LiquidBlock(
+                sourceRef[0].get(),
+                BlockBehaviour.Properties.ofFullCopy(temperature >= 1000 ? Blocks.LAVA : Blocks.WATER)
+                        .lightLevel(state -> lightLevel)
+                        .noLootTable()
+        ));
+
+        bucketRef[0] = ModItems.registerBucket(name + "_bucket", () -> new BucketItem(
+                sourceRef[0].get(),
+                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).rarity(rarity)
+        ));
+
+        ResourceLocation stillTex = ResourceLocation.fromNamespaceAndPath(
+                SakuraMemorial.MOD_ID, "block/fluid/" + name + "_still");
+        ResourceLocation flowTex = ResourceLocation.fromNamespaceAndPath(
+                SakuraMemorial.MOD_ID, "block/fluid/" + name + "_flow");
+
+        FluidEntry entry = new FluidEntry(
+                name, type, sourceRef[0], flowingRef[0], blockRef[0], bucketRef[0],
+                stillTex, flowTex, tintColor
+        );
+        ALL_FLUIDS.add(entry);
+        return entry;
+    }
+
+    public static void register(IEventBus eventBus) {
+        FLUID_TYPES.register(eventBus);
+        FLUIDS.register(eventBus);
+    }
+}

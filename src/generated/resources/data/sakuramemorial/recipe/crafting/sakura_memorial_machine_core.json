@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    "I": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "GPG",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_memorial_machine_core"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "sakuramemorial:sakura_nugget"
+  }
+}

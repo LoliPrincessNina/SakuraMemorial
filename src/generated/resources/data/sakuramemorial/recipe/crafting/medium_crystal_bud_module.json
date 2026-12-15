@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_module"
+    },
+    {
+      "item": "ae2:medium_quartz_bud"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:medium_crystal_bud_module"
+  }
+}

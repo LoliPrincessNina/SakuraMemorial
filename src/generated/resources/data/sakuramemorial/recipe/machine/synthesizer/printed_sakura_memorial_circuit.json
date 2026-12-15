@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:sakura_memorial_press"
+  },
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:ingots/sakura_memorial"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:printed_sakura_memorial_circuit"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "mode": "inscribe",
+  "time": 150
+}

@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "sakuramemorial:nugget_mold"
+  },
+  "fluid_input": {
+    "amount": 10,
+    "fluid": "sakuramemorial:molten_sakura"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_nugget"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid",
+  "time": 60
+}

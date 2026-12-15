@@ -1,0 +1,520 @@
+package com.loliprincessnina.sakuramemorial.compat.ae2;
+
+import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
+import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
+import com.loliprincessnina.sakuramemorial.recipe.SakuraMachineRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Reflection-safe adapter for AE2 Inscriber (ae2:inscriber) and Charger (ae2:charger) recipes.
+ * Supports:
+ * - Synthesizer (Press in Function Slot): 2-input inscriber recipes using that press (template not consumed)
+ * - Disintegrator (AE Crushing Module): 1-input inscriber crushing recipes (middle only, empty top & bottom)
+ * - Polymerizer (Processor Module): 3-input inscriber assembly recipes (top + middle + bottom)
+ * - Refluentor (Charger Module): AE2 charger recipes (2,000 AE)
+ */
+public final class Ae2RecipeCompat {
+
+    private static final ResourceLocation INSCRIBER_TYPE_ID = ResourceLocation.parse("ae2:inscriber");
+    private static final ResourceLocation CHARGER_TYPE_ID = ResourceLocation.parse("ae2:charger");
+    private static final ResourceLocation TRANSFORM_TYPE_ID = ResourceLocation.parse("ae2:transform");
+
+    private Ae2RecipeCompat() {
+    }
+
+    /**
+     * Sakura Synthesizer: Matches AE2 Inscriber 2-input recipes where either top or bottom matches the Press
+     * placed in the Function Slot (the Press is not consumed).
+     */
+    public static Optional<MachineDynamicMatch> matchInscriberPress(
+            Level level,
+            ItemStack pressStack,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (pressStack.isEmpty()) {
+            return Optional.empty();
+        }
+        boolean isUniversalPress = pressStack.is(ModItems.COSMILITE_PRESS.get());
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            boolean topIsPress = !parts.top().isEmpty() && parts.bottom().isEmpty()
+                    && (parts.top().test(pressStack) || (isUniversalPress && matchesAnyPressIngredient(parts.top())));
+            boolean bottomIsPress = !parts.bottom().isEmpty() && parts.top().isEmpty()
+                    && (parts.bottom().test(pressStack) || (isUniversalPress && matchesAnyPressIngredient(parts.bottom())));
+            if (!topIsPress && !bottomIsPress) {
+                continue;
+            }
+            Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
+                    inputItems, List.of(parts.middle()), List.of(1), parts.result(),
+                    1000.0, 60, maxParallel, sink
+            );
+            if (match.isPresent()) {
+                return match;
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Sakura Disintegrator (AE Crushing Module): Matches AE2 Inscriber 1-input crushing recipes
+     * (middle input only, top and bottom both empty).
+     */
+    public static Optional<MachineDynamicMatch> matchInscriberCrushing(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            if (!parts.top().isEmpty() || !parts.bottom().isEmpty()) {
+                continue;
+            }
+            Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
+                    inputItems, List.of(parts.middle()), List.of(1), parts.result(),
+                    1000.0, 60, maxParallel, sink
+            );
+            if (match.isPresent()) {
+                return match;
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Sakura Polymerizer (Processor Module): Matches AE2 Inscriber 3-input assembly recipes
+     * (top + middle + bottom all present).
+     */
+    public static Optional<MachineDynamicMatch> matchInscriberProcessor(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.top().isEmpty() || parts.bottom().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
+                    inputItems,
+                    List.of(parts.top(), parts.middle(), parts.bottom()),
+                    List.of(1, 1, 1),
+                    parts.result(),
+                    1600.0,
+                    80,
+                    maxParallel,
+                    sink
+            );
+            if (match.isPresent()) {
+                return match;
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Sakura Refluentor (Charger Module): Matches all AE2 Charger recipes (2,000 AE).
+     */
+    public static Optional<MachineDynamicMatch> matchCharger(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        for (Recipe<?> recipe : getRecipesOfType(level, CHARGER_TYPE_ID)) {
+            try {
+                Method getIng = recipe.getClass().getMethod("getIngredient");
+                Ingredient ingredient = (Ingredient) getIng.invoke(recipe);
+                ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+                if (ingredient == null || ingredient.isEmpty() || result.isEmpty()) {
+                    continue;
+                }
+                Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
+                        inputItems, List.of(ingredient), List.of(1), result,
+                        2000.0, 80, maxParallel, sink
+                );
+                if (match.isPresent()) {
+                    return match;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Sakura Refluentor (Fluid Bucket or AE2 Tiny TNT in Function Slot):
+     * Matches AE2 In-World Transformation recipes (ae2:transform) without consuming the bucket or Tiny TNT.
+     */
+    public static Optional<MachineDynamicMatch> matchTransform(
+            Level level,
+            ItemStack functionStack,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (functionStack.isEmpty()) {
+            return Optional.empty();
+        }
+        Item fnItem = functionStack.getItem();
+        boolean isTinyTnt = SakuraMachineType.isTinyTnt(fnItem);
+        Fluid bucketFluid = (fnItem instanceof BucketItem bucket && bucket.content != Fluids.EMPTY)
+                ? bucket.content
+                : Fluids.EMPTY;
+        if (!isTinyTnt && bucketFluid == Fluids.EMPTY) {
+            return Optional.empty();
+        }
+
+        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+            try {
+                Object circumstance = recipe.getClass().getMethod("getCircumstance").invoke(recipe);
+                if (circumstance == null) {
+                    continue;
+                }
+                boolean matchesTrigger;
+                if (isTinyTnt) {
+                    matchesTrigger = Boolean.TRUE.equals(circumstance.getClass().getMethod("isExplosion").invoke(circumstance));
+                } else {
+                    matchesTrigger = Boolean.TRUE.equals(circumstance.getClass().getMethod("isFluid", Fluid.class).invoke(circumstance, bucketFluid));
+                }
+                if (!matchesTrigger) {
+                    continue;
+                }
+
+                List<Ingredient> ingredients = new ArrayList<>();
+                List<Integer> counts = new ArrayList<>();
+                for (Ingredient ing : recipe.getIngredients()) {
+                    if (!ing.isEmpty()) {
+                        ingredients.add(ing);
+                        counts.add(1);
+                    }
+                }
+                ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+                if (ingredients.isEmpty() || result.isEmpty()) {
+                    continue;
+                }
+                Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
+                        inputItems, ingredients, counts, result,
+                        1000.0, 60, maxParallel, sink
+                );
+                if (match.isPresent()) {
+                    return match;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Collects all AE2 In-World Transformation recipes for display in Sakura Refluentor's JEI category,
+     * showing the corresponding Fluid Bucket or AE2 Tiny TNT in the Function Slot.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<SakuraJeiRecipe> collectTransformJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Item tinyTnt = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:tiny_tnt"));
+        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+            try {
+                Object circumstance = recipe.getClass().getMethod("getCircumstance").invoke(recipe);
+                if (circumstance == null) {
+                    continue;
+                }
+                Ingredient trigger = Ingredient.EMPTY;
+                if (Boolean.TRUE.equals(circumstance.getClass().getMethod("isExplosion").invoke(circumstance))) {
+                    if (tinyTnt != Items.AIR) {
+                        trigger = Ingredient.of(tinyTnt);
+                    }
+                } else if (Boolean.TRUE.equals(circumstance.getClass().getMethod("isFluid").invoke(circumstance))) {
+                    List<Fluid> fluids = (List<Fluid>) circumstance.getClass().getMethod("getFluidsForRendering").invoke(circumstance);
+                    List<ItemStack> buckets = new ArrayList<>();
+                    if (fluids != null) {
+                        for (Fluid f : fluids) {
+                            Item bucket = f.getBucket();
+                            if (bucket != Items.AIR) {
+                                buckets.add(new ItemStack(bucket));
+                            }
+                        }
+                    }
+                    if (!buckets.isEmpty()) {
+                        trigger = Ingredient.of(buckets.stream());
+                    }
+                }
+                if (trigger.isEmpty()) {
+                    continue;
+                }
+
+                List<SizedIngredient> inputs = new ArrayList<>();
+                for (Ingredient ing : recipe.getIngredients()) {
+                    if (!ing.isEmpty()) {
+                        inputs.add(new SizedIngredient(ing, 1));
+                    }
+                }
+                ItemStack out = recipe.getResultItem(level.registryAccess()).copy();
+                if (inputs.isEmpty() || out.isEmpty()) {
+                    continue;
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_REFLUENTOR,
+                        SakuraMachineMode.WORLD_TRANSFORM,
+                        trigger,
+                        Optional.empty(),
+                        inputs,
+                        Optional.empty(),
+                        List.of(out),
+                        Optional.empty(),
+                        1000.0,
+                        60,
+                        null,
+                        null
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        return results;
+    }
+
+    /**
+     * Collects AE2 2-input Inscriber press recipes for Sakura Synthesizer JEI.
+     */
+    public static List<SakuraJeiRecipe> collectInscriberPressJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            Ingredient press = Ingredient.EMPTY;
+            if (!parts.top().isEmpty() && parts.bottom().isEmpty()) {
+                press = parts.top();
+            } else if (!parts.bottom().isEmpty() && parts.top().isEmpty()) {
+                press = parts.bottom();
+            }
+            if (press.isEmpty()) {
+                continue;
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_SYNTHESIZER,
+                    SakuraMachineMode.INSCRIBE,
+                    press,
+                    Optional.empty(),
+                    List.of(new SizedIngredient(parts.middle(), 1)),
+                    Optional.empty(),
+                    List.of(parts.result()),
+                    Optional.empty(),
+                    1000.0,
+                    60,
+                    null,
+                    null
+            ));
+        }
+        return results;
+    }
+
+    /**
+     * Collects AE2 1-input Inscriber crushing recipes for Sakura Disintegrator JEI.
+     */
+    public static List<SakuraJeiRecipe> collectInscriberCrushingJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient module = Ingredient.of(ModItems.AE_CRUSHING_MODULE.get());
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            if (!parts.top().isEmpty() || !parts.bottom().isEmpty()) {
+                continue;
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_DISINTEGRATOR,
+                    SakuraMachineMode.CRUSHING,
+                    module,
+                    Optional.empty(),
+                    List.of(new SizedIngredient(parts.middle(), 1)),
+                    Optional.empty(),
+                    List.of(parts.result()),
+                    Optional.empty(),
+                    1000.0,
+                    60,
+                    null,
+                    null
+            ));
+        }
+        return results;
+    }
+
+    /**
+     * Collects AE2 3-input Inscriber processor recipes for Sakura Polymerizer JEI.
+     */
+    public static List<SakuraJeiRecipe> collectInscriberProcessorJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient module = Ingredient.of(ModItems.PROCESSOR_MODULE.get());
+        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+            InscriberParts parts = extractInscriberParts(recipe, level);
+            if (parts == null || parts.middle().isEmpty() || parts.top().isEmpty() || parts.bottom().isEmpty() || parts.result().isEmpty()) {
+                continue;
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_POLYMERIZER,
+                    SakuraMachineMode.POLYMERIZE,
+                    module,
+                    Optional.empty(),
+                    List.of(
+                            new SizedIngredient(parts.top(), 1),
+                            new SizedIngredient(parts.middle(), 1),
+                            new SizedIngredient(parts.bottom(), 1)
+                    ),
+                    Optional.empty(),
+                    List.of(parts.result()),
+                    Optional.empty(),
+                    1600.0,
+                    80,
+                    null,
+                    null
+            ));
+        }
+        return results;
+    }
+
+    /**
+     * Collects all AE2 Charger recipes for Sakura Refluentor JEI.
+     */
+    public static List<SakuraJeiRecipe> collectChargerJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient module = Ingredient.of(ModItems.CHARGER_MODULE.get());
+        for (Recipe<?> recipe : getRecipesOfType(level, CHARGER_TYPE_ID)) {
+            try {
+                Method getIng = recipe.getClass().getMethod("getIngredient");
+                Ingredient ingredient = (Ingredient) getIng.invoke(recipe);
+                ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+                if (ingredient == null || ingredient.isEmpty() || result.isEmpty()) {
+                    continue;
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_REFLUENTOR,
+                        SakuraMachineMode.AE_CHARGER,
+                        module,
+                        Optional.empty(),
+                        List.of(new SizedIngredient(ingredient, 1)),
+                        Optional.empty(),
+                        List.of(result),
+                        Optional.empty(),
+                        2000.0,
+                        80,
+                        null,
+                        null
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        return results;
+    }
+
+    private static boolean matchesAnyPressIngredient(Ingredient ingredient) {
+        for (ItemStack candidate : ingredient.getItems()) {
+            if (SakuraMachineRecipe.isAnyPress(candidate)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
+        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
+        if (type == null) {
+            return List.of();
+        }
+        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
+        List<Recipe<?>> recipes = new ArrayList<>(holders.size());
+        for (RecipeHolder<?> holder : holders) {
+            recipes.add(holder.value());
+        }
+        return recipes;
+    }
+
+    private record InscriberParts(Ingredient top, Ingredient middle, Ingredient bottom, ItemStack result) {
+    }
+
+    private static InscriberParts extractInscriberParts(Recipe<?> recipe, Level level) {
+        try {
+            Class<?> cls = recipe.getClass();
+            Ingredient top = (Ingredient) cls.getMethod("getTopOptional").invoke(recipe);
+            Ingredient middle = (Ingredient) cls.getMethod("getMiddleInput").invoke(recipe);
+            Ingredient bottom = (Ingredient) cls.getMethod("getBottomOptional").invoke(recipe);
+            ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+            return new InscriberParts(
+                    top == null ? Ingredient.EMPTY : top,
+                    middle == null ? Ingredient.EMPTY : middle,
+                    bottom == null ? Ingredient.EMPTY : bottom,
+                    result
+            );
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static Optional<MachineDynamicMatch> matchIngredientsAndBuild(
+            ItemStackHandler inputItems,
+            List<Ingredient> ingredients,
+            List<Integer> counts,
+            ItemStack singleOutput,
+            double energy,
+            int time,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, ingredients, counts);
+        if (consumed == null) {
+            return Optional.empty();
+        }
+        int maxBatch = MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+        for (int b = maxBatch; b >= 1; b--) {
+            List<ItemStack> scaled = MachineDynamicMatch.scaleOutputs(List.of(singleOutput), b);
+            if (sink.canFit(scaled, Optional.empty())) {
+                final int finalBatch = b;
+                return Optional.of(new MachineDynamicMatch(
+                        energy,
+                        time,
+                        finalBatch,
+                        () -> {
+                            MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                            sink.deliver(MachineDynamicMatch.scaleOutputs(List.of(singleOutput), finalBatch), Optional.empty());
+                        }
+                ));
+            }
+        }
+        return Optional.empty();
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    "top": {
+      "item": "sakuramemorial:sakura_memorial_press"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:printed_sakura_memorial_circuit"
+  }
+}

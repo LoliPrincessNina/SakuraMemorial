@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "tag": "c:ingots/galvanized_sakura"
+    },
+    {
+      "count": 4,
+      "tag": "c:gems/galvanized_sakura_crystal"
+    },
+    {
+      "count": 4,
+      "tag": "c:gems/galvanized_sakura_pearl"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "mode": "polymerize",
+  "time": 150
+}

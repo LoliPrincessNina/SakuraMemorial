@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "catalyst": {
+    "item": "minecraft:melon_seeds"
+  },
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "minecraft:water"
+  },
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:melon"
+    },
+    {
+      "count": 4,
+      "id": "minecraft:melon_slice"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:melon_seeds"
+    }
+  ],
+  "machine": "sakura_germinator",
+  "mode": "plant_growth"
+}

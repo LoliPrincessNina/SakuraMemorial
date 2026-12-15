@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_crystal_block"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "S": {
+      "item": "ae2:silicon_press"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "GBG",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:enlightened_astral_press"
+  }
+}

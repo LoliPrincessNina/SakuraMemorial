@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1600.0,
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "minecraft:lava"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dusts/sakura"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "fluid_to_solid"
+}

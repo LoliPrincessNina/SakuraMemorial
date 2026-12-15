@@ -1,0 +1,80 @@
+package com.loliprincessnina.sakuramemorial.client;
+
+import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Dynamically appends compatible-machine tooltips to all Sakura Memorial Upgrade Cards
+ * and Function Slot Modules / Molds / Presses without hardcoding lists.
+ */
+@EventBusSubscriber(modid = SakuraMemorial.MOD_ID, value = Dist.CLIENT)
+public final class ClientTooltipHandler {
+
+    private ClientTooltipHandler() {
+    }
+
+    @SubscribeEvent
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) {
+            return;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!SakuraMemorial.MOD_ID.equals(id.getNamespace())) {
+            return;
+        }
+
+        // 1. Upgrade Cards: dynamically list every machine where isUpgradeAllowed(stack) is true
+        if (MachineUpgradeStats.isAeOutputCard(stack) || MachineUpgradeStats.isGeneralUpgradeCard(stack)) {
+            List<SakuraMachineType> supported = new ArrayList<>();
+            for (SakuraMachineType type : SakuraMachineType.values()) {
+                if (type.isUpgradeAllowed(stack)) {
+                    supported.add(type);
+                }
+            }
+            if (!supported.isEmpty()) {
+                event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.upgrade.supported_machines")
+                        .withStyle(ChatFormatting.GOLD));
+                for (SakuraMachineType type : supported) {
+                    event.getToolTip().add(Component.literal("  • ")
+                            .append(type.getDisplayName())
+                            .withStyle(ChatFormatting.AQUA));
+                }
+            }
+            return;
+        }
+
+        // 2. Modules / Molds / Presses: dynamically list every machine where isFunctionItemForDisplay(stack) is true
+        List<SakuraMachineType> targetMachines = new ArrayList<>();
+        for (SakuraMachineType type : SakuraMachineType.values()) {
+            if (type.isFunctionItemForDisplay(stack)) {
+                targetMachines.add(type);
+            }
+        }
+        if (!targetMachines.isEmpty()) {
+            MutableComponent joined = Component.empty();
+            for (int i = 0; i < targetMachines.size(); i++) {
+                if (i > 0) {
+                    joined.append(Component.literal(", ").withStyle(ChatFormatting.GRAY));
+                }
+                joined.append(targetMachines.get(i).getDisplayName().copy().withStyle(ChatFormatting.AQUA));
+            }
+            event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.module.compatible_machines", joined)
+                    .withStyle(ChatFormatting.GOLD));
+        }
+    }
+}

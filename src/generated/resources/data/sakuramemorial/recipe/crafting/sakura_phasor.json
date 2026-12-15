@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "S": {
+      "item": "ae2:entropy_manipulator"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "WCW",
+    "ILI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_phasor"
+  }
+}

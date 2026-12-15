@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:lava"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_dust"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_ingot"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "mode": "fluid_infusion"
+}

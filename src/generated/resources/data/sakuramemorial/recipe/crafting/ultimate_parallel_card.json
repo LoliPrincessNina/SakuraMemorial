@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_memorial_card"
+    },
+    "L": {
+      "item": "sakuramemorial:elite_parallel_card"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:ultimate_parallel_card"
+  }
+}

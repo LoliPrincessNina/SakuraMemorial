@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:blaze_powder"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "mode": "crushing",
+  "time": 60
+}

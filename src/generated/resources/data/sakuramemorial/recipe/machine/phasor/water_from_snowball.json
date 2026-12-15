@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 400.0,
+  "fluid_output": {
+    "amount": 250,
+    "id": "minecraft:water"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:snowball"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "mode": "solid_to_fluid",
+  "time": 40
+}

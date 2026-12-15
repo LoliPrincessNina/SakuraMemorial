@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    "E": {
+      "item": "sakuramemorial:enlightened_astral_press"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "M": {
+      "item": "sakuramemorial:blank_mold"
+    },
+    "P": {
+      "item": "minecraft:sticky_piston"
+    },
+    "S": {
+      "item": "sakuramemorial:sakura_memorial_press"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "ECS",
+    "IMI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_synthesizer"
+  }
+}

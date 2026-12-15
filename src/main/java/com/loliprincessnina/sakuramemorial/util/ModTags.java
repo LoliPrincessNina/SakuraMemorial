@@ -22,7 +22,9 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> STORAGE_BLOCKS_ASTRAL = tag("c", "storage_blocks/astral");
+        public static final TagKey<Item> STORAGE_BLOCKS_ENLIGHTENED_ASTRAL = tag("c", "storage_blocks/enlightened_astral");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA = tag("c", "storage_blocks/sakura");
+        public static final TagKey<Item> STORAGE_BLOCKS_GALVANIZED_SAKURA = tag("c", "storage_blocks/galvanized_sakura");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_CRYSTAL = tag("c", "storage_blocks/sakura_crystal");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_PEARL = tag("c", "storage_blocks/sakura_pearl");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_MEMORIAL = tag("c", "storage_blocks/sakura_memorial");
@@ -36,9 +38,9 @@ public class ModTags {
         public static final TagKey<Item> DUSTS_SAKURA_CRYSTAL = tag("c", "dusts/sakura_crystal");
         public static final TagKey<Item> DUSTS_SAKURA_PEARL = tag("c", "dusts/sakura_pearl");
         public static final TagKey<Item> DUSTS_SAKURA_MEMORIAL = tag("c", "dusts/sakura_memorial");
-        public static final TagKey<Item> DUSTS_NETHER_STAR = tag("c", "dusts/nether_star");
 
         public static final TagKey<Item> NUGGETS_ASTRAL = tag("c", "nuggets/astral");
+        public static final TagKey<Item> NUGGETS_ENLIGHTENED_ASTRAL = tag("c", "nuggets/enlightened_astral");
         public static final TagKey<Item> NUGGETS_SAKURA = tag("c", "nuggets/sakura");
         public static final TagKey<Item> NUGGETS_SAKURA_MEMORIAL = tag("c", "nuggets/sakura_memorial");
 
@@ -59,6 +61,14 @@ public class ModTags {
         public static final TagKey<Item> PROCESSORS = tag("c", "processors");
         public static final TagKey<Item> PROCESSORS_SAKURA_MEMORIAL = tag("c", "processors/sakura_memorial");
         public static final TagKey<Item> DYES_SAKURA = tag("c", "dyes/sakura");
+
+        public static final TagKey<Item> COINS = tag("c", "coins");
+        public static final TagKey<Item> COINS_COPPER = tag("c", "coins/copper");
+        public static final TagKey<Item> COINS_IRON = tag("c", "coins/iron");
+        public static final TagKey<Item> COINS_GOLD = tag("c", "coins/gold");
+        public static final TagKey<Item> COINS_DIAMOND = tag("c", "coins/diamond");
+        public static final TagKey<Item> COINS_NETHERITE = tag("c", "coins/netherite");
+        public static final TagKey<Item> COINS_SAKURA_MEMORIAL = tag("c", "coins/sakura_memorial");
 
         private static TagKey<Item> tag(String namespace, String path) {
             return TagKey.create(Registries.ITEM,

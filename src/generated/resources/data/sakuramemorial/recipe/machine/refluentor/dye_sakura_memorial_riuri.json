@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dyes/sakura"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_riuri"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_riuri"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "mode": "dyeing",
+  "time": 120
+}
