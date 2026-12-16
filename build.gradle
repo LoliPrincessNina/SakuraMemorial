@@ -51,6 +51,17 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Latvian"
+                url = "https://maven.latvian.dev/releases"
+            }
+        }
+        filter {
+            includeGroup "dev.latvian.mods"
+        }
+    }
 }
 
 base {
@@ -165,11 +176,17 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    compileOnly "org.appliedenergistics:appliedenergistics2:${ae2_version}:api"
+    compileOnly "org.appliedenergistics:appliedenergistics2:${ae2_version}"
     localRuntime "org.appliedenergistics:appliedenergistics2:${ae2_version}"
     compileOnly "org.appliedenergistics:guideme:21.1.22"
     localRuntime "org.appliedenergistics:guideme:21.1.22"
     compileOnly "maven.modrinth:jade:15.10.6+neoforge"
+    compileOnly("dev.latvian.mods:kubejs-neoforge:2101.7.2-build.381") {
+        transitive = false
+    }
+    compileOnly("dev.latvian.mods:rhino:2101.2.8-build.91") {
+        transitive = false
+    }
     implementation "io.github.llamalad7:mixinextras-neoforge:0.5.5"
 }
 

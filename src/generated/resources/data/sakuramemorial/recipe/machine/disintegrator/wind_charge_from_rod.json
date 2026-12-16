@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_disintegrator",
-  "mold": "sakuramemorial:ae_crushing_module",
+  "module": "sakuramemorial:ae_crushing_module",
   "time": 60
 }

@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"create"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"create:mechanical_mixer"},{"item":"create:basin"}],"result":{"id":"sakuramemorial:create_mixing_module","count":1}}

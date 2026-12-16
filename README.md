@@ -71,3 +71,32 @@
 - **Lead Programmer**: Gemini 4 Neon High
 - **Lead Artist**: Gemini 4 Neon Medium
 - **Translation**: Gemini 4 Hydrogen Medium
+
+---
+
+## KubeJS 7.2 Integration（魔改指南）
+
+Sakura Memorial registers a native KubeJS 7.2 `RecipeSchema` for every machine under `event.recipes.sakuramemorial.<machine_id>(item_outputs, item_inputs)`:
+
+```js
+ServerEvents.recipes(event => {
+  // Example 1: Sakura Calciner (item -> item)
+  event.recipes.sakuramemorial.sakura_calciner(
+    ['2x minecraft:iron_ingot'],
+    ['minecraft:raw_iron']
+  ).module('sakuramemorial:furnace_module')
+   .energy(2000)
+   .time(80)
+
+  // Example 2: Sakura Phasor (fluid -> fluid)
+  event.recipes.sakuramemorial.sakura_phasor([], [])
+    .fluidInput('1000x minecraft:water')
+    .fluidOutput(Fluid.of('mekanism:heavy_water', 1000))
+    .module('sakuramemorial:heavy_water_module')
+    .energy(4000)
+    .time(40)
+})
+```
+
+- **Supported Machine IDs**: `sakura_phasor`, `sakura_calciner`, `sakura_germinator`, `sakura_collapsor`, `sakura_synthesizer`, `sakura_disintegrator`, `sakura_polymerizer`, `sakura_refluentor`, `sakura_mixer`, `sakura_bottling_station`, `sakura_vacuum_station`, `sakura_fusion_core`, `sakura_dreamweaver`.
+- **Chainable Optional Methods**: `.module(id)` (defaults to `sakuramemorial:blank_module`), `.catalyst(ingredient)`, `.fluidInput(sizedFluid)`, `.fluidOutput(fluidStack)`, `.energy(double)` (default `1000`), `.time(int)` (default `100`).

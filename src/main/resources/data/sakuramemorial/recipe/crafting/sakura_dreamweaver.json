@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "APA",
+    "GCG",
+    "APA"
+  ],
+  "key": {
+    "A": { "item": "sakuramemorial:sakura_memorial_alloy" },
+    "P": { "item": "sakuramemorial:sakura_memorial_processor" },
+    "G": { "item": "sakuramemorial:sakura_memorial_riuri" },
+    "C": { "item": "sakuramemorial:sakura_memorial_machine_core" }
+  },
+  "result": {
+    "id": "sakuramemorial:sakura_dreamweaver",
+    "count": 1
+  }
+}

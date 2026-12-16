@@ -12,6 +12,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "mold": "sakuramemorial:melting_module",
+  "module": "sakuramemorial:melting_module",
   "time": 120
 }

@@ -35,12 +35,13 @@ item_ids:
   - sakuramemorial:pigment_mixer_module
   - sakuramemorial:thermal_evaporation_module
   - sakuramemorial:sps_module
+  - sakuramemorial:heavy_water_module
   - sakuramemorial:canola_press_module
   - sakuramemorial:fermenting_barrel_module
 ---
 # Sakura Phasor
 
-Phase-transition machine with mirrored input/output layout: **Fluid Tank → Chemical Tank → 3x3 Items → Progress Arrow → 3x3 Items → Chemical Tank → Fluid Tank**.
+Phase-transition machine with mirrored input/output layout: **Single Fluid Tank → Single Chemical Tank → 4×4 Items → Progress Arrow → 4×4 Items → Single Chemical Tank → Single Fluid Tank** (dual-chemical recipes have moved to the [Sakura Dreamweaver](sakura_dreamweaver.md)).
 
 ## Available Modules & Unlocked Recipes
 
@@ -70,11 +71,9 @@ Phase-transition machine with mirrored input/output layout: **Fluid Tank → Che
 | <ItemLink id="sakuramemorial:painting_machine_module" /> | Painting | Mekanism |
 | <ItemLink id="sakuramemorial:solar_neutron_activator_module" /> | Solar Neutron Activating (supports radioactive chemicals) | Mekanism |
 | <ItemLink id="sakuramemorial:antiprotonic_nucleosynthesizer_module" /> | Antiprotonic Nucleosynthesizing | Mekanism |
-| <ItemLink id="sakuramemorial:chemical_infuser_module" /> | Dual-tank Chemical Infusing | Mekanism |
-| <ItemLink id="sakuramemorial:electrolytic_separator_module" /> | Electrolytic Separating (dual chemical outputs) | Mekanism |
-| <ItemLink id="sakuramemorial:pigment_mixer_module" /> | Dual-tank Pigment Mixing | Mekanism |
-| <ItemLink id="sakuramemorial:thermal_evaporation_module" /> | Thermal Evaporation fluid recipes | Mekanism |
-| <ItemLink id="sakuramemorial:sps_module" /> | Supercritical Phase Shifter (1,000 mB Polonium → 1 mB Antimatter) | Mekanism |
+| <ItemLink id="sakuramemorial:thermal_evaporation_module" /> | Thermal Evaporation fluid recipes (crafted in Sakura Refluentor with Blank Module + full 4×4×18 blocks, 3 valves, Fuelwood & Resistive Heaters) | Mekanism |
+| <ItemLink id="sakuramemorial:sps_module" /> | Supercritical Phase Shifter (1,000 mB Polonium → 1 mB Antimatter; crafted in Sakura Refluentor with Blank Module + 123 Casings + 3 Ports + 1 Supercharged Coil) | Mekanism |
+| <ItemLink id="sakuramemorial:heavy_water_module" /> | Heavy Water concentration (1:1 Water → Heavy Water) | Mekanism |
 | <ItemLink id="sakuramemorial:canola_press_module" /> | Canola Press oil extraction | Actually Additions |
 | <ItemLink id="sakuramemorial:fermenting_barrel_module" /> | Fermenting Barrel fluid recipes | Actually Additions |
 | <ItemLink id="sakuramemorial:genesis_synthesizer_module" /> | Genesis Synthesizer recipes | Applied Generators |

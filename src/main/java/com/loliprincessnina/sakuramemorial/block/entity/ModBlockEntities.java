@@ -75,6 +75,9 @@ public class ModBlockEntities {
             if (machineType.hasChemicalSlots()) {
                 PhasorChemicalBridge.registerCapabilities(event, type);
             }
+            if (machineType.hasGenericKeySlots()) {
+                event.registerBlockEntity(AECapabilities.GENERIC_INTERNAL_INV, type, SakuraMachineBlockEntity::getExternalGenericKeyHandler);
+            }
         }
 
         BlockEntityType<SakuraMemorialDriveBlockEntity> driveType = SAKURA_MEMORIAL_DRIVE.get();

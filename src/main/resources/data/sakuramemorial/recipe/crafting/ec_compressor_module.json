@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"extendedcrafting"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"extendedcrafting:compressor"}],"result":{"id":"sakuramemorial:ec_compressor_module","count":1}}

@@ -1,12 +1,19 @@
 package com.loliprincessnina.sakuramemorial.recipe;
 
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class ModRecipes {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
@@ -16,6 +23,33 @@ public class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SakuraMachineRecipe>> SAKURA_MACHINE_SERIALIZER =
             RECIPE_SERIALIZERS.register("machine_processing", SakuraMachineRecipeSerializer::new);
+
+    public static final Map<SakuraMachineType, DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SakuraMachineRecipe>>> PER_MACHINE_SERIALIZERS =
+            new EnumMap<>(SakuraMachineType.class);
+
+    static {
+        for (SakuraMachineType machineType : SakuraMachineType.values()) {
+            if (machineType == SakuraMachineType.OMNI_GALVANIZER || machineType == SakuraMachineType.SAKURA_GENERATOR) {
+                continue;
+            }
+            MapCodec<SakuraMachineRecipe> codec = SakuraMachineRecipe.codecForMachine(machineType);
+            DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SakuraMachineRecipe>> holder =
+                    RECIPE_SERIALIZERS.<RecipeSerializer<SakuraMachineRecipe>>register(
+                            machineType.getId(),
+                            () -> new RecipeSerializer<SakuraMachineRecipe>() {
+                        @Override
+                        public MapCodec<SakuraMachineRecipe> codec() {
+                            return codec;
+                        }
+
+                        @Override
+                        public StreamCodec<RegistryFriendlyByteBuf, SakuraMachineRecipe> streamCodec() {
+                            return SakuraMachineRecipe.STREAM_CODEC;
+                        }
+                    });
+            PER_MACHINE_SERIALIZERS.put(machineType, holder);
+        }
+    }
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<SakuraMachineRecipe>> SAKURA_MACHINE_TYPE =
             RECIPE_TYPES.register("machine_processing", () -> new RecipeType<SakuraMachineRecipe>() {

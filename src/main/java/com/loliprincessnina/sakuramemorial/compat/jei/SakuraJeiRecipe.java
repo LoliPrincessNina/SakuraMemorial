@@ -1,5 +1,6 @@
 package com.loliprincessnina.sakuramemorial.compat.jei;
 
+import appeng.api.stacks.GenericStack;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
@@ -35,8 +36,28 @@ public record SakuraJeiRecipe(
         int time,
         @Nullable Object chemicalInput,
         @Nullable Object chemicalOutput,
-        @Nullable String extraRequiresHint
+        @Nullable String extraRequiresHint,
+        @Nullable GenericStack genericKeyInput
 ) {
+    public SakuraJeiRecipe(
+            SakuraMachineType machine,
+            @Nullable SakuraMachineMode mode,
+            Ingredient functionItem,
+            Optional<Ingredient> catalyst,
+            List<SizedIngredient> itemInputs,
+            Optional<SizedFluidIngredient> fluidInput,
+            List<ItemStack> itemOutputs,
+            Optional<FluidStack> fluidOutput,
+            double energy,
+            int time,
+            @Nullable Object chemicalInput,
+            @Nullable Object chemicalOutput,
+            @Nullable String extraRequiresHint
+    ) {
+        this(machine, mode, functionItem, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput,
+                energy, time, chemicalInput, chemicalOutput, extraRequiresHint, null);
+    }
+
     public SakuraJeiRecipe(
             SakuraMachineType machine,
             @Nullable SakuraMachineMode mode,
@@ -52,7 +73,7 @@ public record SakuraJeiRecipe(
             @Nullable Object chemicalOutput
     ) {
         this(machine, mode, functionItem, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput,
-                energy, time, chemicalInput, chemicalOutput, null);
+                energy, time, chemicalInput, chemicalOutput, null, null);
     }
 
     public static SakuraJeiRecipe fromMachineRecipe(SakuraMachineRecipe recipe) {

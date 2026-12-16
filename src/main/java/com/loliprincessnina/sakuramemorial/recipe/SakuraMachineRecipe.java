@@ -55,19 +55,23 @@ public record SakuraMachineRecipe(
 ) implements Recipe<SakuraMachineRecipeInput> {
 
     /**
-     * Lenient MapCodec for the "mold" field: accepts missing key, explicit JSON null,
+     * Lenient MapCodec for the "module" field: accepts missing key, explicit JSON null,
      * empty string, or any item ResourceLocation string. Missing/null/unregistered values
      * automatically fall back to {@code sakuramemorial:blank_module} at match and JEI time.
+     * Also accepts legacy "mold" key on decode for external datapack/KubeJS compatibility.
      */
-    private static final MapCodec<Optional<ResourceLocation>> LENIENT_MOLD_CODEC = new MapCodec<>() {
+    private static final MapCodec<Optional<ResourceLocation>> LENIENT_MODULE_CODEC = new MapCodec<>() {
         @Override
         public <T> Stream<T> keys(DynamicOps<T> ops) {
-            return Stream.of(ops.createString("mold"));
+            return Stream.of(ops.createString("module"));
         }
 
         @Override
         public <T> DataResult<Optional<ResourceLocation>> decode(DynamicOps<T> ops, MapLike<T> input) {
-            T raw = input.get("mold");
+            T raw = input.get("module");
+            if (raw == null) {
+                raw = input.get("mold");
+            }
             if (raw == null || raw.equals(ops.empty())) {
                 return DataResult.success(Optional.empty());
             }
@@ -86,7 +90,7 @@ public record SakuraMachineRecipe(
         @Override
         public <T> RecordBuilder<T> encode(Optional<ResourceLocation> value, DynamicOps<T> ops, RecordBuilder<T> prefix) {
             if (value.isPresent()) {
-                prefix.add("mold", ops.createString(value.get().toString()));
+                prefix.add("module", ops.createString(value.get().toString()));
             }
             return prefix;
         }
@@ -94,7 +98,7 @@ public record SakuraMachineRecipe(
 
     public static final MapCodec<SakuraMachineRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             SakuraMachineType.CODEC.fieldOf("machine").forGetter(SakuraMachineRecipe::machine),
-            LENIENT_MOLD_CODEC.forGetter(SakuraMachineRecipe::mold),
+            LENIENT_MODULE_CODEC.forGetter(SakuraMachineRecipe::mold),
             Ingredient.CODEC_NONEMPTY.optionalFieldOf("catalyst").forGetter(SakuraMachineRecipe::catalyst),
             SizedIngredient.FLAT_CODEC.listOf().optionalFieldOf("item_inputs", List.of()).forGetter(SakuraMachineRecipe::itemInputs),
             SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("fluid_input").forGetter(SakuraMachineRecipe::fluidInput),
@@ -103,6 +107,24 @@ public record SakuraMachineRecipe(
             Codec.DOUBLE.optionalFieldOf("energy", 1000.0).forGetter(SakuraMachineRecipe::energy),
             Codec.INT.optionalFieldOf("time", 100).forGetter(SakuraMachineRecipe::time)
     ).apply(instance, SakuraMachineRecipe::new));
+
+    /**
+     * Per-machine codec used by machine-specific serializers (e.g. {@code sakuramemorial:sakura_calciner}),
+     * primarily for KubeJS {@code event.recipes.sakuramemorial.<machine_name>(...)} integration.
+     */
+    public static MapCodec<SakuraMachineRecipe> codecForMachine(SakuraMachineType fixedMachine) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                LENIENT_MODULE_CODEC.forGetter(SakuraMachineRecipe::mold),
+                Ingredient.CODEC_NONEMPTY.optionalFieldOf("catalyst").forGetter(SakuraMachineRecipe::catalyst),
+                SizedIngredient.FLAT_CODEC.listOf().optionalFieldOf("item_inputs", List.of()).forGetter(SakuraMachineRecipe::itemInputs),
+                SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("fluid_input").forGetter(SakuraMachineRecipe::fluidInput),
+                ItemStack.CODEC.listOf().optionalFieldOf("item_outputs", List.of()).forGetter(SakuraMachineRecipe::itemOutputs),
+                FluidStack.CODEC.optionalFieldOf("fluid_output").forGetter(SakuraMachineRecipe::fluidOutput),
+                Codec.DOUBLE.optionalFieldOf("energy", 1000.0).forGetter(SakuraMachineRecipe::energy),
+                Codec.INT.optionalFieldOf("time", 100).forGetter(SakuraMachineRecipe::time)
+        ).apply(instance, (mold, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput, energy, time) ->
+                new SakuraMachineRecipe(fixedMachine, mold, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput, energy, time)));
+    }
 
     private static final StreamCodec<RegistryFriendlyByteBuf, List<SizedIngredient>> SIZED_INGREDIENTS_STREAM_CODEC =
             SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list());

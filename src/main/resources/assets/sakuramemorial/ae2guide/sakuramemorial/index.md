@@ -24,6 +24,8 @@ navigation:
 - [Astral Series](astral_materials.md)
 - [Sakura Memorial Alloy Series](sakura_memorial_alloy.md)
 - [Circuits, Processors & Presses](circuits_and_presses.md)
+- [Special Materials](ae_keys.md)
+- [Sakura Memorial Storage Cells](storage_cells.md)
 
 ## Tools
 - [Memorial Staff](memorial_staff.md)
@@ -41,6 +43,7 @@ navigation:
 ## Machine Guides
 - [Machine IO & Button Guide](io_configuration.md)
 - [Fluid & Chemical Tank Interaction](tank_interaction.md)
+- [KubeJS Integration](kubejs.md)
 
 ## Machines
 - [Sakura Phasor](machines/sakura_phasor.md)
@@ -53,7 +56,9 @@ navigation:
 - [Sakura Refluentor](machines/sakura_refluentor.md)
 - [Sakura Mixer](machines/sakura_mixer.md)
 - [Sakura Bottling Station](machines/sakura_bottling_station.md)
+- [Sakura Vacuum Station](machines/sakura_vacuum_station.md)
 - [Sakura Fusion Core](machines/sakura_fusion_core.md)
+- [Sakura Dreamweaver](machines/sakura_dreamweaver.md)
 - [Omni Galvanizer](machines/omni_galvanizer.md)
 - [Sakura Generator](machines/sakura_generator.md)
 - [Sakura Memorial Drive](machines/sakura_memorial_drive.md)

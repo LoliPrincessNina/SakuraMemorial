@@ -16,6 +16,8 @@ navigation:
 | <ItemLink id="sakuramemorial:matter_ball_module" /> | 256 圆石 → 1 物质球 | - |
 | <ItemLink id="sakuramemorial:singularity_module" /> | 64 物质球 → 1 奇点 | - |
 | <ItemLink id="sakuramemorial:singularity_block_module" /> | 32 奇点 → 1 奇点立方 | Data Energistics |
+| <ItemLink id="sakuramemorial:ec_compressor_module" /> | 量子压缩机奇点（支持 >64 累积进度缓存，催化剂不消耗） | Extended Crafting |
+| <ItemLink id="sakuramemorial:avaritia_compressor_module" /> | 中子态素压缩机奇点（支持 >64 累积进度缓存） | Re-Avaritia |
 
 ## 适用升级卡效果
 

@@ -1,6 +1,9 @@
 package com.loliprincessnina.sakuramemorial.compat.jei;
 
+import appeng.api.stacks.AmountFormat;
+import appeng.api.stacks.GenericStack;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
 import com.loliprincessnina.sakuramemorial.client.screen.SakuraMachineScreen;
 import com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismJeiBridge;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
@@ -58,7 +61,7 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
         this.recipeType = recipeType;
         this.guiTexture = machineType.getGuiTexture();
         this.width = machineType.getGuiWidth();
-        this.height = 84;
+        this.height = machineType == SakuraMachineType.SAKURA_FUSION_CORE ? 174 : 84;
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(machineType.getBlock()));
     }
 
@@ -128,6 +131,20 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                     machineType.getChemicalInY() - CROP_TOP + 27,
                     recipe.chemicalInput()
             );
+        }
+
+        // 3b. Dreamweaver generic AEKey input slot (e.g. Sakura Memorial default recipes)
+        if (machineType.hasGenericKeySlots() && recipe.genericKeyInput() != null
+                && recipe.genericKeyInput().what() instanceof SakuraMemorialKey sakuraKey) {
+            GenericStack keyStack = recipe.genericKeyInput();
+            builder.addSlot(RecipeIngredientRole.INPUT,
+                            machineType.getGenericKeyInX() + 1,
+                            machineType.getGenericKeyInY() - CROP_TOP + 1)
+                    .addIngredient(SakuraMemorialKeyJeiIngredients.TYPE, sakuraKey)
+                    .addRichTooltipCallback((slotView, tooltip) ->
+                            tooltip.add(Component.translatable("gui.sakuramemorial.exact_count",
+                                    sakuraKey.formatAmount(keyStack.amount(), AmountFormat.FULL))
+                                    .withStyle(ChatFormatting.AQUA)));
         }
 
         // 4. Optional unconsumed machine catalyst (e.g. Sakura Germinator budding/sapling)

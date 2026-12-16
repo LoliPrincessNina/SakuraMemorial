@@ -11,6 +11,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "mold": "sakuramemorial:coin_mold",
+  "module": "sakuramemorial:coin_mold",
   "time": 60
 }

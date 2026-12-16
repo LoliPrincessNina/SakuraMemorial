@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "mold": "sakuramemorial:coin_mold",
+  "module": "sakuramemorial:coin_mold",
   "time": 60
 }

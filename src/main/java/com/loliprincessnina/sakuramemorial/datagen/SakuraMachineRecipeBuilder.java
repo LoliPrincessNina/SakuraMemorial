@@ -49,14 +49,22 @@ public class SakuraMachineRecipeBuilder implements RecipeBuilder {
         return new SakuraMachineRecipeBuilder(machine);
     }
 
-    public SakuraMachineRecipeBuilder mold(ItemLike moldItem) {
-        this.mold = Optional.of(BuiltInRegistries.ITEM.getKey(moldItem.asItem()));
+    public SakuraMachineRecipeBuilder module(ItemLike moduleItem) {
+        this.mold = Optional.of(BuiltInRegistries.ITEM.getKey(moduleItem.asItem()));
         return this;
     }
 
-    public SakuraMachineRecipeBuilder mold(ResourceLocation moldItemId) {
-        this.mold = Optional.of(moldItemId);
+    public SakuraMachineRecipeBuilder module(ResourceLocation moduleItemId) {
+        this.mold = Optional.of(moduleItemId);
         return this;
+    }
+
+    public SakuraMachineRecipeBuilder mold(ItemLike moldItem) {
+        return module(moldItem);
+    }
+
+    public SakuraMachineRecipeBuilder mold(ResourceLocation moldItemId) {
+        return module(moldItemId);
     }
 
     public SakuraMachineRecipeBuilder catalyst(ItemLike item) {

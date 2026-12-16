@@ -11,6 +11,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "mold": "sakuramemorial:block_mold",
+  "module": "sakuramemorial:block_mold",
   "time": 60
 }

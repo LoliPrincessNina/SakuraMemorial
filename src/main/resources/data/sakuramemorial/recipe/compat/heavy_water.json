@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "minecraft:water"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "mekanism:heavy_water"
+  },
+  "machine": "sakura_phasor",
+  "module": "sakuramemorial:heavy_water_module",
+  "time": 20
+}

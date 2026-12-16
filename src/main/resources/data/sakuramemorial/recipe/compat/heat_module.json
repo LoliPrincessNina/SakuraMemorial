@@ -1,0 +1,1 @@
+{"type":"sakuramemorial:machine_processing","energy":10000.0,"item_inputs":[{"count":1,"item":"sakuramemorial:blank_module"},{"count":1024,"item":"minecraft:coal_block"}],"item_outputs":[{"count":1,"id":"sakuramemorial:heat_module"}],"machine":"sakura_refluentor","module":"sakuramemorial:blank_module","time":100}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GDG",
+    "DXD",
+    "III"
+  ],
+  "key": {
+    "G": { "item": "sakuramemorial:sakura_memorial_riuri" },
+    "D": { "item": "sakuramemorial:astral_dust" },
+    "X": { "item": "sakuramemorial:sakura_memorial_storage_component_256m" },
+    "I": { "item": "sakuramemorial:enlightened_astral_ingot" }
+  },
+  "result": {
+    "id": "sakuramemorial:sakura_memorial_storage_cell_256m",
+    "count": 1
+  }
+}

@@ -48,19 +48,19 @@ public final class DraconicEvolutionCompat {
             return -1;
         }
         Item item = functionStack.getItem();
-        if (item == ModItems.BASIC_FUSION_MOLD.get()) return 0;
-        if (item == ModItems.WYVERN_FUSION_MOLD.get()) return 1;
-        if (item == ModItems.DRACONIC_FUSION_MOLD.get()) return 2;
-        if (item == ModItems.CHAOTIC_FUSION_MOLD.get()) return 3;
+        if (item == ModItems.BASIC_FUSION_MODULE.get()) return 0;
+        if (item == ModItems.WYVERN_FUSION_MODULE.get()) return 1;
+        if (item == ModItems.DRACONIC_FUSION_MODULE.get()) return 2;
+        if (item == ModItems.CHAOTIC_FUSION_MODULE.get()) return 3;
         return -1;
     }
 
     public static Item getMoldForTier(int tier) {
         return switch (tier) {
-            case 0 -> ModItems.BASIC_FUSION_MOLD.get();
-            case 1 -> ModItems.WYVERN_FUSION_MOLD.get();
-            case 2 -> ModItems.DRACONIC_FUSION_MOLD.get();
-            default -> ModItems.CHAOTIC_FUSION_MOLD.get();
+            case 0 -> ModItems.BASIC_FUSION_MODULE.get();
+            case 1 -> ModItems.WYVERN_FUSION_MODULE.get();
+            case 2 -> ModItems.DRACONIC_FUSION_MODULE.get();
+            default -> ModItems.CHAOTIC_FUSION_MODULE.get();
         };
     }
 

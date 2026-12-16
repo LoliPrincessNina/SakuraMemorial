@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "mold": "sakuramemorial:rod_mold",
+  "module": "sakuramemorial:rod_mold",
   "time": 60
 }

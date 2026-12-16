@@ -3,39 +3,37 @@ navigation:
   title: 繁櫻聚合核心
   icon: sakuramemorial:sakura_fusion_core
   parent: sakuramemorial/index.md
-  position: 50
+  position: 51
 ---
 # 繁櫻聚合核心
 
-*（需安裝 **龍之研究 Draconic Evolution** —— 未安裝時自動隱藏）*
+高速 AE2 單方塊超大型合成機器，配備 **9×9（81 格）加總輸入槽** 與 **1×9 直排輸出槽**。核心本體**不再強依賴龍之研究**，可直接製作並透過替換功能槽模塊適配各大模組的高階合成台與多方塊合成。
 
-高速 AE2 單方塊聚合合成機器，配備 **9×4（36 格）加總輸入槽** 與 **2×4（8 格）輸出槽**，以 AE 能量替代龍之研究的多方塊聚合合成裝置。
-
-## 可用模具與解鎖配方
-
-在 **繁櫻迴流儀** 的功能槽放入 <ItemLink id="sakuramemorial:blank_module" /> 後逐級遞進製作。高階模具**向下相容**所有低階聚合配方：
-
-| 可用模具 | 解鎖聚合等級 | 迴流儀合成材料 |
-| :--- | :--- | :--- |
-| <ItemLink id="sakuramemorial:basic_fusion_mold" /> | 基礎（Draconium） | 空白模具 × 1 + 基礎注入器 × 36 |
-| <ItemLink id="sakuramemorial:wyvern_fusion_mold" /> | 飛龍（及以下） | 模具: 基礎聚合 × 1 + 飛龍注入器 × 36 |
-| <ItemLink id="sakuramemorial:draconic_fusion_mold" /> | 神龍（及以下） | 模具: 飛龍聚合 × 1 + 神龍注入器 × 36 |
-| <ItemLink id="sakuramemorial:chaotic_fusion_mold" /> | 混沌（全等級） | 模具: 神龍聚合 × 1 + 混沌注入器 × 36 |
-
-- **輸入加總檢索引擎**：自動將 36 格輸入槽內的同類物品按數量加總後統一匹配配方（支援堆疊或分散擺放）。
+## 可用模塊與適配體系
+- **輸入加總檢索引擎**：自動將 81 格輸入槽內的同類物品按數量加總匹配，無需按形狀擺放。
+- **龍之研究（Draconic Evolution）**（4 階逐級向下相容）：
+  - <ItemLink id="sakuramemorial:basic_fusion_module" />（合成內含聚合合成核心）、<ItemLink id="sakuramemorial:wyvern_fusion_module" />、<ItemLink id="sakuramemorial:draconic_fusion_module" />、<ItemLink id="sakuramemorial:chaotic_fusion_module" />
+- **機械動力（Create）**：<ItemLink id="sakuramemorial:create_mechanical_crafting_module" />（動力合成器）
+- **擴展合成（Extended Crafting）**：
+  - 4 階合成台模塊（向下相容）：基礎、高級、精英、終極合成台模塊
+  - 特殊合成模塊：組合合成模塊、末影合成模塊、通量合成模塊
+- **重製無盡貪婪（Re-Avaritia）**：
+  - 4 階工作台模塊（向下相容）：幽匿、下界、末地、終極工作台模塊
+  - 終極鍛造模塊（`avaritia_smithing_module`）
+- **農夫樂事與無盡樂事**：
+  - 廚鍋烹飪模塊（`fd_cooking_module`）、終極廚鍋模塊（`avaritia_cooking_module`）
 
 ## 適用升級卡效果
+支援全系列 4 階加速、並行、能量、容量卡及專用 AE 輸出卡槽。
 
-本機器配備 **1 個專用 AE 輸出卡槽** 與 **4 個通用升級槽**（同類升級卡取已安裝的最高等級生效）：
+### 龍研模塊 + 終極能量卡動態電量擴展
+當功能槽裝入龍之研究 4 階模塊之一，且升級槽至少裝有 **1 張終極能量卡** 時，內部電量上限與每 tick 吞吐上限（上限 / 100）會依模塊階級動態擴展：
+- **基礎模塊**：`2 G AE`（`2,000,000,000 AE`）
+- **飛龍模塊**：`200 G AE`（`200,000,000,000 AE`）
+- **神龍模塊**：`20 T AE`（`20,000,000,000,000 AE`）
+- **混沌模塊**：`2 E AE`（`2,000,000,000,000,000,000 AE`）
 
-| 升級類別 | 基礎（無升級） | 基礎級 | 高級 | 精英 | 終極 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **加速卡** | 1× 速度（1× 耗電） | 2× 速度（1.5× 耗電） | 8× 速度（4× 耗電） | 32× 速度（12× 耗電） | **固定 1 tick**（32× 耗電） |
-| **並行卡** | 1× 並行 | 4× 並行 | 16× 並行 | 64× 並行 | 256× 並行 |
-| **能量卡** | 16K AE（500 AE/t） | 400K AE（4K AE/t） | 4M AE（40K AE/t） | 32M AE（320K AE/t） | 256M AE（2.56M AE/t） |
-| **容量卡** | 64 物品 / 64B 儲罐 | 128 物品 / 128B 儲罐 | 512 物品 / 512B 儲罐 | 2,048 物品 / 2,048B 儲罐 | 8,192 物品 / 8,192B 儲罐 |
-
-**AE 輸出卡**（專用槽位）：配方完成後自動將輸出物品、流體與化學品（需安裝 `appmek`）送入 ME 網路，並解鎖介面手動 manual input/output export icon buttons (Blue = Inputs, Orange = Outputs) 匯出按鈕。
+移除模塊或終極能量卡時，多餘電量會優先回充至相連的 ME 網絡，剩餘部分安全截斷。
 
 ## 合成配方
 

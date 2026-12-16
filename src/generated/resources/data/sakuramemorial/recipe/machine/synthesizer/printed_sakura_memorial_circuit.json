@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "mold": "sakuramemorial:sakura_memorial_press",
+  "module": "sakuramemorial:sakura_memorial_press",
   "time": 150
 }

@@ -564,6 +564,43 @@ public final class MekanismRecipeCompat {
         if (fnItem == ModItems.SPS_MODULE.get()) {
             return matchSps(chem, maxParallel);
         }
+        if (fnItem == ModItems.HEAVY_WATER_MODULE.get()) {
+            return matchHeavyWater(fluidIn1, maxParallel, sink);
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<MachineDynamicMatch> matchHeavyWater(
+            FluidTank fluidIn1, int maxParallel, MachineDynamicMatch.OutputSink sink
+    ) {
+        if (fluidIn1 == null || fluidIn1.isEmpty()) {
+            return Optional.empty();
+        }
+        FluidStack in = fluidIn1.getFluid();
+        if (in.getFluid() != net.minecraft.world.level.material.Fluids.WATER || in.getAmount() < 1000) {
+            return Optional.empty();
+        }
+        net.minecraft.world.level.material.Fluid heavyWater =
+                net.minecraft.core.registries.BuiltInRegistries.FLUID.get(ResourceLocation.parse("mekanism:heavy_water"));
+        if (heavyWater == net.minecraft.world.level.material.Fluids.EMPTY) {
+            return Optional.empty();
+        }
+        int maxBatch = Math.min(maxParallel, in.getAmount() / 1000);
+        for (int b = maxBatch; b >= 1; b--) {
+            FluidStack out = new FluidStack(heavyWater, 1000 * b);
+            if (sink.canFit(List.of(), Optional.of(out))) {
+                final int finalBatch = b;
+                return Optional.of(new MachineDynamicMatch(
+                        1000.0,
+                        20,
+                        finalBatch,
+                        () -> {
+                            fluidIn1.drain(1000 * finalBatch, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                            sink.deliver(List.of(), Optional.of(new FluidStack(heavyWater, 1000 * finalBatch)));
+                        }
+                ));
+            }
+        }
         return Optional.empty();
     }
 

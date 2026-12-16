@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "mold": "sakuramemorial:enlightened_astral_press",
+  "module": "sakuramemorial:enlightened_astral_press",
   "time": 150
 }

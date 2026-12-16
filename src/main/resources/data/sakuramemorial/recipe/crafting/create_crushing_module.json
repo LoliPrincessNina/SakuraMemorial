@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"create"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"create:crushing_wheel"},{"item":"create:crushing_wheel"}],"result":{"id":"sakuramemorial:create_crushing_module","count":1}}

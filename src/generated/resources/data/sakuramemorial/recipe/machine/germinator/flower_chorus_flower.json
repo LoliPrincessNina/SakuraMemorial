@@ -19,6 +19,6 @@
     }
   ],
   "machine": "sakura_germinator",
-  "mold": "sakuramemorial:planting_module",
+  "module": "sakuramemorial:planting_module",
   "time": 120
 }

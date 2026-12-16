@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 40000.0,
+  "item_inputs": [
+    { "count": 1, "item": "sakuramemorial:blank_module" },
+    { "count": 123, "item": "mekanism:sps_casing" },
+    { "count": 3, "item": "mekanism:sps_port" },
+    { "count": 1, "item": "mekanism:supercharged_coil" }
+  ],
+  "item_outputs": [
+    { "count": 1, "id": "sakuramemorial:sps_module" }
+  ],
+  "machine": "sakura_refluentor",
+  "module": "sakuramemorial:blank_module",
+  "time": 160
+}

@@ -56,15 +56,15 @@ public enum SakuraMachineType implements StringRepresentable {
                     SakuraMachineMode.SUBLIMATION,
                     SakuraMachineMode.DEPOSITION
             ),
-            298, 196,
+            254, 196,
             7, 18,
             12, 39, 30,
             27, 18,
-            74, 18,
+            52, 18,
             -1, -1,
-            150, 45,
-            172, 18,
-            270, 18
+            128, 45,
+            150, 18,
+            237, 18
     ),
     SAKURA_CALCINER(
             "sakura_calciner",
@@ -266,22 +266,56 @@ public enum SakuraMachineType implements StringRepresentable {
             146, 18,
             -1, -1
     ),
+    SAKURA_VACUUM_STATION(
+            "sakura_vacuum_station",
+            4, 1,
+            0,
+            4, 1,
+            false, true,
+            List.of(SakuraMachineMode.VACUUM),
+            184, 196,
+            -1000, -1000,
+            12, 19, 50,
+            -1, -1,
+            36, 18,
+            -1, -1,
+            65, 45,
+            96, 18,
+            124, 18
+    ),
     SAKURA_FUSION_CORE(
             "sakura_fusion_core",
-            36, 9,
+            81, 9,
             0,
-            8, 2,
+            9, 1,
             false, false,
             List.of(SakuraMachineMode.FUSION_CRAFTING),
-            262, 196,
+            240, 286,
             7, 18,
-            12, 39, 30,
+            12, 39, 120,
             -1, -1,
             29, 18,
             -1, -1,
-            196, 45,
-            219, 18,
+            195, 90,
+            216, 18,
             -1, -1
+    ),
+    SAKURA_DREAMWEAVER(
+            "sakura_dreamweaver",
+            16, 4,
+            0,
+            16, 4,
+            true, true,
+            List.of(SakuraMachineMode.DREAMWEAVING),
+            326, 196,
+            7, 18,
+            12, 39, 30,
+            27, 18,
+            88, 18,
+            -1, -1,
+            164, 45,
+            186, 18,
+            298, 18
     );
 
     public static final int MAX_ITEM_STACK = 64;
@@ -592,28 +626,48 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public boolean hasDualFluidTanks() {
-        return this == SAKURA_PHASOR;
+        return this == SAKURA_DREAMWEAVER;
     }
 
     public int getFluidIn2X() {
-        return this == SAKURA_PHASOR ? 38 : -1;
+        return this == SAKURA_DREAMWEAVER ? 38 : -1;
     }
 
     public int getFluidOut2X() {
-        return this == SAKURA_PHASOR ? 281 : -1;
+        return this == SAKURA_DREAMWEAVER ? 309 : -1;
+    }
+
+    public boolean hasGenericKeySlots() {
+        return this == SAKURA_DREAMWEAVER;
+    }
+
+    public int getGenericKeyInX() {
+        return this == SAKURA_DREAMWEAVER ? 50 : -1;
+    }
+
+    public int getGenericKeyInY() {
+        return this == SAKURA_DREAMWEAVER ? 18 : -1;
+    }
+
+    public int getGenericKeyOutX() {
+        return this == SAKURA_DREAMWEAVER ? 260 : -1;
+    }
+
+    public int getGenericKeyOutY() {
+        return this == SAKURA_DREAMWEAVER ? 18 : -1;
     }
 
     public boolean hasChemicalSlots() {
-        return this == SAKURA_PHASOR || this == SAKURA_BOTTLING_STATION;
+        return this == SAKURA_PHASOR || this == SAKURA_BOTTLING_STATION || this == SAKURA_VACUUM_STATION;
     }
 
     public boolean hasDualChemicalTanks() {
-        return this == SAKURA_PHASOR;
+        return false;
     }
 
     public int getChemicalInX() {
         if (this == SAKURA_PHASOR) {
-            return 50;
+            return 39;
         }
         if (this == SAKURA_BOTTLING_STATION) {
             return 61;
@@ -622,7 +676,7 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getChemicalIn2X() {
-        return this == SAKURA_PHASOR ? 61 : -1;
+        return -1;
     }
 
     public int getChemicalInY() {
@@ -630,15 +684,21 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getChemicalOutX() {
-        return this == SAKURA_PHASOR ? 247 : -1;
+        if (this == SAKURA_PHASOR) {
+            return 225;
+        }
+        if (this == SAKURA_VACUUM_STATION) {
+            return 146;
+        }
+        return -1;
     }
 
     public int getChemicalOut2X() {
-        return this == SAKURA_PHASOR ? 258 : -1;
+        return -1;
     }
 
     public int getChemicalOutY() {
-        return this == SAKURA_PHASOR ? 18 : -1;
+        return (this == SAKURA_PHASOR || this == SAKURA_VACUUM_STATION) ? 18 : -1;
     }
 
     public int getTankOuterWidth() {
@@ -650,7 +710,7 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getGuiTextureHeight() {
-        return 256;
+        return guiHeight > 256 ? 512 : 256;
     }
 
     public int getUpgradeSlotX() {
@@ -753,7 +813,8 @@ public enum SakuraMachineType implements StringRepresentable {
                     || item == ModItems.SMOKER_MODULE.get()
                     || item == ModItems.CAMPFIRE_MODULE.get()
                     || (ModList.get().isLoaded("mekanism") && item == ModItems.MEKANISM_SMELTING_MODULE.get())
-                    || (ModList.get().isLoaded("enderio") && item == ModItems.ENDERIO_SMELTING_MODULE.get());
+                    || (ModList.get().isLoaded("enderio") && item == ModItems.ENDERIO_SMELTING_MODULE.get())
+                    || (ModList.get().isLoaded("avaritia_delight") && item == ModItems.AVARITIA_STOVE_MODULE.get());
             case SAKURA_GERMINATOR -> item == ModItems.CRYSTAL_MODULE.get()
                     || item == ModItems.CRYSTAL_DUST_MODULE.get()
                     || item == ModItems.CRYSTAL_CLUSTER_MODULE.get()
@@ -763,12 +824,15 @@ public enum SakuraMachineType implements StringRepresentable {
                     || item == ModItems.PLANTING_MODULE.get();
             case SAKURA_COLLAPSOR -> item == ModItems.MATTER_BALL_MODULE.get()
                     || item == ModItems.SINGULARITY_MODULE.get()
-                    || item == ModItems.SINGULARITY_BLOCK_MODULE.get();
+                    || item == ModItems.SINGULARITY_BLOCK_MODULE.get()
+                    || (ModList.get().isLoaded("extendedcrafting") && item == ModItems.EC_COMPRESSOR_MODULE.get())
+                    || (ModList.get().isLoaded("avaritia") && item == ModItems.AVARITIA_COMPRESSOR_MODULE.get());
             case SAKURA_SYNTHESIZER -> stack.is(ModTags.Items.MOLDS)
                     || stack.is(ModTags.Items.PRESSES)
                     || isAe2Press(item)
                     || (ModList.get().isLoaded("extendedae") && item == ModItems.CIRCUIT_CUTTER_MODULE.get())
-                    || (ModList.get().isLoaded("extendedae_plus") && item == ModItems.CIRCUIT_CUTTER_PLUS_MODULE.get());
+                    || (ModList.get().isLoaded("extendedae_plus") && item == ModItems.CIRCUIT_CUTTER_PLUS_MODULE.get())
+                    || (ModList.get().isLoaded("create") && item == ModItems.CREATE_POLISHING_MODULE.get());
             case SAKURA_DISINTEGRATOR -> item == ModItems.AE_CRUSHING_MODULE.get()
                     || item == ModItems.MEKANISM_CRUSHING_MODULE.get()
                     || item == ModItems.ENDERIO_CRUSHING_MODULE.get()
@@ -778,7 +842,12 @@ public enum SakuraMachineType implements StringRepresentable {
                     || (ModList.get().isLoaded("ae2cs") && (item == ModItems.CRYSTAL_PULVERIZER_MODULE.get()
                             || item == ModItems.PULSE_CENTRIFUGE_MODULE.get()))
                     || (ModList.get().isLoaded("mekanism") && item == ModItems.PRECISION_SAWMILL_MODULE.get())
-                    || (ModList.get().isLoaded("mekmm") && item == ModItems.RECYCLER_MODULE.get());
+                    || (ModList.get().isLoaded("mekmm") && item == ModItems.RECYCLER_MODULE.get())
+                    || (ModList.get().isLoaded("create") && (item == ModItems.CREATE_MILLING_MODULE.get()
+                            || item == ModItems.CREATE_CRUSHING_MODULE.get()
+                            || item == ModItems.CREATE_SPLASHING_MODULE.get()
+                            || item == ModItems.CREATE_HAUNTING_MODULE.get()))
+                    || (ModList.get().isLoaded("farmersdelight") && item == ModItems.FD_CUTTING_MODULE.get());
             case SAKURA_POLYMERIZER -> item == ModItems.PROCESSOR_MODULE.get()
                     || item == ModItems.ALLOYING_MODULE_2X.get()
                     || item == ModItems.ALLOYING_MODULE_3X.get()
@@ -804,12 +873,50 @@ public enum SakuraMachineType implements StringRepresentable {
                     || (ModList.get().isLoaded("enderio") && (item == ModItems.SLICE_N_SPLICE_MODULE.get()
                             || item == ModItems.SOUL_BINDER_MODULE.get()))
                     || (ModList.get().isLoaded("ae2ts") && item == ModItems.TIME_TRANSFORM_MODULE.get());
-            case OMNI_GALVANIZER, SAKURA_GENERATOR, SAKURA_MIXER, SAKURA_BOTTLING_STATION -> false;
-            case SAKURA_FUSION_CORE -> ModList.get().isLoaded("draconicevolution")
-                    && (item == ModItems.BASIC_FUSION_MOLD.get()
-                    || item == ModItems.WYVERN_FUSION_MOLD.get()
-                    || item == ModItems.DRACONIC_FUSION_MOLD.get()
-                    || item == ModItems.CHAOTIC_FUSION_MOLD.get());
+            case OMNI_GALVANIZER, SAKURA_GENERATOR, SAKURA_MIXER, SAKURA_BOTTLING_STATION, SAKURA_VACUUM_STATION -> false;
+            case SAKURA_FUSION_CORE -> (ModList.get().isLoaded("draconicevolution")
+                    && (item == ModItems.BASIC_FUSION_MODULE.get()
+                    || item == ModItems.WYVERN_FUSION_MODULE.get()
+                    || item == ModItems.DRACONIC_FUSION_MODULE.get()
+                    || item == ModItems.CHAOTIC_FUSION_MODULE.get()))
+                    || (ModList.get().isLoaded("create") && item == ModItems.CREATE_MECHANICAL_CRAFTING_MODULE.get())
+                    || (ModList.get().isLoaded("extendedcrafting") && (
+                            item == ModItems.EC_BASIC_TABLE_MODULE.get()
+                            || item == ModItems.EC_ADVANCED_TABLE_MODULE.get()
+                            || item == ModItems.EC_ELITE_TABLE_MODULE.get()
+                            || item == ModItems.EC_ULTIMATE_TABLE_MODULE.get()
+                            || item == ModItems.EC_COMBINATION_MODULE.get()
+                            || item == ModItems.EC_ENDER_CRAFTING_MODULE.get()
+                            || item == ModItems.EC_FLUX_CRAFTING_MODULE.get()))
+                    || (ModList.get().isLoaded("avaritia") && (
+                            item == ModItems.AVARITIA_SCULK_TABLE_MODULE.get()
+                            || item == ModItems.AVARITIA_NETHER_TABLE_MODULE.get()
+                            || item == ModItems.AVARITIA_END_TABLE_MODULE.get()
+                            || item == ModItems.AVARITIA_EXTREME_TABLE_MODULE.get()
+                            || item == ModItems.AVARITIA_SMITHING_MODULE.get()))
+                    || (ModList.get().isLoaded("farmersdelight") && item == ModItems.FD_COOKING_MODULE.get())
+                    || (ModList.get().isLoaded("avaritia_delight") && item == ModItems.AVARITIA_COOKING_MODULE.get());
+            case SAKURA_DREAMWEAVER -> item == ModItems.BLANK_MODULE.get()
+                    || (ModList.get().isLoaded("create") && (
+                            item == ModItems.CREATE_COMPACTING_MODULE.get()
+                            || item == ModItems.CREATE_COMPACTING_HEATED_MODULE.get()
+                            || item == ModItems.CREATE_COMPACTING_SUPERHEATED_MODULE.get()
+                            || item == ModItems.CREATE_MIXING_MODULE.get()
+                            || item == ModItems.CREATE_MIXING_HEATED_MODULE.get()
+                            || item == ModItems.CREATE_MIXING_SUPERHEATED_MODULE.get()
+                            || item == ModItems.CREATE_SEQUENCED_ASSEMBLY_MODULE.get()))
+                    || (ModList.get().isLoaded("mekanism") && (
+                            item == ModItems.CHEMICAL_INFUSER_MODULE.get()
+                            || item == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()
+                            || item == ModItems.PIGMENT_MIXER_MODULE.get()))
+                    || (ModList.get().isLoaded("ae2lt") && (
+                            item == ModItems.LIGHTNING_ASSEMBLY_MODULE.get()
+                            || item == ModItems.LIGHTNING_SIMULATION_MODULE.get()
+                            || item == ModItems.OVERLOAD_PROCESSING_MODULE.get()))
+                    || (ModList.get().isLoaded("data_energistics") && (
+                            item == ModItems.DATA_REASSEMBLER_MODULE.get()
+                            || item == ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()))
+                    || (ModList.get().isLoaded("ae2_gvt") && item == ModItems.GRAVITY_FACTORY_MODULE.get());
         };
     }
 
@@ -858,10 +965,20 @@ public enum SakuraMachineType implements StringRepresentable {
                     || item == ModItems.SLICE_N_SPLICE_MODULE.get()
                     || item == ModItems.SOUL_BINDER_MODULE.get()
                     || item == ModItems.TIME_TRANSFORM_MODULE.get();
-            case SAKURA_FUSION_CORE -> item == ModItems.BASIC_FUSION_MOLD.get()
-                    || item == ModItems.WYVERN_FUSION_MOLD.get()
-                    || item == ModItems.DRACONIC_FUSION_MOLD.get()
-                    || item == ModItems.CHAOTIC_FUSION_MOLD.get();
+            case SAKURA_FUSION_CORE -> item == ModItems.BASIC_FUSION_MODULE.get()
+                    || item == ModItems.WYVERN_FUSION_MODULE.get()
+                    || item == ModItems.DRACONIC_FUSION_MODULE.get()
+                    || item == ModItems.CHAOTIC_FUSION_MODULE.get();
+            case SAKURA_DREAMWEAVER -> item == ModItems.BLANK_MODULE.get()
+                    || item == ModItems.CHEMICAL_INFUSER_MODULE.get()
+                    || item == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()
+                    || item == ModItems.PIGMENT_MIXER_MODULE.get()
+                    || item == ModItems.LIGHTNING_ASSEMBLY_MODULE.get()
+                    || item == ModItems.LIGHTNING_SIMULATION_MODULE.get()
+                    || item == ModItems.OVERLOAD_PROCESSING_MODULE.get()
+                    || item == ModItems.DATA_REASSEMBLER_MODULE.get()
+                    || item == ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()
+                    || item == ModItems.GRAVITY_FACTORY_MODULE.get();
             default -> false;
         };
     }
@@ -880,11 +997,9 @@ public enum SakuraMachineType implements StringRepresentable {
                 || item == ModItems.PAINTING_MACHINE_MODULE.get()
                 || item == ModItems.SOLAR_NEUTRON_ACTIVATOR_MODULE.get()
                 || item == ModItems.ANTIPROTONIC_NUCLEOSYNTHESIZER_MODULE.get()
-                || item == ModItems.CHEMICAL_INFUSER_MODULE.get()
-                || item == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()
-                || item == ModItems.PIGMENT_MIXER_MODULE.get()
                 || item == ModItems.THERMAL_EVAPORATION_MODULE.get()
-                || item == ModItems.SPS_MODULE.get();
+                || item == ModItems.SPS_MODULE.get()
+                || item == ModItems.HEAVY_WATER_MODULE.get();
     }
 
     private static boolean isAe2Press(Item item) {
@@ -1097,6 +1212,8 @@ public enum SakuraMachineType implements StringRepresentable {
             case SAKURA_MIXER -> SakuraMachineMode.BREWING;
             case SAKURA_FUSION_CORE -> SakuraMachineMode.FUSION_CRAFTING;
             case SAKURA_BOTTLING_STATION -> SakuraMachineMode.BOTTLING;
+            case SAKURA_VACUUM_STATION -> SakuraMachineMode.VACUUM;
+            case SAKURA_DREAMWEAVER -> SakuraMachineMode.DREAMWEAVING;
         };
     }
 }

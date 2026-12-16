@@ -178,6 +178,34 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
             }
             addSlot(new PlayerOffhandSlot(playerInventory, 40, 7 + 1, 18 + 1));
         }
+        // 4c. Dreamweaver special slots: Slot 0 = Data Energistics Multiplication Card (above arrow),
+        //     Slot 1 = AE2LT Lightning Collapse Matrix (below arrow)
+        if (machineType == SakuraMachineType.SAKURA_DREAMWEAVER) {
+            addSlot(new SlotItemHandler(blockEntity.getDreamweaverSpecialSlots(), 0,
+                    machineType.getProgressX() + 1, machineType.getProgressY() - 21 + 1) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return SakuraMachineBlockEntity.isDreamweaverSpecialSlotValid(0, stack);
+                }
+
+                @Override
+                public int getMaxStackSize() {
+                    return 1;
+                }
+            });
+            addSlot(new SlotItemHandler(blockEntity.getDreamweaverSpecialSlots(), 1,
+                    machineType.getProgressX() + 1, machineType.getProgressY() + 21 + 1) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return SakuraMachineBlockEntity.isDreamweaverSpecialSlotValid(1, stack);
+                }
+
+                @Override
+                public int getMaxStackSize() {
+                    return 1;
+                }
+            });
+        }
         this.equipmentEndIndex = this.slots.size();
 
         // 5. Player Inventory

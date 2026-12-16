@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "BCB",
+    "GPG"
+  ],
+  "key": {
+    "G": { "item": "sakuramemorial:sakura_riuri" },
+    "P": { "item": "sakuramemorial:sakura_memorial_processor" },
+    "B": { "item": "minecraft:bucket" },
+    "C": { "item": "sakuramemorial:sakura_machine_core" }
+  },
+  "result": { "id": "sakuramemorial:sakura_vacuum_station", "count": 1 }
+}

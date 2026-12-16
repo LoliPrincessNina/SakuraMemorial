@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"create"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"create:encased_fan"},{"item":"minecraft:soul_campfire"}],"result":{"id":"sakuramemorial:create_haunting_module","count":1}}

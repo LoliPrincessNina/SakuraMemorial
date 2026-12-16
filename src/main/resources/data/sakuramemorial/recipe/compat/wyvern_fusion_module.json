@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 50000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:basic_fusion_mold"
+    },
+    {
+      "count": 36,
+      "item": "draconicevolution:wyvern_crafting_injector"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:wyvern_fusion_module"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "module": "sakuramemorial:blank_module",
+  "time": 160
+}

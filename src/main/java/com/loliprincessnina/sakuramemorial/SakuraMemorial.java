@@ -1,7 +1,14 @@
 package com.loliprincessnina.sakuramemorial;
 
+import appeng.api.client.AEKeyRendering;
+import appeng.items.storage.BasicStorageCell;
+import appeng.items.tools.powered.PortableCellItem;
+import com.loliprincessnina.sakuramemorial.ae2.key.ModAEKeyTypes;
+import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
+import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKeyType;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
 import com.loliprincessnina.sakuramemorial.block.entity.ModBlockEntities;
+import com.loliprincessnina.sakuramemorial.client.ae2.SakuraMemorialKeyRenderHandler;
 import com.loliprincessnina.sakuramemorial.client.screen.SakuraMachineScreen;
 import com.loliprincessnina.sakuramemorial.client.screen.SakuraMemorialDriveScreen;
 import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
@@ -18,6 +25,7 @@ import com.mojang.logging.LogUtils;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -26,6 +34,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -54,6 +63,7 @@ public class SakuraMemorial {
         ModLootModifiers.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(ModAEKeyTypes::register);
         modEventBus.addListener(ModBlockEntities::registerCapabilities);
         modEventBus.addListener(ModNetwork::register);
     }
@@ -61,7 +71,10 @@ public class SakuraMemorial {
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info("[Sakura Memorial] Hello from the other side ~");
         SakuraMachineType.logAe2LtOverloadTntStatus();
-        event.enqueueWork(ModUpgrades::register);
+        event.enqueueWork(() -> {
+            ModUpgrades.register();
+            ModAEKeyTypes.registerSlotCapacities();
+        });
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -79,6 +92,25 @@ public class SakuraMemorial {
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static class ClientModEvents {
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> AEKeyRendering.register(
+                    SakuraMemorialKeyType.INSTANCE,
+                    SakuraMemorialKey.class,
+                    SakuraMemorialKeyRenderHandler.INSTANCE
+            ));
+        }
+
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            for (var portable : ModItems.PORTABLE_CELLS.values()) {
+                event.register(PortableCellItem::getColor, portable.get());
+            }
+            for (var cell : ModItems.STORAGE_CELLS.values()) {
+                event.register(BasicStorageCell::getColor, cell.get());
+            }
+        }
+
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             for (SakuraMachineType machineType : SakuraMachineType.values()) {

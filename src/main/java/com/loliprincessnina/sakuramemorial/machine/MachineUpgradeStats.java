@@ -43,6 +43,22 @@ public record MachineUpgradeStats(
     public static final int MAX_CATALYST_LIMIT = 256;
     public static final int MAX_FLUID_CAPACITY = 8_192_000;
 
+    /**
+     * Draconic Evolution energy overdrive (Sakura Fusion Core only).
+     * Triggered when a Draconic fusion module sits in the function slot AND at least one
+     * Ultimate Energy Card is installed in the general upgrade slots.
+     * Index = module tier (0 Basic, 1 Wyvern, 2 Draconic, 3 Chaotic), values in AE.
+     * Chaotic tier = 2 E AE = 4 E FE (1 AE = 2 FE), still safely below Long.MAX_VALUE (~9.22 E).
+     */
+    private static final long[] DRACONIC_ENERGY_CAPACITIES = {
+            2_000_000_000L,                 // Basic    : 2 G AE
+            200_000_000_000L,               // Wyvern   : 200 G AE
+            20_000_000_000_000L,            // Draconic : 20 T AE
+            2_000_000_000_000_000_000L      // Chaotic  : 2 E AE
+    };
+    /** Throughput follows the existing architecture: capacity / 100 per tick. */
+    public static final long ENERGY_IO_DIVISOR = 100L;
+
     public static final MachineUpgradeStats DEFAULT = new MachineUpgradeStats(
             false,
             1,
@@ -103,6 +119,70 @@ public record MachineUpgradeStats(
                 ModItems.ULTIMATE_PARALLEL_CARD.getId(),
                 ModItems.AE_OUTPUT_CARD.getId()
         );
+    }
+
+    /**
+     * @return the overdrive energy capacity (AE) for a Draconic module tier, or -1 when the tier is invalid.
+     */
+    public static long draconicEnergyCapacity(int moduleTier) {
+        if (moduleTier < 0 || moduleTier >= DRACONIC_ENERGY_CAPACITIES.length) {
+            return -1L;
+        }
+        return DRACONIC_ENERGY_CAPACITIES[moduleTier];
+    }
+
+    public static boolean hasUltimateEnergyCard(IItemHandler upgradeHandler) {
+        for (int i = GENERAL_UPGRADE_START; i < Math.min(TOTAL_UPGRADE_SLOTS, upgradeHandler.getSlots()); i++) {
+            ItemStack stack = upgradeHandler.getStackInSlot(i);
+            if (!stack.isEmpty() && stack.is(ModItems.ULTIMATE_ENERGY_CARD.get())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Computes stats and applies the Draconic energy overdrive when {@code draconicModuleTier >= 0}
+     * and at least one Ultimate Energy Card is installed.
+     */
+    public static MachineUpgradeStats compute(IItemHandler upgradeHandler, int draconicModuleTier) {
+        MachineUpgradeStats base = compute(upgradeHandler);
+        long overdriveCap = draconicEnergyCapacity(draconicModuleTier);
+        if (overdriveCap <= 0L || !hasUltimateEnergyCard(upgradeHandler)) {
+            return base;
+        }
+        long cap = Math.max(base.energyCapacity(), overdriveCap);
+        return base.withEnergy(cap, Math.max(1L, cap / ENERGY_IO_DIVISOR));
+    }
+
+    public MachineUpgradeStats withEnergy(long newCapacity, long newMaxIo) {
+        return new MachineUpgradeStats(
+                hasAeOutput, speedMultiplier, forceOneTick, powerMultiplier, parallelCount,
+                Math.max(0L, newCapacity), Math.max(1L, newMaxIo),
+                itemInputLimit, catalystLimit, fluidCapacity
+        );
+    }
+
+    /** Overflow-safe multiplication for non-negative energy math; clamps to Long.MAX_VALUE. */
+    public static long saturatedMultiply(long a, long b) {
+        if (a <= 0L || b <= 0L) {
+            return 0L;
+        }
+        long hi = Math.multiplyHigh(a, b);
+        long lo = a * b;
+        if (hi != 0L || lo < 0L) {
+            return Long.MAX_VALUE;
+        }
+        return lo;
+    }
+
+    /** Overflow-safe addition for non-negative energy math; clamps to Long.MAX_VALUE. */
+    public static long saturatedAdd(long a, long b) {
+        long r = a + b;
+        if (((a ^ r) & (b ^ r)) < 0L) {
+            return a > 0L ? Long.MAX_VALUE : Long.MIN_VALUE;
+        }
+        return r;
     }
 
     public static MachineUpgradeStats compute(IItemHandler upgradeHandler) {
@@ -227,6 +307,15 @@ public record MachineUpgradeStats(
     }
 
     public static String formatCompactNumber(long value) {
+        if (value >= 1_000_000_000_000_000_000L) {
+            return formatDecimal(value / 1_000_000_000_000_000_000.0) + "E";
+        }
+        if (value >= 1_000_000_000_000_000L) {
+            return formatDecimal(value / 1_000_000_000_000_000.0) + "P";
+        }
+        if (value >= 1_000_000_000_000L) {
+            return formatDecimal(value / 1_000_000_000_000.0) + "T";
+        }
         if (value >= 1_000_000_000L) {
             return formatDecimal(value / 1_000_000_000.0) + "G";
         }
@@ -241,7 +330,7 @@ public record MachineUpgradeStats(
 
     private static String formatDecimal(double val) {
         if (val >= 100.0) {
-            return Integer.toString((int) Math.floor(val));
+            return Long.toString((long) Math.floor(val));
         }
         String s = String.format(java.util.Locale.ROOT, "%.1f", val);
         return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;

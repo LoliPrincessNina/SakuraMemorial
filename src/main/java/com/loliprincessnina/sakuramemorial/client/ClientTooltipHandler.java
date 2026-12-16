@@ -84,5 +84,15 @@ public final class ClientTooltipHandler {
             event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.module.compatible_machines", joined)
                     .withStyle(ChatFormatting.GOLD));
         }
+
+        // 3. Draconic fusion modules: show the energy overdrive unlocked together with an Ultimate Energy Card
+        int draconicTier = com.loliprincessnina.sakuramemorial.compat.external.DraconicEvolutionCompat.getMoldTier(stack);
+        long overdriveCap = MachineUpgradeStats.draconicEnergyCapacity(draconicTier);
+        if (overdriveCap > 0L) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.sakuramemorial.fusion_module.energy_overdrive",
+                    MachineUpgradeStats.formatCompactNumber(overdriveCap)
+            ).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
     }
 }

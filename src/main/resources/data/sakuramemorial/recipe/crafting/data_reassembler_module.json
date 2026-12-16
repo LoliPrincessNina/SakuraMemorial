@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "data_energistics"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "sakuramemorial:blank_module" },
+    { "item": "data_energistics:data_reassembler" }
+  ],
+  "result": {
+    "id": "sakuramemorial:data_reassembler_module",
+    "count": 1
+  }
+}

@@ -7,7 +7,7 @@ navigation:
 ---
 # 繁樱嬗变仪
 
-相态转换机器，采用左右镜像布局：**输入流体槽 → 输入化学品槽 → 输入 3×3 物品槽 → 进度箭头 → 输出 3×3 物品槽 → 输出化学品槽 → 输出流体槽**。
+相态转换机器，采用左右镜像布局：**单输入流体槽 → 单输入化学品槽 → 输入 4×4 物品槽 → 进度箭头 → 输出 4×4 物品槽 → 单输出化学品槽 → 单输出流体槽**（需要双化学品输入／输出的配方已迁至 [繁樱织梦仪](sakura_dreamweaver.md)）。
 
 ## 可用模块与解锁配方
 
@@ -37,11 +37,9 @@ navigation:
 | <ItemLink id="sakuramemorial:painting_machine_module" /> | 上色配方 | Mekanism |
 | <ItemLink id="sakuramemorial:solar_neutron_activator_module" /> | 太阳能中子活化（支持辐射化学品） | Mekanism |
 | <ItemLink id="sakuramemorial:antiprotonic_nucleosynthesizer_module" /> | 反质子核合成配方 | Mekanism |
-| <ItemLink id="sakuramemorial:chemical_infuser_module" /> | 双槽化学灌注配方 | Mekanism |
-| <ItemLink id="sakuramemorial:electrolytic_separator_module" /> | 电解分离配方（双化学品输出） | Mekanism |
-| <ItemLink id="sakuramemorial:pigment_mixer_module" /> | 双槽颜料混合配方 | Mekanism |
-| <ItemLink id="sakuramemorial:thermal_evaporation_module" /> | 热力蒸发塔流体配方 | Mekanism |
-| <ItemLink id="sakuramemorial:sps_module" /> | SPS 超临界移相器（1,000 mB 钋 → 1 mB 反物质） | Mekanism |
+| <ItemLink id="sakuramemorial:thermal_evaporation_module" /> | 热力蒸发塔流体配方（于繁樱回流仪以空白模块＋完整 4×4×18 蒸发塔结构方块、3 阀门与双加热器合成） | Mekanism |
+| <ItemLink id="sakuramemorial:sps_module" /> | SPS 超临界移相器（1,000 mB 钋 → 1 mB 反物质；于繁樱回流仪以空白模块＋123 外壳＋3 端口＋1 超充能线圈合成） | Mekanism |
+| <ItemLink id="sakuramemorial:heavy_water_module" /> | 重水浓缩（水 1:1 转化为重水） | Mekanism |
 | <ItemLink id="sakuramemorial:canola_press_module" /> | 油菜压榨机榨油配方 | Actually Additions |
 | <ItemLink id="sakuramemorial:fermenting_barrel_module" /> | 发酵桶流体配方 | Actually Additions |
 | <ItemLink id="sakuramemorial:genesis_synthesizer_module" /> | 创世合成仪配方 | Applied Generators |

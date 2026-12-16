@@ -110,6 +110,18 @@ public final class PhasorChemicalBridge {
         return PhasorChemicalCompat.matchChemicalContainerBottling(inputItems, handler, maxParallel, sink);
     }
 
+    public static java.util.Optional<com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch> matchChemicalContainerVacuum(
+            net.neoforged.neoforge.items.ItemStackHandler inputItems,
+            @Nullable IPhasorChemicalHandler handler,
+            int maxParallel,
+            com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch.OutputSink sink
+    ) {
+        if (handler == null || !isMekanismLoaded()) {
+            return java.util.Optional.empty();
+        }
+        return PhasorChemicalCompat.matchChemicalContainerVacuum(inputItems, handler, maxParallel, sink);
+    }
+
     public static void interactChemicalTankWithCarriedItem(
             @Nullable IPhasorChemicalHandler handler,
             int tankIndex,

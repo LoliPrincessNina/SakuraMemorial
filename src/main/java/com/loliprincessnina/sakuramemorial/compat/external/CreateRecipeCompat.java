@@ -1,0 +1,892 @@
+package com.loliprincessnina.sakuramemorial.compat.external;
+
+import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
+import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.recipe.DreamweaverRecipeMatcher;
+import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Isolated reflection-based soft-dependency adapter for Create 6.x (NeoForge 1.21.1).
+ * Zero compile-time Create imports.
+ */
+public final class CreateRecipeCompat {
+
+    private CreateRecipeCompat() {
+    }
+
+    // ==================== 1. Simple Processing (Pressing / Polishing / Milling / Crushing / Splashing / Haunting) ====================
+
+    public static Optional<MachineDynamicMatch> matchSingleItemProcessing(
+            Level level,
+            String recipeTypeId,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            double energy,
+            int defaultTicks,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, recipeTypeId)) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                if (ings.isEmpty()) {
+                    continue;
+                }
+                List<Integer> counts = new ArrayList<>();
+                for (int i = 0; i < ings.size(); i++) {
+                    counts.add(1);
+                }
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, ings, counts);
+                if (consumed == null) {
+                    continue;
+                }
+                List<ChanceOutput> outputs = extractRollableOutputs(recipe, level);
+                if (outputs.isEmpty()) {
+                    continue;
+                }
+                List<ItemStack> maxPossible = outputs.stream().map(o -> o.stack().copy()).toList();
+                int maxBatch = MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+                int duration = extractDuration(recipe, defaultTicks);
+                for (int b = maxBatch; b >= 1; b--) {
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(maxPossible, b), Optional.empty())) {
+                        final int finalBatch = b;
+                        return Optional.of(new MachineDynamicMatch(
+                                energy, duration, finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    List<ItemStack> rolled = rollChanceOutputs(outputs, finalBatch, level.getRandom());
+                                    if (!rolled.isEmpty()) {
+                                        sink.deliver(rolled, Optional.empty());
+                                    }
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    // ==================== 2. Deploying & Item Application (Polymerizer + Alloying 2X) ====================
+
+    public static Optional<MachineDynamicMatch> matchDeployingOrItemApplication(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        Optional<MachineDynamicMatch> dep = matchDeployType(level, "create:deploying", inputItems, maxParallel, sink);
+        if (dep.isPresent()) {
+            return dep;
+        }
+        return matchDeployType(level, "create:item_application", inputItems, maxParallel, sink);
+    }
+
+    private static Optional<MachineDynamicMatch> matchDeployType(
+            Level level,
+            String recipeTypeId,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, recipeTypeId)) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                if (ings.size() < 2) {
+                    continue;
+                }
+                boolean keepHeld = Boolean.TRUE.equals(invokeNoArg(recipe, "shouldKeepHeldItem"));
+                List<Ingredient> consumedIngs = keepHeld ? List.of(ings.get(0)) : List.of(ings.get(0), ings.get(1));
+                List<Integer> consumedCounts = keepHeld ? List.of(1) : List.of(1, 1);
+
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, consumedIngs, consumedCounts);
+                if (consumed == null) {
+                    continue;
+                }
+                int maxBatch = MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+                if (keepHeld) {
+                    Ingredient heldIng = ings.get(1);
+                    while (maxBatch > 0 && !hasRemaining(inputItems, consumed, maxBatch, heldIng)) {
+                        maxBatch--;
+                    }
+                }
+                if (maxBatch <= 0) {
+                    continue;
+                }
+                List<ChanceOutput> outputs = extractRollableOutputs(recipe, level);
+                if (outputs.isEmpty()) {
+                    continue;
+                }
+                List<ItemStack> maxPossible = outputs.stream().map(o -> o.stack().copy()).toList();
+                for (int b = maxBatch; b >= 1; b--) {
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(maxPossible, b), Optional.empty())) {
+                        final int finalBatch = b;
+                        return Optional.of(new MachineDynamicMatch(
+                                1200.0, 20, finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    List<ItemStack> rolled = rollChanceOutputs(outputs, finalBatch, level.getRandom());
+                                    if (!rolled.isEmpty()) {
+                                        sink.deliver(rolled, Optional.empty());
+                                    }
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    // ==================== 3. Filling (Bottling Station) & Emptying (Vacuum Station) ====================
+
+    public static Optional<MachineDynamicMatch> matchFilling(
+            Level level,
+            ItemStackHandler inputItems,
+            FluidTank inputFluidTank,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (inputFluidTank == null || inputFluidTank.isEmpty()) {
+            return Optional.empty();
+        }
+        try {
+            FluidStack tankFluid = inputFluidTank.getFluid();
+            for (RecipeHolder<?> holder : getRecipes(level, "create:filling")) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                List<SizedFluidIngredient> flIngs = extractFluidIngredients(recipe);
+                if (ings.isEmpty() || flIngs.isEmpty()) {
+                    continue;
+                }
+                SizedFluidIngredient reqFl = flIngs.getFirst();
+                if (!reqFl.test(tankFluid) || tankFluid.getAmount() < reqFl.amount()) {
+                    continue;
+                }
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, List.of(ings.getFirst()), List.of(1));
+                if (consumed == null) {
+                    continue;
+                }
+                List<ChanceOutput> outputs = extractRollableOutputs(recipe, level);
+                if (outputs.isEmpty()) {
+                    continue;
+                }
+                int maxBatch = Math.min(
+                        MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel),
+                        tankFluid.getAmount() / Math.max(1, reqFl.amount())
+                );
+                List<ItemStack> maxPossible = outputs.stream().map(o -> o.stack().copy()).toList();
+                for (int b = maxBatch; b >= 1; b--) {
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(maxPossible, b), Optional.empty())) {
+                        final int finalBatch = b;
+                        final int flAmt = reqFl.amount();
+                        return Optional.of(new MachineDynamicMatch(
+                                400.0, 20, finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    inputFluidTank.drain(flAmt * finalBatch, IFluidHandler.FluidAction.EXECUTE);
+                                    List<ItemStack> rolled = rollChanceOutputs(outputs, finalBatch, level.getRandom());
+                                    if (!rolled.isEmpty()) {
+                                        sink.deliver(rolled, Optional.empty());
+                                    }
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    public static Optional<MachineDynamicMatch> matchEmptying(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:emptying")) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (ings.isEmpty() || flOuts.isEmpty()) {
+                    continue;
+                }
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, List.of(ings.getFirst()), List.of(1));
+                if (consumed == null) {
+                    continue;
+                }
+                List<ChanceOutput> outputs = extractRollableOutputs(recipe, level);
+                FluidStack singleFluid = flOuts.getFirst().copy();
+                List<ItemStack> maxPossible = outputs.stream().map(o -> o.stack().copy()).toList();
+                int maxBatch = MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+                for (int b = maxBatch; b >= 1; b--) {
+                    FluidStack scaledFl = singleFluid.copyWithAmount(singleFluid.getAmount() * b);
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(maxPossible, b), Optional.of(scaledFl))) {
+                        final int finalBatch = b;
+                        return Optional.of(new MachineDynamicMatch(
+                                400.0, 20, finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    List<ItemStack> rolled = rollChanceOutputs(outputs, finalBatch, level.getRandom());
+                                    sink.deliver(rolled, Optional.of(singleFluid.copyWithAmount(singleFluid.getAmount() * finalBatch)));
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    public static List<SakuraJeiRecipe> collectEmptyingJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> list = new ArrayList<>();
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:emptying")) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (ings.isEmpty() || flOuts.isEmpty()) {
+                    continue;
+                }
+                List<ItemStack> itemOuts = extractRollableOutputs(recipe, level).stream().map(o -> o.stack().copy()).toList();
+                list.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_VACUUM_STATION,
+                        SakuraMachineMode.VACUUM,
+                        Ingredient.EMPTY,
+                        Optional.empty(),
+                        List.of(new SizedIngredient(ings.getFirst(), 1)),
+                        Optional.empty(),
+                        itemOuts,
+                        Optional.of(flOuts.getFirst().copy()),
+                        400.0, 20, null, null
+                ));
+            }
+        } catch (Throwable ignored) {
+        }
+        return list;
+    }
+
+    // ==================== 4. Compacting & Mixing (Dreamweaver, strict heat level, no downgrade) ====================
+
+    public static Optional<MachineDynamicMatch> matchBasinRecipe(
+            Level level,
+            String recipeTypeId,
+            String requiredHeatName, // "NONE", "HEATED", "SUPERHEATED"
+            boolean deduplicatePacking,
+            ItemStackHandler inputItems,
+            FluidTank fluidIn1,
+            FluidTank fluidIn2,
+            int maxParallel,
+            DreamweaverRecipeMatcher.DreamweaverSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, recipeTypeId)) {
+                Recipe<?> recipe = holder.value();
+                if (!requiredHeatName.equals(extractHeatName(recipe))) {
+                    continue;
+                }
+                if (deduplicatePacking && isDuplicateVanillaPacking(level, recipe)) {
+                    continue;
+                }
+                List<Ingredient> ings = recipe.getIngredients();
+                List<Integer> counts = new ArrayList<>();
+                for (int i = 0; i < ings.size(); i++) {
+                    counts.add(1);
+                }
+                List<SizedFluidIngredient> flIngs = extractFluidIngredients(recipe);
+                if (flIngs.size() > 2) {
+                    continue;
+                }
+                int[] consumed = ings.isEmpty()
+                        ? new int[inputItems.getSlots()]
+                        : MachineDynamicMatch.matchIngredients(inputItems, ings, counts);
+                if (consumed == null) {
+                    continue;
+                }
+                int[] fluidAssign = new int[flIngs.size()];
+                int maxFluidBatch = maxParallel;
+                boolean fluidsOk = true;
+                for (int i = 0; i < flIngs.size(); i++) {
+                    SizedFluidIngredient req = flIngs.get(i);
+                    if (fluidIn1 != null && !fluidIn1.isEmpty() && req.test(fluidIn1.getFluid()) && fluidIn1.getFluidAmount() >= req.amount()) {
+                        fluidAssign[i] = 1;
+                        maxFluidBatch = Math.min(maxFluidBatch, fluidIn1.getFluidAmount() / Math.max(1, req.amount()));
+                    } else if (fluidIn2 != null && !fluidIn2.isEmpty() && req.test(fluidIn2.getFluid()) && fluidIn2.getFluidAmount() >= req.amount()) {
+                        fluidAssign[i] = 2;
+                        maxFluidBatch = Math.min(maxFluidBatch, fluidIn2.getFluidAmount() / Math.max(1, req.amount()));
+                    } else {
+                        fluidsOk = false;
+                        break;
+                    }
+                }
+                if (!fluidsOk) {
+                    continue;
+                }
+
+                List<ChanceOutput> itemOuts = extractRollableOutputs(recipe, level);
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (itemOuts.isEmpty() && flOuts.isEmpty()) {
+                    continue;
+                }
+                int maxItemBatch = ings.isEmpty() ? maxParallel : MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+                int maxBatch = Math.min(maxItemBatch, maxFluidBatch);
+                List<ItemStack> maxPossibleItems = itemOuts.stream().map(o -> o.stack().copy()).toList();
+                double energy = switch (requiredHeatName) {
+                    case "SUPERHEATED" -> 8000.0;
+                    case "HEATED" -> 4000.0;
+                    default -> 2000.0;
+                };
+                int duration = extractDuration(recipe, 40);
+
+                for (int b = maxBatch; b >= 1; b--) {
+                    List<FluidStack> scaledFl = scaleFluids(flOuts, b);
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(maxPossibleItems, b), scaledFl, List.of())) {
+                        final int finalBatch = b;
+                        final List<FluidStack> flOutCopy = flOuts.stream().map(FluidStack::copy).toList();
+                        return Optional.of(new MachineDynamicMatch(
+                                energy, duration, finalBatch,
+                                () -> {
+                                    if (!ings.isEmpty()) {
+                                        MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    }
+                                    for (int i = 0; i < flIngs.size(); i++) {
+                                        int amt = flIngs.get(i).amount() * finalBatch;
+                                        if (fluidAssign[i] == 1 && fluidIn1 != null) {
+                                            fluidIn1.drain(amt, IFluidHandler.FluidAction.EXECUTE);
+                                        } else if (fluidAssign[i] == 2 && fluidIn2 != null) {
+                                            fluidIn2.drain(amt, IFluidHandler.FluidAction.EXECUTE);
+                                        }
+                                    }
+                                    List<ItemStack> rolled = rollChanceOutputs(itemOuts, finalBatch, level.getRandom());
+                                    sink.deliver(rolled, scaleFluids(flOutCopy, finalBatch), List.of());
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    public static List<SakuraJeiRecipe> collectCompactingJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> out = new ArrayList<>();
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:compacting")) {
+                Recipe<?> recipe = holder.value();
+                if (isDuplicateVanillaPacking(level, recipe)) {
+                    continue;
+                }
+                String heat = extractHeatName(recipe);
+                Item module = switch (heat) {
+                    case "SUPERHEATED" -> ModItems.CREATE_COMPACTING_SUPERHEATED_MODULE.get();
+                    case "HEATED" -> ModItems.CREATE_COMPACTING_HEATED_MODULE.get();
+                    default -> ModItems.CREATE_COMPACTING_MODULE.get();
+                };
+                List<SizedIngredient> itemIns = mergeIngredients(recipe.getIngredients());
+                List<SizedFluidIngredient> flIns = extractFluidIngredients(recipe);
+                List<ItemStack> itemOuts = extractRollableOutputs(recipe, level).stream().map(o -> o.stack().copy()).toList();
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (itemOuts.isEmpty() && flOuts.isEmpty()) {
+                    continue;
+                }
+                out.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_DREAMWEAVER,
+                        SakuraMachineMode.DREAMWEAVING,
+                        Ingredient.of(module),
+                        Optional.empty(),
+                        itemIns,
+                        flIns.isEmpty() ? Optional.empty() : Optional.of(flIns.getFirst()),
+                        itemOuts,
+                        flOuts.isEmpty() ? Optional.empty() : Optional.of(flOuts.getFirst().copy()),
+                        "SUPERHEATED".equals(heat) ? 8000.0 : ("HEATED".equals(heat) ? 4000.0 : 2000.0),
+                        extractDuration(recipe, 40),
+                        null, null
+                ));
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    // ==================== 5. Mechanical Crafting (Fusion Core, summed identical ingredients) ====================
+
+    public static Optional<MachineDynamicMatch> matchMechanicalCrafting(
+            Level level,
+            ItemStackHandler inputItems,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:mechanical_crafting")) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> nonEmpty = recipe.getIngredients().stream().filter(i -> !i.isEmpty()).toList();
+                if (nonEmpty.isEmpty()) {
+                    continue;
+                }
+                ItemStack out = recipe.getResultItem(level.registryAccess()).copy();
+                if (out.isEmpty()) {
+                    continue;
+                }
+                List<SizedIngredient> merged = mergeIngredients(nonEmpty);
+                List<Ingredient> ings = merged.stream().map(SizedIngredient::ingredient).toList();
+                List<Integer> counts = merged.stream().map(SizedIngredient::count).toList();
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, ings, counts);
+                if (consumed == null) {
+                    continue;
+                }
+                int maxBatch = MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel);
+                for (int b = maxBatch; b >= 1; b--) {
+                    List<ItemStack> scaled = MachineDynamicMatch.scaleOutputs(List.of(out), b);
+                    if (sink.canFit(scaled, Optional.empty())) {
+                        final int finalBatch = b;
+                        return Optional.of(new MachineDynamicMatch(
+                                4000.0, 60, finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    sink.deliver(MachineDynamicMatch.scaleOutputs(List.of(out), finalBatch), Optional.empty());
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    // ==================== 6. Sequenced Assembly (Dreamweaver, <=2 fluids, merged loops, weighted output pool) ====================
+
+    public static Optional<MachineDynamicMatch> matchSequencedAssembly(
+            Level level,
+            ItemStackHandler inputItems,
+            FluidTank fluidIn1,
+            FluidTank fluidIn2,
+            int maxParallel,
+            DreamweaverRecipeMatcher.DreamweaverSink sink
+    ) {
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:sequenced_assembly")) {
+                ParsedSequenced parsed = parseSequencedAssembly(holder.value(), level);
+                if (parsed == null) {
+                    continue;
+                }
+                List<Ingredient> ings = parsed.consumedItems().stream().map(SizedIngredient::ingredient).toList();
+                List<Integer> counts = parsed.consumedItems().stream().map(SizedIngredient::count).toList();
+                int[] consumed = MachineDynamicMatch.matchIngredients(inputItems, ings, counts);
+                if (consumed == null) {
+                    continue;
+                }
+                int[] fluidAssign = new int[parsed.fluidInputs().size()];
+                int maxFluidBatch = maxParallel;
+                boolean fluidsOk = true;
+                for (int i = 0; i < parsed.fluidInputs().size(); i++) {
+                    SizedFluidIngredient req = parsed.fluidInputs().get(i);
+                    if (fluidIn1 != null && !fluidIn1.isEmpty() && req.test(fluidIn1.getFluid()) && fluidIn1.getFluidAmount() >= req.amount()) {
+                        fluidAssign[i] = 1;
+                        maxFluidBatch = Math.min(maxFluidBatch, fluidIn1.getFluidAmount() / Math.max(1, req.amount()));
+                    } else if (fluidIn2 != null && !fluidIn2.isEmpty() && req.test(fluidIn2.getFluid()) && fluidIn2.getFluidAmount() >= req.amount()) {
+                        fluidAssign[i] = 2;
+                        maxFluidBatch = Math.min(maxFluidBatch, fluidIn2.getFluidAmount() / Math.max(1, req.amount()));
+                    } else {
+                        fluidsOk = false;
+                        break;
+                    }
+                }
+                if (!fluidsOk) {
+                    continue;
+                }
+                int maxBatch = Math.min(MachineDynamicMatch.computeMaxBatch(inputItems, consumed, maxParallel), maxFluidBatch);
+                for (Ingredient unconsumed : parsed.unconsumedItems()) {
+                    while (maxBatch > 0 && !hasRemaining(inputItems, consumed, maxBatch, unconsumed)) {
+                        maxBatch--;
+                    }
+                }
+                if (maxBatch <= 0) {
+                    continue;
+                }
+                // Check fit against worst-case largest stack in result pool
+                ItemStack primarySample = parsed.resultPool().getFirst().stack().copy();
+                for (int b = maxBatch; b >= 1; b--) {
+                    if (sink.canFit(MachineDynamicMatch.scaleOutputs(List.of(primarySample), b), List.of(), List.of())) {
+                        final int finalBatch = b;
+                        return Optional.of(new MachineDynamicMatch(
+                                4000.0 * Math.max(1, parsed.loops()), 40 * Math.max(1, parsed.loops()), finalBatch,
+                                () -> {
+                                    MachineDynamicMatch.extractAll(inputItems, consumed, finalBatch);
+                                    for (int i = 0; i < parsed.fluidInputs().size(); i++) {
+                                        int amt = parsed.fluidInputs().get(i).amount() * finalBatch;
+                                        if (fluidAssign[i] == 1 && fluidIn1 != null) {
+                                            fluidIn1.drain(amt, IFluidHandler.FluidAction.EXECUTE);
+                                        } else if (fluidAssign[i] == 2 && fluidIn2 != null) {
+                                            fluidIn2.drain(amt, IFluidHandler.FluidAction.EXECUTE);
+                                        }
+                                    }
+                                    List<ItemStack> rolled = rollWeightedPool(parsed.resultPool(), finalBatch, level.getRandom());
+                                    if (!rolled.isEmpty()) {
+                                        sink.deliver(rolled, List.of(), List.of());
+                                    }
+                                }
+                        ));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    public static List<SakuraJeiRecipe> collectSequencedAssemblyJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> out = new ArrayList<>();
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:sequenced_assembly")) {
+                ParsedSequenced parsed = parseSequencedAssembly(holder.value(), level);
+                if (parsed == null) {
+                    continue;
+                }
+                List<SizedIngredient> allIns = new ArrayList<>(parsed.consumedItems());
+                for (Ingredient un : parsed.unconsumedItems()) {
+                    allIns.add(new SizedIngredient(un, 1));
+                }
+                List<ItemStack> outs = parsed.resultPool().stream().map(o -> o.stack().copy()).toList();
+                out.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_DREAMWEAVER,
+                        SakuraMachineMode.DREAMWEAVING,
+                        Ingredient.of(ModItems.CREATE_SEQUENCED_ASSEMBLY_MODULE.get()),
+                        Optional.empty(),
+                        allIns,
+                        parsed.fluidInputs().isEmpty() ? Optional.empty() : Optional.of(parsed.fluidInputs().getFirst()),
+                        outs,
+                        Optional.empty(),
+                        4000.0 * Math.max(1, parsed.loops()),
+                        40 * Math.max(1, parsed.loops()),
+                        null, null
+                ));
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    private record ParsedSequenced(
+            int loops,
+            List<SizedIngredient> consumedItems,
+            List<Ingredient> unconsumedItems,
+            List<SizedFluidIngredient> fluidInputs,
+            List<ChanceOutput> resultPool
+    ) {}
+
+    @Nullable
+    private static ParsedSequenced parseSequencedAssembly(Recipe<?> recipe, Level level) {
+        try {
+            Object baseIngObj = invokeNoArg(recipe, "getIngredient");
+            Object loopsObj = invokeNoArg(recipe, "getLoops");
+            Object seqObj = invokeNoArg(recipe, "getSequence");
+            if (!(baseIngObj instanceof Ingredient baseIng) || baseIng.isEmpty() || !(seqObj instanceof List<?> seq)) {
+                return null;
+            }
+            int loops = (loopsObj instanceof Number n && n.intValue() > 0) ? n.intValue() : 1;
+
+            List<Ingredient> consumedFlat = new ArrayList<>();
+            consumedFlat.add(baseIng);
+            List<Ingredient> unconsumed = new ArrayList<>();
+            Map<String, SizedFluidIngredient> mergedFluids = new LinkedHashMap<>();
+
+            for (Object stepObj : seq) {
+                Object subRecipeObj = invokeNoArg(stepObj, "getRecipe");
+                if (!(subRecipeObj instanceof Recipe<?> subRecipe)) {
+                    continue;
+                }
+                boolean keepHeld = Boolean.TRUE.equals(invokeNoArg(subRecipe, "shouldKeepHeldItem"));
+                List<Ingredient> stepIngs = subRecipe.getIngredients();
+                // Index 0 is the transitional item; index >= 1 are step materials
+                for (int i = 1; i < stepIngs.size(); i++) {
+                    Ingredient extra = stepIngs.get(i);
+                    if (extra.isEmpty()) {
+                        continue;
+                    }
+                    if (keepHeld) {
+                        unconsumed.add(extra);
+                    } else {
+                        for (int l = 0; l < loops; l++) {
+                            consumedFlat.add(extra);
+                        }
+                    }
+                }
+                for (SizedFluidIngredient fl : extractFluidIngredients(subRecipe)) {
+                    FluidStack[] matches = fl.getFluids();
+                    String key = matches.length > 0 ? BuiltInRegistries.FLUID.getKey(matches[0].getFluid()).toString() : fl.toString();
+                    int totalAmt = fl.amount() * loops;
+                    SizedFluidIngredient prev = mergedFluids.get(key);
+                    if (prev != null) {
+                        mergedFluids.put(key, new SizedFluidIngredient(prev.ingredient(), prev.amount() + totalAmt));
+                    } else {
+                        mergedFluids.put(key, new SizedFluidIngredient(fl.ingredient(), totalAmt));
+                    }
+                }
+            }
+
+            // Filter out recipes requiring > 2 distinct fluids
+            if (mergedFluids.size() > 2) {
+                return null;
+            }
+
+            // Extract resultPool (weighted ProcessingOutput list)
+            List<ChanceOutput> pool = new ArrayList<>();
+            Field poolField = recipe.getClass().getField("resultPool");
+            Object poolObj = poolField.get(recipe);
+            if (poolObj instanceof List<?> list) {
+                for (Object elem : list) {
+                    Object stackObj = invokeNoArg(elem, "getStack");
+                    Object chanceObj = invokeNoArg(elem, "getChance");
+                    if (stackObj instanceof ItemStack st && !st.isEmpty()) {
+                        float w = (chanceObj instanceof Number n) ? n.floatValue() : 1.0f;
+                        pool.add(new ChanceOutput(st.copy(), Math.max(0.0001f, w)));
+                    }
+                }
+            }
+            if (pool.isEmpty()) {
+                ItemStack fallback = recipe.getResultItem(level.registryAccess());
+                if (!fallback.isEmpty()) {
+                    pool.add(new ChanceOutput(fallback.copy(), 1.0f));
+                }
+            }
+            if (pool.isEmpty()) {
+                return null;
+            }
+            return new ParsedSequenced(loops, mergeIngredients(consumedFlat), unconsumed,
+                    new ArrayList<>(mergedFluids.values()), pool);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    // ==================== Shared Helpers ====================
+
+    private record ChanceOutput(ItemStack stack, float chance) {}
+
+    private static boolean isDuplicateVanillaPacking(Level level, Recipe<?> compactingRecipe) {
+        try {
+            List<Ingredient> ings = compactingRecipe.getIngredients();
+            if (ings.size() != 4 && ings.size() != 9) {
+                return false;
+            }
+            if (!extractFluidIngredients(compactingRecipe).isEmpty() || !extractFluidResults(compactingRecipe).isEmpty()) {
+                return false;
+            }
+            ItemStack[] first = ings.getFirst().getItems();
+            if (first.length == 0) {
+                return false;
+            }
+            ItemStack sample = first[0];
+            for (Ingredient ing : ings) {
+                if (!ing.test(sample)) {
+                    return false;
+                }
+            }
+            int side = (ings.size() == 4) ? 2 : 3;
+            List<ItemStack> grid = new ArrayList<>(ings.size());
+            for (int i = 0; i < ings.size(); i++) {
+                grid.add(sample.copyWithCount(1));
+            }
+            CraftingInput craftingIn = CraftingInput.of(side, side, grid);
+            return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, craftingIn, level).isPresent();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static List<SizedIngredient> mergeIngredients(List<Ingredient> flat) {
+        Map<String, Ingredient> ingByKey = new LinkedHashMap<>();
+        Map<String, Integer> countByKey = new LinkedHashMap<>();
+        for (Ingredient ing : flat) {
+            if (ing.isEmpty()) {
+                continue;
+            }
+            ItemStack[] items = ing.getItems();
+            String key = items.length > 0
+                    ? BuiltInRegistries.ITEM.getKey(items[0].getItem()) + "#" + items.length
+                    : ing.toString();
+            ingByKey.putIfAbsent(key, ing);
+            countByKey.merge(key, 1, Integer::sum);
+        }
+        List<SizedIngredient> res = new ArrayList<>();
+        for (Map.Entry<String, Ingredient> e : ingByKey.entrySet()) {
+            res.add(new SizedIngredient(e.getValue(), countByKey.get(e.getKey())));
+        }
+        return res;
+    }
+
+    private static List<ChanceOutput> extractRollableOutputs(Recipe<?> recipe, Level level) {
+        List<ChanceOutput> out = new ArrayList<>();
+        Object rollables = invokeNoArg(recipe, "getRollableResults");
+        if (rollables instanceof List<?> list && !list.isEmpty()) {
+            for (Object elem : list) {
+                Object st = invokeNoArg(elem, "getStack");
+                Object ch = invokeNoArg(elem, "getChance");
+                if (st instanceof ItemStack stack && !stack.isEmpty()) {
+                    float chance = (ch instanceof Number n) ? n.floatValue() : 1.0f;
+                    out.add(new ChanceOutput(stack.copy(), chance));
+                }
+            }
+        }
+        if (out.isEmpty()) {
+            ItemStack fallback = recipe.getResultItem(level.registryAccess());
+            if (!fallback.isEmpty()) {
+                out.add(new ChanceOutput(fallback.copy(), 1.0f));
+            }
+        }
+        return out;
+    }
+
+    private static List<ItemStack> rollChanceOutputs(List<ChanceOutput> outputs, int batch, RandomSource random) {
+        List<ItemStack> result = new ArrayList<>();
+        for (ChanceOutput co : outputs) {
+            if (co.chance() >= 1.0f) {
+                result.addAll(MachineDynamicMatch.scaleOutputs(List.of(co.stack()), batch));
+            } else if (co.chance() > 0.0f) {
+                int procs = 0;
+                for (int i = 0; i < batch; i++) {
+                    if (random.nextFloat() < co.chance()) {
+                        procs++;
+                    }
+                }
+                if (procs > 0) {
+                    result.addAll(MachineDynamicMatch.scaleOutputs(List.of(co.stack()), procs));
+                }
+            }
+        }
+        return result;
+    }
+
+    private static List<ItemStack> rollWeightedPool(List<ChanceOutput> pool, int batch, RandomSource random) {
+        float totalWeight = 0.0f;
+        for (ChanceOutput co : pool) {
+            totalWeight += co.chance();
+        }
+        if (totalWeight <= 0.0f) {
+            return List.of();
+        }
+        Map<Integer, Integer> counts = new LinkedHashMap<>();
+        for (int b = 0; b < batch; b++) {
+            float r = random.nextFloat() * totalWeight;
+            int chosen = pool.size() - 1;
+            for (int i = 0; i < pool.size(); i++) {
+                r -= pool.get(i).chance();
+                if (r <= 0.0f) {
+                    chosen = i;
+                    break;
+                }
+            }
+            counts.merge(chosen, 1, Integer::sum);
+        }
+        List<ItemStack> out = new ArrayList<>();
+        for (Map.Entry<Integer, Integer> e : counts.entrySet()) {
+            out.addAll(MachineDynamicMatch.scaleOutputs(List.of(pool.get(e.getKey()).stack()), e.getValue()));
+        }
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<SizedFluidIngredient> extractFluidIngredients(Recipe<?> recipe) {
+        Object o = invokeNoArg(recipe, "getFluidIngredients");
+        return (o instanceof List<?> list) ? (List<SizedFluidIngredient>) list : List.of();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<FluidStack> extractFluidResults(Recipe<?> recipe) {
+        Object o = invokeNoArg(recipe, "getFluidResults");
+        return (o instanceof List<?> list) ? (List<FluidStack>) list : List.of();
+    }
+
+    private static String extractHeatName(Recipe<?> recipe) {
+        Object h = invokeNoArg(recipe, "getRequiredHeat");
+        if (h instanceof Enum<?> e) {
+            return e.name();
+        }
+        return "NONE";
+    }
+
+    private static int extractDuration(Recipe<?> recipe, int fallback) {
+        Object d = invokeNoArg(recipe, "getProcessingDuration");
+        if (d instanceof Number n && n.intValue() > 0) {
+            return n.intValue();
+        }
+        return fallback;
+    }
+
+    private static List<FluidStack> scaleFluids(List<FluidStack> fluids, int batch) {
+        if (fluids.isEmpty()) {
+            return List.of();
+        }
+        List<FluidStack> res = new ArrayList<>(fluids.size());
+        for (FluidStack f : fluids) {
+            res.add(f.copyWithAmount(f.getAmount() * batch));
+        }
+        return res;
+    }
+
+    private static boolean hasRemaining(ItemStackHandler inv, int[] consumed, int batch, Ingredient ing) {
+        for (int i = 0; i < inv.getSlots(); i++) {
+            int rem = inv.getStackInSlot(i).getCount() - consumed[i] * batch;
+            if (rem > 0 && ing.test(inv.getStackInSlot(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static Collection<? extends RecipeHolder<?>> getRecipes(Level level, String typeId) {
+        RecipeType<?> type = BuiltInRegistries.RECIPE_TYPE.get(ResourceLocation.parse(typeId));
+        if (type == null) {
+            return List.of();
+        }
+        return level.getRecipeManager().getAllRecipesFor((RecipeType) type);
+    }
+
+    private static Object invokeNoArg(Object target, String methodName) {
+        try {
+            Method m = target.getClass().getMethod(methodName);
+            m.setAccessible(true);
+            return m.invoke(target);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+}

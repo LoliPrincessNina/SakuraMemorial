@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"extendedcrafting"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"extendedcrafting:basic_table"}],"result":{"id":"sakuramemorial:ec_basic_table_module","count":1}}

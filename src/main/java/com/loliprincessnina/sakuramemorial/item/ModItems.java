@@ -1,6 +1,10 @@
 package com.loliprincessnina.sakuramemorial.item;
 
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.item.cell.SakuraMemorialPortableCellItem;
+import com.loliprincessnina.sakuramemorial.item.cell.SakuraMemorialStorageCellItem;
+import com.loliprincessnina.sakuramemorial.item.cell.SakuraStorageComponentItem;
+import com.loliprincessnina.sakuramemorial.item.cell.SakuraStorageTier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
@@ -8,7 +12,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class ModItems {
@@ -72,9 +78,11 @@ public class ModItems {
         public static final DeferredItem<Item> SAKURA_MEMORIAL_COIN = registerItem("sakura_memorial_coin",
                         () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
 
-        public static final DeferredItem<Item> PRINTED_ENLIGHTENED_ASTRAL_CIRCUIT = registerItem("printed_enlightened_astral_circuit",
+        public static final DeferredItem<Item> PRINTED_ENLIGHTENED_ASTRAL_CIRCUIT = registerItem(
+                        "printed_enlightened_astral_circuit",
                         () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
-        public static final DeferredItem<Item> PRINTED_SAKURA_MEMORIAL_CIRCUIT = registerItem("printed_sakura_memorial_circuit",
+        public static final DeferredItem<Item> PRINTED_SAKURA_MEMORIAL_CIRCUIT = registerItem(
+                        "printed_sakura_memorial_circuit",
                         () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
         public static final DeferredItem<Item> SAKURA_MEMORIAL_PROCESSOR = registerItem("sakura_memorial_processor",
                         () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
@@ -158,14 +166,14 @@ public class ModItems {
         public static final DeferredItem<Item> PACKING_MOLD_3X3 = registerItem("packing_mold_3x3",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
-        // Draconic Evolution 聚合模具 (4 階)
-        public static final DeferredItem<Item> BASIC_FUSION_MOLD = registerItem("basic_fusion_mold",
+        // Draconic Evolution 聚合模塊 (4 階)
+        public static final DeferredItem<Item> BASIC_FUSION_MODULE = registerItem("basic_fusion_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> WYVERN_FUSION_MOLD = registerItem("wyvern_fusion_mold",
+        public static final DeferredItem<Item> WYVERN_FUSION_MODULE = registerItem("wyvern_fusion_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> DRACONIC_FUSION_MOLD = registerItem("draconic_fusion_mold",
+        public static final DeferredItem<Item> DRACONIC_FUSION_MODULE = registerItem("draconic_fusion_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
-        public static final DeferredItem<Item> CHAOTIC_FUSION_MOLD = registerItem("chaotic_fusion_mold",
+        public static final DeferredItem<Item> CHAOTIC_FUSION_MODULE = registerItem("chaotic_fusion_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
         // 各機器專用功能模塊
@@ -278,17 +286,21 @@ public class ModItems {
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> CIRCUIT_CUTTER_PLUS_MODULE = registerItem("circuit_cutter_plus_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> CRYSTAL_ASSEMBLER_PLUS_MODULE = registerItem("crystal_assembler_plus_module",
+        public static final DeferredItem<Item> CRYSTAL_ASSEMBLER_PLUS_MODULE = registerItem(
+                        "crystal_assembler_plus_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> REACTION_CHAMBER_MODULE = registerItem("reaction_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> ECO_WORKING_STATION_MODULE = registerItem("eco_working_station_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> ECO_LARGE_WORKING_STATION_MODULE = registerItem("eco_large_working_station_module",
+        public static final DeferredItem<Item> ECO_LARGE_WORKING_STATION_MODULE = registerItem(
+                        "eco_large_working_station_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
-        public static final DeferredItem<Item> ECOP_PROCESSOR_ASSEMBLER_MODULE = registerItem("ecop_processor_assembler_module",
+        public static final DeferredItem<Item> ECOP_PROCESSOR_ASSEMBLER_MODULE = registerItem(
+                        "ecop_processor_assembler_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> METEORITE_DISSOCIATOR_MODULE = registerItem("meteorite_dissociator_module",
+        public static final DeferredItem<Item> METEORITE_DISSOCIATOR_MODULE = registerItem(
+                        "meteorite_dissociator_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> CIRCUIT_ETCHER_MODULE = registerItem("circuit_etcher_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -298,7 +310,8 @@ public class ModItems {
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> CRYSTAL_PULVERIZER_MODULE = registerItem("crystal_pulverizer_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> ENTROPY_REACTION_CHAMBER_MODULE = registerItem("entropy_reaction_chamber_module",
+        public static final DeferredItem<Item> ENTROPY_REACTION_CHAMBER_MODULE = registerItem(
+                        "entropy_reaction_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> PULSE_CENTRIFUGE_MODULE = registerItem("pulse_centrifuge_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -312,29 +325,36 @@ public class ModItems {
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> PURIFICATION_CHAMBER_MODULE = registerItem("purification_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> CHEMICAL_INJECTION_CHAMBER_MODULE = registerItem("chemical_injection_chamber_module",
+        public static final DeferredItem<Item> CHEMICAL_INJECTION_CHAMBER_MODULE = registerItem(
+                        "chemical_injection_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> CHEMICAL_DISSOLUTION_CHAMBER_MODULE = registerItem("chemical_dissolution_chamber_module",
+        public static final DeferredItem<Item> CHEMICAL_DISSOLUTION_CHAMBER_MODULE = registerItem(
+                        "chemical_dissolution_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> CHEMICAL_WASHER_MODULE = registerItem("chemical_washer_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> PRESSURIZED_REACTION_CHAMBER_MODULE = registerItem("pressurized_reaction_chamber_module",
+        public static final DeferredItem<Item> PRESSURIZED_REACTION_CHAMBER_MODULE = registerItem(
+                        "pressurized_reaction_chamber_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         public static final DeferredItem<Item> ISOTOPIC_CENTRIFUGE_MODULE = registerItem("isotopic_centrifuge_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> NUTRITIONAL_LIQUIFIER_MODULE = registerItem("nutritional_liquifier_module",
+        public static final DeferredItem<Item> NUTRITIONAL_LIQUIFIER_MODULE = registerItem(
+                        "nutritional_liquifier_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> PIGMENT_EXTRACTOR_MODULE = registerItem("pigment_extractor_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> PAINTING_MACHINE_MODULE = registerItem("painting_machine_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> SOLAR_NEUTRON_ACTIVATOR_MODULE = registerItem("solar_neutron_activator_module",
+        public static final DeferredItem<Item> SOLAR_NEUTRON_ACTIVATOR_MODULE = registerItem(
+                        "solar_neutron_activator_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-        public static final DeferredItem<Item> ANTIPROTONIC_NUCLEOSYNTHESIZER_MODULE = registerItem("antiprotonic_nucleosynthesizer_module",
+        public static final DeferredItem<Item> ANTIPROTONIC_NUCLEOSYNTHESIZER_MODULE = registerItem(
+                        "antiprotonic_nucleosynthesizer_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
         public static final DeferredItem<Item> CHEMICAL_INFUSER_MODULE = registerItem("chemical_infuser_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-        public static final DeferredItem<Item> ELECTROLYTIC_SEPARATOR_MODULE = registerItem("electrolytic_separator_module",
+        public static final DeferredItem<Item> ELECTROLYTIC_SEPARATOR_MODULE = registerItem(
+                        "electrolytic_separator_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
         public static final DeferredItem<Item> PIGMENT_MIXER_MODULE = registerItem("pigment_mixer_module",
                         () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -388,6 +408,7 @@ public class ModItems {
                                 || item == PIGMENT_MIXER_MODULE.get()
                                 || item == THERMAL_EVAPORATION_MODULE.get()
                                 || item == SPS_MODULE.get()
+                                || item == HEAVY_WATER_MODULE.get()
                                 || item == PRECISION_SAWMILL_MODULE.get()
                                 || item == MEKANISM_SMELTING_MODULE.get()) {
                         return "mekanism";
@@ -414,16 +435,22 @@ public class ModItems {
                 if (item == ENERGIZING_ORB_MODULE.get()) {
                         return "powah";
                 }
-                if (item == GRAVITY_MODULE.get()) {
+                if (item == GRAVITY_MODULE.get()
+                                || item == GRAVITY_FACTORY_MODULE.get()) {
                         return "ae2_gvt";
                 }
                 if (item == LIGHTNING_MODULE.get()
                                 || item == NATURAL_LIGHTNING_MODULE.get()
-                                || item == FIRMAMENT_CONVERSION_MODULE.get()) {
+                                || item == FIRMAMENT_CONVERSION_MODULE.get()
+                                || item == LIGHTNING_ASSEMBLY_MODULE.get()
+                                || item == LIGHTNING_SIMULATION_MODULE.get()
+                                || item == OVERLOAD_PROCESSING_MODULE.get()) {
                         return "ae2lt";
                 }
                 if (item == SINGULARITY_BLOCK_MODULE.get()
-                                || item == DATA_ENERGISTICS_CONVERSION_MODULE.get()) {
+                                || item == DATA_ENERGISTICS_CONVERSION_MODULE.get()
+                                || item == DATA_REASSEMBLER_MODULE.get()
+                                || item == DATA_INTEGRATED_CHARGER_MODULE.get()) {
                         return "data_energistics";
                 }
                 if (item == CRYSTAL_FIXER_MODULE.get()
@@ -457,12 +484,53 @@ public class ModItems {
                 if (item == GENESIS_SYNTHESIZER_MODULE.get()) {
                         return "appgen";
                 }
-                if (item == BASIC_FUSION_MOLD.get()
-                                || item == WYVERN_FUSION_MOLD.get()
-                                || item == DRACONIC_FUSION_MOLD.get()
-                                || item == CHAOTIC_FUSION_MOLD.get()
-                                || item == com.loliprincessnina.sakuramemorial.block.ModBlocks.SAKURA_FUSION_CORE.asItem()) {
+                if (item == BASIC_FUSION_MODULE.get()
+                                || item == WYVERN_FUSION_MODULE.get()
+                                || item == DRACONIC_FUSION_MODULE.get()
+                                || item == CHAOTIC_FUSION_MODULE.get()) {
                         return "draconicevolution";
+                }
+                if (item == SUPERHEAT_MODULE.get()
+                                || item == CREATE_COMPACTING_MODULE.get()
+                                || item == CREATE_COMPACTING_HEATED_MODULE.get()
+                                || item == CREATE_COMPACTING_SUPERHEATED_MODULE.get()
+                                || item == CREATE_MIXING_MODULE.get()
+                                || item == CREATE_MIXING_HEATED_MODULE.get()
+                                || item == CREATE_MIXING_SUPERHEATED_MODULE.get()
+                                || item == CREATE_MILLING_MODULE.get()
+                                || item == CREATE_CRUSHING_MODULE.get()
+                                || item == CREATE_SPLASHING_MODULE.get()
+                                || item == CREATE_HAUNTING_MODULE.get()
+                                || item == CREATE_POLISHING_MODULE.get()
+                                || item == CREATE_MECHANICAL_CRAFTING_MODULE.get()
+                                || item == CREATE_SEQUENCED_ASSEMBLY_MODULE.get()) {
+                        return "create";
+                }
+                if (item == EC_BASIC_TABLE_MODULE.get()
+                                || item == EC_ADVANCED_TABLE_MODULE.get()
+                                || item == EC_ELITE_TABLE_MODULE.get()
+                                || item == EC_ULTIMATE_TABLE_MODULE.get()
+                                || item == EC_COMBINATION_MODULE.get()
+                                || item == EC_ENDER_CRAFTING_MODULE.get()
+                                || item == EC_FLUX_CRAFTING_MODULE.get()
+                                || item == EC_COMPRESSOR_MODULE.get()) {
+                        return "extendedcrafting";
+                }
+                if (item == AVARITIA_SCULK_TABLE_MODULE.get()
+                                || item == AVARITIA_NETHER_TABLE_MODULE.get()
+                                || item == AVARITIA_END_TABLE_MODULE.get()
+                                || item == AVARITIA_EXTREME_TABLE_MODULE.get()
+                                || item == AVARITIA_SMITHING_MODULE.get()
+                                || item == AVARITIA_COMPRESSOR_MODULE.get()) {
+                        return "avaritia";
+                }
+                if (item == FD_COOKING_MODULE.get()
+                                || item == FD_CUTTING_MODULE.get()) {
+                        return "farmersdelight";
+                }
+                if (item == AVARITIA_COOKING_MODULE.get()
+                                || item == AVARITIA_STOVE_MODULE.get()) {
+                        return "avaritia_delight";
                 }
                 return null;
         }
@@ -470,6 +538,181 @@ public class ModItems {
         public static boolean isCompatModuleAvailable(Item item) {
                 String reqMod = getRequiredCompatModId(item);
                 return reqMod == null || net.neoforged.fml.ModList.get().isLoaded(reqMod);
+        }
+
+        // Sakura Memorial Cell Housing + Storage Components, Storage Cells & Portable
+        // Storage Cells (1k ~ 256M)
+        public static final DeferredItem<Item> SAKURA_MEMORIAL_CELL_HOUSING = registerItem(
+                        "sakura_memorial_cell_housing",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+
+        // Dreamweaver Addon Modules (AE2LT, Data Energistics, AE2 GVT Gravity Factory)
+        public static final DeferredItem<Item> LIGHTNING_ASSEMBLY_MODULE = registerItem(
+                        "lightning_assembly_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> LIGHTNING_SIMULATION_MODULE = registerItem(
+                        "lightning_simulation_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> OVERLOAD_PROCESSING_MODULE = registerItem(
+                        "overload_processing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> DATA_REASSEMBLER_MODULE = registerItem(
+                        "data_reassembler_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> DATA_INTEGRATED_CHARGER_MODULE = registerItem(
+                        "data_integrated_charger_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> GRAVITY_FACTORY_MODULE = registerItem(
+                        "gravity_factory_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> HEAVY_WATER_MODULE = registerItem(
+                        "heavy_water_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+
+        // Task 3: Heating Modules & Create Compat Modules
+        public static final DeferredItem<Item> HEAT_MODULE = registerItem(
+                        "heat_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> SUPERHEAT_MODULE = registerItem(
+                        "superheat_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_COMPACTING_MODULE = registerItem(
+                        "create_compacting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_COMPACTING_HEATED_MODULE = registerItem(
+                        "create_compacting_heated_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_COMPACTING_SUPERHEATED_MODULE = registerItem(
+                        "create_compacting_superheated_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_MIXING_MODULE = registerItem(
+                        "create_mixing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_MIXING_HEATED_MODULE = registerItem(
+                        "create_mixing_heated_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_MIXING_SUPERHEATED_MODULE = registerItem(
+                        "create_mixing_superheated_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_MILLING_MODULE = registerItem(
+                        "create_milling_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_CRUSHING_MODULE = registerItem(
+                        "create_crushing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_SPLASHING_MODULE = registerItem(
+                        "create_splashing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_HAUNTING_MODULE = registerItem(
+                        "create_haunting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_POLISHING_MODULE = registerItem(
+                        "create_polishing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_MECHANICAL_CRAFTING_MODULE = registerItem(
+                        "create_mechanical_crafting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> CREATE_SEQUENCED_ASSEMBLY_MODULE = registerItem(
+                        "create_sequenced_assembly_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+
+        // Task 4 & 5: Extended Crafting, Re-Avaritia, Farmer's Delight, Avaritia
+        // Delight Modules
+        public static final DeferredItem<Item> EC_BASIC_TABLE_MODULE = registerItem(
+                        "ec_basic_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> EC_ADVANCED_TABLE_MODULE = registerItem(
+                        "ec_advanced_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> EC_ELITE_TABLE_MODULE = registerItem(
+                        "ec_elite_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> EC_ULTIMATE_TABLE_MODULE = registerItem(
+                        "ec_ultimate_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> EC_COMBINATION_MODULE = registerItem(
+                        "ec_combination_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> EC_ENDER_CRAFTING_MODULE = registerItem(
+                        "ec_ender_crafting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> EC_FLUX_CRAFTING_MODULE = registerItem(
+                        "ec_flux_crafting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> EC_COMPRESSOR_MODULE = registerItem(
+                        "ec_compressor_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+
+        public static final DeferredItem<Item> AVARITIA_SCULK_TABLE_MODULE = registerItem(
+                        "avaritia_sculk_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_NETHER_TABLE_MODULE = registerItem(
+                        "avaritia_nether_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_END_TABLE_MODULE = registerItem(
+                        "avaritia_end_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_EXTREME_TABLE_MODULE = registerItem(
+                        "avaritia_extreme_table_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_SMITHING_MODULE = registerItem(
+                        "avaritia_smithing_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_COMPRESSOR_MODULE = registerItem(
+                        "avaritia_compressor_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+
+        public static final DeferredItem<Item> FD_COOKING_MODULE = registerItem(
+                        "fd_cooking_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> FD_CUTTING_MODULE = registerItem(
+                        "fd_cutting_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_COOKING_MODULE = registerItem(
+                        "avaritia_cooking_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final DeferredItem<Item> AVARITIA_STOVE_MODULE = registerItem(
+                        "avaritia_stove_module",
+                        () -> new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+        public static final Map<SakuraStorageTier, DeferredItem<SakuraStorageComponentItem>> STORAGE_COMPONENTS = new EnumMap<>(
+                        SakuraStorageTier.class);
+        public static final Map<SakuraStorageTier, DeferredItem<SakuraMemorialStorageCellItem>> STORAGE_CELLS = new EnumMap<>(
+                        SakuraStorageTier.class);
+        public static final Map<SakuraStorageTier, DeferredItem<SakuraMemorialPortableCellItem>> PORTABLE_CELLS = new EnumMap<>(
+                        SakuraStorageTier.class);
+
+        static {
+                for (SakuraStorageTier tier : SakuraStorageTier.values()) {
+                        Rarity rarity = tier.isMega() ? Rarity.EPIC : Rarity.RARE;
+                        DeferredItem<SakuraStorageComponentItem> comp = registerTypedItem(
+                                        "sakura_memorial_storage_component_" + tier.suffix(),
+                                        () -> new SakuraStorageComponentItem(tier,
+                                                        new Item.Properties().rarity(rarity)));
+                        STORAGE_COMPONENTS.put(tier, comp);
+                }
+                for (SakuraStorageTier tier : SakuraStorageTier.values()) {
+                        Rarity rarity = tier.isMega() ? Rarity.EPIC : Rarity.RARE;
+                        DeferredItem<SakuraMemorialStorageCellItem> cell = registerTypedItem(
+                                        "sakura_memorial_storage_cell_" + tier.suffix(),
+                                        () -> new SakuraMemorialStorageCellItem(tier,
+                                                        new Item.Properties().rarity(rarity)));
+                        STORAGE_CELLS.put(tier, cell);
+                }
+                for (SakuraStorageTier tier : SakuraStorageTier.values()) {
+                        Rarity rarity = tier.isMega() ? Rarity.EPIC : Rarity.RARE;
+                        DeferredItem<SakuraStorageComponentItem> comp = STORAGE_COMPONENTS.get(tier);
+                        DeferredItem<SakuraMemorialPortableCellItem> portable = registerTypedItem(
+                                        "portable_sakura_memorial_cell_" + tier.suffix(),
+                                        () -> new SakuraMemorialPortableCellItem(tier, comp::get,
+                                                        new Item.Properties().rarity(rarity)));
+                        PORTABLE_CELLS.put(tier, portable);
+                }
+        }
+
+        private static <T extends Item> DeferredItem<T> registerTypedItem(String name, Supplier<T> sup) {
+                DeferredItem<T> toReturn = ITEMS.register(name, sup);
+                ALL_ITEMS.add(toReturn);
+                return toReturn;
         }
 
         public static <T extends Item> DeferredItem<T> registerBucket(String name, Supplier<T> sup) {

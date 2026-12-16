@@ -983,6 +983,110 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
     }
 
     /**
+     * Drains Mekanism chemical container items into the machine's chemical output tank
+     * for {@code SAKURA_VACUUM_STATION}. Parallel Card scales max transfer per cycle.
+     */
+    public static Optional<MachineDynamicMatch> matchChemicalContainerVacuum(
+            ItemStackHandler inputItems,
+            IPhasorChemicalHandler handler,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (!MekReflect.AVAILABLE || MekReflect.ITEM_CHEMICAL_CAPABILITY == null || !(handler instanceof PhasorChemicalCompat chem)) {
+            return Optional.empty();
+        }
+        long space = chem.capacity - getAmount(chem.tanks[OUTPUT_TANK]);
+        if (space <= 0L) {
+            return Optional.empty();
+        }
+        long maxTransferPerCycle = 1000L * Math.max(1, maxParallel);
+        long attemptCap = Math.min(space, maxTransferPerCycle);
+        for (int slot = 0; slot < inputItems.getSlots(); slot++) {
+            ItemStack stack = inputItems.getStackInSlot(slot);
+            if (stack.isEmpty() || stack.is(Items.BUCKET) || stack.is(Items.GLASS_BOTTLE)) {
+                continue;
+            }
+            try {
+                ItemStack singleCopy = stack.copyWithCount(1);
+                Object itemCap = singleCopy.getCapability(MekReflect.ITEM_CHEMICAL_CAPABILITY);
+                if (itemCap == null) {
+                    continue;
+                }
+                Object simExtracted = MekReflect.HANDLER_EXTRACT_LONG.invoke(itemCap, attemptCap, MekReflect.ACTION_SIMULATE);
+                long drained = getAmount(simExtracted);
+                if (drained <= 0L) {
+                    continue;
+                }
+                if (!isEmpty(chem.tanks[OUTPUT_TANK]) && !isSameChemical(chem.tanks[OUTPUT_TANK], simExtracted)) {
+                    continue;
+                }
+                // Execute on probe copy to inspect remaining chemical & container state
+                Object execProbe = MekReflect.HANDLER_EXTRACT_LONG.invoke(itemCap, attemptCap, MekReflect.ACTION_EXECUTE);
+                long probeDrained = getAmount(execProbe);
+                if (probeDrained <= 0L) {
+                    continue;
+                }
+                Object postProbe = MekReflect.HANDLER_EXTRACT_LONG.invoke(itemCap, 1L, MekReflect.ACTION_SIMULATE);
+                boolean isEmptyNow = isEmpty(postProbe);
+                boolean moveToOutput = isEmptyNow || stack.getCount() > 1;
+                if (moveToOutput && !sink.canFit(List.of(singleCopy), Optional.empty())) {
+                    continue;
+                }
+                final int targetSlot = slot;
+                final long finalCap = maxTransferPerCycle;
+                double energy = com.loliprincessnina.sakuramemorial.recipe.SakuraVacuumRecipeHelper.VACUUM_ENERGY
+                        * Math.max(1.0, Math.ceil(probeDrained / 1000.0));
+                return Optional.of(new MachineDynamicMatch(
+                        energy,
+                        com.loliprincessnina.sakuramemorial.recipe.SakuraVacuumRecipeHelper.VACUUM_TICKS,
+                        1,
+                        () -> {
+                            try {
+                                ItemStack cur = inputItems.getStackInSlot(targetSlot);
+                                long curSpace = chem.capacity - getAmount(chem.tanks[OUTPUT_TANK]);
+                                if (cur.isEmpty() || curSpace <= 0L) {
+                                    return;
+                                }
+                                ItemStack execCopy = cur.copyWithCount(1);
+                                Object execCap = execCopy.getCapability(MekReflect.ITEM_CHEMICAL_CAPABILITY);
+                                if (execCap == null) {
+                                    return;
+                                }
+                                long execAttempt = Math.min(curSpace, finalCap);
+                                Object sim = MekReflect.HANDLER_EXTRACT_LONG.invoke(execCap, execAttempt, MekReflect.ACTION_SIMULATE);
+                                if (isEmpty(sim) || (!isEmpty(chem.tanks[OUTPUT_TANK]) && !isSameChemical(chem.tanks[OUTPUT_TANK], sim))) {
+                                    return;
+                                }
+                                Object actual = MekReflect.HANDLER_EXTRACT_LONG.invoke(execCap, execAttempt, MekReflect.ACTION_EXECUTE);
+                                long moved = getAmount(actual);
+                                if (moved <= 0L) {
+                                    return;
+                                }
+                                if (isEmpty(chem.tanks[OUTPUT_TANK])) {
+                                    chem.tanks[OUTPUT_TANK] = copyWithAmount(actual, moved);
+                                } else {
+                                    setAmount(chem.tanks[OUTPUT_TANK], getAmount(chem.tanks[OUTPUT_TANK]) + moved);
+                                }
+                                chem.onChanged.run();
+                                Object remCheck = MekReflect.HANDLER_EXTRACT_LONG.invoke(execCap, 1L, MekReflect.ACTION_SIMULATE);
+                                boolean nowEmpty = isEmpty(remCheck);
+                                if (nowEmpty || cur.getCount() > 1) {
+                                    inputItems.extractItem(targetSlot, 1, false);
+                                    sink.deliver(List.of(execCopy), Optional.empty());
+                                } else {
+                                    inputItems.setStackInSlot(targetSlot, execCopy);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                ));
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
      * Handles direct GUI click on a chemical tank with a carried Mekanism chemical container item.
      * - Left-click (isExtract = false): insert from item into tank (rejected on output tanks).
      * - Right-click (isExtract = true): extract from tank into item.

@@ -24,6 +24,8 @@ navigation:
 - [星宇系列](astral_materials.md)
 - [繁樱幻忆合金系列](sakura_memorial_alloy.md)
 - [电路板、处理器与压印模板](circuits_and_presses.md)
+- [特殊材料](ae_keys.md)
+- [繁樱幻忆存储元件](storage_cells.md)
 
 ## 工具
 - [幻忆手杖](memorial_staff.md)
@@ -41,6 +43,7 @@ navigation:
 ## 机器操作指南
 - [机器 IO 与按钮功能指南](io_configuration.md)
 - [流体与化学品储罐交互](tank_interaction.md)
+- [KubeJS 魔改指南](kubejs.md)
 
 ## 机器
 - [繁樱嬗变仪](machines/sakura_phasor.md)
@@ -53,7 +56,9 @@ navigation:
 - [繁樱回流仪](machines/sakura_refluentor.md)
 - [繁樱混合仪](machines/sakura_mixer.md)
 - [繁樱灌装站](machines/sakura_bottling_station.md)
+- [繁樱真空站](machines/sakura_vacuum_station.md)
 - [繁樱聚合核心](machines/sakura_fusion_core.md)
+- [繁樱织梦仪](machines/sakura_dreamweaver.md)
 - [全域充能仪](machines/omni_galvanizer.md)
 - [繁樱发电机](machines/sakura_generator.md)
 - [繁樱幻忆驱动器](machines/sakura_memorial_drive.md)

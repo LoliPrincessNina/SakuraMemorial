@@ -1,9 +1,13 @@
 package com.loliprincessnina.sakuramemorial.client.screen;
 
+import appeng.api.client.AEKeyRendering;
+import appeng.api.stacks.AmountFormat;
+import appeng.api.stacks.GenericStack;
 import com.loliprincessnina.sakuramemorial.block.SakuraMachineBlock;
 import com.loliprincessnina.sakuramemorial.compat.guideme.GuideMeBridge;
 import com.loliprincessnina.sakuramemorial.compat.mekanism.IPhasorChemicalHandler;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv;
 import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
@@ -315,6 +319,13 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             }
         }
 
+        if (machineType.hasGenericKeySlots()) {
+            renderGenericKeyGrid(guiGraphics, leftPos + machineType.getGenericKeyInX(), topPos + machineType.getGenericKeyInY(),
+                    menu.getBlockEntity().getInputGenericKeys());
+            renderGenericKeyGrid(guiGraphics, leftPos + machineType.getGenericKeyOutX(), topPos + machineType.getGenericKeyOutY(),
+                    menu.getBlockEntity().getOutputGenericKeys());
+        }
+
         if (hasChemicalSlots()) {
             IPhasorChemicalHandler chem = menu.getBlockEntity().getChemicalHandler();
             renderSingleChemicalTank(
@@ -325,6 +336,16 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     IPhasorChemicalHandler.INPUT_TANK
             );
             drawClearButton(guiGraphics, getChemInClearX(), getChemClearY(), mouseX, mouseY);
+            if (machineType.getChemicalOutX() >= 0) {
+                renderSingleChemicalTank(
+                        guiGraphics,
+                        leftPos + machineType.getChemicalOutX() + 1,
+                        topPos + machineType.getChemicalOutY() + 1,
+                        chem,
+                        IPhasorChemicalHandler.OUTPUT_TANK
+                );
+                drawClearButton(guiGraphics, getChemOutClearX(), getChemClearY(), mouseX, mouseY);
+            }
             if (machineType.hasDualChemicalTanks()) {
                 renderSingleChemicalTank(
                         guiGraphics,
@@ -335,20 +356,12 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                 );
                 renderSingleChemicalTank(
                         guiGraphics,
-                        leftPos + machineType.getChemicalOutX() + 1,
-                        topPos + machineType.getChemicalOutY() + 1,
-                        chem,
-                        IPhasorChemicalHandler.OUTPUT_TANK
-                );
-                renderSingleChemicalTank(
-                        guiGraphics,
                         leftPos + machineType.getChemicalOut2X() + 1,
                         topPos + machineType.getChemicalOutY() + 1,
                         chem,
                         IPhasorChemicalHandler.OUTPUT_TANK_2
                 );
                 drawClearButton(guiGraphics, getChemIn2ClearX(), getChemClearY(), mouseX, mouseY);
-                drawClearButton(guiGraphics, getChemOutClearX(), getChemClearY(), mouseX, mouseY);
                 drawClearButton(guiGraphics, getChemOut2ClearX(), getChemClearY(), mouseX, mouseY);
             }
         }
@@ -1020,13 +1033,14 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 2));
                     return true;
                 }
+                if (machineType.getChemicalOutX() >= 0
+                        && isInside(mouseX, mouseY, getChemOutClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+                    PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 3));
+                    return true;
+                }
                 if (machineType.hasDualChemicalTanks()) {
                     if (isInside(mouseX, mouseY, getChemIn2ClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
                         PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 6));
-                        return true;
-                    }
-                    if (isInside(mouseX, mouseY, getChemOutClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                        PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 3));
                         return true;
                     }
                     if (isInside(mouseX, mouseY, getChemOut2ClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
@@ -1064,19 +1078,98 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             if (isInside(mouseX, mouseY, leftPos + machineType.getChemicalInX(), topPos + machineType.getChemicalInY(), tankOuterW, tankOuterH)) {
                 return 2;
             }
+            if (machineType.getChemicalOutX() >= 0
+                    && isInside(mouseX, mouseY, leftPos + machineType.getChemicalOutX(), topPos + machineType.getChemicalOutY(), tankOuterW, tankOuterH)) {
+                return 3;
+            }
             if (machineType.hasDualChemicalTanks()) {
                 if (isInside(mouseX, mouseY, leftPos + machineType.getChemicalIn2X(), topPos + machineType.getChemicalInY(), tankOuterW, tankOuterH)) {
                     return 6;
-                }
-                if (isInside(mouseX, mouseY, leftPos + machineType.getChemicalOutX(), topPos + machineType.getChemicalOutY(), tankOuterW, tankOuterH)) {
-                    return 3;
                 }
                 if (isInside(mouseX, mouseY, leftPos + machineType.getChemicalOut2X(), topPos + machineType.getChemicalOutY(), tankOuterW, tankOuterH)) {
                     return 7;
                 }
             }
         }
+        if (machineType.hasGenericKeySlots()) {
+            int inX = leftPos + machineType.getGenericKeyInX();
+            int inY = topPos + machineType.getGenericKeyInY();
+            for (int i = 0; i < DistinctGenericKeyInv.SLOT_COUNT; i++) {
+                int sx = inX + (i % 2) * 18;
+                int sy = inY + (i / 2) * 18;
+                if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
+                    return 100 + i;
+                }
+            }
+            int outX = leftPos + machineType.getGenericKeyOutX();
+            int outY = topPos + machineType.getGenericKeyOutY();
+            for (int i = 0; i < DistinctGenericKeyInv.SLOT_COUNT; i++) {
+                int sx = outX + (i % 2) * 18;
+                int sy = outY + (i / 2) * 18;
+                if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
+                    return 108 + i;
+                }
+            }
+        }
         return -1;
+    }
+
+    private void renderGenericKeyGrid(GuiGraphics guiGraphics, int startX, int startY, @org.jetbrains.annotations.Nullable DistinctGenericKeyInv inv) {
+        if (inv == null) {
+            return;
+        }
+        for (int i = 0; i < inv.size(); i++) {
+            GenericStack stack = inv.getStack(i);
+            if (stack == null || stack.amount() <= 0L) {
+                continue;
+            }
+            int sx = startX + (i % 2) * 18 + 1;
+            int sy = startY + (i / 2) * 18 + 1;
+            AEKeyRendering.drawInGui(minecraft, guiGraphics, sx, sy, stack.what());
+            String label = stack.what().formatAmount(stack.amount(), AmountFormat.SLOT);
+            guiGraphics.pose().pushPose();
+            guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
+            float scale = 0.5F;
+            guiGraphics.pose().scale(scale, scale, 1.0F);
+            int textW = font.width(label);
+            int tx = Math.round((sx + 16) / scale) - textW;
+            int ty = Math.round((sy + 16) / scale) - font.lineHeight;
+            guiGraphics.drawString(font, label, tx, ty, 0xFFFFFF, true);
+            guiGraphics.pose().popPose();
+        }
+    }
+
+    private boolean renderGenericKeyGridTooltip(
+            GuiGraphics guiGraphics,
+            int startX,
+            int startY,
+            @org.jetbrains.annotations.Nullable DistinctGenericKeyInv inv,
+            String headerKey,
+            int mouseX,
+            int mouseY
+    ) {
+        if (inv == null) {
+            return false;
+        }
+        for (int i = 0; i < inv.size(); i++) {
+            int sx = startX + (i % 2) * 18;
+            int sy = startY + (i / 2) * 18;
+            if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
+                GenericStack stack = inv.getStack(i);
+                List<Component> lines = new ArrayList<>();
+                lines.add(Component.translatable(headerKey).withStyle(ChatFormatting.GOLD));
+                if (stack != null && stack.amount() > 0L) {
+                    lines.add(stack.what().getDisplayName().copy().withStyle(ChatFormatting.WHITE));
+                    lines.add(Component.literal(stack.what().formatAmount(stack.amount(), AmountFormat.FULL))
+                            .withStyle(ChatFormatting.AQUA));
+                } else {
+                    lines.add(Component.translatable("gui.sakuramemorial.ae_key_empty").withStyle(ChatFormatting.GRAY));
+                }
+                guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -1339,6 +1432,20 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             return;
         }
 
+        // Dreamweaver 2x4 generic AEKey slot tooltips
+        if (machineType.hasGenericKeySlots()) {
+            if (renderGenericKeyGridTooltip(guiGraphics, leftPos + machineType.getGenericKeyInX(),
+                    topPos + machineType.getGenericKeyInY(), menu.getBlockEntity().getInputGenericKeys(),
+                    "gui.sakuramemorial.ae_key_input", mouseX, mouseY)) {
+                return;
+            }
+            if (renderGenericKeyGridTooltip(guiGraphics, leftPos + machineType.getGenericKeyOutX(),
+                    topPos + machineType.getGenericKeyOutY(), menu.getBlockEntity().getOutputGenericKeys(),
+                    "gui.sakuramemorial.ae_key_output", mouseX, mouseY)) {
+                return;
+            }
+        }
+
         // Chemical tank tooltips (always drawn inside Sakura Phasor; shows "Requires Mekanism" when Mekanism is absent)
         if (hasChemicalSlots()) {
             IPhasorChemicalHandler chem = menu.getBlockEntity().getChemicalHandler();
@@ -1348,6 +1455,14 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     tankOuterW, tankOuterH)) {
                 renderChemicalTooltip(guiGraphics, chem, IPhasorChemicalHandler.INPUT_TANK,
                         "gui.sakuramemorial.chemical_input", mouseX, mouseY);
+                return;
+            }
+            if (machineType.getChemicalOutX() >= 0 && isInside(mouseX, mouseY,
+                    leftPos + machineType.getChemicalOutX(),
+                    topPos + machineType.getChemicalOutY(),
+                    tankOuterW, tankOuterH)) {
+                renderChemicalTooltip(guiGraphics, chem, IPhasorChemicalHandler.OUTPUT_TANK,
+                        "gui.sakuramemorial.chemical_output", mouseX, mouseY);
                 return;
             }
             if (machineType.hasDualChemicalTanks()) {
