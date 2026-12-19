@@ -1,0 +1,39 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "ae2:inscriber",
+      "count": 16
+    },
+    {
+      "item": "ae2:calculation_processor_press",
+      "count": 1
+    },
+    {
+      "item": "ae2:engineering_processor_press",
+      "count": 1
+    },
+    {
+      "item": "ae2:logic_processor_press",
+      "count": 1
+    },
+    {
+      "item": "ae2:silicon_press",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "ae2:processor"
+      }
+    }
+  ]
+}

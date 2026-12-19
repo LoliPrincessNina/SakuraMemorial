@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:item/infinite_acceleration_card"
+  }
+}

@@ -2,6 +2,7 @@ package com.loliprincessnina.sakuramemorial.recipe;
 
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.util.ModTags;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -55,20 +56,23 @@ public record SakuraMachineRecipe(
 ) implements Recipe<SakuraMachineRecipeInput> {
 
     /**
-     * Lenient MapCodec for the "module" field: accepts missing key, explicit JSON null,
-     * empty string, or any item ResourceLocation string. Missing/null/unregistered values
-     * automatically fall back to {@code sakuramemorial:blank_module} at match and JEI time.
-     * Also accepts legacy "mold" key on decode for external datapack/KubeJS compatibility.
+     * Lenient MapCodec for the "recipe_group" / "module" field: accepts missing key, explicit JSON null,
+     * empty string, or any ResourceLocation string (a recipe_group ID, Fluid ID, Chemical ID, or Item ID).
+     * Missing/null/blank values automatically fall back to {@code sakuramemorial:blank}.
+     * Accepts {@code "recipe_group"}, {@code "module"}, or legacy {@code "mold"} on decode.
      */
     private static final MapCodec<Optional<ResourceLocation>> LENIENT_MODULE_CODEC = new MapCodec<>() {
         @Override
         public <T> Stream<T> keys(DynamicOps<T> ops) {
-            return Stream.of(ops.createString("module"));
+            return Stream.of(ops.createString("recipe_group"));
         }
 
         @Override
         public <T> DataResult<Optional<ResourceLocation>> decode(DynamicOps<T> ops, MapLike<T> input) {
-            T raw = input.get("module");
+            T raw = input.get("recipe_group");
+            if (raw == null) {
+                raw = input.get("module");
+            }
             if (raw == null) {
                 raw = input.get("mold");
             }
@@ -90,7 +94,7 @@ public record SakuraMachineRecipe(
         @Override
         public <T> RecordBuilder<T> encode(Optional<ResourceLocation> value, DynamicOps<T> ops, RecordBuilder<T> prefix) {
             if (value.isPresent()) {
-                prefix.add("module", ops.createString(value.get().toString()));
+                prefix.add("recipe_group", ops.createString(value.get().toString()));
             }
             return prefix;
         }
@@ -104,8 +108,8 @@ public record SakuraMachineRecipe(
             SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("fluid_input").forGetter(SakuraMachineRecipe::fluidInput),
             ItemStack.CODEC.listOf().optionalFieldOf("item_outputs", List.of()).forGetter(SakuraMachineRecipe::itemOutputs),
             FluidStack.CODEC.optionalFieldOf("fluid_output").forGetter(SakuraMachineRecipe::fluidOutput),
-            Codec.DOUBLE.optionalFieldOf("energy", 1000.0).forGetter(SakuraMachineRecipe::energy),
-            Codec.INT.optionalFieldOf("time", 100).forGetter(SakuraMachineRecipe::time)
+            Codec.DOUBLE.optionalFieldOf("energy", 16000.0).forGetter(SakuraMachineRecipe::energy),
+            Codec.INT.optionalFieldOf("time", 200).forGetter(SakuraMachineRecipe::time)
     ).apply(instance, SakuraMachineRecipe::new));
 
     /**
@@ -120,8 +124,8 @@ public record SakuraMachineRecipe(
                 SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("fluid_input").forGetter(SakuraMachineRecipe::fluidInput),
                 ItemStack.CODEC.listOf().optionalFieldOf("item_outputs", List.of()).forGetter(SakuraMachineRecipe::itemOutputs),
                 FluidStack.CODEC.optionalFieldOf("fluid_output").forGetter(SakuraMachineRecipe::fluidOutput),
-                Codec.DOUBLE.optionalFieldOf("energy", 1000.0).forGetter(SakuraMachineRecipe::energy),
-                Codec.INT.optionalFieldOf("time", 100).forGetter(SakuraMachineRecipe::time)
+                Codec.DOUBLE.optionalFieldOf("energy", 16000.0).forGetter(SakuraMachineRecipe::energy),
+                Codec.INT.optionalFieldOf("time", 200).forGetter(SakuraMachineRecipe::time)
         ).apply(instance, (mold, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput, energy, time) ->
                 new SakuraMachineRecipe(fixedMachine, mold, catalyst, itemInputs, fluidInput, itemOutputs, fluidOutput, energy, time)));
     }
@@ -160,19 +164,44 @@ public record SakuraMachineRecipe(
     }
 
     /**
-     * Resolves the effective required mold/module item ID.
-     * Whenever {@code mold} is omitted, {@code null}, blank, or points to an unregistered/non-existent item,
-     * this automatically falls back to {@code sakuramemorial:blank_module} instead of requiring no module.
+     * Resolves the effective required Function Slot identifier (a {@code recipe_group} ID,
+     * Fluid ID, Chemical ID, or regular Item ID).
+     * Whenever omitted or blank, falls back to {@code sakuramemorial:blank}.
      */
     public ResourceLocation resolveEffectiveMoldId() {
         if (this.mold.isPresent()) {
-            ResourceLocation id = this.mold.get();
-            Item item = BuiltInRegistries.ITEM.get(id);
-            if (item != Items.AIR) {
-                return id;
-            }
+            return this.mold.get();
         }
         return ModItems.BLANK_MODULE.getId();
+    }
+
+    /**
+     * Resolves the display/matching {@link Ingredient} for this recipe's Function Slot requirement.
+     */
+    public Ingredient resolveFunctionIngredient() {
+        ResourceLocation id = resolveEffectiveMoldId();
+        if (ModItems.BLANK_MODULE.getId().equals(id)) {
+            return Ingredient.of(ModItems.BLANK_MODULE.get());
+        }
+        // Known recipe_group -> filled module with that recipe_group component
+        if (ModuleRecipeGroups.getInfo(id) != null) {
+            return ModuleRecipeGroups.ingredientOf(id);
+        }
+        // Regular registered item (e.g. AE2 press, tiny_tnt)
+        Item item = BuiltInRegistries.ITEM.get(id);
+        if (item != Items.AIR) {
+            return Ingredient.of(item);
+        }
+        // Registered fluid -> its bucket item for JEI/recipe book display if available
+        var fluid = BuiltInRegistries.FLUID.get(id);
+        if (fluid != null && fluid != net.minecraft.world.level.material.Fluids.EMPTY) {
+            Item bucket = fluid.getBucket();
+            if (bucket != Items.AIR) {
+                return Ingredient.of(bucket);
+            }
+        }
+        // Custom KJS recipe_group -> filled module with that recipe_group component
+        return ModuleRecipeGroups.ingredientOf(id);
     }
 
     @Override
@@ -180,7 +209,7 @@ public record SakuraMachineRecipe(
         if (input.machineType() != this.machine) {
             return false;
         }
-        if (!matchesMold(resolveEffectiveMoldId(), input.functionItem())) {
+        if (this.machine.hasFunctionSlot() && !matchesMold(resolveEffectiveMoldId(), input.functionItem())) {
             return false;
         }
         if (this.catalyst.isPresent() && !matchesCatalyst(this.catalyst.get(), input.catalyst())) {
@@ -193,33 +222,14 @@ public record SakuraMachineRecipe(
     }
 
     public static boolean matchesMold(ResourceLocation requiredMoldId, ItemStack providedFunctionItem) {
-        if (providedFunctionItem.isEmpty()) {
-            return false;
-        }
-        ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(providedFunctionItem.getItem());
-        if (requiredMoldId.equals(actualId)) {
-            return true;
-        }
-        // Cosmilite Press acts as a universal substitute for any press mold
-        if (providedFunctionItem.is(ModItems.COSMILITE_PRESS.get())) {
-            Item requiredItem = BuiltInRegistries.ITEM.get(requiredMoldId);
-            if (requiredItem != Items.AIR && isAnyPress(new ItemStack(requiredItem))) {
-                return true;
-            }
-        }
-        // ECO Large Working Station Module is downward-compatible with ECO Working Station Module recipes
-        if (providedFunctionItem.is(ModItems.ECO_LARGE_WORKING_STATION_MODULE.get())
-                && ModItems.ECO_WORKING_STATION_MODULE.getId().equals(requiredMoldId)) {
-            return true;
-        }
-        return false;
+        return FunctionItemMatcher.matches(requiredMoldId, providedFunctionItem);
     }
 
     private static boolean matchesCatalyst(Ingredient required, ItemStack provided) {
         if (required.test(provided)) {
             return true;
         }
-        if (!provided.isEmpty() && provided.is(ModItems.COSMILITE_PRESS.get())) {
+        if (isUniversalPress(provided)) {
             for (ItemStack candidate : required.getItems()) {
                 if (isAnyPress(candidate)) {
                     return true;
@@ -229,15 +239,27 @@ public record SakuraMachineRecipe(
         return false;
     }
 
+    public static boolean isUniversalPress(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (stack.is(ModItems.COSMILITE_PRESS.get())) {
+            return true;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return "universal_press".equals(id.getPath());
+    }
+
     public static boolean isAnyPress(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.is(ModTags.Items.PRESSES)) {
+        if (stack.is(ModTags.Items.PRESSES) || isUniversalPress(stack)) {
             return true;
         }
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return "ae2".equals(id.getNamespace()) && id.getPath().endsWith("_press");
+        String path = id.getPath();
+        return path.endsWith("_press") || path.contains("inscriber_template");
     }
 
     /**
@@ -247,7 +269,8 @@ public record SakuraMachineRecipe(
     public int[] matchItemInputs(List<ItemStack> available) {
         int[] remaining = new int[available.size()];
         for (int i = 0; i < available.size(); i++) {
-            remaining[i] = available.get(i).getCount();
+            ItemStack st = available.get(i);
+            remaining[i] = ModItems.isPlaceholder(st) ? 0 : st.getCount();
         }
         int[] consumed = new int[available.size()];
 
@@ -300,9 +323,11 @@ public record SakuraMachineRecipe(
     @Override
     public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> list = NonNullList.create();
-        Item moldItem = BuiltInRegistries.ITEM.get(resolveEffectiveMoldId());
-        if (moldItem != Items.AIR) {
-            list.add(Ingredient.of(moldItem));
+        if (this.machine.hasFunctionSlot()) {
+            Ingredient fnIng = resolveFunctionIngredient();
+            if (!fnIng.isEmpty()) {
+                list.add(fnIng);
+            }
         }
         catalyst.ifPresent(list::add);
         for (SizedIngredient sized : itemInputs) {

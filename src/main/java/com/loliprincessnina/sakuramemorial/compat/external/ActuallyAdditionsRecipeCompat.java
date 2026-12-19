@@ -1,18 +1,15 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -34,6 +31,7 @@ import java.util.Optional;
 public final class ActuallyAdditionsRecipeCompat {
 
     private static final ResourceLocation LASER_TYPE_ID = ResourceLocation.parse("actuallyadditions:laser");
+    private static final ResourceLocation EMPOWER_TYPE_ID = ResourceLocation.parse("actuallyadditions:empower");
     private static final ResourceLocation EMPOWERING_TYPE_ID = ResourceLocation.parse("actuallyadditions:empowering");
     private static final ResourceLocation CRUSHING_TYPE_ID = ResourceLocation.parse("actuallyadditions:crushing");
 
@@ -93,7 +91,8 @@ public final class ActuallyAdditionsRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        for (Recipe<?> recipe : getRecipesOfType(level, EMPOWERING_TYPE_ID)) {
+        for (RecipeHolder<?> holder : getEmpowererRecipeHolders(level)) {
+            Recipe<?> recipe = holder.value();
             try {
                 List<Ingredient> ingredients = extractEmpowererIngredients(recipe);
                 ItemStack result = extractEmpowererResult(recipe, level);
@@ -566,13 +565,21 @@ public final class ActuallyAdditionsRecipeCompat {
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
-        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
-        if (type == null) {
-            return List.of();
+    private static List<RecipeHolder<?>> getEmpowererRecipeHolders(Level level) {
+        List<RecipeHolder<?>> out = new ArrayList<>();
+        java.util.Set<ResourceLocation> seen = new java.util.HashSet<>();
+        for (ResourceLocation typeId : List.of(EMPOWER_TYPE_ID, EMPOWERING_TYPE_ID)) {
+            for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, typeId.toString())) {
+                if (seen.add(holder.id())) {
+                    out.add(holder);
+                }
+            }
         }
-        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
+        return out;
+    }
+
+    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
+        List<RecipeHolder<?>> holders = com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, typeId.toString());
         List<Recipe<?>> result = new ArrayList<>(holders.size());
         for (RecipeHolder<?> holder : holders) {
             result.add(holder.value());
@@ -582,8 +589,9 @@ public final class ActuallyAdditionsRecipeCompat {
 
     public static List<SakuraJeiRecipe> collectJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient laserMod = Ingredient.of(ModItems.ATOMIC_RECONSTRUCTOR_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, LASER_TYPE_ID)) {
+        Ingredient laserMod = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AA_LASER);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, LASER_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
             try {
                 Ingredient input = invokeMethod(recipe, "getInput", Ingredient.class);
                 if (input == null || input.isEmpty()) {
@@ -609,13 +617,14 @@ public final class ActuallyAdditionsRecipeCompat {
                         40,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }
 
-        Ingredient empMod = Ingredient.of(ModItems.EMPOWERER_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, EMPOWERING_TYPE_ID)) {
+        Ingredient empMod = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AA_EMPOWERER);
+        for (RecipeHolder<?> holder : getEmpowererRecipeHolders(level)) {
+            Recipe<?> recipe = holder.value();
             try {
                 List<Ingredient> rawInputs = extractEmpowererIngredients(recipe);
                 List<SizedIngredient> inputs = new ArrayList<>(rawInputs.size());
@@ -639,7 +648,117 @@ public final class ActuallyAdditionsRecipeCompat {
                         extractTime(recipe, 50),
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // Crusher (with secondary byproduct chance -> Sakura Disintegrator)
+        Ingredient crusherMod = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AA_CRUSHING);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, CRUSHING_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
+            try {
+                Ingredient input = invokeMethod(recipe, "getInput", Ingredient.class);
+                if (input == null || input.isEmpty()) {
+                    var ings = recipe.getIngredients();
+                    if (!ings.isEmpty()) {
+                        input = ings.getFirst();
+                    }
+                }
+                ItemStack primary = extractPrimaryCrusherOutput(recipe, level);
+                ItemStack secondary = extractSecondaryCrusherOutput(recipe);
+                float secondaryChance = extractSecondaryCrusherChance(recipe);
+                if (input == null || input.isEmpty() || primary.isEmpty()) {
+                    continue;
+                }
+                List<ItemStack> outs = new ArrayList<>();
+                List<Float> chances = new ArrayList<>();
+                outs.add(primary);
+                chances.add(1.0F);
+                if (!secondary.isEmpty() && secondaryChance > 0.0F) {
+                    outs.add(secondary);
+                    chances.add(secondaryChance);
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_DISINTEGRATOR,
+                        SakuraMachineMode.CRUSHING,
+                        crusherMod,
+                        Optional.empty(),
+                        List.of(new SizedIngredient(input, 1)),
+                        Optional.empty(),
+                        outs,
+                        Optional.empty(),
+                        extractEnergy(recipe, 1200.0),
+                        40,
+                        null,
+                        null
+                ).withOutputChances(chances).withRecipeId(holder.id()));
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // Canola Press (Item -> Fluid, Sakura Phasor)
+        Ingredient pressMod = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AA_CANOLA_PRESS);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, PRESSING_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
+            try {
+                Ingredient input = invokeMethod(recipe, "getInput", Ingredient.class);
+                if (input == null || input.isEmpty()) {
+                    var ings = recipe.getIngredients();
+                    if (!ings.isEmpty()) {
+                        input = ings.getFirst();
+                    }
+                }
+                FluidStack outFluid = extractFluidFieldOrMethod(recipe,
+                        List.of("getOutput", "getFluid", "output", "fluid"),
+                        List.of("output", "fluid", "result"));
+                if (input == null || input.isEmpty() || outFluid.isEmpty()) {
+                    continue;
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_PHASOR,
+                        SakuraMachineMode.SOLID_TO_FLUID,
+                        pressMod,
+                        Optional.empty(),
+                        List.of(new SizedIngredient(input, 1)),
+                        Optional.empty(),
+                        List.of(),
+                        Optional.of(outFluid),
+                        extractEnergy(recipe, 1000.0),
+                        40,
+                        null, null
+                ).withRecipeId(holder.id()));
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // Fermenting Barrel (Fluid -> Fluid, Sakura Phasor)
+        Ingredient fermMod = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AA_FERMENTING);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, FERMENTING_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
+            try {
+                FluidStack inFluid = extractFluidFieldOrMethod(recipe,
+                        List.of("getInput", "input", "getInputFluid"),
+                        List.of("input", "inputFluid", "ingredient"));
+                FluidStack outFluid = extractFluidFieldOrMethod(recipe,
+                        List.of("getOutput", "output", "getOutputFluid", "result"),
+                        List.of("output", "outputFluid", "result"));
+                if (inFluid.isEmpty() || outFluid.isEmpty()) {
+                    continue;
+                }
+                results.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_PHASOR,
+                        SakuraMachineMode.FLUID_TO_SOLID,
+                        fermMod,
+                        Optional.empty(),
+                        List.of(),
+                        Optional.of(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of(inFluid.getFluid(), inFluid.getAmount())),
+                        List.of(),
+                        Optional.of(outFluid),
+                        extractEnergy(recipe, 1000.0),
+                        extractTime(recipe, 40),
+                        null, null
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }

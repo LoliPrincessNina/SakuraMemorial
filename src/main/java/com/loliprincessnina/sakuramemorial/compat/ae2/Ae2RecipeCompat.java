@@ -60,17 +60,34 @@ public final class Ae2RecipeCompat {
         if (pressStack.isEmpty()) {
             return Optional.empty();
         }
-        boolean isUniversalPress = pressStack.is(ModItems.COSMILITE_PRESS.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
-            InscriberParts parts = extractInscriberParts(recipe, level);
+        boolean isUniversalPress = SakuraMachineRecipe.isUniversalPress(pressStack);
+        ItemStack whitelistTarget = com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getActiveWhitelistTarget();
+        boolean hasWhitelist = whitelistTarget != null && !whitelistTarget.isEmpty();
+
+        Optional<MachineDynamicMatch> pressDupFallback = Optional.empty();
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache
+                .getSortedExternalRecipes(level, INSCRIBER_TYPE_ID.toString())) {
+            InscriberParts parts = extractInscriberParts(holder.value(), level);
             if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
                 continue;
             }
-            boolean topIsPress = !parts.top().isEmpty() && parts.bottom().isEmpty()
-                    && (parts.top().test(pressStack) || (isUniversalPress && matchesAnyPressIngredient(parts.top())));
-            boolean bottomIsPress = !parts.bottom().isEmpty() && parts.top().isEmpty()
-                    && (parts.bottom().test(pressStack) || (isUniversalPress && matchesAnyPressIngredient(parts.bottom())));
-            if (!topIsPress && !bottomIsPress) {
+            if (hasWhitelist && !com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache
+                    .matchesWhitelistTarget(parts.result(), whitelistTarget)) {
+                continue;
+            }
+            Ingredient templateIng = null;
+            if (!parts.top().isEmpty() && parts.bottom().isEmpty()) {
+                templateIng = parts.top();
+            } else if (!parts.bottom().isEmpty() && parts.top().isEmpty()) {
+                templateIng = parts.bottom();
+            }
+            if (templateIng == null) {
+                continue;
+            }
+            boolean exactMatch = templateIng.test(pressStack);
+            boolean universalMatch = isUniversalPress
+                    && (parts.isInscribeMode() || matchesAnyPressIngredient(templateIng));
+            if (!exactMatch && !universalMatch) {
                 continue;
             }
             Optional<MachineDynamicMatch> match = matchIngredientsAndBuild(
@@ -78,10 +95,18 @@ public final class Ae2RecipeCompat {
                     1000.0, 60, maxParallel, sink
             );
             if (match.isPresent()) {
+                // When using Universal Press without an explicit whitelist target, prefer non-press outputs
+                // (e.g. printed circuits) over press-duplication recipes if an input is shared.
+                if (isUniversalPress && !exactMatch && !hasWhitelist && SakuraMachineRecipe.isAnyPress(parts.result())) {
+                    if (pressDupFallback.isEmpty()) {
+                        pressDupFallback = match;
+                    }
+                    continue;
+                }
                 return match;
             }
         }
-        return Optional.empty();
+        return pressDupFallback;
     }
 
     /**
@@ -198,7 +223,8 @@ public final class Ae2RecipeCompat {
             return Optional.empty();
         }
 
-        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TRANSFORM_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             try {
                 Object circumstance = invokePublic(recipe, "getCircumstance");
                 if (circumstance == null) {
@@ -251,7 +277,8 @@ public final class Ae2RecipeCompat {
         }
         Set<Item> seen = new LinkedHashSet<>();
         List<ItemStack> buckets = new ArrayList<>();
-        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TRANSFORM_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             try {
                 Object circumstance = invokePublic(recipe, "getCircumstance");
                 if (circumstance == null || !Boolean.TRUE.equals(invokePublic(circumstance, "isFluid"))) {
@@ -280,7 +307,8 @@ public final class Ae2RecipeCompat {
     public static List<SakuraJeiRecipe> collectTransformJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
         Item tinyTnt = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:tiny_tnt"));
-        for (Recipe<?> recipe : getRecipesOfType(level, TRANSFORM_TYPE_ID)) {
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TRANSFORM_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             try {
                 Object circumstance = invokePublic(recipe, "getCircumstance");
                 if (circumstance == null) {
@@ -334,7 +362,7 @@ public final class Ae2RecipeCompat {
                         60,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }
@@ -381,7 +409,8 @@ public final class Ae2RecipeCompat {
      */
     public static List<SakuraJeiRecipe> collectInscriberPressJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, INSCRIBER_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             InscriberParts parts = extractInscriberParts(recipe, level);
             if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
                 continue;
@@ -395,10 +424,21 @@ public final class Ae2RecipeCompat {
             if (press.isEmpty()) {
                 continue;
             }
+            Ingredient displayPress = press;
+            if (parts.isInscribeMode() || matchesAnyPressIngredient(press)) {
+                ItemStack cosmilite = new ItemStack(ModItems.COSMILITE_PRESS.get());
+                if (!press.test(cosmilite)) {
+                    ItemStack[] baseItems = press.getItems();
+                    ItemStack[] combined = new ItemStack[baseItems.length + 1];
+                    System.arraycopy(baseItems, 0, combined, 0, baseItems.length);
+                    combined[baseItems.length] = cosmilite;
+                    displayPress = Ingredient.of(combined);
+                }
+            }
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_SYNTHESIZER,
                     SakuraMachineMode.INSCRIBE,
-                    press,
+                    displayPress,
                     Optional.empty(),
                     List.of(new SizedIngredient(parts.middle(), 1)),
                     Optional.empty(),
@@ -408,7 +448,7 @@ public final class Ae2RecipeCompat {
                     60,
                     null,
                     null
-            ));
+            ).withRecipeId(holder.id()));
         }
         return results;
     }
@@ -418,8 +458,9 @@ public final class Ae2RecipeCompat {
      */
     public static List<SakuraJeiRecipe> collectInscriberCrushingJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient module = Ingredient.of(ModItems.AE_CRUSHING_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+        Ingredient module = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AE_CRUSHING);
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, INSCRIBER_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             InscriberParts parts = extractInscriberParts(recipe, level);
             if (parts == null || parts.middle().isEmpty() || parts.result().isEmpty()) {
                 continue;
@@ -440,7 +481,7 @@ public final class Ae2RecipeCompat {
                     60,
                     null,
                     null
-            ));
+            ).withRecipeId(holder.id()));
         }
         return results;
     }
@@ -450,8 +491,9 @@ public final class Ae2RecipeCompat {
      */
     public static List<SakuraJeiRecipe> collectInscriberProcessorJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient module = Ingredient.of(ModItems.PROCESSOR_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, INSCRIBER_TYPE_ID)) {
+        Ingredient module = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AE_PROCESSOR);
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, INSCRIBER_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             InscriberParts parts = extractInscriberParts(recipe, level);
             if (parts == null || parts.middle().isEmpty() || parts.top().isEmpty() || parts.bottom().isEmpty() || parts.result().isEmpty()) {
                 continue;
@@ -473,7 +515,7 @@ public final class Ae2RecipeCompat {
                     80,
                     null,
                     null
-            ));
+            ).withRecipeId(holder.id()));
         }
         return results;
     }
@@ -483,8 +525,9 @@ public final class Ae2RecipeCompat {
      */
     public static List<SakuraJeiRecipe> collectChargerJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient module = Ingredient.of(ModItems.CHARGER_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, CHARGER_TYPE_ID)) {
+        Ingredient module = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.AE_CHARGER);
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, CHARGER_TYPE_ID)) {
+            Recipe<?> recipe = holder.value();
             try {
                 Method getIng = recipe.getClass().getMethod("getIngredient");
                 Ingredient ingredient = (Ingredient) getIng.invoke(recipe);
@@ -505,7 +548,7 @@ public final class Ae2RecipeCompat {
                         80,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }
@@ -522,6 +565,15 @@ public final class Ae2RecipeCompat {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
+    private static List<RecipeHolder<?>> getRecipeHoldersOfType(Level level, ResourceLocation typeId) {
+        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
+        if (type == null) {
+            return List.of();
+        }
+        return level.getRecipeManager().getAllRecipesFor(type);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
         RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
         if (type == null) {
@@ -535,7 +587,7 @@ public final class Ae2RecipeCompat {
         return recipes;
     }
 
-    private record InscriberParts(Ingredient top, Ingredient middle, Ingredient bottom, ItemStack result) {
+    private record InscriberParts(Ingredient top, Ingredient middle, Ingredient bottom, ItemStack result, boolean isInscribeMode) {
     }
 
     private static InscriberParts extractInscriberParts(Recipe<?> recipe, Level level) {
@@ -544,12 +596,21 @@ public final class Ae2RecipeCompat {
             Ingredient top = (Ingredient) cls.getMethod("getTopOptional").invoke(recipe);
             Ingredient middle = (Ingredient) cls.getMethod("getMiddleInput").invoke(recipe);
             Ingredient bottom = (Ingredient) cls.getMethod("getBottomOptional").invoke(recipe);
+            boolean isInscribeMode = false;
+            try {
+                Object procType = cls.getMethod("getProcessType").invoke(recipe);
+                if (procType != null && "INSCRIBE".equalsIgnoreCase(procType.toString())) {
+                    isInscribeMode = true;
+                }
+            } catch (Throwable ignored) {
+            }
             ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
             return new InscriberParts(
                     top == null ? Ingredient.EMPTY : top,
                     middle == null ? Ingredient.EMPTY : middle,
                     bottom == null ? Ingredient.EMPTY : bottom,
-                    result
+                    result,
+                    isInscribeMode
             );
         } catch (Throwable ignored) {
             return null;

@@ -16,6 +16,6 @@
     "id": "mekanism:heavy_water"
   },
   "machine": "sakura_phasor",
-  "module": "sakuramemorial:heavy_water_module",
+  "recipe_group": "mekanism:heavy_water",
   "time": 20
 }

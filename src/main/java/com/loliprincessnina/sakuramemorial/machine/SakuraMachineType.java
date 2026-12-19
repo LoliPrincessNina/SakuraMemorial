@@ -2,7 +2,8 @@ package com.loliprincessnina.sakuramemorial.machine;
 
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
-import com.loliprincessnina.sakuramemorial.util.ModTags;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
+import com.loliprincessnina.sakuramemorial.recipe.FunctionItemMatcher;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,15 +13,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
@@ -42,88 +40,150 @@ import java.util.function.Supplier;
  */
 public enum SakuraMachineType implements StringRepresentable {
 
-    SAKURA_PHASOR(
-            "sakura_phasor",
-            16, 4,
+    // ==================== 4.1 能源與基礎機器 ====================
+    SAKURA_GENERATOR(
+            "sakura_generator",
+            32, 8,
             0,
-            16, 4,
-            true, true,
-            List.of(
-                    SakuraMachineMode.SOLID_TO_FLUID,
-                    SakuraMachineMode.FLUID_TO_SOLID,
-                    SakuraMachineMode.VAPORIZATION,
-                    SakuraMachineMode.CONDENSATION,
-                    SakuraMachineMode.SUBLIMATION,
-                    SakuraMachineMode.DEPOSITION
-            ),
-            254, 196,
-            7, 18,
-            12, 39, 30,
-            27, 18,
-            52, 18,
-            -1, -1,
-            128, 45,
-            150, 18,
-            237, 18
-    ),
-    SAKURA_CALCINER(
-            "sakura_calciner",
-            16, 4,
-            0,
-            16, 4,
-            false, false,
-            List.of(SakuraMachineMode.SMELTING, SakuraMachineMode.BLASTING, SakuraMachineMode.SMOKING, SakuraMachineMode.CAMPFIRE),
-            212, 196,
-            7, 18,
-            12, 39, 30,
-            -1, -1,
-            30, 18,
-            -1, -1,
-            108, 45,
-            132, 18,
-            -1, -1
-    ),
-    SAKURA_GERMINATOR(
-            "sakura_germinator",
             0, 1,
-            4,
-            16, 4,
-            true, true,
-            List.of(SakuraMachineMode.CRYSTAL_GROWTH, SakuraMachineMode.PLANT_GROWTH),
-            204, 196,
-            7, 18,
-            12, 39, 30,
-            33, 18,
-            -1, -1,
-            52, 18,
-            78, 45,
-            104, 18,
-            184, 18
-    ),
-    SAKURA_COLLAPSOR(
-            "sakura_collapsor",
-            16, 4,
-            0,
-            8, 2,
             true, false,
-            List.of(SakuraMachineMode.CONDENSE),
+            List.of(SakuraMachineMode.SMELTING),
             198, 196,
-            7, 18,
-            12, 39, 30,
+            -1000, -1000,
+            12, 19, 50,
             30, 18,
             46, 18,
             -1, -1,
-            126, 45,
-            152, 18,
+            -1000, -1000,
+            -1, -1,
             -1, -1
     ),
-    SAKURA_SYNTHESIZER(
-            "sakura_synthesizer",
+    SAKURA_GALVANIZER(
+            "sakura_galvanizer",
+            32, 8,
+            0,
+            0, 1,
+            false, false,
+            List.of(SakuraMachineMode.AE_CHARGER),
+            204, 196,
+            -1000, -1000,
+            12, 39, 30,
+            -1, -1,
+            51, 18,
+            -1, -1,
+            -1000, -1000,
+            -1, -1,
+            -1, -1
+    ),
+    SAKURA_FORGER(
+            "sakura_forger",
             16, 4,
             0,
             16, 4,
             false, false,
-            List.of(SakuraMachineMode.INSCRIBE),
+            List.of(SakuraMachineMode.FORGING),
+            212, 196,
+            -1000, -1000,
+            12, 19, 50,
+            -1, -1,
+            30, 18,
+            -1, -1,
+            108, 45,
+            132, 18,
+            -1, -1
+    ),
+    SAKURA_VACUUM_STATION(
+            "sakura_vacuum_station",
+            4, 1,
+            0,
+            4, 1,
+            false, true,
+            List.of(SakuraMachineMode.VACUUM),
+            184, 196,
+            -1000, -1000,
+            12, 19, 50,
+            -1, -1,
+            36, 18,
+            -1, -1,
+            65, 45,
+            96, 18,
+            124, 18
+    ),
+    SAKURA_BOTTLING_STATION(
+            "sakura_bottling_station",
+            4, 1,
+            0,
+            4, 1,
+            true, false,
+            List.of(SakuraMachineMode.BOTTLING),
+            184, 196,
+            -1000, -1000,
+            12, 19, 50,
+            39, 18,
+            86, 18,
+            -1, -1,
+            116, 45,
+            146, 18,
+            -1, -1
+    ),
+    SAKURA_MIXER(
+            "sakura_mixer",
+            4, 1,
+            0,
+            3, 1,
+            true, false,
+            List.of(SakuraMachineMode.BREWING),
+            184, 196,
+            -1000, -1000,
+            12, 19, 50,
+            35, 18,
+            82, 27,
+            -1, -1,
+            112, 45,
+            142, 27,
+            -1, -1
+    ),
+    SAKURA_TIDEVEIL(
+            "sakura_tideveil",
+            0, 1,
+            1,
+            32, 8,
+            true, false,
+            List.of(SakuraMachineMode.FISHING),
+            218, 196,
+            -1000, -1000,
+            12, 39, 30,
+            30, 18,
+            -1, -1,
+            7, 18,
+            44, 45,
+            66, 18,
+            -1, -1
+    ),
+    SAKURA_HARMONIZER(
+            "sakura_harmonizer",
+            16, 4,
+            0,
+            16, 4,
+            false, false,
+            List.of(SakuraMachineMode.HARMONIZING),
+            212, 196,
+            -1000, -1000,
+            12, 19, 50,
+            -1, -1,
+            30, 18,
+            -1, -1,
+            108, 45,
+            132, 18,
+            -1, -1
+    ),
+    SAKURA_EMPORIUM(
+            "sakura_emporium",
+            16, 4,
+            0,
+            16, 4,
+            false, false,
+            List.of(SakuraMachineMode.TRADING),
             212, 196,
             7, 18,
             12, 39, 30,
@@ -134,23 +194,24 @@ public enum SakuraMachineType implements StringRepresentable {
             132, 18,
             -1, -1
     ),
-    SAKURA_DISINTEGRATOR(
-            "sakura_disintegrator",
+    SAKURA_STARBREAKER(
+            "sakura_starbreaker",
             16, 4,
             0,
             16, 4,
-            true, true,
-            List.of(SakuraMachineMode.CRUSHING, SakuraMachineMode.DECOMPOSE),
-            236, 196,
+            false, false,
+            List.of(SakuraMachineMode.STARBREAKING),
+            212, 196,
             7, 18,
             12, 39, 30,
-            29, 18,
-            43, 18,
             -1, -1,
-            120, 45,
-            143, 18,
-            219, 18
+            30, 18,
+            -1, -1,
+            108, 45,
+            132, 18,
+            -1, -1
     ),
+    // ==================== 4.2 繁櫻匯鑄儀 ====================
     SAKURA_POLYMERIZER(
             "sakura_polymerizer",
             4, 1,
@@ -168,6 +229,7 @@ public enum SakuraMachineType implements StringRepresentable {
             124, 18,
             156, 18
     ),
+    // ==================== 4.3 繁櫻迴流儀 ====================
     SAKURA_REFLUENTOR(
             "sakura_refluentor",
             16, 4,
@@ -198,93 +260,142 @@ public enum SakuraMachineType implements StringRepresentable {
             146, 18,
             -1, -1
     ),
-    OMNI_GALVANIZER(
-            "omni_galvanizer",
-            32, 8,
+    // ==================== 4.4 繁櫻鍛冶儀 ====================
+    SAKURA_CALCINER(
+            "sakura_calciner",
+            16, 4,
             0,
-            0, 1,
+            16, 4,
             false, false,
-            List.of(SakuraMachineMode.AE_CHARGER),
-            204, 196,
-            -1000, -1000,
+            List.of(SakuraMachineMode.SMELTING, SakuraMachineMode.BLASTING, SakuraMachineMode.SMOKING, SakuraMachineMode.CAMPFIRE),
+            212, 196,
+            7, 18,
             12, 39, 30,
             -1, -1,
-            51, 18,
+            30, 18,
             -1, -1,
-            -1000, -1000,
-            -1, -1,
+            108, 45,
+            132, 18,
             -1, -1
     ),
-    SAKURA_GENERATOR(
-            "sakura_generator",
-            32, 8,
-            0,
+    // ==================== 4.5 繁櫻培育儀 ====================
+    SAKURA_GERMINATOR(
+            "sakura_germinator",
             0, 1,
+            4,
+            16, 4,
+            true, true,
+            List.of(SakuraMachineMode.CRYSTAL_GROWTH, SakuraMachineMode.PLANT_GROWTH),
+            204, 196,
+            7, 18,
+            12, 39, 30,
+            33, 18,
+            -1, -1,
+            52, 18,
+            78, 45,
+            104, 18,
+            184, 18
+    ),
+    // ==================== 4.6 繁櫻解絡儀 ====================
+    SAKURA_DISINTEGRATOR(
+            "sakura_disintegrator",
+            16, 4,
+            0,
+            16, 4,
+            true, true,
+            List.of(SakuraMachineMode.CRUSHING, SakuraMachineMode.DECOMPOSE),
+            236, 196,
+            7, 18,
+            12, 39, 30,
+            29, 18,
+            43, 18,
+            -1, -1,
+            120, 45,
+            143, 18,
+            219, 18
+    ),
+    // ==================== 4.7 繁櫻嬗變儀 ====================
+    SAKURA_PHASOR(
+            "sakura_phasor",
+            16, 4,
+            0,
+            16, 4,
+            true, true,
+            List.of(
+                    SakuraMachineMode.SOLID_TO_FLUID,
+                    SakuraMachineMode.FLUID_TO_SOLID,
+                    SakuraMachineMode.VAPORIZATION,
+                    SakuraMachineMode.CONDENSATION,
+                    SakuraMachineMode.SUBLIMATION,
+                    SakuraMachineMode.DEPOSITION
+            ),
+            254, 196,
+            7, 18,
+            12, 39, 30,
+            27, 18,
+            52, 18,
+            -1, -1,
+            128, 45,
+            150, 18,
+            237, 18
+    ),
+    // ==================== 4.8 繁櫻模造儀 ====================
+    SAKURA_SYNTHESIZER(
+            "sakura_synthesizer",
+            16, 4,
+            0,
+            16, 4,
+            false, false,
+            List.of(SakuraMachineMode.INSCRIBE),
+            212, 196,
+            7, 18,
+            12, 39, 30,
+            -1, -1,
+            30, 18,
+            -1, -1,
+            108, 45,
+            132, 18,
+            -1, -1
+    ),
+    // ==================== 4.9 繁櫻坍縮儀 ====================
+    SAKURA_COLLAPSOR(
+            "sakura_collapsor",
+            16, 4,
+            0,
+            8, 2,
             true, false,
-            List.of(SakuraMachineMode.SMELTING),
+            List.of(SakuraMachineMode.CONDENSE),
             198, 196,
-            -1000, -1000,
-            12, 19, 50,
+            7, 18,
+            12, 39, 30,
             30, 18,
             46, 18,
             -1, -1,
-            -1000, -1000,
-            -1, -1,
+            126, 45,
+            152, 18,
             -1, -1
     ),
-    SAKURA_MIXER(
-            "sakura_mixer",
-            4, 1,
+    // ==================== 4.10 繁櫻織夢儀 ====================
+    SAKURA_DREAMWEAVER(
+            "sakura_dreamweaver",
+            16, 4,
             0,
-            3, 1,
-            true, false,
-            List.of(SakuraMachineMode.BREWING),
-            184, 196,
-            -1000, -1000,
-            12, 19, 50,
-            35, 18,
-            82, 27,
+            16, 4,
+            false, false,
+            List.of(SakuraMachineMode.DREAMWEAVING),
+            358, 196,
+            7, 18,
+            12, 39, 30,
             -1, -1,
-            112, 45,
-            142, 27,
+            105, 18,
+            -1, -1,
+            181, 45,
+            203, 18,
             -1, -1
     ),
-    SAKURA_BOTTLING_STATION(
-            "sakura_bottling_station",
-            4, 1,
-            0,
-            4, 1,
-            true, false,
-            List.of(SakuraMachineMode.BOTTLING),
-            184, 196,
-            -1000, -1000,
-            12, 19, 50,
-            39, 18,
-            86, 18,
-            -1, -1,
-            116, 45,
-            146, 18,
-            -1, -1
-    ),
-    SAKURA_VACUUM_STATION(
-            "sakura_vacuum_station",
-            4, 1,
-            0,
-            4, 1,
-            false, true,
-            List.of(SakuraMachineMode.VACUUM),
-            184, 196,
-            -1000, -1000,
-            12, 19, 50,
-            -1, -1,
-            36, 18,
-            -1, -1,
-            65, 45,
-            96, 18,
-            124, 18
-    ),
-    SAKURA_FUSION_CORE(
-            "sakura_fusion_core",
+    // ==================== 4.11 繁櫻構築儀 (Sakura Fabricator) ====================
+    SAKURA_FABRICATOR(
+            "sakura_fabricator",
             81, 9,
             0,
             9, 1,
@@ -299,23 +410,6 @@ public enum SakuraMachineType implements StringRepresentable {
             195, 90,
             216, 18,
             -1, -1
-    ),
-    SAKURA_DREAMWEAVER(
-            "sakura_dreamweaver",
-            16, 4,
-            0,
-            16, 4,
-            true, true,
-            List.of(SakuraMachineMode.DREAMWEAVING),
-            326, 196,
-            7, 18,
-            12, 39, 30,
-            27, 18,
-            88, 18,
-            -1, -1,
-            164, 45,
-            186, 18,
-            298, 18
     );
 
     public static final int MAX_ITEM_STACK = 64;
@@ -345,16 +439,24 @@ public enum SakuraMachineType implements StringRepresentable {
     static {
         Set<ResourceLocation> allUpgrades = MachineUpgradeStats.getAllUpgradeIds();
         for (SakuraMachineType type : values()) {
-            if (type == OMNI_GALVANIZER) {
+            if (type == SAKURA_GALVANIZER) {
                 ALLOWED_UPGRADES.put(type, new HashSet<>(Set.of(
                         ModItems.ACCELERATION_CARD.getId(),
                         ModItems.ADVANCED_ACCELERATION_CARD.getId(),
                         ModItems.ELITE_ACCELERATION_CARD.getId(),
                         ModItems.ULTIMATE_ACCELERATION_CARD.getId(),
+                        ModItems.ABSOLUTE_ACCELERATION_CARD.getId(),
+                        ModItems.SUPREME_ACCELERATION_CARD.getId(),
+                        ModItems.COSMIC_ACCELERATION_CARD.getId(),
+                        ModItems.INFINITE_ACCELERATION_CARD.getId(),
                         ModItems.ENERGY_CARD.getId(),
                         ModItems.ADVANCED_ENERGY_CARD.getId(),
                         ModItems.ELITE_ENERGY_CARD.getId(),
                         ModItems.ULTIMATE_ENERGY_CARD.getId(),
+                        ModItems.ABSOLUTE_ENERGY_CARD.getId(),
+                        ModItems.SUPREME_ENERGY_CARD.getId(),
+                        ModItems.COSMIC_ENERGY_CARD.getId(),
+                        ModItems.INFINITE_ENERGY_CARD.getId(),
                         ModItems.AE_OUTPUT_CARD.getId()
                 )));
             } else {
@@ -553,6 +655,12 @@ public enum SakuraMachineType implements StringRepresentable {
         return true;
     }
 
+    public boolean supportsAutoBalance() {
+        return this == SAKURA_CALCINER || this == SAKURA_MIXER
+                || this == SAKURA_DISINTEGRATOR || this == SAKURA_GERMINATOR
+                || this == SAKURA_HARMONIZER || this == SAKURA_STARBREAKER;
+    }
+
     public int getBatterySlotX() {
         return hasBatterySlot() ? 7 : -1000;
     }
@@ -626,15 +734,15 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public boolean hasDualFluidTanks() {
-        return this == SAKURA_DREAMWEAVER;
+        return false;
     }
 
     public int getFluidIn2X() {
-        return this == SAKURA_DREAMWEAVER ? 38 : -1;
+        return -1;
     }
 
     public int getFluidOut2X() {
-        return this == SAKURA_DREAMWEAVER ? 309 : -1;
+        return -1;
     }
 
     public boolean hasGenericKeySlots() {
@@ -642,7 +750,7 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getGenericKeyInX() {
-        return this == SAKURA_DREAMWEAVER ? 50 : -1;
+        return this == SAKURA_DREAMWEAVER ? 29 : -1;
     }
 
     public int getGenericKeyInY() {
@@ -650,7 +758,7 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getGenericKeyOutX() {
-        return this == SAKURA_DREAMWEAVER ? 260 : -1;
+        return this == SAKURA_DREAMWEAVER ? 279 : -1;
     }
 
     public int getGenericKeyOutY() {
@@ -733,8 +841,8 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public boolean isUpgradeAllowed(ItemStack stack) {
-        if (this == OMNI_GALVANIZER) {
-            return MachineUpgradeStats.isAeOutputCard(stack) || isOmniGalvanizerGeneralUpgrade(stack);
+        if (this == SAKURA_GALVANIZER) {
+            return MachineUpgradeStats.isAeOutputCard(stack) || isSakuraGalvanizerGeneralUpgrade(stack);
         }
         if (this == SAKURA_GENERATOR) {
             return MachineUpgradeStats.isGeneralUpgradeCard(stack);
@@ -752,297 +860,98 @@ public enum SakuraMachineType implements StringRepresentable {
             }
             return MachineUpgradeStats.isAeOutputCard(stack);
         }
-        if (this == OMNI_GALVANIZER) {
-            return isOmniGalvanizerGeneralUpgrade(stack);
+        if (this == SAKURA_GALVANIZER) {
+            return isSakuraGalvanizerGeneralUpgrade(stack);
         }
         return MachineUpgradeStats.isGeneralUpgradeCard(stack);
     }
 
-    private static boolean isOmniGalvanizerGeneralUpgrade(ItemStack stack) {
+    private static boolean isSakuraGalvanizerGeneralUpgrade(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }
         Item item = stack.getItem();
-        return item == ModItems.ACCELERATION_CARD.get()
-                || item == ModItems.ADVANCED_ACCELERATION_CARD.get()
-                || item == ModItems.ELITE_ACCELERATION_CARD.get()
-                || item == ModItems.ULTIMATE_ACCELERATION_CARD.get()
-                || item == ModItems.ENERGY_CARD.get()
-                || item == ModItems.ADVANCED_ENERGY_CARD.get()
-                || item == ModItems.ELITE_ENERGY_CARD.get()
-                || item == ModItems.ULTIMATE_ENERGY_CARD.get();
+        return MachineUpgradeStats.isAccelerationCard(item)
+                || MachineUpgradeStats.isEnergyCard(item);
     }
 
     /**
-     * Per-machine whitelist for the Function Slot (modules, molds, presses).
+     * Per-machine whitelist for the Function Slot (dual modules, presses, fluid/chemical containers, world triggers).
+     * Unconfigured {@code filled} modules (without a {@code recipe_group} component) are ALWAYS rejected.
      */
     public boolean isFunctionItemAllowed(ItemStack stack) {
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() || this.functionSlotX < 0) {
             return false;
         }
-        Item item = stack.getItem();
-        if (!ModItems.isCompatModuleAvailable(item)) {
-            return false;
+        // Starbreaker's top-left slot is a dedicated tool slot (accepts any vanilla/modded tool)
+        if (this == SAKURA_STARBREAKER) {
+            return com.loliprincessnina.sakuramemorial.recipe.SakuraStarbreakerHelper.isValidTool(stack);
         }
-        if (this.functionSlotX >= 0 && item == ModItems.BLANK_MODULE.get()) {
+        // 1. Filled module: strictly validate recipe_group ownership and reject unconfigured filled
+        if (ModuleRecipeGroups.isFilled(stack)) {
+            ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(stack);
+            return group != null && ModuleRecipeGroups.isGroupAllowedInMachine(this, group);
+        }
+        // 2. Blank module: accepted by any machine with a function slot
+        if (ModuleRecipeGroups.isBlank(stack)) {
             return true;
         }
-        return switch (this) {
-            case SAKURA_PHASOR -> item == ModItems.MELTING_MODULE.get()
-                    || item == ModItems.SOLIDIFICATION_MODULE.get()
-                    || item == ModItems.VAPORIZATION_MODULE.get()
-                    || item == ModItems.CONDENSATION_MODULE.get()
-                    || item == ModItems.SUBLIMATION_MODULE.get()
-                    || item == ModItems.DEPOSITION_MODULE.get()
-                    || item == ModItems.NUGGET_MOLD.get()
-                    || item == ModItems.INGOT_MOLD.get()
-                    || item == ModItems.GEM_MOLD.get()
-                    || item == ModItems.BLOCK_MOLD.get()
-                    || item == ModItems.BALL_MOLD.get()
-                    || item == ModItems.COIN_MOLD.get()
-                    || (ModList.get().isLoaded("advanced_ae") && item == ModItems.REACTION_CHAMBER_MODULE.get())
-                    || (ModList.get().isLoaded("neoecoae") && (item == ModItems.ECO_WORKING_STATION_MODULE.get()
-                            || item == ModItems.ECO_LARGE_WORKING_STATION_MODULE.get()))
-                    || (ModList.get().isLoaded("ae2cs") && item == ModItems.ENTROPY_REACTION_CHAMBER_MODULE.get())
-                    || (ModList.get().isLoaded("appgen") && item == ModItems.GENESIS_SYNTHESIZER_MODULE.get())
-                    || (ModList.get().isLoaded("mekanism") && isMekanismPhasorModule(item))
-                    || (ModList.get().isLoaded("actuallyadditions") && (item == ModItems.CANOLA_PRESS_MODULE.get()
-                            || item == ModItems.FERMENTING_BARREL_MODULE.get()));
-            case SAKURA_CALCINER -> item == ModItems.FURNACE_MODULE.get()
-                    || item == ModItems.BLAST_FURNACE_MODULE.get()
-                    || item == ModItems.SMOKER_MODULE.get()
-                    || item == ModItems.CAMPFIRE_MODULE.get()
-                    || (ModList.get().isLoaded("mekanism") && item == ModItems.MEKANISM_SMELTING_MODULE.get())
-                    || (ModList.get().isLoaded("enderio") && item == ModItems.ENDERIO_SMELTING_MODULE.get())
-                    || (ModList.get().isLoaded("avaritia_delight") && item == ModItems.AVARITIA_STOVE_MODULE.get());
-            case SAKURA_GERMINATOR -> item == ModItems.CRYSTAL_MODULE.get()
-                    || item == ModItems.CRYSTAL_DUST_MODULE.get()
-                    || item == ModItems.CRYSTAL_CLUSTER_MODULE.get()
-                    || item == ModItems.LARGE_CRYSTAL_BUD_MODULE.get()
-                    || item == ModItems.MEDIUM_CRYSTAL_BUD_MODULE.get()
-                    || item == ModItems.SMALL_CRYSTAL_BUD_MODULE.get()
-                    || item == ModItems.PLANTING_MODULE.get();
-            case SAKURA_COLLAPSOR -> item == ModItems.MATTER_BALL_MODULE.get()
-                    || item == ModItems.SINGULARITY_MODULE.get()
-                    || item == ModItems.SINGULARITY_BLOCK_MODULE.get()
-                    || (ModList.get().isLoaded("extendedcrafting") && item == ModItems.EC_COMPRESSOR_MODULE.get())
-                    || (ModList.get().isLoaded("avaritia") && item == ModItems.AVARITIA_COMPRESSOR_MODULE.get());
-            case SAKURA_SYNTHESIZER -> stack.is(ModTags.Items.MOLDS)
-                    || stack.is(ModTags.Items.PRESSES)
-                    || isAe2Press(item)
-                    || (ModList.get().isLoaded("extendedae") && item == ModItems.CIRCUIT_CUTTER_MODULE.get())
-                    || (ModList.get().isLoaded("extendedae_plus") && item == ModItems.CIRCUIT_CUTTER_PLUS_MODULE.get())
-                    || (ModList.get().isLoaded("create") && item == ModItems.CREATE_POLISHING_MODULE.get());
-            case SAKURA_DISINTEGRATOR -> item == ModItems.AE_CRUSHING_MODULE.get()
-                    || item == ModItems.MEKANISM_CRUSHING_MODULE.get()
-                    || item == ModItems.ENDERIO_CRUSHING_MODULE.get()
-                    || item == ModItems.ACTUALLY_ADDITIONS_CRUSHING_MODULE.get()
-                    || item == ModItems.DECOMPOSITION_MODULE.get()
-                    || (ModList.get().isLoaded("neoecoprototype") && item == ModItems.METEORITE_DISSOCIATOR_MODULE.get())
-                    || (ModList.get().isLoaded("ae2cs") && (item == ModItems.CRYSTAL_PULVERIZER_MODULE.get()
-                            || item == ModItems.PULSE_CENTRIFUGE_MODULE.get()))
-                    || (ModList.get().isLoaded("mekanism") && item == ModItems.PRECISION_SAWMILL_MODULE.get())
-                    || (ModList.get().isLoaded("mekmm") && item == ModItems.RECYCLER_MODULE.get())
-                    || (ModList.get().isLoaded("create") && (item == ModItems.CREATE_MILLING_MODULE.get()
-                            || item == ModItems.CREATE_CRUSHING_MODULE.get()
-                            || item == ModItems.CREATE_SPLASHING_MODULE.get()
-                            || item == ModItems.CREATE_HAUNTING_MODULE.get()))
-                    || (ModList.get().isLoaded("farmersdelight") && item == ModItems.FD_CUTTING_MODULE.get());
-            case SAKURA_POLYMERIZER -> item == ModItems.PROCESSOR_MODULE.get()
-                    || item == ModItems.ALLOYING_MODULE_2X.get()
-                    || item == ModItems.ALLOYING_MODULE_3X.get()
-                    || (ModList.get().isLoaded("neoecoprototype") && item == ModItems.ECOP_PROCESSOR_ASSEMBLER_MODULE.get())
-                    || (ModList.get().isLoaded("ae2cs") && (item == ModItems.CIRCUIT_ETCHER_MODULE.get()
-                            || item == ModItems.CRYSTAL_AGGREGATOR_MODULE.get()));
-            case SAKURA_REFLUENTOR -> item == ModItems.DYEING_MODULE.get()
-                    || item == ModItems.CHARGER_MODULE.get()
-                    || item == ModItems.ENLIGHTENING_MODULE.get()
-                    || item == ModItems.ATOMIC_RECONSTRUCTOR_MODULE.get()
-                    || item == ModItems.EMPOWERER_MODULE.get()
-                    || item == ModItems.ENERGIZING_ORB_MODULE.get()
-                    || item == ModItems.BLANK_MODULE.get()
-                    || isFilledBucket(stack)
-                    || isTinyTnt(item)
-                    || isAe2GvtBlackHole(item)
-                    || isAe2LtTrigger(item)
-                    || isDataEnergisticsConversion(item)
-                    || isExtendedAeCrystalFixer(item)
-                    || (ModList.get().isLoaded("extendedae") && item == ModItems.CRYSTAL_ASSEMBLER_MODULE.get())
-                    || (ModList.get().isLoaded("extendedae_plus") && item == ModItems.CRYSTAL_ASSEMBLER_PLUS_MODULE.get())
-                    || (ModList.get().isLoaded("ae2cs") && item == ModItems.CRYSTAL_INFUSER_MODULE.get())
-                    || (ModList.get().isLoaded("enderio") && (item == ModItems.SLICE_N_SPLICE_MODULE.get()
-                            || item == ModItems.SOUL_BINDER_MODULE.get()))
-                    || (ModList.get().isLoaded("ae2ts") && item == ModItems.TIME_TRANSFORM_MODULE.get());
-            case OMNI_GALVANIZER, SAKURA_GENERATOR, SAKURA_MIXER, SAKURA_BOTTLING_STATION, SAKURA_VACUUM_STATION -> false;
-            case SAKURA_FUSION_CORE -> (ModList.get().isLoaded("draconicevolution")
-                    && (item == ModItems.BASIC_FUSION_MODULE.get()
-                    || item == ModItems.WYVERN_FUSION_MODULE.get()
-                    || item == ModItems.DRACONIC_FUSION_MODULE.get()
-                    || item == ModItems.CHAOTIC_FUSION_MODULE.get()))
-                    || (ModList.get().isLoaded("create") && item == ModItems.CREATE_MECHANICAL_CRAFTING_MODULE.get())
-                    || (ModList.get().isLoaded("extendedcrafting") && (
-                            item == ModItems.EC_BASIC_TABLE_MODULE.get()
-                            || item == ModItems.EC_ADVANCED_TABLE_MODULE.get()
-                            || item == ModItems.EC_ELITE_TABLE_MODULE.get()
-                            || item == ModItems.EC_ULTIMATE_TABLE_MODULE.get()
-                            || item == ModItems.EC_COMBINATION_MODULE.get()
-                            || item == ModItems.EC_ENDER_CRAFTING_MODULE.get()
-                            || item == ModItems.EC_FLUX_CRAFTING_MODULE.get()))
-                    || (ModList.get().isLoaded("avaritia") && (
-                            item == ModItems.AVARITIA_SCULK_TABLE_MODULE.get()
-                            || item == ModItems.AVARITIA_NETHER_TABLE_MODULE.get()
-                            || item == ModItems.AVARITIA_END_TABLE_MODULE.get()
-                            || item == ModItems.AVARITIA_EXTREME_TABLE_MODULE.get()
-                            || item == ModItems.AVARITIA_SMITHING_MODULE.get()))
-                    || (ModList.get().isLoaded("farmersdelight") && item == ModItems.FD_COOKING_MODULE.get())
-                    || (ModList.get().isLoaded("avaritia_delight") && item == ModItems.AVARITIA_COOKING_MODULE.get());
-            case SAKURA_DREAMWEAVER -> item == ModItems.BLANK_MODULE.get()
-                    || (ModList.get().isLoaded("create") && (
-                            item == ModItems.CREATE_COMPACTING_MODULE.get()
-                            || item == ModItems.CREATE_COMPACTING_HEATED_MODULE.get()
-                            || item == ModItems.CREATE_COMPACTING_SUPERHEATED_MODULE.get()
-                            || item == ModItems.CREATE_MIXING_MODULE.get()
-                            || item == ModItems.CREATE_MIXING_HEATED_MODULE.get()
-                            || item == ModItems.CREATE_MIXING_SUPERHEATED_MODULE.get()
-                            || item == ModItems.CREATE_SEQUENCED_ASSEMBLY_MODULE.get()))
-                    || (ModList.get().isLoaded("mekanism") && (
-                            item == ModItems.CHEMICAL_INFUSER_MODULE.get()
-                            || item == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()
-                            || item == ModItems.PIGMENT_MIXER_MODULE.get()))
-                    || (ModList.get().isLoaded("ae2lt") && (
-                            item == ModItems.LIGHTNING_ASSEMBLY_MODULE.get()
-                            || item == ModItems.LIGHTNING_SIMULATION_MODULE.get()
-                            || item == ModItems.OVERLOAD_PROCESSING_MODULE.get()))
-                    || (ModList.get().isLoaded("data_energistics") && (
-                            item == ModItems.DATA_REASSEMBLER_MODULE.get()
-                            || item == ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()))
-                    || (ModList.get().isLoaded("ae2_gvt") && item == ModItems.GRAVITY_FACTORY_MODULE.get());
-        };
-    }
-
-    /**
-     * Tooltip-oriented membership check (ignores ModList load gates for compat modules so players
-     * always see which machine a module belongs to in JEI / Creative / inventory tooltips).
-     */
-    public boolean isFunctionItemForDisplay(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
+        // 3. Fluid or Chemical container (Capability-based)
+        ResourceLocation containedFluidId = FunctionItemMatcher.extractContainedFluidId(stack);
+        if (containedFluidId != null) {
+            if (this == SAKURA_REFLUENTOR) {
+                return true;
+            }
+            if (ModuleRecipeGroups.isGroupAllowedInMachine(this, containedFluidId)) {
+                return true;
+            }
         }
-        if (isFunctionItemAllowed(stack)) {
+        ResourceLocation containedChemId = FunctionItemMatcher.extractContainedChemicalId(stack);
+        if (containedChemId != null && ModuleRecipeGroups.isGroupAllowedInMachine(this, containedChemId)) {
             return true;
         }
+        // 4. Machine-specific non-module items (presses, tiny TNT, overload TNT, villager workstations)
         Item item = stack.getItem();
         return switch (this) {
-            case SAKURA_PHASOR -> item == ModItems.REACTION_CHAMBER_MODULE.get()
-                    || item == ModItems.ECO_WORKING_STATION_MODULE.get()
-                    || item == ModItems.ECO_LARGE_WORKING_STATION_MODULE.get()
-                    || item == ModItems.ENTROPY_REACTION_CHAMBER_MODULE.get()
-                    || item == ModItems.GENESIS_SYNTHESIZER_MODULE.get()
-                    || isMekanismPhasorModule(item)
-                    || item == ModItems.CANOLA_PRESS_MODULE.get()
-                    || item == ModItems.FERMENTING_BARREL_MODULE.get();
-            case SAKURA_CALCINER -> item == ModItems.MEKANISM_SMELTING_MODULE.get()
-                    || item == ModItems.ENDERIO_SMELTING_MODULE.get();
-            case SAKURA_SYNTHESIZER -> item == ModItems.CIRCUIT_CUTTER_MODULE.get()
-                    || item == ModItems.CIRCUIT_CUTTER_PLUS_MODULE.get();
-            case SAKURA_DISINTEGRATOR -> item == ModItems.METEORITE_DISSOCIATOR_MODULE.get()
-                    || item == ModItems.CRYSTAL_PULVERIZER_MODULE.get()
-                    || item == ModItems.PULSE_CENTRIFUGE_MODULE.get()
-                    || item == ModItems.PRECISION_SAWMILL_MODULE.get()
-                    || item == ModItems.RECYCLER_MODULE.get();
-            case SAKURA_POLYMERIZER -> item == ModItems.ECOP_PROCESSOR_ASSEMBLER_MODULE.get()
-                    || item == ModItems.CIRCUIT_ETCHER_MODULE.get()
-                    || item == ModItems.CRYSTAL_AGGREGATOR_MODULE.get();
-            case SAKURA_REFLUENTOR -> item == ModItems.GRAVITY_MODULE.get()
-                    || item == ModItems.LIGHTNING_MODULE.get()
-                    || item == ModItems.NATURAL_LIGHTNING_MODULE.get()
-                    || item == ModItems.FIRMAMENT_CONVERSION_MODULE.get()
-                    || item == ModItems.DATA_ENERGISTICS_CONVERSION_MODULE.get()
-                    || item == ModItems.CRYSTAL_FIXER_MODULE.get()
-                    || item == ModItems.CRYSTAL_ASSEMBLER_MODULE.get()
-                    || item == ModItems.CRYSTAL_ASSEMBLER_PLUS_MODULE.get()
-                    || item == ModItems.CRYSTAL_INFUSER_MODULE.get()
-                    || item == ModItems.SLICE_N_SPLICE_MODULE.get()
-                    || item == ModItems.SOUL_BINDER_MODULE.get()
-                    || item == ModItems.TIME_TRANSFORM_MODULE.get();
-            case SAKURA_FUSION_CORE -> item == ModItems.BASIC_FUSION_MODULE.get()
-                    || item == ModItems.WYVERN_FUSION_MODULE.get()
-                    || item == ModItems.DRACONIC_FUSION_MODULE.get()
-                    || item == ModItems.CHAOTIC_FUSION_MODULE.get();
-            case SAKURA_DREAMWEAVER -> item == ModItems.BLANK_MODULE.get()
-                    || item == ModItems.CHEMICAL_INFUSER_MODULE.get()
-                    || item == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()
-                    || item == ModItems.PIGMENT_MIXER_MODULE.get()
-                    || item == ModItems.LIGHTNING_ASSEMBLY_MODULE.get()
-                    || item == ModItems.LIGHTNING_SIMULATION_MODULE.get()
-                    || item == ModItems.OVERLOAD_PROCESSING_MODULE.get()
-                    || item == ModItems.DATA_REASSEMBLER_MODULE.get()
-                    || item == ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()
-                    || item == ModItems.GRAVITY_FACTORY_MODULE.get();
+            case SAKURA_SYNTHESIZER -> com.loliprincessnina.sakuramemorial.recipe.SakuraMachineRecipe.isAnyPress(stack);
+            case SAKURA_REFLUENTOR -> isTinyTnt(item) || isAe2LtOverloadTnt(item);
+            case SAKURA_EMPORIUM -> com.loliprincessnina.sakuramemorial.recipe.SakuraEmporiumRegistry.isWorkstationItem(stack);
             default -> false;
         };
     }
 
-    public static boolean isMekanismPhasorModule(Item item) {
-        return item == ModItems.METALLURGIC_INFUSER_MODULE.get()
-                || item == ModItems.OSMIUM_COMPRESSOR_MODULE.get()
-                || item == ModItems.PURIFICATION_CHAMBER_MODULE.get()
-                || item == ModItems.CHEMICAL_INJECTION_CHAMBER_MODULE.get()
-                || item == ModItems.CHEMICAL_DISSOLUTION_CHAMBER_MODULE.get()
-                || item == ModItems.CHEMICAL_WASHER_MODULE.get()
-                || item == ModItems.PRESSURIZED_REACTION_CHAMBER_MODULE.get()
-                || item == ModItems.ISOTOPIC_CENTRIFUGE_MODULE.get()
-                || item == ModItems.NUTRITIONAL_LIQUIFIER_MODULE.get()
-                || item == ModItems.PIGMENT_EXTRACTOR_MODULE.get()
-                || item == ModItems.PAINTING_MACHINE_MODULE.get()
-                || item == ModItems.SOLAR_NEUTRON_ACTIVATOR_MODULE.get()
-                || item == ModItems.ANTIPROTONIC_NUCLEOSYNTHESIZER_MODULE.get()
-                || item == ModItems.THERMAL_EVAPORATION_MODULE.get()
-                || item == ModItems.SPS_MODULE.get()
-                || item == ModItems.HEAVY_WATER_MODULE.get();
+    /**
+     * Tooltip-oriented membership check (ignores ModList load gates for compat recipe groups so players
+     * always see which machine a configured module belongs to in tooltips).
+     */
+    public boolean isFunctionItemForDisplay(ItemStack stack) {
+        if (stack.isEmpty() || this.functionSlotX < 0) {
+            return false;
+        }
+        if (ModuleRecipeGroups.isFilled(stack)) {
+            ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(stack);
+            return group != null && ModuleRecipeGroups.isGroupForMachineDisplay(this, group);
+        }
+        if (ModuleRecipeGroups.isBlank(stack)) {
+            return false; // Blank module is universal; avoid listing all 10+ machines
+        }
+        return isFunctionItemAllowed(stack);
     }
 
-    private static boolean isAe2Press(Item item) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        return "ae2".equals(id.getNamespace()) && id.getPath().endsWith("_press");
-    }
-
+    /**
+     * Extracts the contained fluid from any fluid container via NeoForge Capability
+     * ({@link FluidUtil#getFluidContained(ItemStack)}), without hardcoding bucket item IDs.
+     */
     public static Fluid extractBucketFluid(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return Fluids.EMPTY;
-        }
-        Item item = stack.getItem();
-        if (item instanceof BucketItem bucket && bucket.content != Fluids.EMPTY) {
-            return bucket.content;
-        }
-        // Fallback for modded fluid buckets/containers that implement NeoForge IFluidHandlerItem without extending BucketItem
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        if (id.getPath().contains("bucket")) {
-            FluidStack contained = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
-            if (!contained.isEmpty() && contained.getFluid() != Fluids.EMPTY) {
-                return contained.getFluid();
-            }
-        }
-        return Fluids.EMPTY;
+        return FunctionItemMatcher.extractContainedFluid(stack);
     }
 
     public static boolean isFilledBucket(ItemStack stack) {
-        return extractBucketFluid(stack) != Fluids.EMPTY;
-    }
-
-    public static boolean isFilledBucket(Item item) {
-        return item instanceof BucketItem bucket && bucket.content != Fluids.EMPTY;
+        return FunctionItemMatcher.isFilledFluidContainer(stack);
     }
 
     public static boolean isTinyTnt(Item item) {
         return ResourceLocation.parse("ae2:tiny_tnt").equals(BuiltInRegistries.ITEM.getKey(item));
-    }
-
-    public static boolean isAe2GvtBlackHole(Item item) {
-        if (!ModList.get().isLoaded("ae2_gvt")) {
-            return false;
-        }
-        return item == ModItems.GRAVITY_MODULE.get();
     }
 
     private static final ArtifactVersion AE2LT_OVERLOAD_MIN_VERSION = new DefaultArtifactVersion("2.1.5");
@@ -1101,35 +1010,20 @@ public enum SakuraMachineType implements StringRepresentable {
                 && AE2LT_OVERLOAD_TNT_ID.equals(BuiltInRegistries.ITEM.getKey(item));
     }
 
-    public static boolean isAe2LtTrigger(Item item) {
-        if (!ModList.get().isLoaded("ae2lt")) {
-            return false;
-        }
-        return item == ModItems.LIGHTNING_MODULE.get()
-                || item == ModItems.NATURAL_LIGHTNING_MODULE.get()
-                || item == ModItems.FIRMAMENT_CONVERSION_MODULE.get()
-                || isAe2LtOverloadTnt(item);
-    }
-
-    public static boolean isDataEnergisticsConversion(Item item) {
-        if (!ModList.get().isLoaded("data_energistics")) {
-            return false;
-        }
-        return item == ModItems.DATA_ENERGISTICS_CONVERSION_MODULE.get();
-    }
-
-    public static boolean isExtendedAeCrystalFixer(Item item) {
-        if (!ModList.get().isLoaded("extendedae")) {
-            return false;
-        }
-        return item == ModItems.CRYSTAL_FIXER_MODULE.get();
-    }
-
     /**
      * Resolves the active processing mode from the Function Slot item.
-     * Returns null when the Function Slot is empty or does not contain a valid module/mold.
+     * Returns null when the Function Slot is empty, contains an unconfigured {@code filled} module,
+     * or does not contain a valid module/press/trigger for this machine.
      */
     @Nullable
+    public static boolean isWorldTransformTrigger(ItemStack stack) {
+        return !stack.isEmpty() && (isFilledBucket(stack) || isTinyTnt(stack.getItem()));
+    }
+
+    public static boolean isAe2LtOverloadTntItem(Item item) {
+        return isAe2LtOverloadTnt(item);
+    }
+
     public SakuraMachineMode resolveMode(ItemStack functionStack) {
         if (this == SAKURA_MIXER) {
             return SakuraMachineMode.BREWING;
@@ -1137,83 +1031,56 @@ public enum SakuraMachineType implements StringRepresentable {
         if (this == SAKURA_BOTTLING_STATION) {
             return SakuraMachineMode.BOTTLING;
         }
+        if (this == SAKURA_VACUUM_STATION) {
+            return SakuraMachineMode.VACUUM;
+        }
+        if (this == SAKURA_GALVANIZER) {
+            return SakuraMachineMode.AE_CHARGER;
+        }
+        if (this == SAKURA_GENERATOR) {
+            return SakuraMachineMode.SMELTING;
+        }
+        if (this == SAKURA_FORGER) {
+            return SakuraMachineMode.FORGING;
+        }
+        if (this == SAKURA_TIDEVEIL) {
+            return SakuraMachineMode.FISHING;
+        }
+        if (this == SAKURA_HARMONIZER) {
+            return SakuraMachineMode.HARMONIZING;
+        }
+        if (this == SAKURA_EMPORIUM) {
+            if (!functionStack.isEmpty() && (ModuleRecipeGroups.isBlank(functionStack)
+                    || com.loliprincessnina.sakuramemorial.recipe.SakuraEmporiumRegistry.isWorkstationItem(functionStack))) {
+                return SakuraMachineMode.TRADING;
+            }
+            return null;
+        }
+        if (this == SAKURA_STARBREAKER) {
+            return SakuraMachineMode.STARBREAKING;
+        }
         if (!isFunctionItemAllowed(functionStack)) {
             return null;
         }
-        Item item = functionStack.getItem();
-        if (this.functionSlotX >= 0 && item == ModItems.BLANK_MODULE.get()) {
+        if (ModuleRecipeGroups.isFilled(functionStack)) {
+            ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(functionStack);
+            return ModuleRecipeGroups.resolveModeForGroup(this, group);
+        }
+        if (ModuleRecipeGroups.isBlank(functionStack)) {
+            if (this == SAKURA_REFLUENTOR) {
+                return SakuraMachineMode.FLUID_INFUSION;
+            }
             return getDefaultMode();
         }
-        return switch (this) {
-            case SAKURA_PHASOR -> {
-                if (item == ModItems.MELTING_MODULE.get()) yield SakuraMachineMode.SOLID_TO_FLUID;
-                if (item == ModItems.SOLIDIFICATION_MODULE.get()
-                        || item == ModItems.NUGGET_MOLD.get()
-                        || item == ModItems.INGOT_MOLD.get()
-                        || item == ModItems.GEM_MOLD.get()
-                        || item == ModItems.BLOCK_MOLD.get()
-                        || item == ModItems.BALL_MOLD.get()
-                        || item == ModItems.COIN_MOLD.get()) yield SakuraMachineMode.FLUID_TO_SOLID;
-                if (item == ModItems.VAPORIZATION_MODULE.get()) yield SakuraMachineMode.VAPORIZATION;
-                if (item == ModItems.CONDENSATION_MODULE.get()) yield SakuraMachineMode.CONDENSATION;
-                if (item == ModItems.SUBLIMATION_MODULE.get()) yield SakuraMachineMode.SUBLIMATION;
-                if (item == ModItems.DEPOSITION_MODULE.get()) yield SakuraMachineMode.DEPOSITION;
-                if (item == ModItems.REACTION_CHAMBER_MODULE.get()
-                        || item == ModItems.ECO_WORKING_STATION_MODULE.get()
-                    || item == ModItems.ECO_LARGE_WORKING_STATION_MODULE.get()
-                        || item == ModItems.ENTROPY_REACTION_CHAMBER_MODULE.get()
-                        || item == ModItems.GENESIS_SYNTHESIZER_MODULE.get()
-                        || isMekanismPhasorModule(item)
-                        || item == ModItems.CANOLA_PRESS_MODULE.get()
-                        || item == ModItems.FERMENTING_BARREL_MODULE.get()) yield SakuraMachineMode.FLUID_TO_SOLID;
-                yield null;
+        Item item = functionStack.getItem();
+        if (this == SAKURA_REFLUENTOR) {
+            if (isFilledBucket(functionStack) || isTinyTnt(item)) {
+                return SakuraMachineMode.WORLD_TRANSFORM;
             }
-            case SAKURA_CALCINER -> {
-                if (item == ModItems.FURNACE_MODULE.get()
-                        || item == ModItems.MEKANISM_SMELTING_MODULE.get()
-                        || item == ModItems.ENDERIO_SMELTING_MODULE.get()) yield SakuraMachineMode.SMELTING;
-                if (item == ModItems.BLAST_FURNACE_MODULE.get()) yield SakuraMachineMode.BLASTING;
-                if (item == ModItems.SMOKER_MODULE.get()) yield SakuraMachineMode.SMOKING;
-                if (item == ModItems.CAMPFIRE_MODULE.get()) yield SakuraMachineMode.CAMPFIRE;
-                yield null;
+            if (isAe2LtOverloadTnt(item)) {
+                return SakuraMachineMode.LIGHTNING_TRANSFORM;
             }
-            case SAKURA_GERMINATOR -> item == ModItems.PLANTING_MODULE.get()
-                    ? SakuraMachineMode.PLANT_GROWTH
-                    : SakuraMachineMode.CRYSTAL_GROWTH;
-            case SAKURA_COLLAPSOR -> SakuraMachineMode.CONDENSE;
-            case SAKURA_SYNTHESIZER -> SakuraMachineMode.INSCRIBE;
-            case SAKURA_DISINTEGRATOR -> item == ModItems.DECOMPOSITION_MODULE.get()
-                    ? SakuraMachineMode.DECOMPOSE
-                    : SakuraMachineMode.CRUSHING;
-            case SAKURA_POLYMERIZER -> SakuraMachineMode.POLYMERIZE;
-            case SAKURA_REFLUENTOR -> {
-                if (item == ModItems.DYEING_MODULE.get()) yield SakuraMachineMode.DYEING;
-                if (item == ModItems.CHARGER_MODULE.get()) yield SakuraMachineMode.AE_CHARGER;
-                if (item == ModItems.ENLIGHTENING_MODULE.get()) yield SakuraMachineMode.ENLIGHTENING;
-                if (item == ModItems.ATOMIC_RECONSTRUCTOR_MODULE.get()) yield SakuraMachineMode.ATOMIC_RECONSTRUCTOR;
-                if (item == ModItems.EMPOWERER_MODULE.get()) yield SakuraMachineMode.EMPOWERER;
-                if (item == ModItems.ENERGIZING_ORB_MODULE.get()) yield SakuraMachineMode.POWAH_ENERGIZING;
-                if (item == ModItems.BLANK_MODULE.get()) yield SakuraMachineMode.FLUID_INFUSION;
-                if (isFilledBucket(functionStack) || isTinyTnt(item)) yield SakuraMachineMode.WORLD_TRANSFORM;
-                if (isAe2GvtBlackHole(item)) yield SakuraMachineMode.GRAVITY_TRANSFORM;
-                if (isAe2LtTrigger(item)) yield SakuraMachineMode.LIGHTNING_TRANSFORM;
-                if (isDataEnergisticsConversion(item)) yield SakuraMachineMode.DATA_CONVERSION;
-                if (isExtendedAeCrystalFixer(item)) yield SakuraMachineMode.CRYSTAL_FIXER;
-                if (item == ModItems.CRYSTAL_ASSEMBLER_MODULE.get()
-                        || item == ModItems.CRYSTAL_ASSEMBLER_PLUS_MODULE.get()
-                        || item == ModItems.CRYSTAL_INFUSER_MODULE.get()
-                        || item == ModItems.SLICE_N_SPLICE_MODULE.get()
-                        || item == ModItems.SOUL_BINDER_MODULE.get()
-                        || item == ModItems.TIME_TRANSFORM_MODULE.get()) yield SakuraMachineMode.FLUID_INFUSION;
-                yield null;
-            }
-            case OMNI_GALVANIZER -> SakuraMachineMode.AE_CHARGER;
-            case SAKURA_GENERATOR -> SakuraMachineMode.SMELTING;
-            case SAKURA_MIXER -> SakuraMachineMode.BREWING;
-            case SAKURA_FUSION_CORE -> SakuraMachineMode.FUSION_CRAFTING;
-            case SAKURA_BOTTLING_STATION -> SakuraMachineMode.BOTTLING;
-            case SAKURA_VACUUM_STATION -> SakuraMachineMode.VACUUM;
-            case SAKURA_DREAMWEAVER -> SakuraMachineMode.DREAMWEAVING;
-        };
+        }
+        return getDefaultMode();
     }
 }

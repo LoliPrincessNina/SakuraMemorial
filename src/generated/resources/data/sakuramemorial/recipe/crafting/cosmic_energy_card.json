@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_memorial_card"
+    },
+    "L": {
+      "item": "sakuramemorial:supreme_energy_card"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:cosmic_energy_card"
+  }
+}

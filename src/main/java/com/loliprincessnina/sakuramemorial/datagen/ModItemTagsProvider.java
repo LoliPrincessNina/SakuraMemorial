@@ -9,7 +9,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -57,34 +56,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 tag(ModTags.Items.GLASS_BLOCKS_SAKURA)
                                 .add(ModBlocks.SAKURA_RIURI.asItem());
 
-                tag(ModTags.Items.MOLDS)
-                                .add(ModItems.NUGGET_MOLD.get())
-                                .add(ModItems.INGOT_MOLD.get())
-                                .add(ModItems.GEM_MOLD.get())
-                                .add(ModItems.BLOCK_MOLD.get())
-                                .add(ModItems.ROD_MOLD.get())
-                                .add(ModItems.PLATE_MOLD.get())
-                                .add(ModItems.GEAR_MOLD.get())
-                                .add(ModItems.WIRE_MOLD.get())
-                                .add(ModItems.BALL_MOLD.get())
-                                .add(ModItems.COIN_MOLD.get())
-                                .add(ModItems.UNPACKING_MOLD.get())
-                                .add(ModItems.PACKING_MOLD_2X2.get())
-                                .add(ModItems.PACKING_MOLD_3X3.get());
                 tag(ModTags.Items.PRESSES)
                                 .add(ModItems.ENLIGHTENED_ASTRAL_PRESS.get())
                                 .add(ModItems.SAKURA_MEMORIAL_PRESS.get())
                                 .add(ModItems.COSMILITE_PRESS.get());
 
-                var modulesTag = tag(ModTags.Items.MODULES);
-                for (var deferredItem : ModItems.ALL_ITEMS) {
-                        String path = deferredItem.getId().getPath();
-                        if (path.endsWith("_module") || path.contains("_module_")) {
-                                modulesTag.add(deferredItem.get());
-                        }
-                }
-                modulesTag.add(Items.WATER_BUCKET)
-                                .add(Items.LAVA_BUCKET)
+                tag(ModTags.Items.MODULES)
+                                .add(ModItems.BLANK_MODULE.get())
+                                .add(ModItems.FILLED_MODULE.get())
                                 .addOptional(ResourceLocation.parse("ae2:tiny_tnt"))
                                 .addOptional(ResourceLocation.parse("ae2lt:overload_tnt"));
 
@@ -107,14 +86,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
                 tag(Tags.Items.NUGGETS)
                                 .add(ModItems.ASTRAL_NUGGET.get())
-                                .add(ModItems.ENLIGHTENED_ASTRAL_NUGGET.get())
                                 .add(ModItems.SAKURA_NUGGET.get())
                                 .add(ModItems.SAKURA_MEMORIAL_NUGGET.get());
                 tag(ModTags.Items.NUGGETS_ASTRAL)
-                                .add(ModItems.ASTRAL_NUGGET.get())
-                                .add(ModItems.ENLIGHTENED_ASTRAL_NUGGET.get());
-                tag(ModTags.Items.NUGGETS_ENLIGHTENED_ASTRAL)
-                                .add(ModItems.ENLIGHTENED_ASTRAL_NUGGET.get());
+                                .add(ModItems.ASTRAL_NUGGET.get());
                 tag(ModTags.Items.NUGGETS_SAKURA)
                                 .add(ModItems.SAKURA_NUGGET.get());
                 tag(ModTags.Items.NUGGETS_SAKURA_MEMORIAL)

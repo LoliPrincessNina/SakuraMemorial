@@ -1,1 +1,0 @@
-{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"avaritia_delight"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"avaritia_delight:extreme_stove"}],"result":{"id":"sakuramemorial:avaritia_stove_module","count":1}}

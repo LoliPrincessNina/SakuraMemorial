@@ -1,9 +1,9 @@
 package com.loliprincessnina.sakuramemorial.recipe;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -383,8 +383,8 @@ public final class CrystalGrowthRegistry {
      * Resolves the single-batch output stack for a catalyst block + crystal module pair.
      * Returns {@link ItemStack#EMPTY} if no matching crystal growth recipe exists.
      */
-    public static ItemStack resolveOutput(Item catalystItem, Item moduleItem) {
-        if (catalystItem == Items.AIR || moduleItem == Items.AIR) {
+    public static ItemStack resolveOutput(Item catalystItem, @Nullable ResourceLocation moduleGroup) {
+        if (catalystItem == Items.AIR || moduleGroup == null) {
             return ItemStack.EMPTY;
         }
         ResourceLocation catId = BuiltInRegistries.ITEM.getKey(catalystItem);
@@ -399,24 +399,24 @@ public final class CrystalGrowthRegistry {
                 continue;
             }
 
-            if (moduleItem == ModItems.CRYSTAL_MODULE.get()) {
+            if (ModuleRecipeGroups.CRYSTAL.equals(moduleGroup)) {
                 return resolveStack(family.crystal(), isBudding ? 4 : 1);
             }
-            if (moduleItem == ModItems.CRYSTAL_DUST_MODULE.get()) {
+            if (ModuleRecipeGroups.CRYSTAL_DUST.equals(moduleGroup)) {
                 return family.isDustLoaded() ? resolveStack(family.dust(), isBudding ? 4 : 1) : ItemStack.EMPTY;
             }
             // Cluster and Bud modules are ONLY unlocked for Budding blocks
             if (isBudding) {
-                if (moduleItem == ModItems.CRYSTAL_CLUSTER_MODULE.get()) {
+                if (ModuleRecipeGroups.CRYSTAL_CLUSTER.equals(moduleGroup)) {
                     return resolveStack(family.cluster(), 1);
                 }
-                if (moduleItem == ModItems.LARGE_CRYSTAL_BUD_MODULE.get()) {
+                if (ModuleRecipeGroups.LARGE_CRYSTAL_BUD.equals(moduleGroup)) {
                     return resolveStack(family.largeBud(), 1);
                 }
-                if (moduleItem == ModItems.MEDIUM_CRYSTAL_BUD_MODULE.get()) {
+                if (ModuleRecipeGroups.MEDIUM_CRYSTAL_BUD.equals(moduleGroup)) {
                     return resolveStack(family.mediumBud(), 1);
                 }
-                if (moduleItem == ModItems.SMALL_CRYSTAL_BUD_MODULE.get()) {
+                if (ModuleRecipeGroups.SMALL_CRYSTAL_BUD.equals(moduleGroup)) {
                     return resolveStack(family.smallBud(), 1);
                 }
             }
@@ -445,14 +445,14 @@ public final class CrystalGrowthRegistry {
             }
             if (!buddingStacks.isEmpty()) {
                 Ingredient buddingIng = Ingredient.of(buddingStacks.stream());
-                addJeiEntry(results, buddingIng, ModItems.CRYSTAL_MODULE.get(), family.crystal(), 4);
+                addJeiEntry(results, buddingIng, ModuleRecipeGroups.CRYSTAL, family.crystal(), 4);
                 if (family.isDustLoaded()) {
-                    addJeiEntry(results, buddingIng, ModItems.CRYSTAL_DUST_MODULE.get(), family.dust(), 4);
+                    addJeiEntry(results, buddingIng, ModuleRecipeGroups.CRYSTAL_DUST, family.dust(), 4);
                 }
-                addJeiEntry(results, buddingIng, ModItems.CRYSTAL_CLUSTER_MODULE.get(), family.cluster(), 1);
-                addJeiEntry(results, buddingIng, ModItems.LARGE_CRYSTAL_BUD_MODULE.get(), family.largeBud(), 1);
-                addJeiEntry(results, buddingIng, ModItems.MEDIUM_CRYSTAL_BUD_MODULE.get(), family.mediumBud(), 1);
-                addJeiEntry(results, buddingIng, ModItems.SMALL_CRYSTAL_BUD_MODULE.get(), family.smallBud(), 1);
+                addJeiEntry(results, buddingIng, ModuleRecipeGroups.CRYSTAL_CLUSTER, family.cluster(), 1);
+                addJeiEntry(results, buddingIng, ModuleRecipeGroups.LARGE_CRYSTAL_BUD, family.largeBud(), 1);
+                addJeiEntry(results, buddingIng, ModuleRecipeGroups.MEDIUM_CRYSTAL_BUD, family.mediumBud(), 1);
+                addJeiEntry(results, buddingIng, ModuleRecipeGroups.SMALL_CRYSTAL_BUD, family.smallBud(), 1);
             }
 
             // 2. Normal crystal block recipes (1x crystal / 1x dust ONLY)
@@ -460,9 +460,9 @@ public final class CrystalGrowthRegistry {
                 Item blockItem = BuiltInRegistries.ITEM.get(family.crystalBlock());
                 if (blockItem != Items.AIR) {
                     Ingredient blockIng = Ingredient.of(blockItem);
-                    addJeiEntry(results, blockIng, ModItems.CRYSTAL_MODULE.get(), family.crystal(), 1);
+                    addJeiEntry(results, blockIng, ModuleRecipeGroups.CRYSTAL, family.crystal(), 1);
                     if (family.isDustLoaded()) {
-                        addJeiEntry(results, blockIng, ModItems.CRYSTAL_DUST_MODULE.get(), family.dust(), 1);
+                        addJeiEntry(results, blockIng, ModuleRecipeGroups.CRYSTAL_DUST, family.dust(), 1);
                     }
                 }
             }
@@ -473,7 +473,7 @@ public final class CrystalGrowthRegistry {
     private static void addJeiEntry(
             List<SakuraJeiRecipe> list,
             Ingredient catalyst,
-            Item module,
+            ResourceLocation moduleGroup,
             @Nullable ResourceLocation outputId,
             int count
     ) {
@@ -484,7 +484,7 @@ public final class CrystalGrowthRegistry {
         list.add(new SakuraJeiRecipe(
                 SakuraMachineType.SAKURA_GERMINATOR,
                 SakuraMachineMode.CRYSTAL_GROWTH,
-                Ingredient.of(module),
+                ModuleRecipeGroups.ingredientOf(moduleGroup),
                 Optional.of(catalyst),
                 List.of(),
                 Optional.empty(),

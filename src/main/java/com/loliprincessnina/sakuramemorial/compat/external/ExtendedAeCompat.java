@@ -1,7 +1,6 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
@@ -80,7 +79,7 @@ public final class ExtendedAeCompat {
 
     public static List<SakuraJeiRecipe> collectJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient module = Ingredient.of(ModItems.CRYSTAL_FIXER_MODULE.get());
+        Ingredient module = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.EXTENDEDAE_CRYSTAL_FIXER);
         for (CrystalFixerEntry entry : collectEntries(level)) {
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_REFLUENTOR,

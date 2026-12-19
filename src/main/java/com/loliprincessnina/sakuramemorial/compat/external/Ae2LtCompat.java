@@ -3,9 +3,9 @@ package com.loliprincessnina.sakuramemorial.compat.external;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.security.IActionSource;
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -82,14 +82,15 @@ public final class Ae2LtCompat {
         if (functionStack.isEmpty()) {
             return Optional.empty();
         }
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(functionStack);
         Item fn = functionStack.getItem();
 
         TriggerKind triggerKind;
-        if (fn == ModItems.FIRMAMENT_CONVERSION_MODULE.get()) {
+        if (ModuleRecipeGroups.AE2LT_FIRMAMENT_CONVERSION.equals(fnGroup)) {
             triggerKind = TriggerKind.FIRMAMENT_CORE;
-        } else if (fn == ModItems.NATURAL_LIGHTNING_MODULE.get()) {
+        } else if (ModuleRecipeGroups.AE2LT_NATURAL_LIGHTNING.equals(fnGroup)) {
             triggerKind = TriggerKind.NATURAL_LIGHTNING;
-        } else if (fn == ModItems.LIGHTNING_MODULE.get()) {
+        } else if (ModuleRecipeGroups.AE2LT_LIGHTNING.equals(fnGroup)) {
             triggerKind = TriggerKind.NORMAL_LIGHTNING;
         } else if (SakuraMachineType.isAe2LtOverloadTnt(fn)) {
             triggerKind = TriggerKind.OVERLOAD_TNT;
@@ -202,8 +203,8 @@ public final class Ae2LtCompat {
         Item overloadTntItem = BuiltInRegistries.ITEM.get(ITEM_OVERLOAD_TNT);
         for (LightningRecipeEntry entry : strikeAndTransform) {
             Ingredient trigger = switch (entry.triggerKind()) {
-                case NORMAL_LIGHTNING -> Ingredient.of(ModItems.LIGHTNING_MODULE.get());
-                case NATURAL_LIGHTNING -> Ingredient.of(ModItems.NATURAL_LIGHTNING_MODULE.get());
+                case NORMAL_LIGHTNING -> ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.AE2LT_LIGHTNING);
+                case NATURAL_LIGHTNING -> ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.AE2LT_NATURAL_LIGHTNING);
                 case FIRMAMENT_CORE -> Ingredient.EMPTY;
                 case OVERLOAD_TNT -> overloadTntItem != Items.AIR ? Ingredient.of(overloadTntItem) : Ingredient.EMPTY;
             };

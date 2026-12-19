@@ -1225,4 +1225,68 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
         } catch (Throwable ignored) {
         }
     }
+
+    /**
+     * Extracts the registry ID ({@link ResourceLocation}) of the first non-empty chemical
+     * stored inside an item container via Mekanism's {@code IChemicalHandler} item capability.
+     */
+    @Nullable
+    public static ResourceLocation getContainedChemicalId(ItemStack stack) {
+        if (!MekReflect.AVAILABLE || stack.isEmpty() || MekReflect.ITEM_CHEMICAL_CAPABILITY == null) {
+            return null;
+        }
+        try {
+            Object itemCap = stack.getCapability(MekReflect.ITEM_CHEMICAL_CAPABILITY);
+            if (itemCap == null) {
+                return null;
+            }
+            Method getTanks = MekReflect.I_CHEM_HANDLER_CLASS.getMethod("getChemicalTanks");
+            Method getInTank = MekReflect.I_CHEM_HANDLER_CLASS.getMethod("getChemicalInTank", int.class);
+            int tanks = ((Number) getTanks.invoke(itemCap)).intValue();
+            for (int i = 0; i < tanks; i++) {
+                Object chemStack = getInTank.invoke(itemCap, i);
+                if (!isEmpty(chemStack)) {
+                    ResourceLocation id = extractChemicalId(chemStack);
+                    if (id != null) {
+                        return id;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    @Nullable
+    public static ResourceLocation extractChemicalId(@Nullable Object chemStack) {
+        if (!MekReflect.AVAILABLE || isEmpty(chemStack)) {
+            return null;
+        }
+        try {
+            Method m = chemStack.getClass().getMethod("getTypeRegistryName");
+            Object res = m.invoke(chemStack);
+            if (res instanceof ResourceLocation rl) {
+                return rl;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Object holderObj = chemStack.getClass().getMethod("getChemicalHolder").invoke(chemStack);
+            if (holderObj instanceof Holder<?> holder) {
+                return holder.unwrapKey().map(k -> k.location()).orElse(null);
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Object chem = getChemical(chemStack);
+            if (chem != null) {
+                Object res = chem.getClass().getMethod("getRegistryName").invoke(chem);
+                if (res instanceof ResourceLocation rl) {
+                    return rl;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
 }

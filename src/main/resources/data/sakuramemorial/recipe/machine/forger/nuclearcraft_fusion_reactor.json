@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nuclearcraft"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:fusion_reactor_core",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:fusion_reactor_connector",
+      "count": 4
+    },
+    {
+      "item": "nuclearcraft:fusion_reactor_casing",
+      "count": 192
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "nuclearcraft:fusion_reactor"
+      }
+    }
+  ]
+}

@@ -21,6 +21,29 @@ public final class DreamweaverChemicalBridge {
     private DreamweaverChemicalBridge() {
     }
 
+    @org.jetbrains.annotations.Nullable
+    public static AEKey toAeKey(@org.jetbrains.annotations.Nullable Object chemicalStack) {
+        if (chemicalStack == null || !ModList.get().isLoaded("mekanism") || !ModList.get().isLoaded("appmek")) {
+            return null;
+        }
+        try {
+            Class<?> chemStackClass = Class.forName("mekanism.api.chemical.ChemicalStack");
+            if (!chemStackClass.isInstance(chemicalStack)) {
+                return null;
+            }
+            Method chemIsEmpty = chemStackClass.getMethod("isEmpty");
+            if ((boolean) chemIsEmpty.invoke(chemicalStack)) {
+                return null;
+            }
+            Class<?> mekKeyClass = Class.forName("me.ramidzkh.mekae2.ae2.MekanismKey");
+            Method mekKeyOf = mekKeyClass.getMethod("of", chemStackClass);
+            Object keyObj = mekKeyOf.invoke(null, chemicalStack);
+            return keyObj instanceof AEKey aeKey ? aeKey : null;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     public static void interactWithCarriedChemicalTank(
             DistinctGenericKeyInv targetInv,
             int slot,

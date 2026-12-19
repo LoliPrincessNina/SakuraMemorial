@@ -55,6 +55,13 @@ public enum SakuraAspect implements StringRepresentable {
         return translationKey;
     }
 
+    public String tooltipKey() {
+        return switch (this) {
+            case ETHEREAL_HAZE, WEEPING_RIME, BLIGHT_ICHOR -> "tooltip." + SakuraMemorial.MOD_ID + ".ae_key.no_usage";
+            default -> "tooltip." + SakuraMemorial.MOD_ID + ".ae_key." + serializedName;
+        };
+    }
+
     public int color() {
         return color;
     }

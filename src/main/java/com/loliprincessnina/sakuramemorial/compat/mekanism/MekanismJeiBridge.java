@@ -19,9 +19,29 @@ public final class MekanismJeiBridge {
             int y,
             @Nullable Object chemicalStack
     ) {
+        addChemicalSlot(builder, role, x, y, 16, 16, -1L, chemicalStack);
+    }
+
+    public static void addChemicalSlot(
+            IRecipeLayoutBuilder builder,
+            RecipeIngredientRole role,
+            int x,
+            int y,
+            int width,
+            int height,
+            long capacity,
+            @Nullable Object chemicalStack
+    ) {
         if (chemicalStack == null || !ModList.get().isLoaded("mekanism")) {
             return;
         }
-        MekanismJeiCompat.addChemicalSlot(builder, role, x, y, chemicalStack);
+        MekanismJeiCompat.addChemicalSlot(builder, role, x, y, width, height, capacity, chemicalStack);
+    }
+
+    public static long getChemicalAmount(@Nullable Object chemicalStack) {
+        if (chemicalStack == null || !ModList.get().isLoaded("mekanism")) {
+            return 0L;
+        }
+        return MekanismJeiCompat.getChemicalAmount(chemicalStack);
     }
 }

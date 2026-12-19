@@ -59,6 +59,16 @@ public class SakuraMachineRecipeBuilder implements RecipeBuilder {
         return this;
     }
 
+    public SakuraMachineRecipeBuilder recipeGroup(ResourceLocation recipeGroupId) {
+        this.mold = Optional.of(recipeGroupId);
+        return this;
+    }
+
+    public SakuraMachineRecipeBuilder recipeGroup(String recipeGroupId) {
+        this.mold = Optional.of(ResourceLocation.parse(recipeGroupId));
+        return this;
+    }
+
     public SakuraMachineRecipeBuilder mold(ItemLike moldItem) {
         return module(moldItem);
     }

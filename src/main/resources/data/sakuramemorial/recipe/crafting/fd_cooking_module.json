@@ -1,1 +1,0 @@
-{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"farmersdelight"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"farmersdelight:cooking_pot"}],"result":{"id":"sakuramemorial:fd_cooking_module","count":1}}

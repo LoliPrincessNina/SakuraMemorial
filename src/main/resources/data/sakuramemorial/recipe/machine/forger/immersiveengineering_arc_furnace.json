@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "immersiveengineering:blastbrick_reinforced",
+      "count": 27
+    },
+    {
+      "item": "immersiveengineering:slab_sheetmetal_steel",
+      "count": 14
+    },
+    {
+      "item": "immersiveengineering:light_engineering",
+      "count": 10
+    },
+    {
+      "item": "immersiveengineering:sheetmetal_steel",
+      "count": 8
+    },
+    {
+      "item": "immersiveengineering:storage_steel",
+      "count": 6
+    },
+    {
+      "item": "immersiveengineering:heavy_engineering",
+      "count": 5
+    },
+    {
+      "item": "immersiveengineering:steel_scaffolding_standard",
+      "count": 5
+    },
+    {
+      "item": "immersiveengineering:rs_engineering",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cauldron",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "immersiveengineering:arc_furnace"
+      }
+    }
+  ]
+}

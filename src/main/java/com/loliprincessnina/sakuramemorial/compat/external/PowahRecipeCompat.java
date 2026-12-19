@@ -1,18 +1,15 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -38,7 +35,8 @@ public final class PowahRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        for (Recipe<?> recipe : getRecipesOfType(level, ENERGIZING_TYPE_ID)) {
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, ENERGIZING_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
             try {
                 List<Ingredient> ingredients = new ArrayList<>();
                 List<Integer> counts = new ArrayList<>();
@@ -97,24 +95,11 @@ public final class PowahRecipeCompat {
         return fallback;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
-        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
-        if (type == null) {
-            return List.of();
-        }
-        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
-        List<Recipe<?>> result = new ArrayList<>(holders.size());
-        for (RecipeHolder<?> holder : holders) {
-            result.add(holder.value());
-        }
-        return result;
-    }
-
     public static List<SakuraJeiRecipe> collectJeiRecipes(Level level) {
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient module = Ingredient.of(ModItems.ENERGIZING_ORB_MODULE.get());
-        for (Recipe<?> recipe : getRecipesOfType(level, ENERGIZING_TYPE_ID)) {
+        Ingredient module = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.POWAH_ENERGIZING);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, ENERGIZING_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
             try {
                 List<SizedIngredient> inputs = new ArrayList<>();
                 for (Ingredient ing : recipe.getIngredients()) {
@@ -139,7 +124,7 @@ public final class PowahRecipeCompat {
                         80,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }

@@ -5,7 +5,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,7 +18,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -145,8 +143,8 @@ public final class Ae2AddonsRecipeCompat {
         List<SakuraJeiRecipe> results = new ArrayList<>();
         List<RecipeHolder<?>> holders = getRecipeHoldersOfType(
                 level, ResourceLocation.parse("neoecoae:large_integrated_working_station"));
-        int maxInputs = SakuraMachineType.SAKURA_PHASOR.getItemInputCount();
-        Ingredient moduleFn = Ingredient.of(ModItems.ECO_LARGE_WORKING_STATION_MODULE.get());
+        int maxInputs = SakuraMachineType.SAKURA_DREAMWEAVER.getItemInputCount();
+        Ingredient moduleFn = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ECO_LARGE_WORKING_STATION);
 
         for (RecipeHolder<?> holder : holders) {
             try {
@@ -179,11 +177,11 @@ public final class Ae2AddonsRecipeCompat {
                 }
 
                 Optional<SizedFluidIngredient> jeiFluidIn = fluidReq.flatMap(FluidReq::toSizedFluidIngredient);
-                double energy = extractEnergy(recipe, 2000.0);
-                int time = extractTime(recipe, 100);
+                double energy = extractEnergy(recipe, 16_000.0);
+                int time = extractTime(recipe, 200);
 
                 results.add(new SakuraJeiRecipe(
-                        SakuraMachineType.SAKURA_PHASOR,
+                        SakuraMachineType.SAKURA_DREAMWEAVER,
                         null,
                         moduleFn,
                         Optional.empty(),
@@ -195,8 +193,114 @@ public final class Ae2AddonsRecipeCompat {
                         time,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
+            }
+        }
+        return results;
+    }
+
+    /**
+     * Generic JEI collector for any external AE2-addon recipe type, mapping it directly into
+     * the target Sakura Memorial machine category with the required module in the Function Slot.
+     */
+    public static List<SakuraJeiRecipe> collectGenericAddonJeiRecipes(
+            Level level,
+            List<String> recipeTypeIds,
+            SakuraMachineType machine,
+            ResourceLocation moduleGroup
+    ) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient moduleFn = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(moduleGroup);
+        int maxInputs = Math.max(1, machine.getItemInputCount());
+        java.util.Set<ResourceLocation> seenIds = new java.util.HashSet<>();
+        for (String typeId : recipeTypeIds) {
+            for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, ResourceLocation.parse(typeId))) {
+                if (!seenIds.add(holder.id())) {
+                    continue;
+                }
+                try {
+                    Recipe<?> recipe = unwrapRecipe(holder.value());
+                    List<Ingredient> itemIngs = new ArrayList<>();
+                    List<Integer> itemCounts = new ArrayList<>();
+                    extractItemInputs(recipe, itemIngs, itemCounts);
+                    if (itemIngs.size() > maxInputs) {
+                        continue;
+                    }
+                    List<FluidReq> fluidReqs = extractAllFluidInputs(recipe);
+                    List<appeng.api.stacks.GenericStack> genericKeyInputs = extractAllGenericKeyInputs(recipe);
+                    List<ItemStack> itemOutputs = extractItemOutputs(recipe, level);
+                    List<FluidStack> fluidOutputs = extractAllFluidOutputs(recipe);
+                    List<appeng.api.stacks.GenericStack> genericKeyOutputs = extractAllGenericKeyOutputs(recipe);
+                    if (itemIngs.isEmpty() && fluidReqs.isEmpty() && genericKeyInputs.isEmpty()) {
+                        continue;
+                    }
+                    if (itemOutputs.isEmpty() && fluidOutputs.isEmpty() && genericKeyOutputs.isEmpty()) {
+                        continue;
+                    }
+                    List<SizedIngredient> sizedInputs = new ArrayList<>(itemIngs.size());
+                    for (int i = 0; i < itemIngs.size(); i++) {
+                        sizedInputs.add(new SizedIngredient(itemIngs.get(i), Math.max(1, itemCounts.get(i))));
+                    }
+                    Optional<SizedFluidIngredient> jeiFluidIn = fluidReqs.isEmpty()
+                            ? Optional.empty()
+                            : fluidReqs.get(0).toSizedFluidIngredient();
+                    appeng.api.stacks.GenericStack primaryKeyIn = genericKeyInputs.isEmpty() ? null : genericKeyInputs.get(0);
+                    List<appeng.api.stacks.GenericStack> extraKeyIns = new ArrayList<>();
+                    for (int i = 1; i < genericKeyInputs.size(); i++) {
+                        extraKeyIns.add(genericKeyInputs.get(i));
+                    }
+                    if (machine.hasGenericKeySlots()) {
+                        for (int i = 1; i < fluidReqs.size(); i++) {
+                            Optional<SizedFluidIngredient> extraSfi = fluidReqs.get(i).toSizedFluidIngredient();
+                            if (extraSfi.isPresent()) {
+                                FluidStack[] fluids = extraSfi.get().getFluids();
+                                if (fluids.length > 0 && !fluids[0].isEmpty()) {
+                                    extraKeyIns.add(new appeng.api.stacks.GenericStack(
+                                            appeng.api.stacks.AEFluidKey.of(fluids[0]),
+                                            Math.max(1L, fluids[0].getAmount())));
+                                }
+                            }
+                        }
+                    }
+                    Optional<FluidStack> jeiFluidOut = fluidOutputs.isEmpty()
+                            ? Optional.empty()
+                            : Optional.of(fluidOutputs.get(0));
+                    List<appeng.api.stacks.GenericStack> allKeyOuts = new ArrayList<>(genericKeyOutputs);
+                    if (machine.hasGenericKeySlots()) {
+                        for (int i = 1; i < fluidOutputs.size(); i++) {
+                            FluidStack extraOut = fluidOutputs.get(i);
+                            if (extraOut != null && !extraOut.isEmpty()) {
+                                allKeyOuts.add(new appeng.api.stacks.GenericStack(
+                                        appeng.api.stacks.AEFluidKey.of(extraOut),
+                                        Math.max(1L, extraOut.getAmount())));
+                            }
+                        }
+                    }
+                    results.add(new SakuraJeiRecipe(
+                            machine,
+                            null,
+                            moduleFn,
+                            Optional.empty(),
+                            sizedInputs,
+                            jeiFluidIn,
+                            itemOutputs,
+                            jeiFluidOut,
+                            extractEnergy(recipe, 16_000.0),
+                            extractTime(recipe, 200),
+                            null,
+                            null,
+                            null,
+                            primaryKeyIn,
+                            List.of(),
+                            holder.id(),
+                            null,
+                            null,
+                            extraKeyIns,
+                            allKeyOuts
+                    ));
+                } catch (Throwable ignored) {
+                }
             }
         }
         return results;
@@ -271,8 +375,8 @@ public final class Ae2AddonsRecipeCompat {
                     if (sink.canFit(scaledItems, scaledFluid)) {
                         final int[] finalConsumed = consumed;
                         final int drainMb = fluidReq.map(r -> r.amount() * finalBatch).orElse(0);
-                        double energy = extractEnergy(recipe, 2000.0);
-                        int time = extractTime(recipe, 60);
+                        double energy = extractEnergy(recipe, 16_000.0);
+                        int time = extractTime(recipe, 200);
                         return Optional.of(new MachineDynamicMatch(
                                 energy,
                                 time,
@@ -301,8 +405,20 @@ public final class Ae2AddonsRecipeCompat {
     // ==================== Input Extraction ====================
 
     private static void extractItemInputs(Recipe<?> recipe, List<Ingredient> ings, List<Integer> counts) {
+        // 0. AE2 EntropyRecipe (used by ae2cs Entropy Variation Reaction Chamber)
+        if (recipe instanceof appeng.recipes.entropy.EntropyRecipe entropy) {
+            entropy.getInput().block().ifPresent(bi -> {
+                net.minecraft.world.item.Item item = bi.block().asItem();
+                if (item != net.minecraft.world.item.Items.AIR) {
+                    ings.add(Ingredient.of(item));
+                    counts.add(1);
+                }
+            });
+            return;
+        }
+
         // 1. Multi-input list getters
-        for (String method : List.of("getInputs", "getItemInputs", "getInputItems", "inputs", "inputItems")) {
+        for (String method : List.of("getInputs", "getItemInputs", "getInputItems", "inputs", "inputItems", "ingredients")) {
             Object raw = invokeRaw(recipe, method);
             if (collectItemEntries(raw, ings, counts)) {
                 return;
@@ -322,7 +438,7 @@ public final class Ae2AddonsRecipeCompat {
         }
 
         // 3. Single input getter
-        for (String method : List.of("getInput", "input", "getIngredient")) {
+        for (String method : List.of("getInput", "input", "getIngredient", "ingredient")) {
             Object raw = invokeRaw(recipe, method);
             if (addSingleItemEntry(raw, ings, counts)) {
                 return;
@@ -380,14 +496,30 @@ public final class Ae2AddonsRecipeCompat {
             }
             return false;
         }
-        // Glodium IngredientStack$Item or custom wrapper (getIngredient() + getAmount()/count())
+        if (elem instanceof appeng.api.stacks.GenericStack gs) {
+            if (gs.amount() > 0L && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
+                ings.add(Ingredient.of(ik.toStack(1)));
+                counts.add((int) Math.min(Integer.MAX_VALUE, gs.amount()));
+                return true;
+            }
+            return false;
+        }
+        // Glodium / AE2AddonLib IngredientStack$Item or custom wrapper (getIngredient() + getAmount()/count())
+        Object isEmpty = invokeRaw(elem, "isEmpty");
+        if (isEmpty instanceof Boolean b && b) {
+            return false;
+        }
         Object innerIng = invokeRaw(elem, "getIngredient");
         if (innerIng == null) innerIng = invokeRaw(elem, "ingredient");
+        if (innerIng == null) innerIng = readFieldRaw(elem, "ingredient");
         if (innerIng instanceof Ingredient ing && !ing.isEmpty()) {
             int amt = 1;
             Object amtObj = invokeRaw(elem, "getAmount");
             if (amtObj == null) amtObj = invokeRaw(elem, "amount");
+            if (amtObj == null) amtObj = invokeRaw(elem, "getCount");
             if (amtObj == null) amtObj = invokeRaw(elem, "count");
+            if (amtObj == null) amtObj = readFieldRaw(elem, "amount");
+            if (amtObj == null) amtObj = readFieldRaw(elem, "count");
             if (amtObj instanceof Number n && n.intValue() > 0) {
                 amt = n.intValue();
             }
@@ -412,11 +544,25 @@ public final class Ae2AddonsRecipeCompat {
                 return stack.getFluid() == exactFluid.getFluid();
             }
             if (glodiumFluidStack != null) {
+                Object ing = invokeRaw(glodiumFluidStack, "getIngredient");
+                if (ing == null) ing = invokeRaw(glodiumFluidStack, "ingredient");
+                if (ing == null) ing = readFieldRaw(glodiumFluidStack, "ingredient");
+                if (ing instanceof net.neoforged.neoforge.fluids.crafting.FluidIngredient fi) {
+                    return fi.test(stack);
+                }
+                if (ing instanceof SizedFluidIngredient sfi) {
+                    return sfi.ingredient().test(stack);
+                }
+                if (ing instanceof FluidStack fs) {
+                    return !fs.isEmpty() && stack.getFluid() == fs.getFluid();
+                }
+                if (ing instanceof Fluid fl) {
+                    return stack.getFluid() == fl;
+                }
                 Object ok = invokeWithArg(glodiumFluidStack, "checkType", stack);
                 if (ok instanceof Boolean b) {
                     return b;
                 }
-                Object ing = invokeRaw(glodiumFluidStack, "getIngredient");
                 if (ing != null) {
                     Object test = invokeWithArg(ing, "test", stack);
                     if (test instanceof Boolean b) {
@@ -434,19 +580,72 @@ public final class Ae2AddonsRecipeCompat {
             if (exactFluid != null && !exactFluid.isEmpty()) {
                 return Optional.of(SizedFluidIngredient.of(exactFluid.getFluid(), Math.max(1, amount)));
             }
+            if (glodiumFluidStack != null && amount > 0) {
+                Object ing = invokeRaw(glodiumFluidStack, "getIngredient");
+                if (ing == null) ing = invokeRaw(glodiumFluidStack, "ingredient");
+                if (ing == null) ing = readFieldRaw(glodiumFluidStack, "ingredient");
+                if (ing instanceof net.neoforged.neoforge.fluids.crafting.FluidIngredient fi && !fi.isEmpty()) {
+                    return Optional.of(new SizedFluidIngredient(fi, Math.max(1, amount)));
+                }
+                if (ing instanceof SizedFluidIngredient sfi && !sfi.ingredient().isEmpty()) {
+                    return Optional.of(new SizedFluidIngredient(sfi.ingredient(), Math.max(1, amount)));
+                }
+                if (ing instanceof FluidStack fs && !fs.isEmpty()) {
+                    return Optional.of(SizedFluidIngredient.of(fs.getFluid(), Math.max(1, amount)));
+                }
+                if (ing instanceof Fluid fl && fl != net.minecraft.world.level.material.Fluids.EMPTY) {
+                    return Optional.of(SizedFluidIngredient.of(fl, Math.max(1, amount)));
+                }
+                Object stackObj = invokeRaw(glodiumFluidStack, "getStack");
+                if (stackObj instanceof FluidStack fs && !fs.isEmpty()) {
+                    return Optional.of(SizedFluidIngredient.of(fs.getFluid(), Math.max(1, amount)));
+                }
+            }
             return Optional.empty();
         }
     }
 
     private static Optional<FluidReq> extractFluidInput(Recipe<?> recipe) {
-        for (String method : List.of("getFluid", "getFluidInput", "getInputFluid", "fluidInput", "inputFluid")) {
+        List<FluidReq> all = extractAllFluidInputs(recipe);
+        return all.isEmpty() ? Optional.empty() : Optional.of(all.get(0));
+    }
+
+    private static List<FluidReq> extractAllFluidInputs(Recipe<?> recipe) {
+        List<FluidReq> result = new ArrayList<>();
+        if (recipe instanceof appeng.recipes.entropy.EntropyRecipe entropy) {
+            var optFluid = entropy.getInput().fluid();
+            if (optFluid.isPresent()) {
+                Fluid fl = optFluid.get().fluid();
+                if (fl != net.minecraft.world.level.material.Fluids.EMPTY) {
+                    result.add(new FluidReq(1000, null, new FluidStack(fl, 1000), null));
+                }
+            }
+            return result;
+        }
+        for (String method : List.of(
+                "getFluid", "getFluidInput", "getInputFluid", "fluidInput", "inputFluid", "fluid",
+                "coolant", "fluidIngredients", "getFluidInputs", "fluidInputs")) {
             Object raw = invokeRaw(recipe, method);
+            if (raw instanceof Collection<?> col) {
+                for (Object elem : col) {
+                    parseFluidReq(elem).ifPresent(result::add);
+                }
+                if (!result.isEmpty()) {
+                    return result;
+                }
+                continue;
+            }
             Optional<FluidReq> parsed = parseFluidReq(raw);
             if (parsed.isPresent()) {
-                return parsed;
+                result.add(parsed.get());
+                return result;
             }
         }
-        return Optional.empty();
+        Object fieldRaw = readFieldRaw(recipe, "fluid");
+        if (fieldRaw != null) {
+            parseFluidReq(fieldRaw).ifPresent(result::add);
+        }
+        return result;
     }
 
     private static Optional<FluidReq> parseFluidReq(Object raw) {
@@ -464,12 +663,21 @@ public final class Ae2AddonsRecipeCompat {
         if (raw instanceof FluidStack fs) {
             return !fs.isEmpty() ? Optional.of(new FluidReq(fs.getAmount(), null, fs, null)) : Optional.empty();
         }
-        // Glodium IngredientStack$Fluid
+        if (raw instanceof appeng.api.stacks.GenericStack gs) {
+            if (gs.amount() > 0L && gs.what() instanceof appeng.api.stacks.AEFluidKey fk) {
+                int amt = (int) Math.min(Integer.MAX_VALUE, gs.amount());
+                return Optional.of(new FluidReq(amt, null, fk.toStack(amt), null));
+            }
+            return Optional.empty();
+        }
+        // Glodium / AE2AddonLib IngredientStack$Fluid
         Object isEmpty = invokeRaw(raw, "isEmpty");
         if (isEmpty instanceof Boolean b && b) {
             return Optional.empty();
         }
         Object amtObj = invokeRaw(raw, "getAmount");
+        if (amtObj == null) amtObj = invokeRaw(raw, "amount");
+        if (amtObj == null) amtObj = readFieldRaw(raw, "amount");
         if (amtObj instanceof Number n && n.intValue() > 0) {
             return Optional.of(new FluidReq(n.intValue(), null, null, raw));
         }
@@ -481,8 +689,43 @@ public final class Ae2AddonsRecipeCompat {
     private static List<ItemStack> extractItemOutputs(Recipe<?> recipe, Level level) {
         List<ItemStack> out = new ArrayList<>();
 
-        // Multi-output list (e.g. CrystalInfuserRecipe#results, DissociationRecipe#products)
-        for (String method : List.of("results", "getResults", "getOutputs", "products", "getProducts")) {
+        // 0. AE2 EntropyRecipe (ae2cs Entropy Variation Reaction Chamber)
+        if (recipe instanceof appeng.recipes.entropy.EntropyRecipe entropy) {
+            entropy.getOutput().block().ifPresent(bo -> {
+                net.minecraft.world.item.Item item = bo.block().asItem();
+                if (item != net.minecraft.world.item.Items.AIR) {
+                    out.add(new ItemStack(item, 1));
+                }
+            });
+            for (ItemStack drop : entropy.getDrops()) {
+                if (drop != null && !drop.isEmpty()) {
+                    out.add(drop.copy());
+                }
+            }
+            return out;
+        }
+
+        // 0b. NeoECOPrototype DissociationRecipe (weighted product map)
+        Object weightsObj = invokeRaw(recipe, "weights");
+        if (weightsObj instanceof Map<?, ?> weights && !weights.isEmpty()) {
+            int draws = invokeRaw(recipe, "draws") instanceof Number n ? Math.max(1, n.intValue()) : 1;
+            int perHit = invokeRaw(recipe, "perHit") instanceof Number n ? Math.max(1, n.intValue()) : 1;
+            for (Map.Entry<?, ?> entry : weights.entrySet()) {
+                if (entry.getKey() instanceof net.minecraft.world.item.Item item
+                        && item != net.minecraft.world.item.Items.AIR
+                        && entry.getValue() instanceof Number w
+                        && w.doubleValue() > 0.0) {
+                    int count = Math.max(1, (int) Math.round(w.doubleValue() * draws * perHit));
+                    out.add(new ItemStack(item, count));
+                }
+            }
+            if (!out.isEmpty()) {
+                return out;
+            }
+        }
+
+        // Multi-output list (e.g. CrystalInfuserRecipe#results, OverloadProcessingRecipe#itemResults, DataRipperReassemblerRecipe#getItemOutputs)
+        for (String method : List.of("results", "getResults", "itemResults", "getItemResults", "getResultStacks", "getItemOutputs", "getOutputs", "products", "getProducts")) {
             Object raw = invokeRaw(recipe, method);
             if (raw instanceof Collection<?> col) {
                 for (Object elem : col) {
@@ -503,13 +746,28 @@ public final class Ae2AddonsRecipeCompat {
             }
         }
 
-        // Single ItemStack getters
-        for (String method : List.of("getResultItem", "getOutput", "getItemOutput", "result", "itemOutput")) {
+        // Single ItemStack or GenericStack (AEItemKey) getters (e.g. AdvancedAE ReactionChamberRecipe)
+        for (String method : List.of("getResultStack", "getResultItem", "getOutput", "getResult", "getItemOutput", "result", "itemOutput", "output")) {
             Object raw = invokeRaw(recipe, method);
             if (raw instanceof ItemStack st && !st.isEmpty()) {
                 out.add(st.copy());
                 return out;
             }
+            if (raw instanceof appeng.api.stacks.GenericStack gs
+                    && gs.amount() > 0L
+                    && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
+                out.add(ik.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                return out;
+            }
+        }
+
+        // Direct GenericStack field fallback (AdvancedAE ReactionChamberRecipe#output)
+        Object gsField = readFieldRaw(recipe, "output");
+        if (gsField instanceof appeng.api.stacks.GenericStack gs
+                && gs.amount() > 0L
+                && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
+            out.add(ik.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+            return out;
         }
 
         ItemStack vanillaRes = recipe.getResultItem(level.registryAccess());
@@ -520,34 +778,186 @@ public final class Ae2AddonsRecipeCompat {
     }
 
     private static Optional<FluidStack> extractFluidOutput(Recipe<?> recipe) {
-        for (String method : List.of("getResultFluid", "getFluidOutput", "fluidOutput")) {
-            Object raw = invokeRaw(recipe, method);
-            if (raw instanceof FluidStack fs && !fs.isEmpty()) {
-                return Optional.of(fs.copy());
-            }
-            if (raw instanceof Optional<?> opt && opt.isPresent() && opt.get() instanceof FluidStack fs && !fs.isEmpty()) {
-                return Optional.of(fs.copy());
-            }
-        }
-        // Check GenericStack output (AdvancedAE / AppGen)
-        Object gs = readFieldRaw(recipe, "output");
-        if (gs != null && gs.getClass().getSimpleName().equals("GenericStack")) {
-            Object what = invokeRaw(gs, "what");
-            Object amtObj = invokeRaw(gs, "amount");
-            if (what != null && amtObj instanceof Number n && n.intValue() > 0) {
-                Object fluidObj = invokeRaw(what, "getFluid");
-                if (fluidObj instanceof Fluid fl) {
-                    return Optional.of(new FluidStack(fl, n.intValue()));
+        List<FluidStack> all = extractAllFluidOutputs(recipe);
+        return all.isEmpty() ? Optional.empty() : Optional.of(all.get(0));
+    }
+
+    private static List<FluidStack> extractAllFluidOutputs(Recipe<?> recipe) {
+        List<FluidStack> result = new ArrayList<>();
+        if (recipe instanceof appeng.recipes.entropy.EntropyRecipe entropy) {
+            var optFluid = entropy.getOutput().fluid();
+            if (optFluid.isPresent()) {
+                Fluid fl = optFluid.get().fluid();
+                if (fl != net.minecraft.world.level.material.Fluids.EMPTY) {
+                    result.add(new FluidStack(fl, 1000));
                 }
             }
+            return result;
         }
-        return Optional.empty();
+        for (String method : List.of(
+                "getResultFluid", "getFluidResult", "fluidResult", "getFluidOutput", "fluidOutput",
+                "solution", "fluidResults", "getFluidResults", "getFluidOutputs",
+                "getResult", "getOutput", "output")) {
+            Object raw = invokeRaw(recipe, method);
+            if (raw instanceof Collection<?> col) {
+                for (Object elem : col) {
+                    if (elem instanceof FluidStack fs && !fs.isEmpty()) {
+                        result.add(fs.copy());
+                    } else if (elem instanceof appeng.api.stacks.GenericStack gs
+                            && gs.amount() > 0L
+                            && gs.what() instanceof appeng.api.stacks.AEFluidKey fk) {
+                        result.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                    }
+                }
+                if (!result.isEmpty()) {
+                    return result;
+                }
+                continue;
+            }
+            if (raw instanceof FluidStack fs && !fs.isEmpty()) {
+                result.add(fs.copy());
+                return result;
+            }
+            if (raw instanceof Optional<?> opt && opt.isPresent() && opt.get() instanceof FluidStack fs && !fs.isEmpty()) {
+                result.add(fs.copy());
+                return result;
+            }
+            if (raw instanceof appeng.api.stacks.GenericStack gs
+                    && gs.amount() > 0L
+                    && gs.what() instanceof appeng.api.stacks.AEFluidKey fk) {
+                result.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                return result;
+            }
+        }
+        // Check GenericStack output field (AdvancedAE / AppGen)
+        Object gs = readFieldRaw(recipe, "output");
+        if (gs instanceof appeng.api.stacks.GenericStack gStack
+                && gStack.amount() > 0L
+                && gStack.what() instanceof appeng.api.stacks.AEFluidKey fk) {
+            result.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gStack.amount())));
+        }
+        return result;
+    }
+
+    private static List<appeng.api.stacks.GenericStack> extractAllGenericKeyInputs(Recipe<?> recipe) {
+        List<appeng.api.stacks.GenericStack> result = new ArrayList<>();
+        try {
+            // 1. AE2LT: lightningCost + lightningTier (HV / EHV)
+            Object costObj = invokeRaw(recipe, "lightningCost");
+            if (costObj == null) costObj = invokeRaw(recipe, "getLightningCost");
+            Object tierObj = invokeRaw(recipe, "lightningTier");
+            if (tierObj == null) tierObj = invokeRaw(recipe, "getLightningTier");
+            if (costObj instanceof Number num && num.longValue() > 0L && tierObj != null) {
+                Class<?> lightningKeyClass = Class.forName("com.moakiee.ae2lt.me.key.LightningKey");
+                for (Method m : lightningKeyClass.getMethods()) {
+                    if (m.getName().equals("of") && m.getParameterCount() == 1
+                            && m.getParameterTypes()[0].getName().endsWith("LightningKey$Tier")) {
+                        Object lk = m.invoke(null, tierObj);
+                        if (lk instanceof appeng.api.stacks.AEKey aeKey) {
+                            result.add(new appeng.api.stacks.GenericStack(aeKey, num.longValue()));
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // 2. Data Energistics / generic: getKeyInput / keyInput / getKeyInputs / keyInputs
+            for (String name : List.of("getKeyInput", "keyInput", "getResourceInput", "resourceInput")) {
+                Object obj = invokeRaw(recipe, name);
+                if (obj instanceof appeng.api.stacks.GenericStack gs && gs.amount() > 0L
+                        && com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what())) {
+                    result.add(gs);
+                    break;
+                }
+            }
+            for (String name : List.of("getKeyInputs", "keyInputs", "getResourceInputs", "resourceInputs", "networkCosts", "getNetworkCosts")) {
+                Object obj = invokeRaw(recipe, name);
+                if (obj instanceof Collection<?> list) {
+                    boolean added = false;
+                    for (Object elem : list) {
+                        if (elem instanceof appeng.api.stacks.GenericStack gs && gs.amount() > 0L
+                                && com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what())) {
+                            result.add(gs);
+                            added = true;
+                        }
+                    }
+                    if (added) {
+                        break;
+                    }
+                }
+            }
+
+            // 2b. Data Energistics DataChargerRecipe#getDataFlow() -> DataFlowKey.INSTANCE
+            Object dataFlowObj = invokeRaw(recipe, "getDataFlow");
+            if (dataFlowObj instanceof Number df && df.longValue() > 0L) {
+                Class<?> dfClass = Class.forName("com.fish_dan_.data_energistics.integration.ae.ae2.key.DataFlowKey");
+                appeng.api.stacks.AEKey dfKey = (appeng.api.stacks.AEKey) dfClass.getField("INSTANCE").get(null);
+                if (dfKey != null) {
+                    result.add(new appeng.api.stacks.GenericStack(dfKey, df.longValue()));
+                }
+            }
+
+            // 3. AE2GVT: gravitons / antigravitons
+            Object gravObj = invokeRaw(recipe, "gravitons");
+            if (gravObj == null) gravObj = invokeRaw(recipe, "getGravitons");
+            if (gravObj instanceof Number n && n.longValue() > 0L) {
+                Class<?> gClass = Class.forName("com.lumina.ae2_gvt.graviton.GravitonKey");
+                appeng.api.stacks.AEKey gk = (appeng.api.stacks.AEKey) gClass.getField("GRAVITON").get(null);
+                if (gk != null) {
+                    result.add(new appeng.api.stacks.GenericStack(gk, n.longValue()));
+                }
+            }
+            Object antiObj = invokeRaw(recipe, "antigravitons");
+            if (antiObj == null) antiObj = invokeRaw(recipe, "getAntigravitons");
+            if (antiObj == null) antiObj = invokeRaw(recipe, "antiGravitons");
+            if (antiObj instanceof Number n && n.longValue() > 0L) {
+                Class<?> gClass = Class.forName("com.lumina.ae2_gvt.graviton.GravitonKey");
+                appeng.api.stacks.AEKey agk = (appeng.api.stacks.AEKey) gClass.getField("ANTIGRAVITON").get(null);
+                if (agk != null) {
+                    result.add(new appeng.api.stacks.GenericStack(agk, n.longValue()));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return result;
+    }
+
+    private static List<appeng.api.stacks.GenericStack> extractAllGenericKeyOutputs(Recipe<?> recipe) {
+        List<appeng.api.stacks.GenericStack> result = new ArrayList<>();
+        try {
+            for (String name : List.of("getKeyOutput", "keyOutput", "getResourceOutput", "resourceOutput")) {
+                Object obj = invokeRaw(recipe, name);
+                if (obj instanceof appeng.api.stacks.GenericStack gs && gs.amount() > 0L
+                        && com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what())) {
+                    result.add(gs);
+                    break;
+                }
+            }
+            for (String name : List.of("getKeyOutputs", "keyOutputs", "getResourceOutputs", "resourceOutputs")) {
+                Object obj = invokeRaw(recipe, name);
+                if (obj instanceof Collection<?> list) {
+                    boolean added = false;
+                    for (Object elem : list) {
+                        if (elem instanceof appeng.api.stacks.GenericStack gs && gs.amount() > 0L
+                                && com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what())) {
+                            result.add(gs);
+                            added = true;
+                        }
+                    }
+                    if (added) {
+                        break;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return result;
     }
 
     // ==================== Energy, Time & Reflection Helpers ====================
 
     private static double extractEnergy(Recipe<?> recipe, double fallback) {
-        for (String m : List.of("getEnergy", "energy", "energyCost", "getEnergyCost", "power")) {
+        for (String m : List.of("getEnergy", "energy", "totalEnergy", "getTotalEnergy", "energyCost", "getEnergyCost", "powerPerRun", "getPower", "power")) {
             Object v = invokeRaw(recipe, m);
             if (v instanceof Number n && n.doubleValue() > 0) {
                 return Math.max(400.0, n.doubleValue());
@@ -557,7 +967,7 @@ public final class Ae2AddonsRecipeCompat {
     }
 
     private static int extractTime(Recipe<?> recipe, int fallback) {
-        for (String m : List.of("getTime", "time", "ticks", "getTicks", "processingTicks", "getDuration")) {
+        for (String m : List.of("getTime", "time", "getProcessTicks", "processTicks", "ticksPerRun", "processTime", "getProcessTime", "ticks", "getTicks", "processingTicks", "getDuration")) {
             Object v = invokeRaw(recipe, m);
             if (v instanceof Number n && n.intValue() > 0) {
                 return n.intValue();
@@ -705,12 +1115,68 @@ public final class Ae2AddonsRecipeCompat {
         return null;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     private static List<RecipeHolder<?>> getRecipeHoldersOfType(Level level, ResourceLocation typeId) {
-        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
-        if (type == null) {
-            return List.of();
+        String idStr = typeId.toString();
+        // ExtendedAE Plus: Super Circuit Cutter & Super Crystal Assembler dynamically convert ExtendedAE recipes
+        if ("extendedae_plus:super_circuit_cutter".equals(idStr)
+                || "extendedae_plus:circuit_cutter_plus".equals(idStr)) {
+            List<RecipeHolder<?>> dynamic = invokeStaticHolderList(
+                    "com.extendedae_plus.recipe.SuperCircuitCutterRecipeManager", "getAllRecipes", Level.class, level);
+            if (!dynamic.isEmpty()) {
+                return dynamic;
+            }
         }
-        return level.getRecipeManager().getAllRecipesFor(type);
+        if ("extendedae_plus:super_crystal_assembler".equals(idStr)
+                || "extendedae_plus:crystal_assembler_plus".equals(idStr)) {
+            List<RecipeHolder<?>> dynamic = invokeStaticHolderList(
+                    "com.extendedae_plus.recipe.SuperCrystalAssemblerRecipeManager", "getAllRecipes", Level.class, level);
+            if (!dynamic.isEmpty()) {
+                return dynamic;
+            }
+        }
+        List<RecipeHolder<?>> base = com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, idStr);
+        // NeoECOPrototype Processor Assembler (L1–EC9): combine explicit JSON recipes + dynamically derived recipes
+        if ("neoecoprototype:processor_assembler".equals(idStr)) {
+            List<RecipeHolder<?>> derived = invokeStaticHolderList(
+                    "cn.dancingsnow.neoecoprototype.recipe.ProcessorAssemblerRecipes",
+                    "derivedHolders",
+                    RecipeManager.class,
+                    level.getRecipeManager());
+            if (!derived.isEmpty()) {
+                List<RecipeHolder<?>> merged = new ArrayList<>(base.size() + derived.size());
+                java.util.Set<ResourceLocation> seen = new java.util.HashSet<>();
+                for (RecipeHolder<?> h : base) {
+                    if (seen.add(h.id())) {
+                        merged.add(h);
+                    }
+                }
+                for (RecipeHolder<?> h : derived) {
+                    if (seen.add(h.id())) {
+                        merged.add(h);
+                    }
+                }
+                return merged;
+            }
+        }
+        return base;
+    }
+
+    private static List<RecipeHolder<?>> invokeStaticHolderList(String className, String methodName, Class<?> paramType, Object arg) {
+        try {
+            Class<?> cls = Class.forName(className);
+            Method m = cls.getMethod(methodName, paramType);
+            Object res = m.invoke(null, arg);
+            if (res instanceof List<?> list) {
+                List<RecipeHolder<?>> out = new ArrayList<>(list.size());
+                for (Object elem : list) {
+                    if (elem instanceof RecipeHolder<?> h) {
+                        out.add(h);
+                    }
+                }
+                return out;
+            }
+        } catch (Throwable ignored) {
+        }
+        return List.of();
     }
 }

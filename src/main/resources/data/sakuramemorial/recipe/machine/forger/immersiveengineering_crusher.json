@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "immersiveengineering:light_engineering",
+      "count": 10
+    },
+    {
+      "item": "immersiveengineering:steel_scaffolding_standard",
+      "count": 10
+    },
+    {
+      "item": "minecraft:hopper",
+      "count": 9
+    },
+    {
+      "item": "immersiveengineering:steel_fence",
+      "count": 8
+    },
+    {
+      "item": "immersiveengineering:rs_engineering",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "immersiveengineering:crusher"
+      }
+    }
+  ]
+}

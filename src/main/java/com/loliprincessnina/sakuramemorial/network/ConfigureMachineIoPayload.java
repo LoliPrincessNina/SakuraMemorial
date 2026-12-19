@@ -22,6 +22,9 @@ public record ConfigureMachineIoPayload(int containerId, int action, int directi
     public static final int ACTION_CYCLE_SIDE_PREV = 3;
     public static final int ACTION_RESET_ALL = 4;
     public static final int ACTION_TOGGLE_AE_EXPORT_PRIORITY = 5;
+    public static final int ACTION_CYCLE_REDSTONE_NEXT = 6;
+    public static final int ACTION_CYCLE_REDSTONE_PREV = 7;
+    public static final int ACTION_TOGGLE_AUTO_BALANCE = 8;
 
     public static final Type<ConfigureMachineIoPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "configure_machine_io")
@@ -64,6 +67,9 @@ public record ConfigureMachineIoPayload(int containerId, int action, int directi
                 }
                 case ACTION_RESET_ALL -> be.resetSideIoConfig();
                 case ACTION_TOGGLE_AE_EXPORT_PRIORITY -> be.setAeExportFirst(!be.isAeExportFirst());
+                case ACTION_CYCLE_REDSTONE_NEXT -> be.cycleRedstoneMode(true);
+                case ACTION_CYCLE_REDSTONE_PREV -> be.cycleRedstoneMode(false);
+                case ACTION_TOGGLE_AUTO_BALANCE -> be.setAutoBalance(!be.isAutoBalance());
                 default -> {}
             }
         });

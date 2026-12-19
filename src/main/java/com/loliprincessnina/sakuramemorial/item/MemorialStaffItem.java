@@ -18,12 +18,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.text.NumberFormat;
@@ -45,9 +45,21 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
 
     private static final ResourceLocation FIRMAMENT_CORE_ID =
             ResourceLocation.fromNamespaceAndPath("ae2lt", "firmament_conversion_core");
+    private static final java.util.Set<ResourceLocation> UNBREAKABLE_MACHINE_IDS = java.util.Set.of(
+            FIRMAMENT_CORE_ID,
+            ResourceLocation.fromNamespaceAndPath("evilcraft", "environmental_accumulator"),
+            ResourceLocation.fromNamespaceAndPath("malum", "void_conduit"),
+            ResourceLocation.fromNamespaceAndPath("malum", "weeping_well_center"),
+            ResourceLocation.fromNamespaceAndPath("apotheosis", "boss_spawner")
+    );
 
     public MemorialStaffItem() {
-        super(new Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+        super(SakuraNameStyle.MEMORIAL_STAFF.applyTo(new Properties().stacksTo(1).fireResistant()));
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return SakuraNameStyle.MEMORIAL_STAFF.apply(super.getName(stack));
     }
 
     @Override
@@ -89,10 +101,16 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
             return InteractionResult.PASS;
         }
 
+        ItemStack dropStack = new ItemStack(dropItem, 1);
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity != null) {
+            blockEntity.saveToItem(dropStack, level.registryAccess());
+            level.removeBlockEntity(pos);
+        }
+
         // Remove block without triggering normal block drops
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 
-        ItemStack dropStack = new ItemStack(dropItem, 1);
         if (!player.getInventory().add(dropStack)) {
             player.drop(dropStack, false);
         }
@@ -106,11 +124,18 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
     }
 
     public static boolean isHarvestableTarget(Block block) {
-        if (block == Blocks.BEDROCK || block == Blocks.BUDDING_AMETHYST || block instanceof BuddingSakuraCrystalBlock) {
+        if (block == Blocks.BEDROCK
+                || block == Blocks.REINFORCED_DEEPSLATE
+                || block == Blocks.END_PORTAL_FRAME
+                || block == Blocks.SPAWNER
+                || block == Blocks.TRIAL_SPAWNER
+                || block == Blocks.VAULT
+                || block == Blocks.BUDDING_AMETHYST
+                || block instanceof BuddingSakuraCrystalBlock) {
             return true;
         }
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-        if (FIRMAMENT_CORE_ID.equals(id)) {
+        if (UNBREAKABLE_MACHINE_IDS.contains(id)) {
             return true;
         }
         if (CrystalGrowthRegistry.isBuddingBlock(id)) {

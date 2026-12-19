@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism_extras"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "mekanism_extras:advanced_electric_pump",
+      "count": 4
+    },
+    {
+      "item": "mekanism:upgrade_filter",
+      "count": 4
+    },
+    {
+      "item": "mekanism_extras:upgrade_ionic_membrane",
+      "count": 4
+    },
+    {
+      "item": "mekanism:upgrade_energy",
+      "count": 8
+    },
+    {
+      "item": "mekanism:upgrade_speed",
+      "count": 8
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "mekanism_extras:advanced_electric_pump"
+      }
+    }
+  ]
+}

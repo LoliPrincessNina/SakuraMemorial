@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "G": {
+      "item": "minecraft:cod"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "R": {
+      "item": "minecraft:fishing_rod"
+    },
+    "T": {
+      "item": "ae2:sky_stone_tank"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "WCG",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_tideveil"
+  }
+}

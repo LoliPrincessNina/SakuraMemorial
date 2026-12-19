@@ -44,6 +44,11 @@ public class SakuraMemorialStorageCellItem extends BasicStorageCell {
     }
 
     @Override
+    public Component getName(ItemStack stack) {
+        return com.loliprincessnina.sakuramemorial.item.SakuraNameStyle.forStorageTier(tier).apply(super.getName(stack));
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag advancedTooltips) {
         super.appendHoverText(stack, context, lines, advancedTooltips);
         lines.add(Component.translatable("tooltip." + SakuraMemorial.MOD_ID + ".storage_cell.whitelist")

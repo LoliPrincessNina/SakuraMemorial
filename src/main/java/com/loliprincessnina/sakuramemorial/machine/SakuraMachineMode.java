@@ -64,7 +64,7 @@ public enum SakuraMachineMode implements StringRepresentable {
     // Sakura Mixer mode
     BREWING("brewing"),
 
-    // Sakura Fusion Core mode (Draconic Evolution)
+    // Sakura Fabricator mode (Draconic Evolution)
     FUSION_CRAFTING("fusion_crafting"),
 
     // Sakura Bottling Station mode
@@ -73,8 +73,23 @@ public enum SakuraMachineMode implements StringRepresentable {
     // Sakura Vacuum Station mode
     VACUUM("vacuum"),
 
+    // Sakura Forger mode
+    FORGING("forging"),
+
     // Sakura Dreamweaver mode
-    DREAMWEAVING("dreamweaving");
+    DREAMWEAVING("dreamweaving"),
+
+    // Sakura Tideveil mode
+    FISHING("fishing"),
+
+    // Sakura Harmonizer mode
+    HARMONIZING("harmonizing"),
+
+    // Sakura Emporium mode
+    TRADING("trading"),
+
+    // Sakura Starbreaker mode
+    STARBREAKING("starbreaking");
 
     public static final Codec<SakuraMachineMode> CODEC = StringRepresentable.fromEnum(SakuraMachineMode::values);
     public static final IntFunction<SakuraMachineMode> BY_ID = ByIdMap.continuous(

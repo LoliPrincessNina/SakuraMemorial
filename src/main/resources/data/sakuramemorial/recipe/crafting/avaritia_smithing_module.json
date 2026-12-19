@@ -1,1 +1,0 @@
-{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"avaritia"}],"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"sakuramemorial:blank_module"},{"item":"avaritia:extreme_smithing_table"}],"result":{"id":"sakuramemorial:avaritia_smithing_module","count":1}}

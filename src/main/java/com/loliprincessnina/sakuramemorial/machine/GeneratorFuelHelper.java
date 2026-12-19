@@ -11,6 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Map;
@@ -34,6 +35,10 @@ public final class GeneratorFuelHelper {
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "fuels"));
     private static final TagKey<Fluid> TAG_LIQUID_FUELS =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "liquid_fuels"));
+    private static final TagKey<Item> TAG_REDSTONE_DUST =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/redstone"));
+    private static final TagKey<Item> TAG_REDSTONE_BLOCK =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/redstone"));
 
     private static final Map<ResourceLocation, Double> KNOWN_MOD_FLUID_TICKS_PER_MB = Map.ofEntries(
             // Ender IO
@@ -61,14 +66,35 @@ public final class GeneratorFuelHelper {
         if (stack.getItem() instanceof BucketItem || stack.hasCraftingRemainingItem()) {
             return false;
         }
-        return stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return stack.getBurnTime(RecipeType.SMELTING) > 0 || getMekanismEnergyConversionBurnTicks(stack) > 0;
     }
 
     public static int getSolidBurnTicks(ItemStack stack) {
         if (!isAllowedSolidFuel(stack)) {
             return 0;
         }
-        return Math.max(0, stack.getBurnTime(RecipeType.SMELTING));
+        int vanilla = Math.max(0, stack.getBurnTime(RecipeType.SMELTING));
+        if (vanilla > 0) {
+            return vanilla;
+        }
+        return getMekanismEnergyConversionBurnTicks(stack);
+    }
+
+    /**
+     * Adapts Mekanism {@code mekanism:energy_conversion} items (Redstone Dust = 10,000 J -> 200 ticks,
+     * Redstone Block = 90,000 J -> 1,800 ticks) as solid fuels in Sakura Generator when Mekanism is loaded.
+     */
+    private static int getMekanismEnergyConversionBurnTicks(ItemStack stack) {
+        if (!ModList.get().isLoaded("mekanism")) {
+            return 0;
+        }
+        if (stack.is(TAG_REDSTONE_BLOCK) || stack.is(Items.REDSTONE_BLOCK)) {
+            return 1800;
+        }
+        if (stack.is(TAG_REDSTONE_DUST) || stack.is(Items.REDSTONE)) {
+            return 200;
+        }
+        return 0;
     }
 
     /**

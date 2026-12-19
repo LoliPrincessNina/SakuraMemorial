@@ -1,6 +1,8 @@
 package com.loliprincessnina.sakuramemorial.item.cell;
 
 import appeng.api.implementations.items.IStorageComponent;
+import com.loliprincessnina.sakuramemorial.item.SakuraNameStyle;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,6 +20,11 @@ public class SakuraStorageComponentItem extends Item implements IStorageComponen
 
     public SakuraStorageTier getTier() {
         return tier;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return SakuraNameStyle.forStorageTier(tier).apply(super.getName(stack));
     }
 
     @Override

@@ -30,6 +30,11 @@ public class SakuraEnergyCellBlockItem extends BlockItem implements IAEItemPower
         this.tier = block.getTier();
     }
 
+    @Override
+    public Component getName(ItemStack stack) {
+        return SakuraNameStyle.forEnergyCell(tier).apply(super.getName(stack));
+    }
+
     public static double getStoredEnergy(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) {

@@ -1,7 +1,7 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.recipe.DreamweaverRecipeMatcher;
@@ -9,7 +9,6 @@ import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -294,7 +293,7 @@ public final class CreateRecipeCompat {
                         itemOuts,
                         Optional.of(flOuts.getFirst().copy()),
                         400.0, 20, null, null
-                ));
+                ).withRecipeId(holder.id()));
             }
         } catch (Throwable ignored) {
         }
@@ -413,14 +412,16 @@ public final class CreateRecipeCompat {
                     continue;
                 }
                 String heat = extractHeatName(recipe);
-                Item module = switch (heat) {
-                    case "SUPERHEATED" -> ModItems.CREATE_COMPACTING_SUPERHEATED_MODULE.get();
-                    case "HEATED" -> ModItems.CREATE_COMPACTING_HEATED_MODULE.get();
-                    default -> ModItems.CREATE_COMPACTING_MODULE.get();
+                ResourceLocation group = switch (heat) {
+                    case "SUPERHEATED" -> ModuleRecipeGroups.CREATE_COMPACTING_SUPERHEATED;
+                    case "HEATED" -> ModuleRecipeGroups.CREATE_COMPACTING_HEATED;
+                    default -> ModuleRecipeGroups.CREATE_COMPACTING;
                 };
                 List<SizedIngredient> itemIns = mergeIngredients(recipe.getIngredients());
                 List<SizedFluidIngredient> flIns = extractFluidIngredients(recipe);
-                List<ItemStack> itemOuts = extractRollableOutputs(recipe, level).stream().map(o -> o.stack().copy()).toList();
+                List<ChanceOutput> rollables = extractRollableOutputs(recipe, level);
+                List<ItemStack> itemOuts = rollables.stream().map(o -> o.stack().copy()).toList();
+                List<Float> chances = rollables.stream().map(ChanceOutput::chance).toList();
                 List<FluidStack> flOuts = extractFluidResults(recipe);
                 if (itemOuts.isEmpty() && flOuts.isEmpty()) {
                     continue;
@@ -428,7 +429,7 @@ public final class CreateRecipeCompat {
                 out.add(new SakuraJeiRecipe(
                         SakuraMachineType.SAKURA_DREAMWEAVER,
                         SakuraMachineMode.DREAMWEAVING,
-                        Ingredient.of(module),
+                        ModuleRecipeGroups.ingredientOf(group),
                         Optional.empty(),
                         itemIns,
                         flIns.isEmpty() ? Optional.empty() : Optional.of(flIns.getFirst()),
@@ -437,7 +438,7 @@ public final class CreateRecipeCompat {
                         "SUPERHEATED".equals(heat) ? 8000.0 : ("HEATED".equals(heat) ? 4000.0 : 2000.0),
                         extractDuration(recipe, 40),
                         null, null
-                ));
+                ).withOutputChances(chances).withRecipeId(holder.id()));
             }
         } catch (Throwable ignored) {
         }
@@ -584,10 +585,18 @@ public final class CreateRecipeCompat {
                     allIns.add(new SizedIngredient(un, 1));
                 }
                 List<ItemStack> outs = parsed.resultPool().stream().map(o -> o.stack().copy()).toList();
+                float totalWeight = 0.0F;
+                for (ChanceOutput co : parsed.resultPool()) {
+                    totalWeight += co.chance();
+                }
+                final float denom = totalWeight > 0.0F ? totalWeight : 1.0F;
+                List<Float> chances = parsed.resultPool().size() <= 1
+                        ? List.of(1.0F)
+                        : parsed.resultPool().stream().map(o -> o.chance() / denom).toList();
                 out.add(new SakuraJeiRecipe(
                         SakuraMachineType.SAKURA_DREAMWEAVER,
                         SakuraMachineMode.DREAMWEAVING,
-                        Ingredient.of(ModItems.CREATE_SEQUENCED_ASSEMBLY_MODULE.get()),
+                        ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.CREATE_SEQUENCED_ASSEMBLY),
                         Optional.empty(),
                         allIns,
                         parsed.fluidInputs().isEmpty() ? Optional.empty() : Optional.of(parsed.fluidInputs().getFirst()),
@@ -596,11 +605,112 @@ public final class CreateRecipeCompat {
                         4000.0 * Math.max(1, parsed.loops()),
                         40 * Math.max(1, parsed.loops()),
                         null, null
-                ));
+                ).withOutputChances(chances).withRecipeId(holder.id()));
             }
         } catch (Throwable ignored) {
         }
         return out;
+    }
+
+    /**
+     * Collects all remaining Create processing recipes (pressing, polishing, mixing, milling, crushing,
+     * splashing, haunting, deploying, item_application, mechanical_crafting, filling, emptying)
+     * directly into Sakura Memorial machine JEI categories with per-output probabilities.
+     */
+    public static List<SakuraJeiRecipe> collectOtherCreateJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> out = new ArrayList<>();
+        collectCreateSimple(level, "create:pressing", SakuraMachineType.SAKURA_SYNTHESIZER, SakuraMachineMode.INSCRIBE, ModuleRecipeGroups.PLATE_MOLD, 1000.0, 40, out);
+        collectCreateSimple(level, "create:sandpaper_polishing", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_POLISHING, 1000.0, 40, out);
+        collectCreateSimple(level, "create:milling", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_MILLING, 1200.0, 40, out);
+        collectCreateSimple(level, "create:crushing", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_CRUSHING, 2000.0, 50, out);
+        collectCreateSimple(level, "create:splashing", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_SPLASHING, 1000.0, 40, out);
+        collectCreateSimple(level, "create:haunting", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_HAUNTING, 1000.0, 40, out);
+        collectCreateSimple(level, "create:deploying", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE, ModuleRecipeGroups.ALLOYING_2X, 1500.0, 40, out);
+        collectCreateSimple(level, "create:item_application", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE, ModuleRecipeGroups.ALLOYING_2X, 1500.0, 40, out);
+        collectCreateSimple(level, "create:mechanical_crafting", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_MECHANICAL_CRAFTING, 4000.0, 60, out);
+        collectCreateSimple(level, "create:filling", SakuraMachineType.SAKURA_BOTTLING_STATION, SakuraMachineMode.BOTTLING, null, 1000.0, 30, out);
+        collectCreateSimple(level, "create:emptying", SakuraMachineType.SAKURA_VACUUM_STATION, SakuraMachineMode.VACUUM, null, 1000.0, 30, out);
+
+        // Mixing (routes by heat requirement)
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, "create:mixing")) {
+                Recipe<?> recipe = holder.value();
+                String heat = extractHeatName(recipe);
+                ResourceLocation group = switch (heat) {
+                    case "SUPERHEATED" -> ModuleRecipeGroups.CREATE_MIXING_SUPERHEATED;
+                    case "HEATED" -> ModuleRecipeGroups.CREATE_MIXING_HEATED;
+                    default -> ModuleRecipeGroups.CREATE_MIXING;
+                };
+                List<SizedIngredient> itemIns = mergeIngredients(recipe.getIngredients());
+                List<SizedFluidIngredient> flIns = extractFluidIngredients(recipe);
+                List<ChanceOutput> rollables = extractRollableOutputs(recipe, level);
+                List<ItemStack> itemOuts = rollables.stream().map(o -> o.stack().copy()).toList();
+                List<Float> chances = rollables.stream().map(ChanceOutput::chance).toList();
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (itemOuts.isEmpty() && flOuts.isEmpty()) {
+                    continue;
+                }
+                out.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_DREAMWEAVER,
+                        SakuraMachineMode.DREAMWEAVING,
+                        ModuleRecipeGroups.ingredientOf(group),
+                        Optional.empty(),
+                        itemIns,
+                        flIns.isEmpty() ? Optional.empty() : Optional.of(flIns.getFirst()),
+                        itemOuts,
+                        flOuts.isEmpty() ? Optional.empty() : Optional.of(flOuts.getFirst().copy()),
+                        "SUPERHEATED".equals(heat) ? 8000.0 : ("HEATED".equals(heat) ? 4000.0 : 2000.0),
+                        extractDuration(recipe, 40),
+                        null, null
+                ).withOutputChances(chances).withRecipeId(holder.id()));
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    private static void collectCreateSimple(
+            Level level,
+            String recipeTypeId,
+            SakuraMachineType machine,
+            SakuraMachineMode mode,
+            @Nullable ResourceLocation moduleGroup,
+            double energy,
+            int defaultTicks,
+            List<SakuraJeiRecipe> out
+    ) {
+        Ingredient fn = moduleGroup != null ? ModuleRecipeGroups.ingredientOf(moduleGroup) : Ingredient.EMPTY;
+        try {
+            for (RecipeHolder<?> holder : getRecipes(level, recipeTypeId)) {
+                Recipe<?> recipe = holder.value();
+                List<SizedIngredient> itemIns = mergeIngredients(recipe.getIngredients());
+                List<SizedFluidIngredient> flIns = extractFluidIngredients(recipe);
+                List<ChanceOutput> rollables = extractRollableOutputs(recipe, level);
+                List<ItemStack> itemOuts = rollables.stream().map(o -> o.stack().copy()).toList();
+                List<Float> chances = rollables.stream().map(ChanceOutput::chance).toList();
+                List<FluidStack> flOuts = extractFluidResults(recipe);
+                if (itemOuts.isEmpty() && flOuts.isEmpty()) {
+                    continue;
+                }
+                if (itemIns.isEmpty() && flIns.isEmpty()) {
+                    continue;
+                }
+                out.add(new SakuraJeiRecipe(
+                        machine,
+                        mode,
+                        fn,
+                        Optional.empty(),
+                        itemIns,
+                        flIns.isEmpty() ? Optional.empty() : Optional.of(flIns.getFirst()),
+                        itemOuts,
+                        flOuts.isEmpty() ? Optional.empty() : Optional.of(flOuts.getFirst().copy()),
+                        energy,
+                        extractDuration(recipe, defaultTicks),
+                        null, null
+                ).withOutputChances(chances).withRecipeId(holder.id()));
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private record ParsedSequenced(
@@ -739,9 +849,23 @@ public final class CreateRecipeCompat {
                 continue;
             }
             ItemStack[] items = ing.getItems();
-            String key = items.length > 0
-                    ? BuiltInRegistries.ITEM.getKey(items[0].getItem()) + "#" + items.length
-                    : ing.toString();
+            String key;
+            if (items.length > 0) {
+                StringBuilder sb = new StringBuilder();
+                if (ing.getCustomIngredient() != null) {
+                    sb.append(ing.getCustomIngredient().getClass().getName()).append('|');
+                }
+                sb.append(items.length);
+                for (ItemStack st : items) {
+                    sb.append('|').append(BuiltInRegistries.ITEM.getKey(st.getItem()));
+                    if (!st.isComponentsPatchEmpty()) {
+                        sb.append(st.getComponentsPatch().toString());
+                    }
+                }
+                key = sb.toString();
+            } else {
+                key = ing.toString();
+            }
             ingByKey.putIfAbsent(key, ing);
             countByKey.merge(key, 1, Integer::sum);
         }
@@ -871,13 +995,8 @@ public final class CreateRecipeCompat {
         return false;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     private static Collection<? extends RecipeHolder<?>> getRecipes(Level level, String typeId) {
-        RecipeType<?> type = BuiltInRegistries.RECIPE_TYPE.get(ResourceLocation.parse(typeId));
-        if (type == null) {
-            return List.of();
-        }
-        return level.getRecipeManager().getAllRecipesFor((RecipeType) type);
+        return com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, typeId);
     }
 
     private static Object invokeNoArg(Object target, String methodName) {

@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "oritech:accelerator_controller",
+      "count": 1
+    },
+    {
+      "item": "oritech:accelerator_motor",
+      "count": 4
+    },
+    {
+      "item": "oritech:accelerator_sensor",
+      "count": 4
+    },
+    {
+      "item": "oritech:accelerator_ring",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "oritech:particle_collision"
+      }
+    }
+  ]
+}

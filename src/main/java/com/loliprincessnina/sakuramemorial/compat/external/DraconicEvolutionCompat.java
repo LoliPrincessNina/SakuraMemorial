@@ -1,18 +1,16 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -29,7 +27,7 @@ import java.util.Optional;
 
 /**
  * Isolated soft-dependency adapter for Draconic Evolution Fusion Crafting
- * ({@code draconicevolution:fusion_crafting}) used by Sakura Fusion Core.
+ * ({@code draconicevolution:fusion_crafting}) used by Sakura Fabricator.
  * - Supports 4-tier Fusion Molds with downward compatibility (higher tier molds run lower tier recipes).
  * - Aggregates duplicate ingredients in each Fusion Recipe before matching.
  * - Aggregates items across all 36 (4x9) input slots by item+components for flexible placement.
@@ -44,24 +42,28 @@ public final class DraconicEvolutionCompat {
     }
 
     public static int getMoldTier(ItemStack functionStack) {
-        if (functionStack.isEmpty()) {
+        ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(functionStack);
+        if (group == null) {
             return -1;
         }
-        Item item = functionStack.getItem();
-        if (item == ModItems.BASIC_FUSION_MODULE.get()) return 0;
-        if (item == ModItems.WYVERN_FUSION_MODULE.get()) return 1;
-        if (item == ModItems.DRACONIC_FUSION_MODULE.get()) return 2;
-        if (item == ModItems.CHAOTIC_FUSION_MODULE.get()) return 3;
+        if (ModuleRecipeGroups.DRACONIC_FUSION_BASIC.equals(group)) return 0;
+        if (ModuleRecipeGroups.DRACONIC_FUSION_WYVERN.equals(group)) return 1;
+        if (ModuleRecipeGroups.DRACONIC_FUSION_DRACONIC.equals(group)) return 2;
+        if (ModuleRecipeGroups.DRACONIC_FUSION_CHAOTIC.equals(group)) return 3;
         return -1;
     }
 
-    public static Item getMoldForTier(int tier) {
+    public static ResourceLocation getGroupForTier(int tier) {
         return switch (tier) {
-            case 0 -> ModItems.BASIC_FUSION_MODULE.get();
-            case 1 -> ModItems.WYVERN_FUSION_MODULE.get();
-            case 2 -> ModItems.DRACONIC_FUSION_MODULE.get();
-            default -> ModItems.CHAOTIC_FUSION_MODULE.get();
+            case 0 -> ModuleRecipeGroups.DRACONIC_FUSION_BASIC;
+            case 1 -> ModuleRecipeGroups.DRACONIC_FUSION_WYVERN;
+            case 2 -> ModuleRecipeGroups.DRACONIC_FUSION_DRACONIC;
+            default -> ModuleRecipeGroups.DRACONIC_FUSION_CHAOTIC;
         };
+    }
+
+    public static ItemStack getMoldForTier(int tier) {
+        return ModuleRecipeGroups.createFilled(getGroupForTier(tier));
     }
 
     private static final class AggregatedReq {
@@ -90,7 +92,8 @@ public final class DraconicEvolutionCompat {
             return Optional.empty();
         }
 
-        for (Recipe<?> recipe : getFusionRecipes(level)) {
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, FUSION_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
             try {
                 int recipeTier = extractRecipeTier(recipe);
                 // Higher-tier molds are downward-compatible with lower-tier recipes
@@ -162,7 +165,7 @@ public final class DraconicEvolutionCompat {
     }
 
     /**
-     * Collects all Draconic Evolution Fusion Crafting recipes for the dedicated Sakura Fusion Core JEI category.
+     * Collects all Draconic Evolution Fusion Crafting recipes for the dedicated Sakura Fabricator JEI category.
      * Displays ONLY the minimum required mold tier for each recipe and aggregated input counts.
      */
     public static List<SakuraJeiRecipe> collectJeiRecipes(Level level) {
@@ -170,7 +173,8 @@ public final class DraconicEvolutionCompat {
         if (level == null) {
             return results;
         }
-        for (Recipe<?> recipe : getFusionRecipes(level)) {
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache.getSortedExternalRecipes(level, FUSION_TYPE_ID.toString())) {
+            Recipe<?> recipe = holder.value();
             try {
                 int recipeTier = extractRecipeTier(recipe);
                 if (recipeTier < 0) {
@@ -188,9 +192,9 @@ public final class DraconicEvolutionCompat {
                 for (AggregatedReq req : reqs) {
                     inputs.add(new SizedIngredient(req.ingredient, req.totalCount));
                 }
-                Ingredient minMold = Ingredient.of(getMoldForTier(recipeTier));
+                Ingredient minMold = ModuleRecipeGroups.ingredientOf(getGroupForTier(recipeTier));
                 results.add(new SakuraJeiRecipe(
-                        SakuraMachineType.SAKURA_FUSION_CORE,
+                        SakuraMachineType.SAKURA_FABRICATOR,
                         SakuraMachineMode.FUSION_CRAFTING,
                         minMold,
                         Optional.empty(),
@@ -202,7 +206,7 @@ public final class DraconicEvolutionCompat {
                         DEFAULT_FUSION_TICKS,
                         null,
                         null
-                ));
+                ).withRecipeId(holder.id()));
             } catch (Throwable ignored) {
             }
         }
@@ -388,19 +392,5 @@ public final class DraconicEvolutionCompat {
         } catch (Throwable ignored) {
         }
         return 50_000.0;
-    }
-
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static List<Recipe<?>> getFusionRecipes(Level level) {
-        RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(FUSION_TYPE_ID);
-        if (type == null) {
-            return List.of();
-        }
-        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
-        List<Recipe<?>> result = new ArrayList<>(holders.size());
-        for (RecipeHolder<?> holder : holders) {
-            result.add(holder.value());
-        }
-        return result;
     }
 }

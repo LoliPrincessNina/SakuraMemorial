@@ -1,5 +1,9 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
+import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
+import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +17,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -235,7 +240,13 @@ public final class DataEnergisticsCompat {
         }
         for (Object elem : coll) {
             Object ingObj = invokeRaw(elem, "ingredient");
+            if (ingObj == null) {
+                ingObj = invokeRaw(elem, "getIngredient");
+            }
             Object countObj = invokeRaw(elem, "count");
+            if (countObj == null) {
+                countObj = invokeRaw(elem, "getCount");
+            }
             if (ingObj instanceof Ingredient ing && !ing.isEmpty()) {
                 int c = countObj instanceof Number n ? Math.max(1, n.intValue()) : 1;
                 ings.add(ing);
@@ -256,13 +267,154 @@ public final class DataEnergisticsCompat {
         return list;
     }
 
+    /**
+     * Collects JEI recipes for all 3 Data Energistics world interaction types
+     * (incineration, time_shift, right_click) in Sakura Refluentor.
+     */
+    public static List<SakuraJeiRecipe> collectJeiRecipes(Level level) {
+        List<SakuraJeiRecipe> results = new ArrayList<>();
+        Ingredient moduleFn = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.DATA_ENERGISTICS_CONVERSION);
+
+        // 1. Incineration (e.g. Concentrated Silicon-Carbon Meteorite Crystal)
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TYPE_INCINERATION)) {
+            Recipe<?> recipe = holder.value();
+            List<Ingredient> ings = new ArrayList<>();
+            List<Integer> counts = new ArrayList<>();
+            extractCountedList(invokeRaw(recipe, "getItemInputs"), ings, counts);
+            List<ItemStack> outputs = extractItemStackList(invokeRaw(recipe, "getResults"));
+
+            Object transformedOpt = invokeRaw(recipe, "getTransformedBlock");
+            if (transformedOpt instanceof Optional<?> opt && opt.isPresent() && opt.get() instanceof Block outBlock) {
+                Object baseObj = invokeRaw(recipe, "getBaseBlock");
+                if (baseObj instanceof Block baseBlock) {
+                    Item baseItem = baseBlock.asItem();
+                    Item outItem = outBlock.asItem();
+                    if (baseItem != Items.AIR && outItem != Items.AIR) {
+                        ings.add(Ingredient.of(baseItem));
+                        counts.add(1);
+                        outputs.add(new ItemStack(outItem, 1));
+                    }
+                }
+            }
+            if (ings.isEmpty() || outputs.isEmpty()) {
+                continue;
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_REFLUENTOR,
+                    SakuraMachineMode.DATA_CONVERSION,
+                    moduleFn,
+                    Optional.empty(),
+                    toSizedList(ings, counts),
+                    Optional.empty(),
+                    outputs,
+                    Optional.empty(),
+                    4000.0,
+                    80,
+                    null,
+                    null
+            ).withRecipeId(holder.id()));
+        }
+
+        // 2. Time Shift (e.g. Time Core)
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TYPE_TIME_SHIFT)) {
+            Recipe<?> recipe = holder.value();
+            List<Ingredient> ings = new ArrayList<>();
+            List<Integer> counts = new ArrayList<>();
+            extractCountedList(invokeRaw(recipe, "getItemInputs"), ings, counts);
+            List<ItemStack> outputs = extractItemStackList(invokeRaw(recipe, "getResults"));
+            if (ings.isEmpty() || outputs.isEmpty()) {
+                continue;
+            }
+            int duration = 120;
+            Object rawTicks = invokeRaw(recipe, "getDurationTicks");
+            if (rawTicks instanceof Number n && n.intValue() > 0) {
+                duration = Math.max(40, Math.min(200, n.intValue() / 20));
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_REFLUENTOR,
+                    SakuraMachineMode.DATA_CONVERSION,
+                    moduleFn,
+                    Optional.empty(),
+                    toSizedList(ings, counts),
+                    Optional.empty(),
+                    outputs,
+                    Optional.empty(),
+                    6000.0,
+                    duration,
+                    null,
+                    null
+            ).withRecipeId(holder.id()));
+        }
+
+        // 3. Radix Containment Sphere Right-Click (e.g. Budding Data Crystal)
+        Item radixSphere = BuiltInRegistries.ITEM.get(RADIX_SPHERE_ID);
+        ItemStack sphereStack = radixSphere != Items.AIR ? new ItemStack(radixSphere) : ItemStack.EMPTY;
+        for (RecipeHolder<?> holder : getRecipeHoldersOfType(level, TYPE_RIGHT_CLICK)) {
+            Recipe<?> recipe = holder.value();
+            Object inBlockObj = invokeRaw(recipe, "getInputBlock");
+            Object outBlockObj = invokeRaw(recipe, "getResultBlock");
+            if (!(inBlockObj instanceof Block inBlock) || !(outBlockObj instanceof Block outBlock)) {
+                continue;
+            }
+            Item inItem = inBlock.asItem();
+            Item outItem = outBlock.asItem();
+            if (inItem == Items.AIR || outItem == Items.AIR) {
+                continue;
+            }
+            List<Ingredient> ings = new ArrayList<>();
+            List<Integer> counts = new ArrayList<>();
+            ings.add(Ingredient.of(inItem));
+            counts.add(1);
+            Object itemIngObj = invokeRaw(recipe, "getItemIngredient");
+            if (itemIngObj instanceof Ingredient itemIng && !itemIng.isEmpty()) {
+                if (sphereStack.isEmpty() || !itemIng.test(sphereStack)) {
+                    ings.add(itemIng);
+                    counts.add(1);
+                }
+            }
+            double energy = 4000.0;
+            Object energyObj = invokeRaw(recipe, "getEnergyCost");
+            if (energyObj instanceof Number n && n.doubleValue() > 0.0) {
+                energy = Math.max(2000.0, n.doubleValue());
+            }
+            results.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_REFLUENTOR,
+                    SakuraMachineMode.DATA_CONVERSION,
+                    moduleFn,
+                    Optional.empty(),
+                    toSizedList(ings, counts),
+                    Optional.empty(),
+                    List.of(new ItemStack(outItem, 1)),
+                    Optional.empty(),
+                    energy,
+                    100,
+                    null,
+                    null
+            ).withRecipeId(holder.id()));
+        }
+
+        return results;
+    }
+
+    private static List<SizedIngredient> toSizedList(List<Ingredient> ings, List<Integer> counts) {
+        List<SizedIngredient> list = new ArrayList<>(ings.size());
+        for (int i = 0; i < ings.size(); i++) {
+            list.add(new SizedIngredient(ings.get(i), Math.max(1, counts.get(i))));
+        }
+        return list;
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
+    private static List<RecipeHolder<?>> getRecipeHoldersOfType(Level level, ResourceLocation typeId) {
         RecipeType type = BuiltInRegistries.RECIPE_TYPE.get(typeId);
         if (type == null) {
             return List.of();
         }
-        List<RecipeHolder<?>> holders = level.getRecipeManager().getAllRecipesFor(type);
+        return (List<RecipeHolder<?>>) (List<?>) level.getRecipeManager().getAllRecipesFor(type);
+    }
+
+    private static List<Recipe<?>> getRecipesOfType(Level level, ResourceLocation typeId) {
+        List<RecipeHolder<?>> holders = getRecipeHoldersOfType(level, typeId);
         List<Recipe<?>> result = new ArrayList<>(holders.size());
         for (RecipeHolder<?> holder : holders) {
             result.add(holder.value());

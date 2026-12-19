@@ -22,6 +22,6 @@
     }
   ],
   "machine": "sakura_polymerizer",
-  "module": "sakuramemorial:alloying_module_3x",
+  "recipe_group": "sakuramemorial:blank_module",
   "time": 150
 }

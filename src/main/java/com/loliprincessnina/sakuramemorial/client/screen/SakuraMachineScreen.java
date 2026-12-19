@@ -9,7 +9,7 @@ import com.loliprincessnina.sakuramemorial.compat.mekanism.IPhasorChemicalHandle
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv;
 import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
-import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
+import com.loliprincessnina.sakuramemorial.machine.RedstoneControlMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.loliprincessnina.sakuramemorial.machine.SideIoMode;
 import com.loliprincessnina.sakuramemorial.util.ModTags;
@@ -18,6 +18,7 @@ import com.loliprincessnina.sakuramemorial.network.ClearMachineTankPayload;
 import com.loliprincessnina.sakuramemorial.network.ConfigureMachineIoPayload;
 import com.loliprincessnina.sakuramemorial.network.InteractMachineTankPayload;
 import com.loliprincessnina.sakuramemorial.network.MachineAeExportPayload;
+import com.loliprincessnina.sakuramemorial.network.SetMachineWhitelistPayload;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -60,20 +61,36 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
     private static final int AE_TEXT_COLOR = 0x413F54;
 
     public static final int LEFT_WING_W = 24;
-    public static final int LEFT_WING_H = 50;
+    public static final int LEFT_WING_H = 50; // Kept for SakuraMemorialDriveScreen (2 tabs)
 
     public static final int HELP_TAB_Y = 4;
     public static final int HELP_TAB_W = 18;
     public static final int HELP_TAB_H = 18;
 
-    public static final int IO_TAB_Y = 26;
+    public static final int IO_TAB_Y = 26; // Kept for SakuraMemorialDriveScreen
     public static final int IO_TAB_W = 18;
     public static final int IO_TAB_H = 18;
+
+    // Machine 4-tab sidebar order: Help (?) -> Redstone Mode -> IO Config -> Whitelist
+    public static final int MACHINE_REDSTONE_TAB_Y = 26;
+    public static final int MACHINE_IO_TAB_Y = 48;
+    public static final int MACHINE_WHITELIST_TAB_Y_NORMAL = 70;
+    public static final int MACHINE_WING_H_NORMAL = 94;
+    public static final int MACHINE_WING_H_IO_OPEN = 72;
+    public static final int MACHINE_LOWER_WING_H = 26;
 
     public static final int IO_PANEL_W = 78;
     public static final int IO_PANEL_H = 98;
     private static final int IO_SLOT_SIZE = 20;
     private static final int IO_SLOT_STEP = 22;
+
+    public static final int WHITELIST_PANEL_W = 84;
+    public static final int WHITELIST_PANEL_H = 84;
+    private static final int WHITELIST_PAD = 6;
+    private static final int WHITELIST_SLOT_STEP = 18;
+
+    private static final int AUTO_BALANCE_BTN_SIZE = 14;
+    private static final long CLEAR_CONFIRM_WINDOW_MS = 3000L;
 
     private static final int EXPORT_BTN_W = 14;
     private static final int EXPORT_BTN_H = 11;
@@ -82,6 +99,9 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
     private final SakuraMachineType machineType;
     private final ResourceLocation texture;
     private boolean ioConfigOpen = false;
+    private boolean whitelistOpen = false;
+    private int pendingClearTankKind = -1;
+    private long pendingClearExpireMs = 0L;
 
     private enum RelativeSide {
         TOP(1, 0, "top", "T"),
@@ -139,16 +159,20 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         return ioConfigOpen;
     }
 
+    public boolean isWhitelistOpen() {
+        return whitelistOpen;
+    }
+
+    public int getTopLeftWingHeight() {
+        return MACHINE_WING_H_NORMAL;
+    }
+
     public int getIoPanelOffsetY() {
-        return LEFT_WING_H + 2;
+        return MACHINE_WING_H_NORMAL + 2;
     }
 
-    private int getIoTabX() {
-        return leftPos - LEFT_WING_W + 4;
-    }
-
-    private int getIoTabY() {
-        return topPos + IO_TAB_Y;
+    public int getWhitelistPanelOffsetY() {
+        return MACHINE_WING_H_NORMAL + 2;
     }
 
     private int getHelpTabX() {
@@ -159,12 +183,68 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         return topPos + HELP_TAB_Y;
     }
 
+    private int getRedstoneTabX() {
+        return leftPos - LEFT_WING_W + 4;
+    }
+
+    private int getRedstoneTabY() {
+        return topPos + MACHINE_REDSTONE_TAB_Y;
+    }
+
+    private int getIoTabX() {
+        return leftPos - LEFT_WING_W + 4;
+    }
+
+    private int getIoTabY() {
+        return topPos + MACHINE_IO_TAB_Y;
+    }
+
+    private int getWhitelistTabX() {
+        return leftPos - LEFT_WING_W + 4;
+    }
+
+    private int getWhitelistTabY() {
+        return topPos + MACHINE_WHITELIST_TAB_Y_NORMAL;
+    }
+
     private int getIoPanelX() {
         return leftPos - IO_PANEL_W;
     }
 
     private int getIoPanelY() {
         return topPos + getIoPanelOffsetY();
+    }
+
+    private int getWhitelistPanelX() {
+        return leftPos - WHITELIST_PANEL_W;
+    }
+
+    private int getWhitelistPanelY() {
+        return topPos + getWhitelistPanelOffsetY();
+    }
+
+    public int getWhitelistSlotX(int slotIndex) {
+        return getWhitelistPanelX() + WHITELIST_PAD + (slotIndex % 4) * WHITELIST_SLOT_STEP;
+    }
+
+    public int getWhitelistSlotY(int slotIndex) {
+        return getWhitelistPanelY() + WHITELIST_PAD + (slotIndex / 4) * WHITELIST_SLOT_STEP;
+    }
+
+    public void setWhitelistSlotFromClient(int slotIndex, ItemStack stack) {
+        if (slotIndex < 0 || slotIndex >= com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.WHITELIST_SLOTS) {
+            return;
+        }
+        ItemStack ghost = (stack == null || stack.isEmpty()) ? ItemStack.EMPTY : stack.copyWithCount(1);
+        PacketDistributor.sendToServer(new SetMachineWhitelistPayload(menu.containerId, slotIndex, ghost));
+    }
+
+    private int getAutoBalanceBtnX() {
+        return leftPos + machineType.getProgressX() + 2;
+    }
+
+    private int getAutoBalanceBtnY() {
+        return topPos + machineType.getProgressY() + 20;
     }
 
     private int getAutoInBtnX() {
@@ -263,8 +343,12 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         return leftPos + machineType.getChemicalOut2X() + getClearOffsetX();
     }
 
-    private int getChemClearY() {
+    private int getChemInClearY() {
         return topPos + machineType.getChemicalInY() + SakuraMachineType.TANK_OUTER_HEIGHT + 2;
+    }
+
+    private int getChemOutClearY() {
+        return topPos + machineType.getChemicalOutY() + SakuraMachineType.TANK_OUTER_HEIGHT + 2;
     }
 
     @Override
@@ -273,6 +357,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         int fullWidth = machineType.getGuiWidth() + SakuraMachineType.UPGRADE_PANEL_WIDTH;
         guiGraphics.blit(texture, leftPos, topPos, 0, 0, fullWidth, imageHeight,
                 machineType.getGuiTextureWidth(), machineType.getGuiTextureHeight());
+
+        renderDedicatedEmptySlotOutline(guiGraphics);
 
         renderEnergyBar(guiGraphics);
         renderProgressBar(guiGraphics);
@@ -328,14 +414,16 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
 
         if (hasChemicalSlots()) {
             IPhasorChemicalHandler chem = menu.getBlockEntity().getChemicalHandler();
-            renderSingleChemicalTank(
-                    guiGraphics,
-                    leftPos + machineType.getChemicalInX() + 1,
-                    topPos + machineType.getChemicalInY() + 1,
-                    chem,
-                    IPhasorChemicalHandler.INPUT_TANK
-            );
-            drawClearButton(guiGraphics, getChemInClearX(), getChemClearY(), mouseX, mouseY);
+            if (machineType.getChemicalInX() >= 0) {
+                renderSingleChemicalTank(
+                        guiGraphics,
+                        leftPos + machineType.getChemicalInX() + 1,
+                        topPos + machineType.getChemicalInY() + 1,
+                        chem,
+                        IPhasorChemicalHandler.INPUT_TANK
+                );
+                drawClearButton(guiGraphics, getChemInClearX(), getChemInClearY(), mouseX, mouseY);
+            }
             if (machineType.getChemicalOutX() >= 0) {
                 renderSingleChemicalTank(
                         guiGraphics,
@@ -344,7 +432,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                         chem,
                         IPhasorChemicalHandler.OUTPUT_TANK
                 );
-                drawClearButton(guiGraphics, getChemOutClearX(), getChemClearY(), mouseX, mouseY);
+                drawClearButton(guiGraphics, getChemOutClearX(), getChemOutClearY(), mouseX, mouseY);
             }
             if (machineType.hasDualChemicalTanks()) {
                 renderSingleChemicalTank(
@@ -361,18 +449,27 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                         chem,
                         IPhasorChemicalHandler.OUTPUT_TANK_2
                 );
-                drawClearButton(guiGraphics, getChemIn2ClearX(), getChemClearY(), mouseX, mouseY);
-                drawClearButton(guiGraphics, getChemOut2ClearX(), getChemClearY(), mouseX, mouseY);
+                drawClearButton(guiGraphics, getChemIn2ClearX(), getChemInClearY(), mouseX, mouseY);
+                drawClearButton(guiGraphics, getChemOut2ClearX(), getChemOutClearY(), mouseX, mouseY);
             }
         }
 
         drawLeftTabWing(guiGraphics);
-        drawIoToggleTab(guiGraphics, mouseX, mouseY);
         if (GuideMeBridge.isLoaded()) {
             drawHelpTab(guiGraphics, mouseX, mouseY);
         }
+        drawRedstoneTab(guiGraphics, mouseX, mouseY);
+        drawIoToggleTab(guiGraphics, mouseX, mouseY);
+        drawWhitelistToggleTab(guiGraphics, mouseX, mouseY);
         if (ioConfigOpen) {
             renderIoConfigPanel(guiGraphics, mouseX, mouseY);
+        } else if (whitelistOpen) {
+            renderWhitelistPanel(guiGraphics, mouseX, mouseY);
+        }
+
+        if (machineType.supportsAutoBalance()) {
+            drawAutoBalanceButton(guiGraphics, getAutoBalanceBtnX(), getAutoBalanceBtnY(),
+                    menu.getBlockEntity().isAutoBalance(), mouseX, mouseY);
         }
 
         if (menu.hasAeOutputCard()) {
@@ -384,6 +481,85 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
 
         if (machineType == SakuraMachineType.SAKURA_GENERATOR) {
             renderGeneratorStatus(guiGraphics);
+        }
+    }
+
+    private static final String[] PICKAXE_OUTLINE_MASK = {
+            "................",
+            "................",
+            "....#######.....",
+            "...#.......##...",
+            "...####..#...#..",
+            ".......#.#...#..",
+            "......#.#.#...#.",
+            ".....#.#..#...#.",
+            "....#.#...#...#.",
+            "...#.#....#..#..",
+            "..#.#......##...",
+            ".#.#............",
+            ".##.............",
+            "................",
+            "................",
+            "................"
+    };
+
+    private static final String[] FISHING_ROD_OUTLINE_MASK = {
+            "................",
+            "................",
+            ".........###....",
+            "........#...#...",
+            ".......#.#..#...",
+            "......#.#...#...",
+            ".....#.#....#...",
+            "....#.#.....#...",
+            "...#.#......#...",
+            "..#.#.......#...",
+            ".#.#......#.#...",
+            ".##.......#.#...",
+            "...........#....",
+            "................",
+            "................",
+            "................"
+    };
+
+    /**
+     * Renders a semi-transparent outline ghost inside the dedicated yellow top-left slot
+     * for Sakura Starbreaker (pickaxe) and Sakura Tideveil (fishing rod) when empty.
+     * Automatically hides as soon as an item is placed in the slot.
+     */
+    private void renderDedicatedEmptySlotOutline(GuiGraphics guiGraphics) {
+        final int outlineColor = 0x787A5C18;
+        if (machineType == SakuraMachineType.SAKURA_STARBREAKER) {
+            if (menu.getBlockEntity().getFunctionSlot().getStackInSlot(0).isEmpty()) {
+                drawPixelOutlineMask(
+                        guiGraphics,
+                        leftPos + machineType.getFunctionSlotX() + 1,
+                        topPos + machineType.getFunctionSlotY() + 1,
+                        PICKAXE_OUTLINE_MASK,
+                        outlineColor
+                );
+            }
+        } else if (machineType == SakuraMachineType.SAKURA_TIDEVEIL) {
+            if (menu.getBlockEntity().getCatalystItems().getStackInSlot(0).isEmpty()) {
+                drawPixelOutlineMask(
+                        guiGraphics,
+                        leftPos + machineType.getCatalystX() + 1,
+                        topPos + machineType.getCatalystY() + 1,
+                        FISHING_ROD_OUTLINE_MASK,
+                        outlineColor
+                );
+            }
+        }
+    }
+
+    private static void drawPixelOutlineMask(GuiGraphics guiGraphics, int originX, int originY, String[] mask, int color) {
+        for (int row = 0; row < mask.length; row++) {
+            String line = mask[row];
+            for (int col = 0; col < line.length(); col++) {
+                if (line.charAt(col) == '#') {
+                    guiGraphics.fill(originX + col, originY + row, originX + col + 1, originY + row + 1, color);
+                }
+            }
         }
     }
 
@@ -427,10 +603,14 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
      * protruding left of leftPos to house the Help (?) and IO/Priority square buttons.
      */
     public static void drawLeftTabWing(GuiGraphics guiGraphics, int leftPos, int topPos) {
+        drawLeftTabWing(guiGraphics, leftPos, topPos, LEFT_WING_H);
+    }
+
+    public static void drawLeftTabWing(GuiGraphics guiGraphics, int leftPos, int topPos, int wingHeight) {
         int wx = leftPos - LEFT_WING_W;
         int wy = topPos;
         int ww = LEFT_WING_W;
-        int wh = LEFT_WING_H;
+        int wh = wingHeight;
 
         // Outer border (rounded top-left & bottom-left corners) & Sakura Pink (#FFD9E7) panel fill
         guiGraphics.fill(wx + 1, wy, wx + ww + 2, wy + 1, 0xFF624252);
@@ -447,7 +627,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
     }
 
     private void drawLeftTabWing(GuiGraphics guiGraphics) {
-        drawLeftTabWing(guiGraphics, leftPos, topPos);
+        drawLeftTabWing(guiGraphics, leftPos, topPos, getTopLeftWingHeight());
     }
 
     public static void drawAeSquareButton(GuiGraphics guiGraphics, int bx, int by, int size, boolean hovered, boolean active) {
@@ -517,6 +697,178 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         boolean hovered = isInside(mouseX, mouseY, tx, ty, HELP_TAB_W, HELP_TAB_H);
         drawAeSquareButton(guiGraphics, tx, ty, HELP_TAB_W, hovered, false);
         drawHelpIcon(guiGraphics, tx, ty);
+    }
+
+    private void drawRedstoneTab(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        int tx = getRedstoneTabX();
+        int ty = getRedstoneTabY();
+        RedstoneControlMode mode = menu.getBlockEntity().getRedstoneMode();
+        boolean hovered = isInside(mouseX, mouseY, tx, ty, IO_TAB_W, IO_TAB_H);
+        drawAeSquareButton(guiGraphics, tx, ty, IO_TAB_W, hovered, mode != RedstoneControlMode.IGNORE);
+
+        switch (mode) {
+            case IGNORE -> {
+                // Muted redstone dust cluster with subtle diagonal strike-through
+                int[][] dust = {
+                        {7, 6}, {8, 6}, {9, 6},
+                        {6, 7}, {7, 7}, {8, 7}, {9, 7}, {10, 7},
+                        {6, 8}, {7, 8}, {8, 8}, {9, 8}, {10, 8},
+                        {7, 9}, {8, 9}, {9, 9},
+                        {8, 10}
+                };
+                for (int[] p : dust) {
+                    guiGraphics.fill(tx + p[0], ty + p[1], tx + p[0] + 1, ty + p[1] + 1, 0xFF9E8A94);
+                }
+                for (int d = 4; d <= 12; d++) {
+                    guiGraphics.fill(tx + d, ty + d, tx + d + 1, ty + d + 1, 0xFF624252);
+                }
+            }
+            case HIGH -> {
+                // Lit redstone torch (bright red glowing head + wood stick)
+                guiGraphics.fill(tx + 8, ty + 8, tx + 10, ty + 14, 0xFF6B4423);
+                guiGraphics.fill(tx + 7, ty + 4, tx + 11, ty + 8, 0xFFD92626);
+                guiGraphics.fill(tx + 8, ty + 5, tx + 10, ty + 7, 0xFFFF6666);
+                // Glow rays
+                guiGraphics.fill(tx + 5, ty + 5, tx + 6, ty + 6, 0xFFFF4444);
+                guiGraphics.fill(tx + 12, ty + 5, tx + 13, ty + 6, 0xFFFF4444);
+                guiGraphics.fill(tx + 8, ty + 2, tx + 10, ty + 3, 0xFFFF4444);
+            }
+            case LOW -> {
+                // Unlit / inverted redstone torch (dark head + gold outline)
+                guiGraphics.fill(tx + 8, ty + 8, tx + 10, ty + 14, 0xFF6B4423);
+                guiGraphics.fill(tx + 7, ty + 4, tx + 11, ty + 8, 0xFF4A2A32);
+                guiGraphics.fill(tx + 8, ty + 5, tx + 10, ty + 7, 0xFF7A4452);
+                // Small downward bar indicating active-low
+                guiGraphics.fill(tx + 4, ty + 13, tx + 14, ty + 14, 0xFFD99A26);
+            }
+            case PULSE -> {
+                // Rising-edge pulse waveform: __|‾|__
+                int[][] wave = {
+                        {3, 11}, {4, 11}, {5, 11}, {6, 11},
+                        {6, 10}, {6, 9}, {6, 8}, {6, 7}, {6, 6},
+                        {7, 6}, {8, 6}, {9, 6}, {10, 6},
+                        {10, 7}, {10, 8}, {10, 9}, {10, 10}, {10, 11},
+                        {11, 11}, {12, 11}, {13, 11}, {14, 11}
+                };
+                for (int[] p : wave) {
+                    guiGraphics.fill(tx + p[0] + 1, ty + p[1] + 1, tx + p[0] + 2, ty + p[1] + 2, 0xFF413F54);
+                }
+                for (int[] p : wave) {
+                    guiGraphics.fill(tx + p[0], ty + p[1], tx + p[0] + 1, ty + p[1] + 1, 0xFFFFFFFF);
+                }
+                // Accent dot at rising peak
+                guiGraphics.fill(tx + 7, ty + 4, tx + 10, ty + 5, 0xFFCC44FF);
+            }
+        }
+    }
+
+    private void drawWhitelistToggleTab(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        int tx = getWhitelistTabX();
+        int ty = getWhitelistTabY();
+        boolean hovered = isInside(mouseX, mouseY, tx, ty, IO_TAB_W, IO_TAB_H);
+        drawAeSquareButton(guiGraphics, tx, ty, IO_TAB_W, hovered, whitelistOpen);
+
+        // Crisp 3x3 / checklist grid icon representing 16-slot recipe whitelist
+        for (int row = 0; row < 3; row++) {
+            int cy = ty + 4 + row * 4;
+            // Bullet square
+            guiGraphics.fill(tx + 5, cy + 1, tx + 7, cy + 3, 0xFF413F54);
+            guiGraphics.fill(tx + 4, cy, tx + 6, cy + 2, 0xFFFFFFFF);
+            // Horizontal bar
+            guiGraphics.fill(tx + 9, cy + 1, tx + 15, cy + 3, 0xFF413F54);
+            guiGraphics.fill(tx + 8, cy, tx + 14, cy + 2, 0xFFFFFFFF);
+        }
+
+        // Active indicator dot in bottom-right corner when whitelist has >= 1 entry
+        if (menu.getBlockEntity().hasActiveWhitelist()) {
+            guiGraphics.fill(tx + 12, ty + 13, tx + 15, ty + 16, 0xFF3FD67A);
+        }
+    }
+
+    private void renderWhitelistPanel(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        int px = getWhitelistPanelX();
+        int py = getWhitelistPanelY();
+
+        // Sakura Pink (#FFD9E7) panel matching IO Config panel
+        guiGraphics.fill(px, py, px + WHITELIST_PANEL_W, py + WHITELIST_PANEL_H, 0xFF624252);
+        guiGraphics.fill(px + 1, py + 1, px + WHITELIST_PANEL_W, py + WHITELIST_PANEL_H - 1, 0xFFFFD9E7);
+        guiGraphics.fill(px + 1, py + 1, px + WHITELIST_PANEL_W, py + 2, 0xFFFFF2F7);
+        guiGraphics.fill(px + 1, py + 1, px + 2, py + WHITELIST_PANEL_H - 1, 0xFFFFF2F7);
+
+        var be = menu.getBlockEntity();
+        for (int i = 0; i < com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.WHITELIST_SLOTS; i++) {
+            int sx = getWhitelistSlotX(i);
+            int sy = getWhitelistSlotY(i);
+            boolean hovered = isInside(mouseX, mouseY, sx, sy, 18, 18);
+
+            // AE2-style inset slot box
+            guiGraphics.fill(sx, sy, sx + 18, sy + 18, 0xFF8B6577);
+            guiGraphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFF2F7);
+            guiGraphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFFE2BED0);
+
+            ItemStack ghost = be.getWhitelistStack(i);
+            if (!ghost.isEmpty()) {
+                GenericStack unwrapped = GenericStack.unwrapItemStack(ghost);
+                if (unwrapped != null) {
+                    AEKeyRendering.drawInGui(minecraft, guiGraphics, sx + 1, sy + 1, unwrapped.what());
+                } else {
+                    guiGraphics.renderItem(ghost, sx + 1, sy + 1);
+                }
+            }
+            if (hovered) {
+                guiGraphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x44FFFFFF);
+            }
+        }
+    }
+
+    /**
+     * Pure icon button (zero text) placed directly beneath the progress bar on Sakura Calciner & Sakura Mixer.
+     * Visually distinguishes ON (symmetrical equal-split distribution icon + active bevel)
+     * vs OFF (uneven/single-stack icon + neutral bevel).
+     */
+    private void drawAutoBalanceButton(GuiGraphics guiGraphics, int x, int y, boolean enabled, int mouseX, int mouseY) {
+        int s = AUTO_BALANCE_BTN_SIZE;
+        boolean hovered = isInside(mouseX, mouseY, x, y, s, s);
+        drawAeSquareButton(guiGraphics, x, y, s, hovered, enabled);
+
+        if (enabled) {
+            // Balanced distribution icon: top bridge + 3 equal vertical bars (bright white + shadow)
+            int[][] icon = {
+                    {3, 3}, {4, 3}, {5, 3}, {6, 3}, {7, 3}, {8, 3}, {9, 3}, {10, 3},
+                    {3, 4}, {6, 4}, {7, 4}, {10, 4},
+                    {3, 6}, {3, 7}, {3, 8}, {3, 9}, {3, 10},
+                    {6, 6}, {6, 7}, {6, 8}, {6, 9}, {6, 10},
+                    {7, 6}, {7, 7}, {7, 8}, {7, 9}, {7, 10},
+                    {10, 6}, {10, 7}, {10, 8}, {10, 9}, {10, 10}
+            };
+            for (int[] p : icon) {
+                int sx = x + p[0] + 1;
+                int sy = y + p[1] + 1;
+                if (sx < x + s - 1 && sy < y + s - 1) {
+                    guiGraphics.fill(sx, sy, sx + 1, sy + 1, 0xFF5A3B6B);
+                }
+            }
+            for (int[] p : icon) {
+                guiGraphics.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFFFFFFFF);
+            }
+        } else {
+            // Unbalanced / OFF icon: single tall left stack + two empty/flat slots on right (muted)
+            int[][] icon = {
+                    {3, 3}, {4, 3},
+                    {3, 4}, {4, 4},
+                    {3, 5}, {4, 5},
+                    {3, 6}, {4, 6},
+                    {3, 7}, {4, 7},
+                    {3, 8}, {4, 8},
+                    {3, 9}, {4, 9},
+                    {3, 10}, {4, 10},
+                    {7, 9}, {8, 9}, {7, 10}, {8, 10},
+                    {10, 10}
+            };
+            for (int[] p : icon) {
+                guiGraphics.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFF7B5A6B);
+            }
+        }
     }
 
     private void renderIoConfigPanel(GuiGraphics guiGraphics, int mouseX, int mouseY) {
@@ -883,7 +1235,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     a = 1.0F;
                 }
 
-                int fillH = Math.max(1, Math.min(h, (int) Math.round((fluid.getAmount() / (double) capacity) * h)));
+                int fillH = Math.max(2, Math.min(h, (int) Math.round((fluid.getAmount() / (double) capacity) * h)));
                 int startY = y + h - fillH;
 
                 RenderSystem.setShaderColor(r, g, b, a);
@@ -906,23 +1258,28 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
     private void renderSingleChemicalTank(GuiGraphics guiGraphics, int x, int y, IPhasorChemicalHandler chem, int tank) {
         int w = machineType.getTankOuterWidth() - 2;
         int h = SakuraMachineType.TANK_INNER_HEIGHT;
-        if (chem == null) {
-            guiGraphics.fill(x, y, x + w, y + h, 0xFF6B7082);
-        } else {
-            long amount = chem.getChemicalAmount(tank);
-            long capacity = chem.getTankCapacity(tank);
-            if (amount > 0L && capacity > 0L && !chem.isTankEmpty(tank)) {
-                int fillH = Math.max(1, Math.min(h, (int) Math.round((amount / (double) capacity) * h)));
-                int tint = chem.getChemicalTint(tank);
-                int color = 0xFF000000 | (tint & 0xFFFFFF);
-                int topColor = 0xFF000000 | brighten(tint & 0xFFFFFF);
-                guiGraphics.fillGradient(x, y + h - fillH, x + w, y + h, topColor, color);
+        guiGraphics.enableScissor(x, y, x + w, y + h);
+        try {
+            if (chem == null) {
+                guiGraphics.fill(x, y, x + w, y + h, 0xFF6B7082);
+            } else {
+                long amount = chem.getChemicalAmount(tank);
+                long capacity = chem.getTankCapacity(tank);
+                if (amount > 0L && capacity > 0L && !chem.isTankEmpty(tank)) {
+                    int fillH = Math.max(2, Math.min(h, (int) Math.round((amount / (double) capacity) * h)));
+                    int tint = chem.getChemicalTint(tank);
+                    int color = 0xFF000000 | (tint & 0xFFFFFF);
+                    int topColor = 0xFF000000 | brighten(tint & 0xFFFFFF);
+                    guiGraphics.fillGradient(x, y + h - fillH, x + w, y + h, topColor, color);
+                }
             }
-        }
 
-        for (int tickY = y + 11; tickY < y + h; tickY += 12) {
-            int lineW = (tickY == y + 35) ? Math.min(w - 1, 7) : Math.min(w - 2, 4);
-            guiGraphics.fill(x, tickY, x + lineW, tickY + 1, 0xCC413F54);
+            for (int tickY = y + 11; tickY < y + h; tickY += 12) {
+                int lineW = (tickY == y + 35) ? Math.min(w - 1, 7) : Math.min(w - 2, 4);
+                guiGraphics.fill(x, tickY, x + lineW, tickY + 1, 0xCC413F54);
+            }
+        } finally {
+            guiGraphics.disableScissor();
         }
     }
 
@@ -935,17 +1292,63 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // Right-attached IO Config tab toggle
-        if (button == 0 && isInside(mouseX, mouseY, getIoTabX(), getIoTabY(), IO_TAB_W, IO_TAB_H)) {
-            this.ioConfigOpen = !this.ioConfigOpen;
-            return true;
-        }
-        // Right-attached GuideME Help (?) tab
+        // Left-attached GuideME Help (?) tab
         if (button == 0 && GuideMeBridge.isLoaded() && isInside(mouseX, mouseY, getHelpTabX(), getHelpTabY(), HELP_TAB_W, HELP_TAB_H)) {
             if (this.minecraft != null && this.minecraft.player != null) {
                 GuideMeBridge.openMachinePage(this.minecraft.player, machineType.getId());
             }
             return true;
+        }
+        // Left-attached Redstone Control Mode tab (left-click next, right-click previous)
+        if ((button == 0 || button == 1) && isInside(mouseX, mouseY, getRedstoneTabX(), getRedstoneTabY(), IO_TAB_W, IO_TAB_H)) {
+            int action = (button == 0)
+                    ? ConfigureMachineIoPayload.ACTION_CYCLE_REDSTONE_NEXT
+                    : ConfigureMachineIoPayload.ACTION_CYCLE_REDSTONE_PREV;
+            PacketDistributor.sendToServer(new ConfigureMachineIoPayload(menu.containerId, action, 0));
+            return true;
+        }
+        // Left-attached IO Config tab toggle (mutually exclusive with Whitelist panel)
+        if (button == 0 && isInside(mouseX, mouseY, getIoTabX(), getIoTabY(), IO_TAB_W, IO_TAB_H)) {
+            this.ioConfigOpen = !this.ioConfigOpen;
+            if (this.ioConfigOpen) {
+                this.whitelistOpen = false;
+            }
+            return true;
+        }
+        // Left-attached 16-slot Whitelist tab toggle (mutually exclusive with IO Config panel)
+        if (button == 0 && isInside(mouseX, mouseY, getWhitelistTabX(), getWhitelistTabY(), IO_TAB_W, IO_TAB_H)) {
+            this.whitelistOpen = !this.whitelistOpen;
+            if (this.whitelistOpen) {
+                this.ioConfigOpen = false;
+            }
+            return true;
+        }
+
+        // Auto-Balance icon button directly below progress bar (Calciner & Mixer)
+        if (button == 0 && machineType.supportsAutoBalance()
+                && isInside(mouseX, mouseY, getAutoBalanceBtnX(), getAutoBalanceBtnY(), AUTO_BALANCE_BTN_SIZE, AUTO_BALANCE_BTN_SIZE)) {
+            PacketDistributor.sendToServer(new ConfigureMachineIoPayload(
+                    menu.containerId, ConfigureMachineIoPayload.ACTION_TOGGLE_AUTO_BALANCE, 0));
+            return true;
+        }
+
+        // Open 16-slot Whitelist Ghost Panel clicks (left-click set/replace, right-click clear)
+        if (whitelistOpen && (button == 0 || button == 1)) {
+            for (int i = 0; i < com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.WHITELIST_SLOTS; i++) {
+                int sx = getWhitelistSlotX(i);
+                int sy = getWhitelistSlotY(i);
+                if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
+                    if (button == 1) {
+                        setWhitelistSlotFromClient(i, ItemStack.EMPTY);
+                    } else {
+                        ItemStack carried = menu.getCarried();
+                        if (!carried.isEmpty()) {
+                            setWhitelistSlotFromClient(i, carried.copyWithCount(1));
+                        }
+                    }
+                    return true;
+                }
+            }
         }
 
         // Direct Fluid / Chemical tank interaction when holding a container item on cursor
@@ -1012,45 +1415,61 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     return true;
                 }
             }
-            if (machineType.hasFluidInput() && isInside(mouseX, mouseY, getFluidInClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 0));
-                return true;
-            }
-            if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY, getFluidIn2ClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 4));
-                return true;
-            }
-            if (machineType.hasFluidOutput() && isInside(mouseX, mouseY, getFluidOutClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 1));
-                return true;
-            }
-            if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY, getFluidOut2ClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 5));
-                return true;
-            }
-            if (hasChemicalSlots() && menu.getBlockEntity().getChemicalHandler() != null) {
-                if (isInside(mouseX, mouseY, getChemInClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                    PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 2));
-                    return true;
-                }
-                if (machineType.getChemicalOutX() >= 0
-                        && isInside(mouseX, mouseY, getChemOutClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                    PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 3));
-                    return true;
-                }
-                if (machineType.hasDualChemicalTanks()) {
-                    if (isInside(mouseX, mouseY, getChemIn2ClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                        PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 6));
-                        return true;
-                    }
-                    if (isInside(mouseX, mouseY, getChemOut2ClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
-                        PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, 7));
-                        return true;
+            int clearKind = findClearTankButtonAt(mouseX, mouseY);
+            if (clearKind >= 0) {
+                if (hasShiftDown()) {
+                    pendingClearTankKind = -1;
+                    pendingClearExpireMs = 0L;
+                    PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, clearKind));
+                } else {
+                    long now = System.currentTimeMillis();
+                    if (pendingClearTankKind == clearKind && now <= pendingClearExpireMs) {
+                        pendingClearTankKind = -1;
+                        pendingClearExpireMs = 0L;
+                        PacketDistributor.sendToServer(new ClearMachineTankPayload(menu.containerId, clearKind));
+                    } else {
+                        pendingClearTankKind = clearKind;
+                        pendingClearExpireMs = now + CLEAR_CONFIRM_WINDOW_MS;
                     }
                 }
+                return true;
             }
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private int findClearTankButtonAt(double mouseX, double mouseY) {
+        if (machineType.hasFluidInput() && isInside(mouseX, mouseY, getFluidInClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+            return 0;
+        }
+        if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY, getFluidIn2ClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+            return 4;
+        }
+        if (machineType.hasFluidOutput() && isInside(mouseX, mouseY, getFluidOutClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+            return 1;
+        }
+        if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY, getFluidOut2ClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+            return 5;
+        }
+        if (hasChemicalSlots() && menu.getBlockEntity().getChemicalHandler() != null) {
+            if (machineType.getChemicalInX() >= 0
+                    && isInside(mouseX, mouseY, getChemInClearX(), getChemInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+                return 2;
+            }
+            if (machineType.getChemicalOutX() >= 0
+                    && isInside(mouseX, mouseY, getChemOutClearX(), getChemOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+                return 3;
+            }
+            if (machineType.hasDualChemicalTanks()) {
+                if (isInside(mouseX, mouseY, getChemIn2ClearX(), getChemInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+                    return 6;
+                }
+                if (isInside(mouseX, mouseY, getChemOut2ClearX(), getChemOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+                    return 7;
+                }
+            }
+        }
+        return -1;
     }
 
     private int findTankAt(double mouseX, double mouseY) {
@@ -1075,7 +1494,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             }
         }
         if (hasChemicalSlots() && menu.getBlockEntity().getChemicalHandler() != null) {
-            if (isInside(mouseX, mouseY, leftPos + machineType.getChemicalInX(), topPos + machineType.getChemicalInY(), tankOuterW, tankOuterH)) {
+            if (machineType.getChemicalInX() >= 0
+                    && isInside(mouseX, mouseY, leftPos + machineType.getChemicalInX(), topPos + machineType.getChemicalInY(), tankOuterW, tankOuterH)) {
                 return 2;
             }
             if (machineType.getChemicalOutX() >= 0
@@ -1095,8 +1515,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             int inX = leftPos + machineType.getGenericKeyInX();
             int inY = topPos + machineType.getGenericKeyInY();
             for (int i = 0; i < DistinctGenericKeyInv.SLOT_COUNT; i++) {
-                int sx = inX + (i % 2) * 18;
-                int sy = inY + (i / 2) * 18;
+                int sx = inX + (i % DistinctGenericKeyInv.GRID_COLS) * 18;
+                int sy = inY + (i / DistinctGenericKeyInv.GRID_COLS) * 18;
                 if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
                     return 100 + i;
                 }
@@ -1104,14 +1524,38 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             int outX = leftPos + machineType.getGenericKeyOutX();
             int outY = topPos + machineType.getGenericKeyOutY();
             for (int i = 0; i < DistinctGenericKeyInv.SLOT_COUNT; i++) {
-                int sx = outX + (i % 2) * 18;
-                int sy = outY + (i / 2) * 18;
+                int sx = outX + (i % DistinctGenericKeyInv.GRID_COLS) * 18;
+                int sy = outY + (i / DistinctGenericKeyInv.GRID_COLS) * 18;
                 if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
-                    return 108 + i;
+                    return 100 + DistinctGenericKeyInv.SLOT_COUNT + i;
                 }
             }
         }
         return -1;
+    }
+
+    private static boolean isMbGenericKey(appeng.api.stacks.AEKey key) {
+        if (key instanceof appeng.api.stacks.AEFluidKey) {
+            return true;
+        }
+        String clsName = key.getClass().getName();
+        return clsName.contains("MekanismKey") || clsName.contains("ChemicalKey");
+    }
+
+    private static String formatMbSlotAmount(long amount) {
+        if (amount >= 1_000_000L) {
+            double kb = amount / 1_000_000.0;
+            return (kb == Math.floor(kb)
+                    ? String.format(java.util.Locale.ROOT, "%.0fKB", kb)
+                    : String.format(java.util.Locale.ROOT, "%.1fKB", kb));
+        }
+        if (amount >= 1_000L && amount % 100L == 0L) {
+            double b = amount / 1_000.0;
+            return (b == Math.floor(b)
+                    ? String.format(java.util.Locale.ROOT, "%.0fB", b)
+                    : String.format(java.util.Locale.ROOT, "%.1fB", b));
+        }
+        return amount + "mB";
     }
 
     private void renderGenericKeyGrid(GuiGraphics guiGraphics, int startX, int startY, @org.jetbrains.annotations.Nullable DistinctGenericKeyInv inv) {
@@ -1123,10 +1567,17 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             if (stack == null || stack.amount() <= 0L) {
                 continue;
             }
-            int sx = startX + (i % 2) * 18 + 1;
-            int sy = startY + (i / 2) * 18 + 1;
+            int sx = startX + (i % DistinctGenericKeyInv.GRID_COLS) * 18 + 1;
+            int sy = startY + (i / DistinctGenericKeyInv.GRID_COLS) * 18 + 1;
             AEKeyRendering.drawInGui(minecraft, guiGraphics, sx, sy, stack.what());
-            String label = stack.what().formatAmount(stack.amount(), AmountFormat.SLOT);
+            String label;
+            if (isMbGenericKey(stack.what())) {
+                label = formatMbSlotAmount(stack.amount());
+            } else if (stack.what() instanceof com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey && stack.amount() < 10_000L) {
+                label = Long.toString(stack.amount());
+            } else {
+                label = stack.what().formatAmount(stack.amount(), AmountFormat.SLOT);
+            }
             guiGraphics.pose().pushPose();
             guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
             float scale = 0.5F;
@@ -1152,15 +1603,23 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             return false;
         }
         for (int i = 0; i < inv.size(); i++) {
-            int sx = startX + (i % 2) * 18;
-            int sy = startY + (i / 2) * 18;
+            int sx = startX + (i % DistinctGenericKeyInv.GRID_COLS) * 18;
+            int sy = startY + (i / DistinctGenericKeyInv.GRID_COLS) * 18;
             if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
                 GenericStack stack = inv.getStack(i);
                 List<Component> lines = new ArrayList<>();
                 lines.add(Component.translatable(headerKey).withStyle(ChatFormatting.GOLD));
                 if (stack != null && stack.amount() > 0L) {
                     lines.add(stack.what().getDisplayName().copy().withStyle(ChatFormatting.WHITE));
-                    lines.add(Component.literal(stack.what().formatAmount(stack.amount(), AmountFormat.FULL))
+                    String amountText;
+                    if (isMbGenericKey(stack.what())) {
+                        amountText = String.format(java.util.Locale.ROOT, "%,d mB", stack.amount());
+                    } else if (stack.what() instanceof com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey) {
+                        amountText = String.format(java.util.Locale.ROOT, "%,d", stack.amount());
+                    } else {
+                        amountText = stack.what().formatAmount(stack.amount(), AmountFormat.FULL);
+                    }
+                    lines.add(Component.literal(amountText)
                             .withStyle(ChatFormatting.AQUA));
                 } else {
                     lines.add(Component.translatable("gui.sakuramemorial.ae_key_empty").withStyle(ChatFormatting.GRAY));
@@ -1202,14 +1661,20 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         boolean insideLeftWing = isInside(
                 mouseX, mouseY,
                 guiLeft - LEFT_WING_W, guiTop,
-                LEFT_WING_W, LEFT_WING_H
+                LEFT_WING_W, getTopLeftWingHeight()
         );
+        boolean insideLowerWing = false;
         boolean insideIoPanel = ioConfigOpen && isInside(
                 mouseX, mouseY,
                 guiLeft - IO_PANEL_W, guiTop + getIoPanelOffsetY(),
                 IO_PANEL_W, IO_PANEL_H
         );
-        return outsideMain && !insideUpgrades && !insideLeftWing && !insideIoPanel;
+        boolean insideWhitelistPanel = whitelistOpen && isInside(
+                mouseX, mouseY,
+                guiLeft - WHITELIST_PANEL_W, guiTop + getWhitelistPanelOffsetY(),
+                WHITELIST_PANEL_W, WHITELIST_PANEL_H
+        );
+        return outsideMain && !insideUpgrades && !insideLeftWing && !insideLowerWing && !insideIoPanel && !insideWhitelistPanel;
     }
 
     @Override
@@ -1259,17 +1724,105 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                 guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
                 return;
             }
+            if (machineType == SakuraMachineType.SAKURA_DREAMWEAVER
+                    && slotIdx >= menu.getEquipmentStartIndex() && slotIdx < menu.getEquipmentEndIndex()) {
+                int relSpecial = slotIdx - menu.getEquipmentStartIndex();
+                if (relSpecial == 0) {
+                    List<Component> lines = List.of(
+                            Component.translatable("gui.sakuramemorial.slot.dreamweaver_multiplication.title").withStyle(ChatFormatting.GOLD),
+                            Component.translatable("gui.sakuramemorial.slot.dreamweaver_multiplication.desc").withStyle(ChatFormatting.AQUA)
+                    );
+                    guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+                    return;
+                } else if (relSpecial == 1) {
+                    List<Component> lines = List.of(
+                            Component.translatable("gui.sakuramemorial.slot.dreamweaver_lightning.title").withStyle(ChatFormatting.GOLD),
+                            Component.translatable("gui.sakuramemorial.slot.dreamweaver_lightning.desc").withStyle(ChatFormatting.AQUA)
+                    );
+                    guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+                    return;
+                }
+            }
         }
 
+        // Auto-reset clear confirmation if cursor left button or 3-second window expired
+        int hoveredClear = findClearTankButtonAt(mouseX, mouseY);
+        if (pendingClearTankKind != -1
+                && (hoveredClear != pendingClearTankKind || System.currentTimeMillis() > pendingClearExpireMs)) {
+            pendingClearTankKind = -1;
+            pendingClearExpireMs = 0L;
+        }
+
+        // GuideME Help (?) tab tooltip
+        if (GuideMeBridge.isLoaded() && isInside(mouseX, mouseY, getHelpTabX(), getHelpTabY(), HELP_TAB_W, HELP_TAB_H)) {
+            guiGraphics.renderTooltip(font, Component.translatable("gui.sakuramemorial.open_guide"), mouseX, mouseY);
+            return;
+        }
+        // Redstone Control Mode tab tooltip
+        if (isInside(mouseX, mouseY, getRedstoneTabX(), getRedstoneTabY(), IO_TAB_W, IO_TAB_H)) {
+            RedstoneControlMode rsMode = menu.getBlockEntity().getRedstoneMode();
+            List<Component> lines = List.of(
+                    Component.translatable("gui.sakuramemorial.redstone.title", rsMode.getDisplayName()).withStyle(ChatFormatting.WHITE),
+                    Component.translatable("gui.sakuramemorial.redstone.hint").withStyle(ChatFormatting.GRAY)
+            );
+            guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+            return;
+        }
         // IO Config toggle tab tooltip
         if (isInside(mouseX, mouseY, getIoTabX(), getIoTabY(), IO_TAB_W, IO_TAB_H)) {
             guiGraphics.renderTooltip(font, Component.translatable("gui.sakuramemorial.io.title"), mouseX, mouseY);
             return;
         }
-        // GuideME Help (?) tab tooltip
-        if (GuideMeBridge.isLoaded() && isInside(mouseX, mouseY, getHelpTabX(), getHelpTabY(), HELP_TAB_W, HELP_TAB_H)) {
-            guiGraphics.renderTooltip(font, Component.translatable("gui.sakuramemorial.open_guide"), mouseX, mouseY);
+        // Whitelist toggle tab tooltip
+        if (isInside(mouseX, mouseY, getWhitelistTabX(), getWhitelistTabY(), IO_TAB_W, IO_TAB_H)) {
+            List<Component> lines = List.of(
+                    Component.translatable("gui.sakuramemorial.whitelist.title").withStyle(ChatFormatting.WHITE),
+                    Component.translatable(menu.getBlockEntity().hasActiveWhitelist()
+                            ? "gui.sakuramemorial.whitelist.active"
+                            : "gui.sakuramemorial.whitelist.inactive")
+                            .withStyle(menu.getBlockEntity().hasActiveWhitelist() ? ChatFormatting.GREEN : ChatFormatting.GRAY)
+            );
+            guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
             return;
+        }
+
+        // Auto-Balance pure icon button tooltip (Calciner & Mixer)
+        if (machineType.supportsAutoBalance()
+                && isInside(mouseX, mouseY, getAutoBalanceBtnX(), getAutoBalanceBtnY(), AUTO_BALANCE_BTN_SIZE, AUTO_BALANCE_BTN_SIZE)) {
+            boolean enabled = menu.getBlockEntity().isAutoBalance();
+            guiGraphics.renderTooltip(font,
+                    Component.translatable(enabled
+                            ? "gui.sakuramemorial.auto_balance.on"
+                            : "gui.sakuramemorial.auto_balance.off")
+                            .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.GRAY),
+                    mouseX, mouseY);
+            return;
+        }
+
+        // Open 16-slot Whitelist panel ghost slot tooltips
+        if (whitelistOpen) {
+            var be = menu.getBlockEntity();
+            for (int i = 0; i < com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.WHITELIST_SLOTS; i++) {
+                int sx = getWhitelistSlotX(i);
+                int sy = getWhitelistSlotY(i);
+                if (isInside(mouseX, mouseY, sx, sy, 18, 18)) {
+                    ItemStack ghost = be.getWhitelistStack(i);
+                    List<Component> lines = new ArrayList<>();
+                    if (!ghost.isEmpty()) {
+                        GenericStack unwrapped = GenericStack.unwrapItemStack(ghost);
+                        if (unwrapped != null) {
+                            lines.add(unwrapped.what().getDisplayName().copy().withStyle(ChatFormatting.WHITE));
+                        } else {
+                            lines.add(ghost.getHoverName().copy().withStyle(ChatFormatting.WHITE));
+                        }
+                    } else {
+                        lines.add(Component.translatable("gui.sakuramemorial.whitelist.empty_slot").withStyle(ChatFormatting.GRAY));
+                    }
+                    lines.add(Component.translatable("gui.sakuramemorial.whitelist.slot_hint").withStyle(ChatFormatting.DARK_GRAY));
+                    guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+                    return;
+                }
+            }
         }
 
         // Open 6-side IO Config panel tooltips
@@ -1349,13 +1902,19 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             }
         }
 
-        // Clear tank (X) button tooltips
-        if ((machineType.hasFluidInput() && isInside(mouseX, mouseY, getFluidInClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE))
-                || (machineType.hasFluidOutput() && isInside(mouseX, mouseY, getFluidOutClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE))
-                || (hasChemicalSlots() && menu.getBlockEntity().getChemicalHandler() != null
-                && (isInside(mouseX, mouseY, getChemInClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)
-                || isInside(mouseX, mouseY, getChemOutClearX(), getChemClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)))) {
-            guiGraphics.renderTooltip(font, Component.translatable("gui.sakuramemorial.clear_tank"), mouseX, mouseY);
+        // Clear tank (X) button tooltips (with 2-step confirmation & Shift+Left-Click hint)
+        if (hoveredClear >= 0) {
+            if (pendingClearTankKind == hoveredClear && System.currentTimeMillis() <= pendingClearExpireMs) {
+                guiGraphics.renderTooltip(font,
+                        Component.translatable("gui.sakuramemorial.clear_tank.confirm").withStyle(ChatFormatting.YELLOW),
+                        mouseX, mouseY);
+            } else {
+                List<Component> lines = List.of(
+                        Component.translatable("gui.sakuramemorial.clear_tank").withStyle(ChatFormatting.WHITE),
+                        Component.translatable("gui.sakuramemorial.clear_tank.shift_hint").withStyle(ChatFormatting.DARK_GRAY)
+                );
+                guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+            }
             return;
         }
 
@@ -1372,11 +1931,6 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     ? "gui.sakuramemorial.grid_online"
                     : "gui.sakuramemorial.grid_offline")
                     .withStyle(menu.isGridPowered() ? ChatFormatting.GREEN : ChatFormatting.GRAY));
-            SakuraMachineMode mode = menu.getActiveMode();
-            if (mode != null) {
-                lines.add(Component.translatable("gui.sakuramemorial.current_mode", mode.getDisplayName())
-                        .withStyle(ChatFormatting.LIGHT_PURPLE));
-            }
             guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
             return;
         }
@@ -1449,7 +2003,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         // Chemical tank tooltips (always drawn inside Sakura Phasor; shows "Requires Mekanism" when Mekanism is absent)
         if (hasChemicalSlots()) {
             IPhasorChemicalHandler chem = menu.getBlockEntity().getChemicalHandler();
-            if (isInside(mouseX, mouseY,
+            if (machineType.getChemicalInX() >= 0 && isInside(mouseX, mouseY,
                     leftPos + machineType.getChemicalInX(),
                     topPos + machineType.getChemicalInY(),
                     tankOuterW, tankOuterH)) {
@@ -1494,6 +2048,14 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
     }
 
     private void renderEmptyFunctionSlotTooltip(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        if (machineType == SakuraMachineType.SAKURA_STARBREAKER) {
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.translatable("gui.sakuramemorial.slot.tool.title").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("gui.sakuramemorial.slot.tool.desc").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("gui.sakuramemorial.slot.tool.no_cost").withStyle(ChatFormatting.GREEN));
+            guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+            return;
+        }
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("gui.sakuramemorial.slot.function.title").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("gui.sakuramemorial.slot.function.accepts").withStyle(ChatFormatting.GRAY));
@@ -1507,12 +2069,20 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             if (!machineType.isFunctionItemAllowed(st)) {
                 continue;
             }
-            if (st.is(ModTags.Items.MOLDS)) {
-                acceptsMolds = true;
-            } else if (st.is(ModTags.Items.PRESSES)) {
+            if (st.is(ModTags.Items.PRESSES)) {
                 acceptsPresses = true;
             } else {
                 moduleNames.add(deferredItem.get().getDescription());
+            }
+        }
+        for (var group : com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.getBuiltinGroupsForMachine(machineType)) {
+            if (!com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.isGroupAllowedInMachine(machineType, group)) {
+                continue;
+            }
+            if (com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.isMoldGroup(group)) {
+                acceptsMolds = true;
+            } else {
+                moduleNames.add(com.loliprincessnina.sakuramemorial.client.ClientModuleNameResolver.resolveGroupDisplayName(group));
             }
         }
 

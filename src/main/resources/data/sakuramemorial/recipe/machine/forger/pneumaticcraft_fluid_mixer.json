@@ -1,0 +1,29 @@
+{
+    "neoforge:conditions":  [
+                                {
+                                    "type":  "neoforge:mod_loaded",
+                                    "modid":  "pneumaticcraft"
+                                }
+                            ],
+    "type":  "sakuramemorial:machine_processing",
+    "machine":  "sakura_forger",
+    "item_inputs":  [
+                        {
+                            "count":  1,
+                            "item":  "sakuramemorial:blank_module"
+                        },
+                        {
+                            "count":  1,
+                            "item":  "pneumaticcraft:fluid_mixer"
+                        }
+                    ],
+    "item_outputs":  [
+                         {
+                             "id":  "sakuramemorial:filled_module",
+                             "count":  1,
+                             "components":  {
+                                                "sakuramemorial:recipe_group":  "pneumaticcraft:fluid_mixer"
+                                            }
+                         }
+                     ]
+}

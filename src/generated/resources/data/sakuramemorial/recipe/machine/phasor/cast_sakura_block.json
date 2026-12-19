@@ -1,5 +1,6 @@
 {
   "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
   "fluid_input": {
     "amount": 810,
     "fluid": "sakuramemorial:molten_sakura"
@@ -11,6 +12,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "module": "sakuramemorial:block_mold",
+  "recipe_group": "sakuramemorial:block_mold",
   "time": 60
 }

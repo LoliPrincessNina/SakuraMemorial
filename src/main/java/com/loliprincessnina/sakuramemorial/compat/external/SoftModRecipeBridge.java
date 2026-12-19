@@ -3,6 +3,7 @@ package com.loliprincessnina.sakuramemorial.compat.external;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.security.IActionSource;
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
+import com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -146,6 +147,13 @@ public final class SoftModRecipeBridge {
             return Optional.empty();
         }
         return DataEnergisticsCompat.matchConversion(level, inputItems, maxParallel, sink);
+    }
+
+    public static List<SakuraJeiRecipe> collectDataEnergisticsConversionJeiRecipes(Level level) {
+        if (!ModList.get().isLoaded("data_energistics")) {
+            return List.of();
+        }
+        return DataEnergisticsCompat.collectJeiRecipes(level);
     }
 
     public static Optional<MachineDynamicMatch> matchExtendedAeCrystalFixer(
@@ -309,13 +317,16 @@ public final class SoftModRecipeBridge {
     public static Optional<MachineDynamicMatch> matchEnderIoSoulBinding(
             Level level,
             ItemStackHandler inputItems,
+            @Nullable FluidTank fluidIn1,
+            @Nullable FluidTank fluidIn2,
+            @Nullable DistinctGenericKeyInv keyIn,
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
         if (!ModList.get().isLoaded("enderio")) {
             return Optional.empty();
         }
-        return EnderIoRecipeCompat.matchSoulBinding(level, inputItems, maxParallel, sink);
+        return EnderIoRecipeCompat.matchSoulBinding(level, inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, sink);
     }
 
     public static Optional<MachineDynamicMatch> matchAe2AddonModule(
@@ -368,6 +379,26 @@ public final class SoftModRecipeBridge {
             return Optional.empty();
         }
         return DraconicEvolutionCompat.matchFusion(level, functionStack, inputItems, maxParallel, sink);
+    }
+
+    public static List<SakuraJeiRecipe> collectEnderIoSlicingAndSoulBindingJeiRecipes(Level level) {
+        if (!ModList.get().isLoaded("enderio")) {
+            return List.of();
+        }
+        return EnderIoRecipeCompat.collectSlicingAndSoulBindingJeiRecipes(level);
+    }
+
+    public static List<SakuraJeiRecipe> collectGenericAddonJeiRecipes(
+            Level level,
+            String requiredModId,
+            List<String> recipeTypeIds,
+            com.loliprincessnina.sakuramemorial.machine.SakuraMachineType machine,
+            net.minecraft.resources.ResourceLocation moduleGroup
+    ) {
+        if (!ModList.get().isLoaded(requiredModId)) {
+            return List.of();
+        }
+        return Ae2AddonsRecipeCompat.collectGenericAddonJeiRecipes(level, recipeTypeIds, machine, moduleGroup);
     }
 
     public static List<SakuraJeiRecipe> collectDraconicFusionJeiRecipes(Level level) {

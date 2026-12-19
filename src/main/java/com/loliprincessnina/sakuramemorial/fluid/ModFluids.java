@@ -3,6 +3,7 @@ package com.loliprincessnina.sakuramemorial.fluid;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
+import com.loliprincessnina.sakuramemorial.item.SakuraNameStyle;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -35,6 +36,8 @@ public final class ModFluids {
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, SakuraMemorial.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS =
             DeferredRegister.create(Registries.FLUID, SakuraMemorial.MOD_ID);
+    public static final DeferredRegister.Items BUCKET_ITEMS =
+            DeferredRegister.createItems(SakuraMemorial.MOD_ID);
 
     public static final List<FluidEntry> ALL_FLUIDS = new ArrayList<>();
 
@@ -52,15 +55,15 @@ public final class ModFluids {
     }
 
     public static final FluidEntry MAGMA = registerFluid(
-            "magma", 1300, 15, 3000, 6000, Rarity.COMMON, 0xFFFFFFFF);
+            "magma", 1300, 15, 3000, 6000, SakuraNameStyle.FLUID_MAGMA, 0xFFFFFFFF);
     public static final FluidEntry SLIME = registerFluid(
-            "slime", 310, 0, 1500, 3500, Rarity.COMMON, 0xFFFFFFFF);
+            "slime", 310, 0, 1500, 3500, SakuraNameStyle.FLUID_SLIME, 0xFFFFFFFF);
     public static final FluidEntry MOLTEN_SAKURA = registerFluid(
-            "molten_sakura", 1200, 12, 2500, 4500, Rarity.RARE, 0xFFFFFFFF);
+            "molten_sakura", 1200, 12, 2500, 4500, SakuraNameStyle.SAKURA, 0xFFFFFFFF);
     public static final FluidEntry MOLTEN_ASTRAL = registerFluid(
-            "molten_astral", 1400, 15, 2500, 4500, Rarity.EPIC, 0xFFFFFFFF);
+            "molten_astral", 1400, 15, 2500, 4500, SakuraNameStyle.ASTRAL, 0xFFFFFFFF);
     public static final FluidEntry MOLTEN_SAKURA_MEMORIAL = registerFluid(
-            "molten_sakura_memorial", 1500, 15, 2500, 4500, Rarity.EPIC, 0xFFFFFFFF);
+            "molten_sakura_memorial", 1500, 15, 2500, 4500, SakuraNameStyle.SAKURA_MEMORIAL, 0xFFFFFFFF);
 
     private ModFluids() {
     }
@@ -71,9 +74,10 @@ public final class ModFluids {
             int lightLevel,
             int density,
             int viscosity,
-            Rarity rarity,
+            SakuraNameStyle nameStyle,
             int tintColor
     ) {
+        Rarity rarity = nameStyle.rarity();
         DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(name, () -> new FluidType(
                 FluidType.Properties.create()
                         .descriptionId("fluid_type." + SakuraMemorial.MOD_ID + "." + name)
@@ -117,10 +121,11 @@ public final class ModFluids {
                         .noLootTable()
         ));
 
-        bucketRef[0] = ModItems.registerBucket(name + "_bucket", () -> new BucketItem(
+        bucketRef[0] = BUCKET_ITEMS.register(name + "_bucket", () -> nameStyle.createBucketItem(
                 sourceRef[0].get(),
-                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).rarity(rarity)
+                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
         ));
+        ModItems.ALL_ITEMS.add(bucketRef[0]);
 
         ResourceLocation stillTex = ResourceLocation.fromNamespaceAndPath(
                 SakuraMemorial.MOD_ID, "block/fluid/" + name + "_still");
@@ -138,5 +143,6 @@ public final class ModFluids {
     public static void register(IEventBus eventBus) {
         FLUID_TYPES.register(eventBus);
         FLUIDS.register(eventBus);
+        BUCKET_ITEMS.register(eventBus);
     }
 }

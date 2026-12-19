@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "module": "sakuramemorial:sakura_memorial_press",
+  "recipe_group": "sakuramemorial:sakura_memorial_press",
   "time": 150
 }

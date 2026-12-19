@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "create:mechanical_mixer",
+      "count": 16
+    },
+    {
+      "item": "create:basin",
+      "count": 16
+    },
+    {
+      "item": "create:blaze_burner",
+      "count": 16
+    },
+    {
+      "item": "minecraft:coal_block",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "create:mixing_heated"
+      }
+    }
+  ]
+}

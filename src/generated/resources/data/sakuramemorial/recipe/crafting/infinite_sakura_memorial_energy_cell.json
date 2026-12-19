@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    "L": {
+      "item": "sakuramemorial:cosmic_sakura_memorial_energy_cell"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:infinite_sakura_memorial_energy_cell"
+  }
+}

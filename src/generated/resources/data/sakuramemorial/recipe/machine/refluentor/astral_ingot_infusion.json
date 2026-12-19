@@ -22,5 +22,6 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "module": "sakuramemorial:blank_module"
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 100
 }

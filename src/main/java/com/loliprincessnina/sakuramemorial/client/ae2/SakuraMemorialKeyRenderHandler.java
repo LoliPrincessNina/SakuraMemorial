@@ -5,6 +5,7 @@ import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,6 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.Level;
 import org.joml.Matrix4f;
+
+import java.util.List;
 
 /**
  * Client-side AE2 render handler for {@link SakuraMemorialKey} in GUIs and on block faces
@@ -38,6 +41,7 @@ public final class SakuraMemorialKeyRenderHandler implements AEKeyRenderHandler<
         TextureAtlasSprite sprite = spriteFor(stack);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         guiGraphics.blit(x, y, 0, 16, 16, sprite);
         RenderSystem.disableBlend();
     }
@@ -90,5 +94,13 @@ public final class SakuraMemorialKeyRenderHandler implements AEKeyRenderHandler<
     @Override
     public Component getDisplayName(SakuraMemorialKey stack) {
         return stack.getDisplayName();
+    }
+
+    @Override
+    public List<Component> getTooltip(SakuraMemorialKey stack) {
+        return List.of(
+                stack.getDisplayName(),
+                Component.translatable(stack.aspect().tooltipKey()).withStyle(ChatFormatting.GRAY)
+        );
     }
 }

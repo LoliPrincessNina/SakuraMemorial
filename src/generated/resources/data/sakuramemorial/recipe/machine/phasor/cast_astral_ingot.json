@@ -1,5 +1,6 @@
 {
   "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
   "fluid_input": {
     "amount": 90,
     "fluid": "sakuramemorial:molten_astral"
@@ -11,6 +12,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "module": "sakuramemorial:ingot_mold",
+  "recipe_group": "sakuramemorial:ingot_mold",
   "time": 60
 }

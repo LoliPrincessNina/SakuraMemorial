@@ -13,14 +13,17 @@ import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElementHelper;
 
+import java.util.Locale;
+
 /**
- * Jade tooltip provider for all 8 non-drive Sakura Memorial machines.
+ * Jade tooltip provider for all Sakura Memorial machines.
  * Displays:
  * - Installed Function Slot module / mold / press name
- * - Processing progress bar (%)
+ * - Current processing recipe target icon & name
+ * - Remaining processing time ("Xt (Y.Ys)") or highlighted 1t overclock text ("⚡ 超頻 · 1t")
+ * - Active whitelist summary ("X/16") when whitelist is non-empty
  * - Energy stored / capacity (compact K/M/G AE format)
  * - AE2 ME Network online/offline status
  */
@@ -47,6 +50,18 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
             }
             data.putInt("Progress", be.getProgress());
             data.putInt("MaxProgress", be.getMaxProgress());
+            data.putBoolean("IsWorking", be.isWorking());
+            data.putBoolean("ForceOneTick", be.isForceOneTick());
+            int whitelistCount = be.getWhitelistActiveCount();
+            if (whitelistCount > 0) {
+                data.putInt("WhitelistCount", whitelistCount);
+            }
+            ItemStack targetItem = be.getActiveTargetItem();
+            if (!targetItem.isEmpty()) {
+                data.put("TargetItem", targetItem.saveOptional(accessor.getLevel().registryAccess()));
+            } else if (!be.getActiveTargetName().isEmpty()) {
+                data.putString("TargetName", be.getActiveTargetName());
+            }
             data.putLong("StoredEnergy", be.getStoredEnergy());
             data.putLong("MaxEnergy", be.getMaxEnergy());
             data.putBoolean("GridOnline", be.isGridPowered());
@@ -111,23 +126,48 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
             tooltip.add(Component.translatable("gui.sakuramemorial.jade.module", moduleText));
         }
 
-        // 2. Progress Bar (%)
+        // 2. Active Recipe Target & Remaining Time (no progress bar)
         int progress = data.getInt("Progress");
         int maxProgress = data.getInt("MaxProgress");
-        if (maxProgress > 0) {
-            float ratio = Math.max(0.0F, Math.min(1.0F, progress / (float) maxProgress));
-            int pct = Math.round(ratio * 100.0F);
-            IElementHelper helper = IElementHelper.get();
-            tooltip.add(helper.progress(
-                    ratio,
-                    Component.translatable("gui.sakuramemorial.jade.progress", pct + "%"),
-                    helper.progressStyle().color(0xFFFF7EB6, 0xFF7B5CD6),
-                    BoxStyle.getNestedBox(),
-                    true
-            ));
+        boolean working = data.getBoolean("IsWorking") || maxProgress > 0;
+        boolean forceOneTick = data.getBoolean("ForceOneTick");
+        if (working) {
+            if (data.contains("TargetItem")) {
+                ItemStack target = ItemStack.parseOptional(accessor.getLevel().registryAccess(), data.getCompound("TargetItem"));
+                if (!target.isEmpty()) {
+                    IElementHelper helper = IElementHelper.get();
+                    tooltip.add(Component.translatable("gui.sakuramemorial.jade.recipe_label").withStyle(ChatFormatting.GRAY));
+                    tooltip.append(helper.smallItem(target));
+                    tooltip.append(target.getHoverName().copy().withStyle(ChatFormatting.WHITE));
+                }
+            } else if (data.contains("TargetName")) {
+                tooltip.add(Component.translatable("gui.sakuramemorial.jade.recipe_text",
+                        Component.literal(data.getString("TargetName")).withStyle(ChatFormatting.WHITE))
+                        .withStyle(ChatFormatting.GRAY));
+            }
+
+            if (forceOneTick) {
+                tooltip.add(Component.translatable("gui.sakuramemorial.jade.overclock_1t")
+                        .withStyle(ChatFormatting.GOLD));
+            } else if (maxProgress > 0) {
+                int remaining = Math.max(1, maxProgress - progress);
+                String formattedTime = String.format(Locale.ROOT, "%dt (%.1fs)", remaining, remaining / 20.0);
+                tooltip.add(Component.translatable("gui.sakuramemorial.jade.remaining_time", formattedTime)
+                        .withStyle(ChatFormatting.YELLOW));
+            }
         }
 
-        // 3. Energy Stored / Capacity
+        // 3. Active Whitelist Status (only when non-empty)
+        int whitelistCount = data.getInt("WhitelistCount");
+        if (whitelistCount > 0) {
+            tooltip.add(Component.translatable(
+                    "gui.sakuramemorial.jade.whitelist",
+                    whitelistCount,
+                    SakuraMachineBlockEntity.WHITELIST_SLOTS
+            ).withStyle(ChatFormatting.GREEN));
+        }
+
+        // 4. Energy Stored / Capacity
         long stored = data.getLong("StoredEnergy");
         long max = Math.max(1L, data.getLong("MaxEnergy"));
         tooltip.add(Component.translatable(

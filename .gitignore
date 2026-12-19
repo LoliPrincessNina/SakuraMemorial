@@ -39,3 +39,7 @@ run-data/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+### Local Agent Rules (contains secrets) ###
+.agents/rules/discord-notification.md
+

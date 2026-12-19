@@ -40,12 +40,12 @@ public final class SakuraMemorialKeyType extends AEKeyType {
 
     @Override
     public int getAmountPerUnit() {
-        return AMOUNT_UNIT;
+        return 1;
     }
 
     @Override
     public String getUnitSymbol() {
-        return "U";
+        return null;
     }
 
     @Override

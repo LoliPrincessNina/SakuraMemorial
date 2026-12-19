@@ -8,9 +8,12 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -20,16 +23,24 @@ public class ModRecipes {
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, SakuraMemorial.MOD_ID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, SakuraMemorial.MOD_ID);
+    public static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, SakuraMemorial.MOD_ID);
+
+    public static final DeferredHolder<IngredientType<?>, IngredientType<FluidContainerIngredient>> FLUID_CONTAINER_INGREDIENT =
+            INGREDIENT_TYPES.register("fluid_container", () -> new IngredientType<>(FluidContainerIngredient.CODEC));
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SakuraMachineRecipe>> SAKURA_MACHINE_SERIALIZER =
             RECIPE_SERIALIZERS.register("machine_processing", SakuraMachineRecipeSerializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ClearMachineNbtRecipe>> CLEAR_MACHINE_NBT_SERIALIZER =
+            RECIPE_SERIALIZERS.register("clear_machine_nbt", () -> new SimpleCraftingRecipeSerializer<>(ClearMachineNbtRecipe::new));
 
     public static final Map<SakuraMachineType, DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SakuraMachineRecipe>>> PER_MACHINE_SERIALIZERS =
             new EnumMap<>(SakuraMachineType.class);
 
     static {
         for (SakuraMachineType machineType : SakuraMachineType.values()) {
-            if (machineType == SakuraMachineType.OMNI_GALVANIZER || machineType == SakuraMachineType.SAKURA_GENERATOR) {
+            if (machineType == SakuraMachineType.SAKURA_GALVANIZER || machineType == SakuraMachineType.SAKURA_GENERATOR) {
                 continue;
             }
             MapCodec<SakuraMachineRecipe> codec = SakuraMachineRecipe.codecForMachine(machineType);
@@ -62,5 +73,6 @@ public class ModRecipes {
     public static void register(IEventBus eventBus) {
         RECIPE_SERIALIZERS.register(eventBus);
         RECIPE_TYPES.register(eventBus);
+        INGREDIENT_TYPES.register(eventBus);
     }
 }

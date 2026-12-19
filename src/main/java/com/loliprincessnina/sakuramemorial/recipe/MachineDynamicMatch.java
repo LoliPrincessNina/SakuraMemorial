@@ -35,7 +35,8 @@ public record MachineDynamicMatch(
         int slots = handler.getSlots();
         int[] remaining = new int[slots];
         for (int i = 0; i < slots; i++) {
-            remaining[i] = handler.getStackInSlot(i).getCount();
+            ItemStack st = handler.getStackInSlot(i);
+            remaining[i] = com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(st) ? 0 : st.getCount();
         }
         int[] consumed = new int[slots];
         for (int idx = 0; idx < ingredients.size(); idx++) {

@@ -158,6 +158,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void registerMachineBlock(SakuraMachineType machineType) {
         String id = machineType.getId();
+        if (!models().existingFileHelper.exists(modLoc("textures/block/" + id + "_side.png"), net.minecraft.server.packs.PackType.CLIENT_RESOURCES)) {
+            return;
+        }
         ResourceLocation side = modLoc("block/" + id + "_side");
         ResourceLocation top = modLoc("block/" + id + "_top");
         ResourceLocation bottom = modLoc("block/" + id + "_bottom");

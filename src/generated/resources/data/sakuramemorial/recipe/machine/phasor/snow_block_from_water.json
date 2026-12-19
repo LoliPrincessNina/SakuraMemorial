@@ -1,5 +1,6 @@
 {
   "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
   "fluid_input": {
     "amount": 1000,
     "fluid": "minecraft:water"
@@ -11,6 +12,6 @@
     }
   ],
   "machine": "sakura_phasor",
-  "module": "sakuramemorial:solidification_module",
+  "recipe_group": "sakuramemorial:solidification",
   "time": 60
 }

@@ -1,0 +1,43 @@
+---
+navigation:
+  title: KubeJS 教学
+  icon: sakuramemorial:filled_module
+  max_depth: 2
+  position: 90
+---
+# KubeJS 教学
+
+这一章写给 **想修改或新增本模组配方的整合包作者**，就算你从没写过程序也没关系！
+
+本模组内建 **KubeJS 7.2（Minecraft 1.21.1 NeoForge）** 的配方支持。你可以：
+- 为任何繁樱机器 **新增配方**；
+- **删除** 模组自带的配方；
+- 发明 **全新的模块**，让玩家在繁樱匠作站制作。
+
+## 建议阅读顺序
+| 顺序 | 页面 | 内容 |
+| :--- | :--- | :--- |
+| 1 | [写出你的第一个配方](first_recipe.md) | 从建立文件到在游戏中看到成果 |
+| 2 | [配方语法完整说明](syntax.md) | 每个参数的意思、格式、默认值 |
+| 3 | [功能槽与 recipeGroup](function_slot.md) | 最重要也最容易出错的观念 |
+| 4 | [各机器支持表](machines.md) | 每台机器有几格、能不能用流体 |
+| 5 | [示例大全](examples.md) | 可以直接复制修改的完整示例 |
+| 6 | [自订模块](custom_modules.md) | 发明自己的配方组与模块 |
+| 7 | [删除与修改配方](removing.md) | 移除或替换既有配方 |
+| 8 | [JSON 数据包写法](json_datapack.md) | 不用 KubeJS 也能加配方 |
+| 9 | [疑难排解](troubleshooting.md) | 配方没出现？看这里 |
+
+## 30 秒快速预览
+```js
+// 文件位置：kubejs/server_scripts/sakura.js
+ServerEvents.recipes(event => {
+  event.recipes.sakuramemorial.sakura_calciner(
+    ['2x minecraft:iron_ingot'],   // 产物
+    ['minecraft:raw_iron']         // 原料
+  )
+    .recipeGroup('minecraft:smelting') // 功能槽要放“熔炉烧炼”模块
+    .energy(2000)                      // 总共消耗 2000 AE
+    .time(80)                          // 80 tick = 4 秒
+})
+```
+这段程序让 **繁樱锻冶仪** 在装上熔炉模块时，把 1 个粗铁烧成 **2 个** 铁锭。

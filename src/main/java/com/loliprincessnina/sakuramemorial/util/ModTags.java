@@ -31,7 +31,6 @@ public class ModTags {
         public static final TagKey<Item> DUSTS_SAKURA_MEMORIAL = tag("c", "dusts/sakura_memorial");
 
         public static final TagKey<Item> NUGGETS_ASTRAL = tag("c", "nuggets/astral");
-        public static final TagKey<Item> NUGGETS_ENLIGHTENED_ASTRAL = tag("c", "nuggets/enlightened_astral");
         public static final TagKey<Item> NUGGETS_SAKURA = tag("c", "nuggets/sakura");
         public static final TagKey<Item> NUGGETS_SAKURA_MEMORIAL = tag("c", "nuggets/sakura_memorial");
 

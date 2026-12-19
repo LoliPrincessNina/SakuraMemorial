@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "bottom": "sakuramemorial:block/omni_galvanizer_bottom",
-    "front": "sakuramemorial:block/omni_galvanizer_front",
-    "side": "sakuramemorial:block/omni_galvanizer_side",
-    "top": "sakuramemorial:block/omni_galvanizer_top"
-  }
-}

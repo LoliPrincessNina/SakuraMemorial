@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nuclearcraft"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:heat_exchanger_controller",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:heat_exchanger_casing",
+      "count": 96
+    },
+    {
+      "item": "nuclearcraft:heat_exchanger_hot_coolant_port",
+      "count": 2
+    },
+    {
+      "item": "nuclearcraft:heat_exchanger_cold_coolant_port",
+      "count": 2
+    },
+    {
+      "item": "nuclearcraft:heat_exchanger_radiator",
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "nuclearcraft:heat_exchanger"
+      }
+    }
+  ]
+}

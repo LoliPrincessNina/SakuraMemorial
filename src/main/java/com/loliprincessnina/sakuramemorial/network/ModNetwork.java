@@ -39,5 +39,25 @@ public final class ModNetwork {
                 ConfigureMachineIoPayload.STREAM_CODEC,
                 ConfigureMachineIoPayload::handle
         );
+        registrar.playToServer(
+                SetModuleRecipeGroupPayload.TYPE,
+                SetModuleRecipeGroupPayload.STREAM_CODEC,
+                SetModuleRecipeGroupPayload::handle
+        );
+        registrar.playToServer(
+                SetMachineWhitelistPayload.TYPE,
+                SetMachineWhitelistPayload.STREAM_CODEC,
+                SetMachineWhitelistPayload::handle
+        );
+        registrar.playToServer(
+                UpdateMemoryCardConfigPayload.TYPE,
+                UpdateMemoryCardConfigPayload.STREAM_CODEC,
+                UpdateMemoryCardConfigPayload::handle
+        );
+        registrar.playToServer(
+                ApplyMemoryCardPayload.TYPE,
+                ApplyMemoryCardPayload.STREAM_CODEC,
+                ApplyMemoryCardPayload::handle
+        );
     }
 }

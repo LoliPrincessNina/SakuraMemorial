@@ -13,6 +13,7 @@ import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.recipe.CrystalGrowthRegistry;
 import com.loliprincessnina.sakuramemorial.recipe.ModRecipes;
 import com.loliprincessnina.sakuramemorial.recipe.SakuraMachineRecipe;
@@ -20,12 +21,15 @@ import com.loliprincessnina.sakuramemorial.recipe.SakuraMixerRecipeHelper;
 import com.loliprincessnina.sakuramemorial.recipe.VanillaPackingRecipeHelper;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
+import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusFactory;
 import mezz.jei.api.recipe.RecipeType;
@@ -34,6 +38,7 @@ import mezz.jei.api.registration.IModIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.runtime.IRecipesGui;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -62,10 +67,9 @@ import java.util.Optional;
 
 /**
  * JEI integration plugin for Sakura Memorial.
- * - Sakura Calciner: no custom category; registers machine + each furnace module as catalysts
- *   for vanilla Smelting, Blasting, Smoking, and Campfire Cooking, and opens all 4 on GUI click.
- * - All other 7 machines: dedicated Sakura Memorial JEI categories that clearly display the
- *   required Function Slot module/mold/press, without polluting other mods' JEI categories.
+ * - All processing machines use dedicated Sakura Memorial JEI categories that clearly display the
+ *   required Function Slot module/mold/press, without polluting vanilla or other mods' JEI categories.
+ * - Sakura Calciner: vanilla Smelting, Blasting, Smoking, and Campfire Cooking catalysts removed.
  * - Sakura Synthesizer: Smithing catalyst removed.
  */
 @JeiPlugin
@@ -79,8 +83,10 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
 
     static {
         for (SakuraMachineType machineType : SakuraMachineType.values()) {
-            if (machineType == SakuraMachineType.OMNI_GALVANIZER
-                    || machineType == SakuraMachineType.SAKURA_GENERATOR) {
+            if (machineType == SakuraMachineType.SAKURA_GALVANIZER
+                    || machineType == SakuraMachineType.SAKURA_GENERATOR
+                    || machineType == SakuraMachineType.SAKURA_HARMONIZER
+                    || machineType == SakuraMachineType.SAKURA_STARBREAKER) {
                 continue;
             }
             RECIPE_TYPES.put(machineType, SakuraMachineJeiCategory.createRecipeType(machineType));
@@ -90,6 +96,24 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return PLUGIN_ID;
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(ModItems.FILLED_MODULE.get(), new ISubtypeInterpreter<ItemStack>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, UidContext context) {
+                ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(stack);
+                return group != null ? group.toString() : "unset";
+            }
+
+            @Override
+            @Deprecated
+            public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+                ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(stack);
+                return group != null ? group.toString() : "unset";
+            }
+        });
     }
 
     @Override
@@ -125,6 +149,8 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         // Ensure all wildcard Tag-driven caches are freshly scanned against the synced client tags
         SoftModRecipeBridge.refreshDynamicTagCaches();
         VanillaPackingRecipeHelper.invalidateTagCache();
+        com.loliprincessnina.sakuramemorial.recipe.PlantCultivationRegistry.invalidateCache();
+        com.loliprincessnina.sakuramemorial.recipe.SakuraEmporiumRegistry.invalidateCache();
         Map<SakuraMachineType, List<SakuraJeiRecipe>> byMachine = new EnumMap<>(SakuraMachineType.class);
         for (SakuraMachineType type : RECIPE_TYPES.keySet()) {
             byMachine.put(type, new ArrayList<>());
@@ -135,15 +161,17 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             SakuraMachineRecipe recipe = holder.value();
             List<SakuraJeiRecipe> list = byMachine.get(recipe.machine());
             if (list != null) {
-                list.add(SakuraJeiRecipe.fromMachineRecipe(recipe));
+                list.add(SakuraJeiRecipe.fromMachineRecipe(holder));
             }
         }
 
         // 2. Sakura Collapsor: 3 strict fixed recipes
         addCollapsorJeiRecipes(byMachine.get(SakuraMachineType.SAKURA_COLLAPSOR));
 
-        // 3. Sakura Germinator: unified crystal growth catalog (Vanilla, AE2, Sakura, ae2_gvt, data_energistics, ae2lt, ae2cs)
+        // 3. Sakura Germinator: unified crystal growth catalog + dynamic plant cultivation catalog
         byMachine.get(SakuraMachineType.SAKURA_GERMINATOR).addAll(CrystalGrowthRegistry.collectJeiRecipes());
+        byMachine.get(SakuraMachineType.SAKURA_GERMINATOR).addAll(
+                com.loliprincessnina.sakuramemorial.recipe.PlantCultivationRegistry.collectJeiRecipes());
 
         // 4. AE2 Inscriber (3 modes: Press -> Synthesizer, Crushing -> Disintegrator, Combining -> Polymerizer)
         // Displayed in Sakura Memorial's own machine JEI categories instead of AE2's Inscriber catalysts.
@@ -156,12 +184,15 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         // AllTheOres Plate / Rod / Gear molding recipes (only when alltheores is loaded)
         synthesizerRecipes.addAll(
                 SoftModRecipeBridge.collectAllTheOresSynthesizerJeiRecipes(synthesizerRecipes));
+        // Universal Tag-driven Wire Mold recipes (c:wires/<mat> from c:ingots/<mat>)
+        synthesizerRecipes.addAll(
+                com.loliprincessnina.sakuramemorial.recipe.WireMoldRecipeHelper.collectJeiRecipes(synthesizerRecipes));
 
         // AllTheOres molten fluid casting & solid/raw-ore melting recipes for Sakura Phasor
         byMachine.get(SakuraMachineType.SAKURA_PHASOR)
                 .addAll(SoftModRecipeBridge.collectAllTheOresPhasorJeiRecipes());
-        // ECO Large Integrated Working Station pure recipes (without neoforge:mod_loaded) for Sakura Phasor
-        byMachine.get(SakuraMachineType.SAKURA_PHASOR)
+        // ECO Large Integrated Working Station recipes for Sakura Dreamweaver
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER)
                 .addAll(SoftModRecipeBridge.collectEcoLargeWorkingStationJeiRecipes(level));
         // Heavy Water Module: 1,000 mB Water -> 1,000 mB Mekanism Heavy Water (dedicated Phasor JEI page)
         if (ModList.get().isLoaded("mekanism")) {
@@ -170,12 +201,14 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             if (heavyWater != Fluids.EMPTY) {
                 byMachine.get(SakuraMachineType.SAKURA_PHASOR).add(new SakuraJeiRecipe(
                         SakuraMachineType.SAKURA_PHASOR, SakuraMachineMode.FLUID_TO_SOLID,
-                        Ingredient.of(ModItems.HEAVY_WATER_MODULE.get()), Optional.empty(),
+                        ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.MEK_HEAVY_WATER), Optional.empty(),
                         List.of(),
                         Optional.of(SizedFluidIngredient.of(Fluids.WATER, 1000)),
                         List.of(),
                         Optional.of(new FluidStack(heavyWater, 1000)),
-                        1000.0, 20, null, null
+                        com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                                .computeMachineEnergyAe("electricPump", 100L, 200),
+                        20, null, null
                 ));
             }
         }
@@ -185,16 +218,143 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         byMachine.get(SakuraMachineType.SAKURA_POLYMERIZER)
                 .addAll(Ae2RecipeCompat.collectInscriberProcessorJeiRecipes(level));
 
-        // 5. Sakura Refluentor:
-        // Per unified JEI rule: recipes that already have native mod JEI categories (AE2 Charger,
-        // Mekanism Rotary/Oxidizing/Crystallizing/Crushing, EnderIO, Powah, AA, ae2lt firmament_conversion)
-        // are NOT duplicated here; they receive Sakura machine + module Catalysts on their native JEI pages.
-        // Kept here: AE2 In-World Transform, ae2_gvt gravity, and ae2lt lightning_strike / lightning_transform.
+        // 5. Sakura Refluentor + unified cross-mod JEI recipes (merged directly into Sakura Memorial machine pages)
         List<SakuraJeiRecipe> refluentorRecipes = byMachine.get(SakuraMachineType.SAKURA_REFLUENTOR);
+        refluentorRecipes.addAll(Ae2RecipeCompat.collectChargerJeiRecipes(level));
         refluentorRecipes.addAll(Ae2RecipeCompat.collectTransformJeiRecipes(level));
         refluentorRecipes.addAll(SoftModRecipeBridge.collectAe2GvtJeiRecipes());
         refluentorRecipes.addAll(SoftModRecipeBridge.collectAe2LtJeiRecipes(level));
+        refluentorRecipes.addAll(SoftModRecipeBridge.collectDataEnergisticsConversionJeiRecipes(level));
         refluentorRecipes.addAll(SoftModRecipeBridge.collectExtendedAeCrystalFixerJeiRecipes(level));
+        refluentorRecipes.addAll(SoftModRecipeBridge.collectPowahJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER)
+                .addAll(SoftModRecipeBridge.collectEnderIoSlicingAndSoulBindingJeiRecipes(level));
+
+        byMachine.get(SakuraMachineType.SAKURA_DISINTEGRATOR)
+                .addAll(SoftModRecipeBridge.collectEnderIoSagMillJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_POLYMERIZER)
+                .addAll(SoftModRecipeBridge.collectEnderIoAlloyJeiRecipes(level));
+        for (SakuraJeiRecipe aaRecipe : SoftModRecipeBridge.collectActuallyAdditionsJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(aaRecipe.machine());
+            if (target != null) {
+                target.add(aaRecipe);
+            }
+        }
+
+        // Cross-mod AE2 addons, Mekanism/Mekmm & ExtendedCrafting / Avaritia / Farmer's Delight / Avaritia Delight
+        collectCrossModAddonJeiRecipes(level, byMachine);
+        for (SakuraJeiRecipe mekRecipe : com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeBridge.collectJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(mekRecipe.machine());
+            if (target != null) {
+                target.add(mekRecipe);
+            }
+        }
+        for (SakuraJeiRecipe t45 : com.loliprincessnina.sakuramemorial.compat.external.ExtendedCraftingAndDelightRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(t45.machine());
+            if (target != null) {
+                target.add(t45);
+            }
+        }
+        for (SakuraJeiRecipe ieRecipe : com.loliprincessnina.sakuramemorial.compat.external.ImmersiveEngineeringRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(ieRecipe.machine());
+            if (target != null) {
+                target.add(ieRecipe);
+            }
+        }
+        for (SakuraJeiRecipe ifRecipe : com.loliprincessnina.sakuramemorial.compat.external.IndustrialForegoingRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(ifRecipe.machine());
+            if (target != null) {
+                target.add(ifRecipe);
+            }
+        }
+        for (SakuraJeiRecipe maRecipe : com.loliprincessnina.sakuramemorial.compat.external.MysticalAgricultureRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(maRecipe.machine());
+            if (target != null) {
+                target.add(maRecipe);
+            }
+        }
+        for (SakuraJeiRecipe oriRecipe : com.loliprincessnina.sakuramemorial.compat.external.OritechRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(oriRecipe.machine());
+            if (target != null) {
+                target.add(oriRecipe);
+            }
+        }
+        for (SakuraJeiRecipe pncRecipe : com.loliprincessnina.sakuramemorial.compat.external.PneumaticCraftRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(pncRecipe.machine());
+            if (target != null) {
+                target.add(pncRecipe);
+            }
+        }
+        for (SakuraJeiRecipe erRecipe : com.loliprincessnina.sakuramemorial.compat.external.ExtremeReactorsRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(erRecipe.machine());
+            if (target != null) {
+                target.add(erRecipe);
+            }
+        }
+        for (SakuraJeiRecipe fluxRecipe : com.loliprincessnina.sakuramemorial.compat.external.FluxDustRecipeCompat.collectAllJeiRecipes()) {
+            List<SakuraJeiRecipe> target = byMachine.get(fluxRecipe.machine());
+            if (target != null) {
+                target.add(fluxRecipe);
+            }
+        }
+        for (SakuraJeiRecipe ncRecipe : com.loliprincessnina.sakuramemorial.compat.external.NuclearCraftRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(ncRecipe.machine());
+            if (target != null) {
+                target.add(ncRecipe);
+            }
+        }
+        byMachine.get(SakuraMachineType.SAKURA_DISINTEGRATOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.OccultismRecipeCompat.collectSingleInputJeiRecipes(
+                        level, "occultism:crushing", ModuleRecipeGroups.OCCULTISM_CRUSHING,
+                        SakuraMachineType.SAKURA_DISINTEGRATOR, SakuraMachineMode.CRUSHING, 1000.0, 40));
+        byMachine.get(SakuraMachineType.SAKURA_DISINTEGRATOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.OccultismRecipeCompat.collectSingleInputJeiRecipes(
+                        level, "occultism:crystallize", ModuleRecipeGroups.OCCULTISM_CRYSTALLIZE,
+                        SakuraMachineType.SAKURA_DISINTEGRATOR, SakuraMachineMode.CRUSHING, 1000.0, 40));
+        byMachine.get(SakuraMachineType.SAKURA_DISINTEGRATOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.OccultismRecipeCompat.collectSingleInputJeiRecipes(
+                        level, "occultism:miner", ModuleRecipeGroups.OCCULTISM_MINER,
+                        SakuraMachineType.SAKURA_DISINTEGRATOR, SakuraMachineMode.CRUSHING, 2000.0, 60));
+        byMachine.get(SakuraMachineType.SAKURA_REFLUENTOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.OccultismRecipeCompat.collectSingleInputJeiRecipes(
+                        level, "occultism:spirit_fire", ModuleRecipeGroups.OCCULTISM_SPIRIT_FIRE,
+                        SakuraMachineType.SAKURA_REFLUENTOR, SakuraMachineMode.ENLIGHTENING, 800.0, 20));
+        byMachine.get(SakuraMachineType.SAKURA_FABRICATOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.OccultismRecipeCompat.collectRitualJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat.collectHephaestusForgeJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat.collectEssenceConversionJeiRecipes());
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ArsNouveauRecipeCompat.collectAllJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_CALCINER).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat.collectClibanoJeiRecipes(level));
+        for (SakuraJeiRecipe malumRecipe : com.loliprincessnina.sakuramemorial.compat.external.MalumRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(malumRecipe.machine());
+            if (target != null) {
+                target.add(malumRecipe);
+            }
+        }
+        byMachine.get(SakuraMachineType.SAKURA_PHASOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.EvilCraftRecipeCompat.collectBloodInfuserJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_REFLUENTOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.EvilCraftRecipeCompat.collectEnvironmentalAccumulatorJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_DISINTEGRATOR).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ApotheosisRecipeCompat.collectSalvagingJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_DREAMWEAVER).addAll(
+                com.loliprincessnina.sakuramemorial.compat.external.ApotheosisRecipeCompat.collectInfusionJeiRecipes(level));
+        for (SakuraJeiRecipe pbRecipe : com.loliprincessnina.sakuramemorial.compat.external.ProductiveBeesRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(pbRecipe.machine());
+            if (target != null) {
+                target.add(pbRecipe);
+            }
+        }
+        for (SakuraJeiRecipe adAstraRecipe : com.loliprincessnina.sakuramemorial.compat.external.AdAstraRecipeCompat.collectAllJeiRecipes(level)) {
+            List<SakuraJeiRecipe> target = byMachine.get(adAstraRecipe.machine());
+            if (target != null) {
+                target.add(adAstraRecipe);
+            }
+        }
 
         // 6. Sakura Mixer: dedicated category (Water Filling + all vanilla/modded PotionBrewing recipes)
         byMachine.get(SakuraMachineType.SAKURA_MIXER)
@@ -204,15 +364,19 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         byMachine.get(SakuraMachineType.SAKURA_CALCINER)
                 .addAll(SoftModRecipeBridge.collectEnderIoSingleSmeltingJeiRecipes(level));
 
-        // 6c. Sakura Bottling Station & Sakura Vacuum Station
+        // 6c. Sakura Bottling Station & Sakura Vacuum Station & Sakura Tideveil
         byMachine.get(SakuraMachineType.SAKURA_BOTTLING_STATION)
                 .addAll(com.loliprincessnina.sakuramemorial.recipe.SakuraBottlingRecipeHelper.collectJeiRecipes());
         byMachine.get(SakuraMachineType.SAKURA_VACUUM_STATION)
                 .addAll(com.loliprincessnina.sakuramemorial.recipe.SakuraVacuumRecipeHelper.collectJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_TIDEVEIL)
+                .addAll(com.loliprincessnina.sakuramemorial.recipe.SakuraTideveilRegistry.collectJeiRecipes(level));
+        byMachine.get(SakuraMachineType.SAKURA_EMPORIUM)
+                .addAll(com.loliprincessnina.sakuramemorial.recipe.SakuraEmporiumRegistry.collectJeiRecipes(level));
 
-        // 7. Sakura Fusion Core: Draconic Evolution Fusion Crafting (when loaded)
+        // 7. Sakura Fabricator: Draconic Evolution Fusion Crafting (when loaded)
         if (ModList.get().isLoaded(DraconicEvolutionCompat.MOD_ID)) {
-            byMachine.get(SakuraMachineType.SAKURA_FUSION_CORE)
+            byMachine.get(SakuraMachineType.SAKURA_FABRICATOR)
                     .addAll(SoftModRecipeBridge.collectDraconicFusionJeiRecipes(level));
         }
 
@@ -238,6 +402,12 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             if (ModList.get().isLoaded("create")) {
                 dreamweaverRecipes.addAll(com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.collectCompactingJeiRecipes(level));
                 dreamweaverRecipes.addAll(com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.collectSequencedAssemblyJeiRecipes(level));
+                for (SakuraJeiRecipe createRecipe : com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.collectOtherCreateJeiRecipes(level)) {
+                    List<SakuraJeiRecipe> target = byMachine.get(createRecipe.machine());
+                    if (target != null) {
+                        target.add(createRecipe);
+                    }
+                }
             }
         }
 
@@ -252,7 +422,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         if (matterBall != Items.AIR) {
             list.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_COLLAPSOR, SakuraMachineMode.CONDENSE,
-                    Ingredient.of(ModItems.MATTER_BALL_MODULE.get()), Optional.empty(),
+                    ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.MATTER_BALL), Optional.empty(),
                     List.of(SizedIngredient.of(Items.COBBLESTONE, VanillaPackingRecipeHelper.COLLAPSOR_ITEM_MATTER_COST)),
                     Optional.empty(),
                     List.of(new ItemStack(matterBall, 1)), Optional.empty(),
@@ -261,7 +431,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             ));
             list.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_COLLAPSOR, SakuraMachineMode.CONDENSE,
-                    Ingredient.of(ModItems.MATTER_BALL_MODULE.get()), Optional.empty(),
+                    ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.MATTER_BALL), Optional.empty(),
                     List.of(),
                     Optional.of(SizedFluidIngredient.of(Fluids.WATER, VanillaPackingRecipeHelper.COLLAPSOR_FLUID_MATTER_COST)),
                     List.of(new ItemStack(matterBall, 1)), Optional.empty(),
@@ -272,7 +442,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         if (matterBall != Items.AIR && singularity != Items.AIR) {
             list.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_COLLAPSOR, SakuraMachineMode.CONDENSE,
-                    Ingredient.of(ModItems.SINGULARITY_MODULE.get()), Optional.empty(),
+                    ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.SINGULARITY), Optional.empty(),
                     List.of(SizedIngredient.of(matterBall, 64)), Optional.empty(),
                     List.of(new ItemStack(singularity, 1)), Optional.empty(),
                     8000.0, 100, null, null
@@ -281,7 +451,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         if (singularity != Items.AIR && ModList.get().isLoaded("data_energistics")) {
             DataEnergisticsCompat.getSingularityBlock().ifPresent(blockItem -> list.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_COLLAPSOR, SakuraMachineMode.CONDENSE,
-                    Ingredient.of(ModItems.SINGULARITY_BLOCK_MODULE.get()), Optional.empty(),
+                    ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.SINGULARITY_BLOCK), Optional.empty(),
                     List.of(SizedIngredient.of(singularity, 32)), Optional.empty(),
                     List.of(new ItemStack(blockItem, 1)), Optional.empty(),
                     32000.0, 160, null, null
@@ -304,374 +474,135 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         }
     }
 
-    @Override
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        // 1. Dedicated Sakura Memorial categories: register ONLY each machine (recipes already display required modules)
-        for (Map.Entry<SakuraMachineType, RecipeType<SakuraJeiRecipe>> entry : RECIPE_TYPES.entrySet()) {
-            registration.addRecipeCatalyst(new ItemStack(entry.getKey().getBlock()), entry.getValue());
-        }
+    private static void collectCrossModAddonJeiRecipes(Level level, Map<SakuraMachineType, List<SakuraJeiRecipe>> byMachine) {
+        addAddonJei(level, byMachine, "ae2ts", List.of("ae2ts:transform"), SakuraMachineType.SAKURA_REFLUENTOR, ModuleRecipeGroups.AE2TS_TRANSFORM);
+        addAddonJei(level, byMachine, "ae2lt", List.of("ae2lt:firmament_conversion"), SakuraMachineType.SAKURA_REFLUENTOR, ModuleRecipeGroups.AE2LT_FIRMAMENT_CONVERSION);
+        addAddonJei(level, byMachine, "ae2lt", List.of("ae2lt:lightning_assembly"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.AE2LT_LIGHTNING_ASSEMBLY);
+        addAddonJei(level, byMachine, "ae2lt", List.of("ae2lt:lightning_simulation"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.AE2LT_LIGHTNING_SIMULATION);
+        addAddonJei(level, byMachine, "ae2lt", List.of("ae2lt:overload_processing"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.AE2LT_OVERLOAD_PROCESSING);
+        addAddonJei(level, byMachine, "data_energistics", List.of("data_energistics:data_reassembler"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.DATA_REASSEMBLER);
+        addAddonJei(level, byMachine, "data_energistics", List.of("data_energistics:data_charge_press", "data_energistics:data_integrated_charger", "data_energistics:data_charger"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.DATA_INTEGRATED_CHARGER);
+        addAddonJei(level, byMachine, "ae2_gvt", List.of("ae2_gvt:gravity_processing"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.AE2_GVT_GRAVITY_FACTORY);
+        addAddonJei(level, byMachine, "extendedae", List.of("extendedae:circuit_cutter"), SakuraMachineType.SAKURA_SYNTHESIZER, ModuleRecipeGroups.CIRCUIT_CUTTER);
+        addAddonJei(level, byMachine, "extendedae", List.of("extendedae:crystal_assembler"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.CRYSTAL_ASSEMBLER);
+        addAddonJei(level, byMachine, "extendedae_plus", List.of("extendedae_plus:super_circuit_cutter", "extendedae_plus:circuit_cutter_plus"), SakuraMachineType.SAKURA_SYNTHESIZER, ModuleRecipeGroups.CIRCUIT_CUTTER_PLUS);
+        addAddonJei(level, byMachine, "extendedae_plus", List.of("extendedae_plus:super_crystal_assembler", "extendedae_plus:crystal_assembler_plus"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.CRYSTAL_ASSEMBLER_PLUS);
+        addAddonJei(level, byMachine, "advanced_ae", List.of("advanced_ae:reaction", "advanced_ae:reaction_chamber"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.ADVANCED_AE_REACTION);
+        addAddonJei(level, byMachine, "neoecoae", List.of("neoecoae:integrated_working_station"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.ECO_WORKING_STATION);
+        addAddonJei(level, byMachine, "neoecoprototype", List.of("neoecoprototype:processor_assembler", "neoecoprototype:ec9_processor_assembler"), SakuraMachineType.SAKURA_POLYMERIZER, ModuleRecipeGroups.ECOP_PROCESSOR_ASSEMBLER);
+        addAddonJei(level, byMachine, "neoecoprototype", List.of("neoecoprototype:dissociation"), SakuraMachineType.SAKURA_DISINTEGRATOR, ModuleRecipeGroups.METEORITE_DISSOCIATOR);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2cs:circuit_etcher_recipe", "ae2cs:circuit_etcher"), SakuraMachineType.SAKURA_POLYMERIZER, ModuleRecipeGroups.CIRCUIT_ETCHER);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2cs:crystal_aggregator_recipe", "ae2cs:crystal_aggregator"), SakuraMachineType.SAKURA_POLYMERIZER, ModuleRecipeGroups.CRYSTAL_AGGREGATOR);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2cs:crystal_infuser_recipe", "ae2cs:crystal_infuser"), SakuraMachineType.SAKURA_DISINTEGRATOR, ModuleRecipeGroups.CRYSTAL_INFUSER);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2cs:crystal_pulverizer_recipe", "ae2cs:crystal_pulverizer"), SakuraMachineType.SAKURA_DISINTEGRATOR, ModuleRecipeGroups.CRYSTAL_PULVERIZER);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2:entropy", "ae2cs:entropy_variation_reaction_chamber"), SakuraMachineType.SAKURA_PHASOR, ModuleRecipeGroups.ENTROPY_REACTION_CHAMBER);
+        addAddonJei(level, byMachine, "ae2cs", List.of("ae2cs:pulse_centrifuge_recipe", "ae2cs:pulse_centrifuge"), SakuraMachineType.SAKURA_DISINTEGRATOR, ModuleRecipeGroups.PULSE_CENTRIFUGE);
+        addAddonJei(level, byMachine, "appgen", List.of("appgen:synthesizing"), SakuraMachineType.SAKURA_DREAMWEAVER, ModuleRecipeGroups.GENESIS_SYNTHESIZER);
+    }
 
-        // 2. Sakura Calciner: register machine + corresponding module for the 4 vanilla cooking categories
-        ItemStack calciner = new ItemStack(SakuraMachineType.SAKURA_CALCINER.getBlock());
-        registration.addRecipeCatalyst(calciner, RecipeTypes.SMELTING);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.FURNACE_MODULE.get()), RecipeTypes.SMELTING);
-
-        registration.addRecipeCatalyst(calciner, RecipeTypes.BLASTING);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.BLAST_FURNACE_MODULE.get()), RecipeTypes.BLASTING);
-
-        registration.addRecipeCatalyst(calciner, RecipeTypes.SMOKING);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.SMOKER_MODULE.get()), RecipeTypes.SMOKING);
-
-        registration.addRecipeCatalyst(calciner, RecipeTypes.CAMPFIRE_COOKING);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.CAMPFIRE_MODULE.get()), RecipeTypes.CAMPFIRE_COOKING);
-
-        // 3. External mod JEI categories (soft-dependency safe lookup by ResourceLocation)
-        // Note: ae2:inscriber is intentionally omitted here and displayed in our own Synthesizer / Disintegrator / Polymerizer JEI pages.
-        addExternalCatalysts(registration, "ae2:charger",
-                new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                new ItemStack(ModItems.CHARGER_MODULE.get()));
-        // AE2 In-World Transformation (ae2:transform): register Refluentor + Water Bucket + Lava Bucket + Tiny TNT + any modpack fluid buckets
-        List<ItemStack> transformCatalysts = new ArrayList<>();
-        transformCatalysts.add(new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()));
-        transformCatalysts.add(new ItemStack(Items.WATER_BUCKET));
-        transformCatalysts.add(new ItemStack(Items.LAVA_BUCKET));
-        Item tinyTnt = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:tiny_tnt"));
-        if (tinyTnt != Items.AIR) {
-            transformCatalysts.add(new ItemStack(tinyTnt));
-        }
-        Level clientLevel = Minecraft.getInstance().level;
-        if (clientLevel != null) {
-            for (ItemStack extraBucket : Ae2RecipeCompat.collectTransformTriggerBuckets(clientLevel)) {
-                Item bucketItem = extraBucket.getItem();
-                if (bucketItem != Items.WATER_BUCKET && bucketItem != Items.LAVA_BUCKET) {
-                    transformCatalysts.add(extraBucket);
-                }
-            }
-        }
-        addExternalCatalysts(registration, "ae2:transform", transformCatalysts.toArray(ItemStack[]::new));
-
-        if (ModList.get().isLoaded("mekanism")) {
-            // Mekanism 10.7 Rotary Condensentrator uses two separate JEI categories:
-            // mekanism:decondensentrating (Liquid -> Gas) and mekanism:condensentrating (Gas -> Liquid)
-            addExternalCatalysts(registration, "mekanism:decondensentrating",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.VAPORIZATION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:condensentrating",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.CONDENSATION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:rotary",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.VAPORIZATION_MODULE.get()),
-                    new ItemStack(ModItems.CONDENSATION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:oxidizing",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.SUBLIMATION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:crystallizing",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.DEPOSITION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:smelting",
-                    new ItemStack(SakuraMachineType.SAKURA_CALCINER.getBlock()),
-                    new ItemStack(ModItems.MEKANISM_SMELTING_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:crushing",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.MEKANISM_CRUSHING_MODULE.get()));
-            // Polymizer: Mekanism Combiner -> Alloying Module 2X
-            addExternalCatalysts(registration, "mekanism:combining",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.ALLOYING_MODULE_2X.get()));
-            // Phasor: 16 Mekanism machine modules (13 single-tank + 3 dual-tank)
-            ItemStack phasorStack = new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock());
-            addExternalCatalysts(registration, "mekanism:metallurgic_infusing", phasorStack, new ItemStack(ModItems.METALLURGIC_INFUSER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:compressing", phasorStack, new ItemStack(ModItems.OSMIUM_COMPRESSOR_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:purifying", phasorStack, new ItemStack(ModItems.PURIFICATION_CHAMBER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:injecting", phasorStack, new ItemStack(ModItems.CHEMICAL_INJECTION_CHAMBER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:dissolution", phasorStack, new ItemStack(ModItems.CHEMICAL_DISSOLUTION_CHAMBER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:washing", phasorStack, new ItemStack(ModItems.CHEMICAL_WASHER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:reaction", phasorStack, new ItemStack(ModItems.PRESSURIZED_REACTION_CHAMBER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:centrifuging", phasorStack, new ItemStack(ModItems.ISOTOPIC_CENTRIFUGE_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:nutritional_liquifier", phasorStack, new ItemStack(ModItems.NUTRITIONAL_LIQUIFIER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:pigment_extracting", phasorStack, new ItemStack(ModItems.PIGMENT_EXTRACTOR_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:painting", phasorStack, new ItemStack(ModItems.PAINTING_MACHINE_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:activating", phasorStack, new ItemStack(ModItems.SOLAR_NEUTRON_ACTIVATOR_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:nucleosynthesizing", phasorStack, new ItemStack(ModItems.ANTIPROTONIC_NUCLEOSYNTHESIZER_MODULE.get()));
-            ItemStack dreamweaverMek = new ItemStack(SakuraMachineType.SAKURA_DREAMWEAVER.getBlock());
-            addExternalCatalysts(registration, "mekanism:chemical_infusing", dreamweaverMek, new ItemStack(ModItems.CHEMICAL_INFUSER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:separating", dreamweaverMek, new ItemStack(ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:pigment_mixing", dreamweaverMek, new ItemStack(ModItems.PIGMENT_MIXER_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:evaporating", phasorStack, new ItemStack(ModItems.THERMAL_EVAPORATION_MODULE.get()));
-            addExternalCatalysts(registration, "mekanism:sps_casing", phasorStack, new ItemStack(ModItems.SPS_MODULE.get()));
-            // Disintegrator: Mekanism Precision Sawmill
-            addExternalCatalysts(registration, "mekanism:sawing",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.PRECISION_SAWMILL_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("mekmm")) {
-            // Polymizer: Mekanism MoreMachine Pressor -> Alloying Module 3X
-            addExternalCatalysts(registration, "mekanism:pressing",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.ALLOYING_MODULE_3X.get()));
-            // Disintegrator: Mekanism MoreMachine Recycler
-            addExternalCatalysts(registration, "mekanism:recycling",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.RECYCLER_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("enderio")) {
-            // EnderIO 8.x SagMillCategory uses "enderio:sagmilling" (no underscore); register both IDs for safety.
-            addExternalCatalysts(registration, "enderio:sagmilling",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.ENDERIO_CRUSHING_MODULE.get()));
-            addExternalCatalysts(registration, "enderio:sag_milling",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.ENDERIO_CRUSHING_MODULE.get()));
-            addExternalCatalysts(registration, "enderio:alloy_smelting",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.ALLOYING_MODULE_2X.get()),
-                    new ItemStack(ModItems.ALLOYING_MODULE_3X.get()));
-            addExternalCatalysts(registration, "enderio:slicing",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.SLICE_N_SPLICE_MODULE.get()));
-            addExternalCatalysts(registration, "enderio:soul_binding",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.SOUL_BINDER_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("powah")) {
-            addExternalCatalysts(registration, "powah:energizing",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.ENERGIZING_ORB_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("actuallyadditions")) {
-            addExternalCatalysts(registration, "actuallyadditions:laser",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.ATOMIC_RECONSTRUCTOR_MODULE.get()));
-            // Register both actuallyadditions:empowering and actuallyadditions:empowerer for cross-version JEI category ID safety
-            addExternalCatalysts(registration, "actuallyadditions:empowering",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.EMPOWERER_MODULE.get()));
-            addExternalCatalysts(registration, "actuallyadditions:empowerer",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.EMPOWERER_MODULE.get()));
-            addExternalCatalysts(registration, "actuallyadditions:crushing",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.ACTUALLY_ADDITIONS_CRUSHING_MODULE.get()));
-            addExternalCatalysts(registration, "actuallyadditions:pressing",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.CANOLA_PRESS_MODULE.get()));
-            addExternalCatalysts(registration, "actuallyadditions:fermenting",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.FERMENTING_BARREL_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("ae2ts")) {
-            addExternalCatalysts(registration, "ae2ts:transform",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.TIME_TRANSFORM_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("ae2lt")) {
-            // ae2lt:lightning_strike & ae2lt:lightning_transform are displayed in Sakura Refluentor's own JEI page
-            // without registering catalysts on ae2lt's native JEI pages.
-            ItemStack refluentor = new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock());
-            addExternalCatalysts(registration, "ae2lt:firmament_conversion",
-                    refluentor,
-                    new ItemStack(ModItems.FIRMAMENT_CONVERSION_MODULE.get()));
-            ItemStack dreamweaver = new ItemStack(SakuraMachineType.SAKURA_DREAMWEAVER.getBlock());
-            addExternalCatalysts(registration, "ae2lt:lightning_assembly",
-                    dreamweaver, new ItemStack(ModItems.LIGHTNING_ASSEMBLY_MODULE.get()));
-            addExternalCatalysts(registration, "ae2lt:lightning_simulation",
-                    dreamweaver, new ItemStack(ModItems.LIGHTNING_SIMULATION_MODULE.get()));
-            addExternalCatalysts(registration, "ae2lt:overload_processing",
-                    dreamweaver, new ItemStack(ModItems.OVERLOAD_PROCESSING_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("data_energistics")) {
-            ItemStack refluentor = new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock());
-            ItemStack module = new ItemStack(ModItems.DATA_ENERGISTICS_CONVERSION_MODULE.get());
-            // Data Energistics hosts incineration, time_shift & right_click under data_energistics:world_interaction
-            addExternalCatalysts(registration, "data_energistics:world_interaction", refluentor, module);
-            addExternalCatalysts(registration, "data_energistics:incineration", refluentor, module);
-            addExternalCatalysts(registration, "data_energistics:time_shift", refluentor, module);
-            addExternalCatalysts(registration, "data_energistics:right_click", refluentor, module);
-
-            ItemStack dreamweaver = new ItemStack(SakuraMachineType.SAKURA_DREAMWEAVER.getBlock());
-            addExternalCatalysts(registration, "data_energistics:data_reassembler",
-                    dreamweaver, new ItemStack(ModItems.DATA_REASSEMBLER_MODULE.get()));
-            addExternalCatalysts(registration, "data_energistics:data_charge_press",
-                    dreamweaver, new ItemStack(ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()));
-            addExternalCatalysts(registration, "data_energistics:data_charger",
-                    dreamweaver, new ItemStack(ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("ae2_gvt")) {
-            ItemStack dreamweaver = new ItemStack(SakuraMachineType.SAKURA_DREAMWEAVER.getBlock());
-            addExternalCatalysts(registration, "ae2_gvt:gravity_processing",
-                    dreamweaver, new ItemStack(ModItems.GRAVITY_FACTORY_MODULE.get()));
-        }
-
-        // 7 AE2 Addon Mods JEI Catalysts (exact Category IDs from JEI recipe-category-sort-order.ini)
-        if (ModList.get().isLoaded("extendedae")) {
-            addExternalCatalysts(registration, "extendedae:circuit_cutter",
-                    new ItemStack(SakuraMachineType.SAKURA_SYNTHESIZER.getBlock()),
-                    new ItemStack(ModItems.CIRCUIT_CUTTER_MODULE.get()));
-            addExternalCatalysts(registration, "extendedae:crystal_assembler",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.CRYSTAL_ASSEMBLER_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("extendedae_plus")) {
-            addExternalCatalysts(registration, "extendedae_plus:circuit_cutter_plus",
-                    new ItemStack(SakuraMachineType.SAKURA_SYNTHESIZER.getBlock()),
-                    new ItemStack(ModItems.CIRCUIT_CUTTER_PLUS_MODULE.get()));
-            addExternalCatalysts(registration, "extendedae_plus:crystal_assembler_plus",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.CRYSTAL_ASSEMBLER_PLUS_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("advanced_ae")) {
-            addExternalCatalysts(registration, "advanced_ae:reaction_chamber",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.REACTION_CHAMBER_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("neoecoae")) {
-            // Small Workstation uses native JEI catalyst; Large Workstation pure recipes are registered directly in Sakura Phasor's JEI category
-            addExternalCatalysts(registration, "neoecoae:integrated_working_station",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.ECO_WORKING_STATION_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("neoecoprototype")) {
-            addExternalCatalysts(registration, "neoecoprototype:processor_assembler",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.ECOP_PROCESSOR_ASSEMBLER_MODULE.get()));
-            addExternalCatalysts(registration, "neoecoprototype:ec9_processor_assembler",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.ECOP_PROCESSOR_ASSEMBLER_MODULE.get()));
-            addExternalCatalysts(registration, "neoecoprototype:dissociation",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.METEORITE_DISSOCIATOR_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("ae2cs")) {
-            addExternalCatalysts(registration, "ae2cs:circuit_etcher",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.CIRCUIT_ETCHER_MODULE.get()));
-            addExternalCatalysts(registration, "ae2cs:crystal_aggregator",
-                    new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock()),
-                    new ItemStack(ModItems.CRYSTAL_AGGREGATOR_MODULE.get()));
-            addExternalCatalysts(registration, "ae2cs:crystal_infuser",
-                    new ItemStack(SakuraMachineType.SAKURA_REFLUENTOR.getBlock()),
-                    new ItemStack(ModItems.CRYSTAL_INFUSER_MODULE.get()));
-            addExternalCatalysts(registration, "ae2cs:crystal_pulverizer",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.CRYSTAL_PULVERIZER_MODULE.get()));
-            addExternalCatalysts(registration, "ae2cs:entropy_variation_reaction_chamber",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.ENTROPY_REACTION_CHAMBER_MODULE.get()));
-            addExternalCatalysts(registration, "ae2cs:pulse_centrifuge",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.PULSE_CENTRIFUGE_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("appgen")) {
-            addExternalCatalysts(registration, "appgen:genesis_synthesizer",
-                    new ItemStack(SakuraMachineType.SAKURA_PHASOR.getBlock()),
-                    new ItemStack(ModItems.GENESIS_SYNTHESIZER_MODULE.get()));
-        }
-        // Task 3: Create JEI Catalysts
-        if (ModList.get().isLoaded("create")) {
-            ItemStack synth = new ItemStack(SakuraMachineType.SAKURA_SYNTHESIZER.getBlock());
-            ItemStack dream = new ItemStack(SakuraMachineType.SAKURA_DREAMWEAVER.getBlock());
-            ItemStack disint = new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock());
-            ItemStack poly = new ItemStack(SakuraMachineType.SAKURA_POLYMERIZER.getBlock());
-            ItemStack bottle = new ItemStack(SakuraMachineType.SAKURA_BOTTLING_STATION.getBlock());
-            ItemStack vacuum = new ItemStack(SakuraMachineType.SAKURA_VACUUM_STATION.getBlock());
-            ItemStack fusion = new ItemStack(SakuraMachineType.SAKURA_FUSION_CORE.getBlock());
-
-            addExternalCatalysts(registration, "create:pressing", synth, new ItemStack(ModItems.PLATE_MOLD.get()));
-            addExternalCatalysts(registration, "create:sandpaper_polishing", synth, new ItemStack(ModItems.CREATE_POLISHING_MODULE.get()));
-            addExternalCatalysts(registration, "create:mixing", dream,
-                    new ItemStack(ModItems.CREATE_MIXING_MODULE.get()),
-                    new ItemStack(ModItems.CREATE_MIXING_HEATED_MODULE.get()),
-                    new ItemStack(ModItems.CREATE_MIXING_SUPERHEATED_MODULE.get()));
-            addExternalCatalysts(registration, "create:milling", disint, new ItemStack(ModItems.CREATE_MILLING_MODULE.get()));
-            addExternalCatalysts(registration, "create:crushing", disint, new ItemStack(ModItems.CREATE_CRUSHING_MODULE.get()));
-            addExternalCatalysts(registration, "create:fan_washing", disint, new ItemStack(ModItems.CREATE_SPLASHING_MODULE.get()));
-            addExternalCatalysts(registration, "create:fan_haunting", disint, new ItemStack(ModItems.CREATE_HAUNTING_MODULE.get()));
-            addExternalCatalysts(registration, "create:spout_filling", bottle);
-            addExternalCatalysts(registration, "create:filling", bottle);
-            addExternalCatalysts(registration, "create:draining", vacuum);
-            addExternalCatalysts(registration, "create:emptying", vacuum);
-            addExternalCatalysts(registration, "create:deploying", poly, new ItemStack(ModItems.ALLOYING_MODULE_2X.get()));
-            addExternalCatalysts(registration, "create:item_application", poly, new ItemStack(ModItems.ALLOYING_MODULE_2X.get()));
-            addExternalCatalysts(registration, "create:mechanical_crafting", fusion, new ItemStack(ModItems.CREATE_MECHANICAL_CRAFTING_MODULE.get()));
-        }
-        // Task 4 & 5: Extended Crafting, Re-Avaritia, Farmer's Delight, Avaritia Delight Catalysts
-        if (ModList.get().isLoaded("extendedcrafting")) {
-            ItemStack fusion = new ItemStack(SakuraMachineType.SAKURA_FUSION_CORE.getBlock());
-            ItemStack collapsor = new ItemStack(SakuraMachineType.SAKURA_COLLAPSOR.getBlock());
-            addExternalCatalysts(registration, "extendedcrafting:basic_crafting", fusion, new ItemStack(ModItems.EC_BASIC_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:advanced_crafting", fusion, new ItemStack(ModItems.EC_ADVANCED_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:elite_crafting", fusion, new ItemStack(ModItems.EC_ELITE_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:ultimate_crafting", fusion, new ItemStack(ModItems.EC_ULTIMATE_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:combination", fusion, new ItemStack(ModItems.EC_COMBINATION_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:ender_crafting", fusion, new ItemStack(ModItems.EC_ENDER_CRAFTING_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:flux_crafting", fusion, new ItemStack(ModItems.EC_FLUX_CRAFTING_MODULE.get()));
-            addExternalCatalysts(registration, "extendedcrafting:compressor", collapsor, new ItemStack(ModItems.EC_COMPRESSOR_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("avaritia")) {
-            ItemStack fusion = new ItemStack(SakuraMachineType.SAKURA_FUSION_CORE.getBlock());
-            ItemStack collapsor = new ItemStack(SakuraMachineType.SAKURA_COLLAPSOR.getBlock());
-            addExternalCatalysts(registration, "avaritia:sculk_crafting", fusion, new ItemStack(ModItems.AVARITIA_SCULK_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia:nether_crafting", fusion, new ItemStack(ModItems.AVARITIA_NETHER_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia:end_crafting", fusion, new ItemStack(ModItems.AVARITIA_END_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia:extreme_crafting", fusion, new ItemStack(ModItems.AVARITIA_EXTREME_TABLE_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia:extreme_smithing", fusion, new ItemStack(ModItems.AVARITIA_SMITHING_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia:compressor", collapsor, new ItemStack(ModItems.AVARITIA_COMPRESSOR_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("farmersdelight")) {
-            addExternalCatalysts(registration, "farmersdelight:cooking",
-                    new ItemStack(SakuraMachineType.SAKURA_FUSION_CORE.getBlock()),
-                    new ItemStack(ModItems.FD_COOKING_MODULE.get()));
-            addExternalCatalysts(registration, "farmersdelight:cutting",
-                    new ItemStack(SakuraMachineType.SAKURA_DISINTEGRATOR.getBlock()),
-                    new ItemStack(ModItems.FD_CUTTING_MODULE.get()));
-        }
-        if (ModList.get().isLoaded("avaritia_delight")) {
-            addExternalCatalysts(registration, "avaritia_delight:extreme_cooking",
-                    new ItemStack(SakuraMachineType.SAKURA_FUSION_CORE.getBlock()),
-                    new ItemStack(ModItems.AVARITIA_COOKING_MODULE.get()));
-            addExternalCatalysts(registration, "avaritia_delight:extreme_stove",
-                    new ItemStack(SakuraMachineType.SAKURA_CALCINER.getBlock()),
-                    new ItemStack(ModItems.AVARITIA_STOVE_MODULE.get()));
+    private static void addAddonJei(
+            Level level,
+            Map<SakuraMachineType, List<SakuraJeiRecipe>> byMachine,
+            String modId,
+            List<String> recipeTypeIds,
+            SakuraMachineType machine,
+            ResourceLocation moduleGroup
+    ) {
+        List<SakuraJeiRecipe> target = byMachine.get(machine);
+        if (target != null) {
+            target.addAll(SoftModRecipeBridge.collectGenericAddonJeiRecipes(level, modId, recipeTypeIds, machine, moduleGroup));
         }
     }
 
-    private static void addExternalCatalysts(IRecipeCatalystRegistration reg, String recipeTypeId, ItemStack... catalysts) {
-        reg.getJeiHelpers().getRecipeType(ResourceLocation.parse(recipeTypeId)).ifPresent(type -> {
-            for (ItemStack stack : catalysts) {
-                if (stack != null && !stack.isEmpty()) {
-                    reg.addRecipeCatalyst(stack, type);
-                }
-            }
-        });
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        // Dedicated Sakura Memorial categories: register ONLY each machine (never modules)
+        for (Map.Entry<SakuraMachineType, RecipeType<SakuraJeiRecipe>> entry : RECIPE_TYPES.entrySet()) {
+            registration.addRecipeCatalyst(new ItemStack(entry.getKey().getBlock()), entry.getValue());
+        }
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        // Enforce strict JEI ordering: Blocks -> Items -> Fluid Buckets -> Fluids -> AEKey
+        List<ItemStack> orderedModItems = new ArrayList<>();
+        List<ItemStack> allModItems = new ArrayList<>();
+        java.util.Set<Item> bucketItems = new java.util.HashSet<>();
+        for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
+            bucketItems.add(entry.bucket().get());
+        }
+        // 1. Blocks (strict registration order)
+        for (var deferredBlock : ModBlocks.ALL_BLOCKS) {
+            Item blockItem = deferredBlock.asItem();
+            if (blockItem != Items.AIR) {
+                ItemStack stack = new ItemStack(blockItem);
+                allModItems.add(stack);
+                if (ModItems.isCompatModuleAvailable(blockItem)) {
+                    orderedModItems.add(stack);
+                }
+            }
+        }
+        // 2. Non-bucket Items (strict registration order)
+        for (var deferredItem : ModItems.ALL_ITEMS) {
+            Item item = deferredItem.get();
+            if (bucketItems.contains(item)) {
+                continue;
+            }
+            ItemStack stack = new ItemStack(item);
+            allModItems.add(stack);
+            if (ModItems.isCompatModuleAvailable(item)) {
+                orderedModItems.add(stack);
+            }
+        }
+        // 3. Fluid Buckets (strict registration order)
+        for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
+            ItemStack bucket = new ItemStack(entry.bucket().get());
+            allModItems.add(bucket);
+            orderedModItems.add(bucket);
+        }
+        if (!allModItems.isEmpty()) {
+            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, allModItems);
+        }
+        if (!orderedModItems.isEmpty()) {
+            jeiRuntime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, orderedModItems);
+        }
+
+        // Hide mod item variants with custom DataComponents / non-empty NBT (e.g. configured filled_module)
+        // from the JEI sidebar while keeping base items visible and preserving Creative Tab & R/U lookups.
+        var ingredientManager = jeiRuntime.getIngredientManager();
+        List<ItemStack> variantItemsToHide = new ArrayList<>();
+        for (ItemStack stack : ingredientManager.getAllIngredients(VanillaTypes.ITEM_STACK)) {
+            if (stack.isEmpty()) {
+                continue;
+            }
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (!SakuraMemorial.MOD_ID.equals(itemId.getNamespace())) {
+                continue;
+            }
+            if (!stack.getComponentsPatch().isEmpty()) {
+                variantItemsToHide.add(stack);
+            }
+        }
+        if (!variantItemsToHide.isEmpty()) {
+            ingredientManager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, variantItemsToHide);
+        }
+
+        // 4. Fluids (strict registration order)
         List<FluidStack> modFluids = new ArrayList<>();
         for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
             modFluids.add(new FluidStack(entry.source().get(), 1000));
         }
         if (!modFluids.isEmpty()) {
+            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, modFluids);
             jeiRuntime.getIngredientManager().addIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, modFluids);
         }
 
-        // Hide cross-mod compat modules & machines whose required addon mod is not installed
-        List<ItemStack> hiddenCompatModules = new ArrayList<>();
-        for (var deferredItem : ModItems.ALL_ITEMS) {
-            Item item = deferredItem.get();
-            if (!ModItems.isCompatModuleAvailable(item)) {
-                hiddenCompatModules.add(new ItemStack(item));
-            }
-        }
-        for (var deferredBlock : ModBlocks.ALL_BLOCKS) {
-            Item blockItem = deferredBlock.asItem();
-            if (!ModItems.isCompatModuleAvailable(blockItem)) {
-                hiddenCompatModules.add(new ItemStack(blockItem));
-            }
-        }
-        if (!hiddenCompatModules.isEmpty()) {
-            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hiddenCompatModules);
+        // 5. AEKeys (strict registration order)
+        if (!SakuraMemorialKeyJeiIngredients.INGREDIENTS.isEmpty()) {
+            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(
+                    SakuraMemorialKeyJeiIngredients.TYPE, SakuraMemorialKeyJeiIngredients.INGREDIENTS);
+            jeiRuntime.getIngredientManager().addIngredientsAtRuntime(
+                    SakuraMemorialKeyJeiIngredients.TYPE, SakuraMemorialKeyJeiIngredients.INGREDIENTS);
         }
     }
 
@@ -692,7 +623,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
                         screen.getGuiLeft() - SakuraMachineScreen.LEFT_WING_W,
                         screen.getGuiTop(),
                         SakuraMachineScreen.LEFT_WING_W,
-                        SakuraMachineScreen.LEFT_WING_H
+                        screen.getTopLeftWingHeight()
                 ));
                 if (screen.isIoConfigOpen()) {
                     areas.add(new Rect2i(
@@ -702,13 +633,21 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
                             SakuraMachineScreen.IO_PANEL_H
                     ));
                 }
+                if (screen.isWhitelistOpen()) {
+                    areas.add(new Rect2i(
+                            screen.getGuiLeft() - SakuraMachineScreen.WHITELIST_PANEL_W,
+                            screen.getGuiTop() + screen.getWhitelistPanelOffsetY(),
+                            SakuraMachineScreen.WHITELIST_PANEL_W,
+                            SakuraMachineScreen.WHITELIST_PANEL_H
+                    ));
+                }
                 return areas;
             }
 
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(SakuraMachineScreen screen, double guiMouseX, double guiMouseY) {
                 SakuraMachineType type = screen.getMenu().getMachineType();
-                if (type == SakuraMachineType.OMNI_GALVANIZER || type == SakuraMachineType.SAKURA_GENERATOR) {
+                if (type == SakuraMachineType.SAKURA_GALVANIZER || type == SakuraMachineType.SAKURA_GENERATOR) {
                     return List.of();
                 }
                 Rect2i area = new Rect2i(type.getProgressX(), type.getProgressY(), 18, 18);
@@ -731,27 +670,58 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
 
                     @Override
                     public void onClick(IFocusFactory focusFactory, IRecipesGui recipesGui) {
-                        if (type == SakuraMachineType.SAKURA_CALCINER) {
-                            List<RecipeType<?>> calcinerTypes = new ArrayList<>();
-                            calcinerTypes.add(RecipeTypes.SMELTING);
-                            calcinerTypes.add(RecipeTypes.BLASTING);
-                            calcinerTypes.add(RecipeTypes.SMOKING);
-                            calcinerTypes.add(RecipeTypes.CAMPFIRE_COOKING);
-                            RecipeType<SakuraJeiRecipe> ownCalciner = RECIPE_TYPES.get(SakuraMachineType.SAKURA_CALCINER);
-                            if (ownCalciner != null) {
-                                calcinerTypes.add(ownCalciner);
-                            }
-                            recipesGui.showTypes(calcinerTypes);
-                        } else {
-                            RecipeType<SakuraJeiRecipe> recipeType = RECIPE_TYPES.get(type);
-                            if (recipeType != null) {
-                                recipesGui.showTypes(List.of(recipeType));
-                            }
+                        RecipeType<SakuraJeiRecipe> recipeType = RECIPE_TYPES.get(type);
+                        if (recipeType != null) {
+                            recipesGui.showTypes(List.of(recipeType));
                         }
                     }
                 });
             }
         });
+
+        registration.addGhostIngredientHandler(SakuraMachineScreen.class, new IGhostIngredientHandler<>() {
+            @Override
+            public <I> List<Target<I>> getTargetsTyped(SakuraMachineScreen gui, ITypedIngredient<I> ingredient, boolean doStart) {
+                if (!gui.isWhitelistOpen()) {
+                    return List.of();
+                }
+                ItemStack resolved = convertJeiIngredientToWhitelistStack(ingredient.getIngredient());
+                if (resolved.isEmpty()) {
+                    return List.of();
+                }
+                int count = com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.WHITELIST_SLOTS;
+                List<Target<I>> targets = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    final int slotIdx = i;
+                    final Rect2i area = new Rect2i(gui.getWhitelistSlotX(i), gui.getWhitelistSlotY(i), 18, 18);
+                    targets.add(new Target<>() {
+                        @Override
+                        public Rect2i getArea() {
+                            return area;
+                        }
+
+                        @Override
+                        public void accept(I value) {
+                            ItemStack stack = convertJeiIngredientToWhitelistStack(value);
+                            if (!stack.isEmpty()) {
+                                gui.setWhitelistSlotFromClient(slotIdx, stack);
+                            }
+                        }
+                    });
+                }
+                return targets;
+            }
+
+            @Override
+            public void onComplete() {
+            }
+        });
+
+        // Fallback JEI ghost-drop handler for AE2 screens (Import/Export/Storage Bus, Interface, Pattern Terminal, etc.)
+        // when ae2jeiintegration is not installed, ensuring SakuraMemorialKey ingredients can always be dragged into AE2 filter slots.
+        if (!ModList.get().isLoaded("ae2jeiintegration")) {
+            registerFallbackAe2GhostHandler(registration);
+        }
 
         registration.addGuiContainerHandler(com.loliprincessnina.sakuramemorial.client.screen.SakuraMemorialDriveScreen.class, new IGuiContainerHandler<>() {
             @Override
@@ -774,5 +744,107 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
                 return areas;
             }
         });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void registerFallbackAe2GhostHandler(IGuiHandlerRegistration registration) {
+        Class<appeng.client.gui.AEBaseScreen<?>> screenClass =
+                (Class<appeng.client.gui.AEBaseScreen<?>>) (Class<?>) appeng.client.gui.AEBaseScreen.class;
+        registration.addGhostIngredientHandler(screenClass, new IGhostIngredientHandler<>() {
+            @Override
+            public <I> List<Target<I>> getTargetsTyped(
+                    appeng.client.gui.AEBaseScreen<?> gui, ITypedIngredient<I> ingredient, boolean doStart
+            ) {
+                if (!(ingredient.getIngredient() instanceof SakuraMemorialKeyJeiIngredients.SakuraMemorialKeyStack ks)) {
+                    return List.of();
+                }
+                ItemStack wrapped = GenericStack.wrapInItemStack(ks.key(), Math.max(1L, ks.amount()));
+                if (wrapped.isEmpty()) {
+                    return List.of();
+                }
+                List<Target<I>> targets = new ArrayList<>();
+                for (net.minecraft.world.inventory.Slot slot : gui.getMenu().slots) {
+                    if (slot.isActive() && slot instanceof appeng.menu.slot.FakeSlot fakeSlot
+                            && fakeSlot.canSetFilterTo(wrapped)) {
+                        Rect2i area = new Rect2i(gui.getGuiLeft() + fakeSlot.x, gui.getGuiTop() + fakeSlot.y, 16, 16);
+                        targets.add(new Target<>() {
+                            @Override
+                            public Rect2i getArea() {
+                                return area;
+                            }
+
+                            @Override
+                            public void accept(I value) {
+                                if (value instanceof SakuraMemorialKeyJeiIngredients.SakuraMemorialKeyStack dropped) {
+                                    ItemStack dropWrapped = GenericStack.wrapInItemStack(dropped.key(), Math.max(1L, dropped.amount()));
+                                    if (!dropWrapped.isEmpty()) {
+                                        fakeSlot.setFilterTo(dropWrapped);
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+                return targets;
+            }
+
+            @Override
+            public void onComplete() {
+            }
+        });
+    }
+
+    private static ItemStack convertJeiIngredientToWhitelistStack(Object ingredient) {
+        if (ingredient == null) {
+            return ItemStack.EMPTY;
+        }
+        if (ingredient instanceof ItemStack stack) {
+            return stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(1);
+        }
+        if (ingredient instanceof FluidStack fluid) {
+            if (fluid.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            appeng.api.stacks.AEFluidKey fluidKey = appeng.api.stacks.AEFluidKey.of(fluid);
+            return fluidKey != null ? GenericStack.wrapInItemStack(fluidKey, 1L) : ItemStack.EMPTY;
+        }
+        if (ingredient instanceof SakuraMemorialKeyJeiIngredients.SakuraMemorialKeyStack ks) {
+            return GenericStack.wrapInItemStack(ks.key(), 1L);
+        }
+        if (ingredient instanceof appeng.api.stacks.AEKey aeKey) {
+            return GenericStack.wrapInItemStack(aeKey, 1L);
+        }
+        if (ingredient instanceof GenericStack gs) {
+            return GenericStack.wrapInItemStack(gs.what(), 1L);
+        }
+        // Mekanism ChemicalStack -> MekanismKey (AEKey)
+        appeng.api.stacks.AEKey chemKey = com.loliprincessnina.sakuramemorial.compat.mekanism.DreamweaverChemicalBridge.toAeKey(ingredient);
+        if (chemKey != null) {
+            return GenericStack.wrapInItemStack(chemKey, 1L);
+        }
+        // Fallback: ae2jeiintegration IngredientConverters (supports any modded AEKey ingredient in JEI)
+        if (ModList.get().isLoaded("ae2jeiintegration")) {
+            try {
+                Class<?> convertersClass = Class.forName("tamaized.ae2jeiintegration.api.integrations.jei.IngredientConverters");
+                java.lang.reflect.Method getConverters = convertersClass.getMethod("getConverters");
+                Object listObj = getConverters.invoke(null);
+                if (listObj instanceof Iterable<?> converters) {
+                    for (Object converter : converters) {
+                        java.lang.reflect.Method getType = converter.getClass().getMethod("getIngredientType");
+                        Object typeObj = getType.invoke(converter);
+                        if (typeObj instanceof mezz.jei.api.ingredients.IIngredientType<?> ingType
+                                && ingType.getIngredientClass().isInstance(ingredient)) {
+                            java.lang.reflect.Method getStack = converter.getClass().getMethod("getStackFromIngredient", Object.class);
+                            Object stackObj = getStack.invoke(converter, ingredient);
+                            if (stackObj instanceof GenericStack gs) {
+                                return GenericStack.wrapInItemStack(gs.what(), 1L);
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return ItemStack.EMPTY;
     }
 }

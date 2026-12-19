@@ -22,6 +22,6 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "module": "sakuramemorial:dyeing_module",
+  "recipe_group": "sakuramemorial:dyeing",
   "time": 120
 }

@@ -22,6 +22,6 @@
     }
   ],
   "machine": "sakura_disintegrator",
-  "module": "sakuramemorial:decomposition_module",
+  "recipe_group": "sakuramemorial:decomposition",
   "time": 150
 }

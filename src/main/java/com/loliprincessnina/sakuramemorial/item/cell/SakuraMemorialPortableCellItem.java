@@ -43,6 +43,11 @@ public class SakuraMemorialPortableCellItem extends PortableCellItem {
     }
 
     @Override
+    public Component getName(ItemStack stack) {
+        return com.loliprincessnina.sakuramemorial.item.SakuraNameStyle.forStorageTier(sakuraTier).apply(super.getName(stack));
+    }
+
+    @Override
     public ResourceLocation getRecipeId() {
         return ResourceLocation.fromNamespaceAndPath(
                 SakuraMemorial.MOD_ID,

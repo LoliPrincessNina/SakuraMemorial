@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "E": {
+      "item": "minecraft:emerald_block"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "M": {
+      "item": "sakuramemorial:blank_module"
+    }
+  },
+  "pattern": [
+    "IEI",
+    "BCM",
+    "IEI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_emporium"
+  }
+}

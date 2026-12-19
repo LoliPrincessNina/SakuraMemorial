@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "B": {
+      "item": "sakuramemorial:blank_module"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "M": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "ACA",
+    "IMI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_forger"
+  }
+}

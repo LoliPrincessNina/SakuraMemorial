@@ -1,9 +1,9 @@
 package com.loliprincessnina.sakuramemorial.compat.external;
 
 import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
-import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import com.loliprincessnina.sakuramemorial.recipe.VanillaPackingRecipeHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -136,7 +136,7 @@ public final class AllTheOresRecipeCompat {
     // ==================== 1. Sakura Synthesizer: Plate / Rod / Gear ====================
 
     private record SynthMoldEntry(
-            Item mold,
+            ResourceLocation moldGroup,
             Ingredient input,
             int inputCount,
             ItemStack output
@@ -149,16 +149,18 @@ public final class AllTheOresRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        if (functionStack.isEmpty()) {
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(functionStack);
+        if (fnGroup == null) {
             return Optional.empty();
         }
-        Item fn = functionStack.getItem();
-        if (fn != ModItems.PLATE_MOLD.get() && fn != ModItems.ROD_MOLD.get() && fn != ModItems.GEAR_MOLD.get()) {
+        if (!ModuleRecipeGroups.PLATE_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.ROD_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.GEAR_MOLD.equals(fnGroup)) {
             return Optional.empty();
         }
 
         for (SynthMoldEntry entry : getSynthesizerEntries()) {
-            if (entry.mold() != fn) {
+            if (!entry.moldGroup().equals(fnGroup)) {
                 continue;
             }
             int[] consumed = MachineDynamicMatch.matchIngredients(
@@ -190,23 +192,23 @@ public final class AllTheOresRecipeCompat {
     public static List<SakuraJeiRecipe> collectSynthesizerJeiRecipes(List<SakuraJeiRecipe> existingSynthesizerRecipes) {
         Set<String> existingKeys = new HashSet<>();
         for (SakuraJeiRecipe existing : existingSynthesizerRecipes) {
-            Item mold = firstItem(existing.functionItem());
+            ResourceLocation moldId = firstFunctionId(existing.functionItem());
             Item out = existing.itemOutputs().isEmpty() ? Items.AIR : existing.itemOutputs().getFirst().getItem();
-            if (mold != Items.AIR && out != Items.AIR) {
-                existingKeys.add(BuiltInRegistries.ITEM.getKey(mold) + "->" + BuiltInRegistries.ITEM.getKey(out));
+            if (moldId != null && out != Items.AIR) {
+                existingKeys.add(moldId + "->" + BuiltInRegistries.ITEM.getKey(out));
             }
         }
 
         List<SakuraJeiRecipe> results = new ArrayList<>();
         for (SynthMoldEntry entry : getSynthesizerEntries()) {
-            String key = BuiltInRegistries.ITEM.getKey(entry.mold()) + "->" + BuiltInRegistries.ITEM.getKey(entry.output().getItem());
+            String key = entry.moldGroup() + "->" + BuiltInRegistries.ITEM.getKey(entry.output().getItem());
             if (!existingKeys.add(key)) {
                 continue;
             }
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_SYNTHESIZER,
                     SakuraMachineMode.INSCRIBE,
-                    Ingredient.of(entry.mold()),
+                    ModuleRecipeGroups.ingredientOf(entry.moldGroup()),
                     Optional.empty(),
                     List.of(new SizedIngredient(entry.input(), entry.inputCount())),
                     Optional.empty(),
@@ -243,19 +245,19 @@ public final class AllTheOresRecipeCompat {
                 String mat = path.substring(0, path.length() - "_plate".length());
                 Ingredient in = resolvePrimaryMaterialIngredient(mat);
                 if (!in.isEmpty()) {
-                    entries.add(new SynthMoldEntry(ModItems.PLATE_MOLD.get(), in, 1, new ItemStack(outItem, 1)));
+                    entries.add(new SynthMoldEntry(ModuleRecipeGroups.PLATE_MOLD, in, 1, new ItemStack(outItem, 1)));
                 }
             } else if (path.endsWith("_rod")) {
                 String mat = path.substring(0, path.length() - "_rod".length());
                 Ingredient in = resolvePrimaryMaterialIngredient(mat);
                 if (!in.isEmpty()) {
-                    entries.add(new SynthMoldEntry(ModItems.ROD_MOLD.get(), in, 1, new ItemStack(outItem, 2)));
+                    entries.add(new SynthMoldEntry(ModuleRecipeGroups.ROD_MOLD, in, 1, new ItemStack(outItem, 2)));
                 }
             } else if (path.endsWith("_gear")) {
                 String mat = path.substring(0, path.length() - "_gear".length());
                 Ingredient in = resolvePrimaryMaterialIngredient(mat);
                 if (!in.isEmpty()) {
-                    entries.add(new SynthMoldEntry(ModItems.GEAR_MOLD.get(), in, 4, new ItemStack(outItem, 1)));
+                    entries.add(new SynthMoldEntry(ModuleRecipeGroups.GEAR_MOLD, in, 4, new ItemStack(outItem, 1)));
                 }
             }
         }
@@ -265,7 +267,7 @@ public final class AllTheOresRecipeCompat {
     // ==================== 2. Sakura Phasor: Molten Fluid Casting & Melting ====================
 
     private record CastingEntry(
-            Item mold,
+            ResourceLocation moldGroup,
             Fluid fluid,
             int fluidAmount,
             ItemStack output
@@ -285,21 +287,21 @@ public final class AllTheOresRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        if (functionStack.isEmpty() || inputFluidTank.isEmpty()) {
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(functionStack);
+        if (fnGroup == null || inputFluidTank.isEmpty()) {
             return Optional.empty();
         }
-        Item fn = functionStack.getItem();
-        if (fn != ModItems.NUGGET_MOLD.get()
-                && fn != ModItems.INGOT_MOLD.get()
-                && fn != ModItems.GEM_MOLD.get()
-                && fn != ModItems.BLOCK_MOLD.get()
-                && fn != ModItems.COIN_MOLD.get()) {
+        if (!ModuleRecipeGroups.NUGGET_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.INGOT_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.GEM_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.BLOCK_MOLD.equals(fnGroup)
+                && !ModuleRecipeGroups.COIN_MOLD.equals(fnGroup)) {
             return Optional.empty();
         }
 
         FluidStack tankFluid = inputFluidTank.getFluid();
         for (CastingEntry entry : getCastingEntries()) {
-            if (entry.mold() != fn || tankFluid.getFluid() != entry.fluid()) {
+            if (!entry.moldGroup().equals(fnGroup) || tankFluid.getFluid() != entry.fluid()) {
                 continue;
             }
             if (tankFluid.getAmount() < entry.fluidAmount()) {
@@ -366,7 +368,7 @@ public final class AllTheOresRecipeCompat {
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_PHASOR,
                     SakuraMachineMode.FLUID_TO_SOLID,
-                    Ingredient.of(entry.mold()),
+                    ModuleRecipeGroups.ingredientOf(entry.moldGroup()),
                     Optional.empty(),
                     List.of(),
                     Optional.of(SizedFluidIngredient.of(entry.fluid(), entry.fluidAmount())),
@@ -380,7 +382,7 @@ public final class AllTheOresRecipeCompat {
         }
 
         // Melting recipes (Solid -> Fluid with Melting Module, including 2x Raw Ore & Raw Block)
-        Ingredient meltingMod = Ingredient.of(ModItems.MELTING_MODULE.get());
+        Ingredient meltingMod = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.MELTING);
         for (MeltingEntry entry : getMeltingEntries()) {
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_PHASOR,
@@ -444,7 +446,7 @@ public final class AllTheOresRecipeCompat {
                     "alltheores:" + mat + "_nugget", "minecraft:" + mat + "_nugget");
             ItemStack nuggetOut = VanillaPackingRecipeHelper.pickRepresentativeItem(nuggetIng, 1);
             if (!nuggetOut.isEmpty()) {
-                entries.add(new CastingEntry(ModItems.NUGGET_MOLD.get(), fluid, FLUID_PER_NUGGET, nuggetOut));
+                entries.add(new CastingEntry(ModuleRecipeGroups.NUGGET_MOLD, fluid, FLUID_PER_NUGGET, nuggetOut));
             }
 
             // Ingot Mold
@@ -452,7 +454,7 @@ public final class AllTheOresRecipeCompat {
                     "alltheores:" + mat + "_ingot", "minecraft:" + mat + "_ingot");
             ItemStack ingotOut = VanillaPackingRecipeHelper.pickRepresentativeItem(ingotIng, 1);
             if (!ingotOut.isEmpty()) {
-                entries.add(new CastingEntry(ModItems.INGOT_MOLD.get(), fluid, FLUID_PER_INGOT, ingotOut));
+                entries.add(new CastingEntry(ModuleRecipeGroups.INGOT_MOLD, fluid, FLUID_PER_INGOT, ingotOut));
             }
 
             // Gem / Crystal Mold
@@ -460,7 +462,7 @@ public final class AllTheOresRecipeCompat {
                     "alltheores:" + mat, "minecraft:" + mat);
             ItemStack gemOut = VanillaPackingRecipeHelper.pickRepresentativeItem(gemIng, 1);
             if (!gemOut.isEmpty()) {
-                entries.add(new CastingEntry(ModItems.GEM_MOLD.get(), fluid, FLUID_PER_GEM, gemOut));
+                entries.add(new CastingEntry(ModuleRecipeGroups.GEM_MOLD, fluid, FLUID_PER_GEM, gemOut));
             }
 
             // Storage Block Mold
@@ -468,14 +470,14 @@ public final class AllTheOresRecipeCompat {
                     "alltheores:" + mat + "_block", "minecraft:" + mat + "_block");
             ItemStack blockOut = VanillaPackingRecipeHelper.pickRepresentativeItem(blockIng, 1);
             if (!blockOut.isEmpty()) {
-                entries.add(new CastingEntry(ModItems.BLOCK_MOLD.get(), fluid, FLUID_PER_BLOCK, blockOut));
+                entries.add(new CastingEntry(ModuleRecipeGroups.BLOCK_MOLD, fluid, FLUID_PER_BLOCK, blockOut));
             }
 
             // Coin Mold (3 nuggets = 30 mB -> 1 coin)
             Ingredient coinIng = resolveTagOrDirect("c:coins/" + mat);
             ItemStack coinOut = VanillaPackingRecipeHelper.pickRepresentativeItem(coinIng, 1);
             if (!coinOut.isEmpty()) {
-                entries.add(new CastingEntry(ModItems.COIN_MOLD.get(), fluid, FLUID_PER_COIN, coinOut));
+                entries.add(new CastingEntry(ModuleRecipeGroups.COIN_MOLD, fluid, FLUID_PER_COIN, coinOut));
             }
         }
         return entries;
@@ -589,8 +591,12 @@ public final class AllTheOresRecipeCompat {
         return Ingredient.EMPTY;
     }
 
-    private static Item firstItem(Ingredient ing) {
+    private static ResourceLocation firstFunctionId(Ingredient ing) {
         ItemStack[] items = ing.getItems();
-        return items.length > 0 && !items[0].isEmpty() ? items[0].getItem() : Items.AIR;
+        if (items.length == 0 || items[0].isEmpty()) {
+            return null;
+        }
+        ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(items[0]);
+        return group != null ? group : BuiltInRegistries.ITEM.getKey(items[0].getItem());
     }
 }

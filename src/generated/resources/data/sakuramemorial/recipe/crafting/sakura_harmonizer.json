@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    "S": {
+      "item": "minecraft:bookshelf"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "ACA",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_harmonizer"
+  }
+}

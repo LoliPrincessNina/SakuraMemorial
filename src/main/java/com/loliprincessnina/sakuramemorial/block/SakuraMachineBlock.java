@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -29,9 +30,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class SakuraMachineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -97,11 +102,25 @@ public class SakuraMachineBlock extends BaseEntityBlock {
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide && placer instanceof Player player) {
-            if (level.getBlockEntity(pos) instanceof SakuraMachineBlockEntity machine) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SakuraMachineBlockEntity machine) {
+            if (placer instanceof Player player) {
                 machine.getMainNode().setOwningPlayer(player);
             }
+            machine.setChanged();
+            level.invalidateCapabilities(pos);
+            machine.syncToClients();
         }
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        ItemStack drop = new ItemStack(this);
+        BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+        if (be instanceof SakuraMachineBlockEntity machine && machine.hasSignificantData()) {
+            var registries = params.getLevel().registryAccess();
+            BlockItem.setBlockEntityData(drop, machine.getType(), machine.saveItemDropTag(registries));
+        }
+        return List.of(drop);
     }
 
     @Override
@@ -127,12 +146,18 @@ public class SakuraMachineBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock())) {
-            if (level.getBlockEntity(pos) instanceof SakuraMachineBlockEntity machine) {
-                machine.dropContents();
-            }
+    protected void neighborChanged(
+            BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston
+    ) {
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SakuraMachineBlockEntity machine) {
+            machine.onNeighborRedstoneChanged();
         }
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // Contents, fluids, energy, and configuration are preserved inside the dropped machine ItemStack NBT.
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 

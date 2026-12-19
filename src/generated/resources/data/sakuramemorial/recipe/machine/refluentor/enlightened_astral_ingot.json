@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_refluentor",
-  "module": "sakuramemorial:enlightening_module",
+  "recipe_group": "sakuramemorial:enlightening",
   "time": 120
 }

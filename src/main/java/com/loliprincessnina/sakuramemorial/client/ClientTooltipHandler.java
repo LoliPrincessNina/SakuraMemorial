@@ -10,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -24,7 +25,39 @@ import java.util.List;
 @EventBusSubscriber(modid = SakuraMemorial.MOD_ID, value = Dist.CLIENT)
 public final class ClientTooltipHandler {
 
+    private static final String ORIGINAL_MOD_NAME = "AE2: Sakura Memorial";
+
     private ClientTooltipHandler() {
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onItemTooltipModName(ItemTooltipEvent event) {
+        List<Component> tooltip = event.getToolTip();
+        if (tooltip.isEmpty()) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) {
+            return;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!SakuraMemorial.MOD_ID.equals(id.getNamespace())) {
+            return;
+        }
+        for (int i = tooltip.size() - 1; i >= Math.max(0, tooltip.size() - 3); i--) {
+            Component line = tooltip.get(i);
+            String plain = ChatFormatting.stripFormatting(line.getString());
+            if (ORIGINAL_MOD_NAME.equals(plain)) {
+                MutableComponent localized = Component.translatable("sakuramemorial.mod_name");
+                if (!line.getStyle().isEmpty()) {
+                    localized.withStyle(line.getStyle());
+                } else {
+                    localized.withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC);
+                }
+                tooltip.set(i, localized);
+                break;
+            }
+        }
     }
 
     @SubscribeEvent

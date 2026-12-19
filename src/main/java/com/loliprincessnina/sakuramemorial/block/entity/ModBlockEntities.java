@@ -68,7 +68,7 @@ public class ModBlockEntities {
             BlockEntityType<SakuraMachineBlockEntity> type = getType(machineType);
             event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, type, (be, side) -> be);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, SakuraMachineBlockEntity::getExternalItemHandler);
-            if (machineType.hasFluidInput() || machineType.hasFluidOutput()) {
+            if (machineType.hasFluidInput() || machineType.hasFluidOutput() || machineType.hasGenericKeySlots()) {
                 event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, SakuraMachineBlockEntity::getExternalFluidHandler);
             }
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.getEnergyStorage());

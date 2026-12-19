@@ -46,7 +46,14 @@ authors="LoliPrincessNina"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-A Sakura Blossom & Enlightened Astral-themed high-performance Applied Energistics 2 (AE2) addon for NeoForge 1.21.1. Features 13 unified Sakura-pink ME-networked machines (including Sakura Mixer, Sakura Bottling Station, Draconic Evolution Sakura Fusion Core, 32-slot Omni Galvanizer with Armor/Offhand slots, and 32-slot Sakura Generator), a 40-slot ME Drive with Priority UI, 4-tier Sakura Energy Cells, per-machine AE/FE battery slots, AE Export Priority toggle, direct fluid/chemical tank interaction, 4-tier upgrade cards, Nether world-height Annihilation Plane Astral Dust generation, Budding Sakura Crystals, the AE-powered Memorial Staff, mold-ID KubeJS-ready JSON recipes, and deep soft-dependency integration with JEI, Jade, GuideME, Mekanism, Ender IO, Draconic Evolution, and major AE2 addons.
+A Sakura Blossom & Enlightened Astral themed Applied Energistics 2 (AE2) addon for NeoForge 1.21.1, built around one idea: a few modular machines that can do the work of hundreds.
+
+- 20 Sakura-pink ME machines that run on AE power (ME network, FE at 2 FE = 1 AE, or a battery slot supporting AE2 & addon energy cells including Creative Energy Cells) and never use a channel. A Module in the Function Slot decides what each machine does: smelting, crushing, dyeing, charging, alloying, melting & casting, phase changes, brewing, bottling, fishing, villager trading, tag unification, 4x4 virtual block breaking (Sakura Starbreaker), crystal & plant growing, singularity compression and 9x9 mega-crafting.
+- One Module system covers dozens of mods: hundreds of recipe groups adapt Mekanism, Create, Ender IO, Actually Additions, Draconic Evolution, Extended Crafting, Re:Avaritia, Immersive Engineering, Oritech, PneumaticCraft, NuclearCraft, Occultism, Malum, Productive Bees, Ad Astra, Farmer's Delight and major AE2 addons (ExtendedAE, AdvancedAE, AE2 Crystal Science, AE2 Lightning Tech, Data Energistics and more).
+- 8-tier Acceleration, Parallel (up to 65,536x), Energy and Capacity cards, plus an AE Output Card that sends results straight into your ME network.
+- Automation built in: 6-side IO with auto-input/output, a 16-slot recipe Whitelist, redstone modes, Auto-Balance, direct fluid & chemical tank interaction, and machines that keep all their contents when broken.
+- Handy extras: a Sakura Memory Card for chain-pasting settings, the AE-powered Memorial Staff for lossless harvesting of budding blocks, bedrock and spawners, a 40-slot Sakura Memorial Drive, 8-tier Sakura Memorial Energy Cells (up to 26.8T AE), Budding Sakura Crystals and custom AE-key storage cells.
+- Full JEI, Jade and GuideME support (a beginner-friendly in-game guide; press G on any item), plus KubeJS 7 recipe schemas and JSON datapack recipes for modpack makers.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -69,7 +76,7 @@ config="${mod_id}.mixins.json"
     # Optional field describing why the dependency is required or why it is incompatible
     # reason="..."
     # The version range of the dependency
-    versionRange="[${neo_version},)" #mandatory
+    versionRange="${neo_version_range}" #mandatory
     # An ordering relationship for the dependency.
     # BEFORE - This mod is loaded BEFORE the dependency
     # AFTER - This mod is loaded AFTER the dependency

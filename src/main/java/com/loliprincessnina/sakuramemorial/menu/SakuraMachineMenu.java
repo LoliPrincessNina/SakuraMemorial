@@ -2,7 +2,6 @@ package com.loliprincessnina.sakuramemorial.menu;
 
 import com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity;
 import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
-import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.network.FriendlyByteBuf;
@@ -20,7 +19,6 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -169,7 +167,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         // 4b. Player Armor (4 vertical right of energy bar) + Offhand (1 above energy bar) on Omni Galvanizer
         this.equipmentStartIndex = this.slots.size();
-        if (machineType == SakuraMachineType.OMNI_GALVANIZER) {
+        if (machineType == SakuraMachineType.SAKURA_GALVANIZER) {
             for (int i = 0; i < 4; i++) {
                 EquipmentSlot equipSlot = ARMOR_SLOTS[i];
                 ResourceLocation emptyIcon = ARMOR_EMPTY_ICONS[i];
@@ -261,11 +259,6 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         return data.get(10) != 0;
     }
 
-    @Nullable
-    public SakuraMachineMode getActiveMode() {
-        return blockEntity.getActiveMode();
-    }
-
     public boolean hasAeOutputCard() {
         return MachineUpgradeStats.isAeOutputCard(blockEntity.getUpgradeItems().getStackInSlot(MachineUpgradeStats.AE_OUTPUT_SLOT));
     }
@@ -292,6 +285,14 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
     public int getInputEndIndex() {
         return inputEndIndex;
+    }
+
+    public int getEquipmentStartIndex() {
+        return equipmentStartIndex;
+    }
+
+    public int getEquipmentEndIndex() {
+        return equipmentEndIndex;
     }
 
     public long getGeneratorAePerTick() {
@@ -335,7 +336,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
         } else if (index < playerInvStartIndex) {
             // Machine slots -> on Omni Galvanizer, try equipping fully charged armor back into its empty armor slot first
             boolean moved = false;
-            if (machineType == SakuraMachineType.OMNI_GALVANIZER
+            if (machineType == SakuraMachineType.SAKURA_GALVANIZER
                     && index >= inputStartIndex && index < inputEndIndex
                     && equipmentEndIndex > equipmentStartIndex) {
                 EquipmentSlot eq = player.getEquipmentSlotForItem(slotStack);
@@ -367,7 +368,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
                         return ItemStack.EMPTY;
                     }
                 }
-            } else if (machineType == SakuraMachineType.OMNI_GALVANIZER) {
+            } else if (machineType == SakuraMachineType.SAKURA_GALVANIZER) {
                 boolean moved = false;
                 if (SakuraMachineBlockEntity.isChargeableAndNotFull(slotStack)) {
                     moved = tryMoveIntoInputsOrCatalyst(slotStack);
@@ -386,7 +387,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else if (batterySlotIndex >= 0
-                    && machineType != SakuraMachineType.OMNI_GALVANIZER
+                    && machineType != SakuraMachineType.SAKURA_GALVANIZER
                     && SakuraMachineBlockEntity.isBatterySlotAllowed(machineType, slotStack)) {
                 if (!moveItemStackTo(slotStack, batterySlotIndex, batterySlotIndex + 1, false)) {
                     if (!tryMoveIntoInputsOrCatalyst(slotStack)) {
@@ -422,10 +423,20 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
             return false;
         }
         if (inputEndIndex > inputStartIndex && moveItemStackTo(stack, inputStartIndex, inputEndIndex, false)) {
+            if ((machineType == SakuraMachineType.SAKURA_CALCINER
+                    || machineType == SakuraMachineType.SAKURA_DISINTEGRATOR
+                    || machineType == SakuraMachineType.SAKURA_HARMONIZER
+                    || machineType == SakuraMachineType.SAKURA_STARBREAKER)
+                    && blockEntity.isAutoBalance()) {
+                blockEntity.rebalanceCalcinerInputSlots();
+            }
             return true;
         }
-        if (catalystEndIndex > inputEndIndex) {
-            return moveItemStackTo(stack, inputEndIndex, catalystEndIndex, false);
+        if (catalystEndIndex > inputEndIndex && moveItemStackTo(stack, inputEndIndex, catalystEndIndex, false)) {
+            if (machineType == SakuraMachineType.SAKURA_GERMINATOR && blockEntity.isAutoBalance()) {
+                blockEntity.rebalanceGerminatorCatalystSlots();
+            }
+            return true;
         }
         return false;
     }
@@ -481,10 +492,30 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         @Override
         public int getMaxStackSize(ItemStack stack) {
-            if (stack.getMaxStackSize() == 1) {
+            if (com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack) || stack.getMaxStackSize() == 1) {
                 return 1;
             }
             return getMaxStackSize();
+        }
+
+        @Override
+        public void setByPlayer(ItemStack newStack, ItemStack oldStack) {
+            super.setByPlayer(newStack, oldStack);
+            if (blockEntity.isAutoBalance()
+                    && !newStack.isEmpty()
+                    && !com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(newStack)
+                    && (oldStack.isEmpty() || newStack.getCount() > oldStack.getCount())) {
+                if (getItemHandler() == blockEntity.getInputItems()
+                        && (blockEntity.getMachineType() == SakuraMachineType.SAKURA_CALCINER
+                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_DISINTEGRATOR
+                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_HARMONIZER
+                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_STARBREAKER)) {
+                    blockEntity.rebalanceCalcinerInputSlots();
+                } else if (getItemHandler() == blockEntity.getCatalystItems()
+                        && blockEntity.getMachineType() == SakuraMachineType.SAKURA_GERMINATOR) {
+                    blockEntity.rebalanceGerminatorCatalystSlots();
+                }
+            }
         }
 
         @Override
@@ -504,7 +535,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return mixerBe.isMixerReagentValidForSlot(stack);
+            return com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack) || mixerBe.isMixerReagentValidForSlot(stack);
         }
     }
 
@@ -518,18 +549,24 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return mixerBe.isMixerBottleValidForSlot(stack);
+            return com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack) || mixerBe.isMixerBottleValidForSlot(stack);
         }
 
         @Override
         public int getMaxStackSize(ItemStack stack) {
+            if (com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack)) {
+                return 1;
+            }
             return mixerBe.getMixerBottleStackLimit(stack);
         }
 
         @Override
         public void setByPlayer(ItemStack newStack, ItemStack oldStack) {
             super.setByPlayer(newStack, oldStack);
-            if (!newStack.isEmpty() && (oldStack.isEmpty() || newStack.getCount() > oldStack.getCount())) {
+            if (mixerBe.isAutoBalance()
+                    && !newStack.isEmpty()
+                    && !com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(newStack)
+                    && (oldStack.isEmpty() || newStack.getCount() > oldStack.getCount())) {
                 mixerBe.rebalanceMixerBottleSlots();
             }
         }
@@ -545,11 +582,14 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return false;
+            return com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack);
         }
 
         @Override
         public int getMaxStackSize(ItemStack stack) {
+            if (com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack)) {
+                return 1;
+            }
             if (outBe.getMachineType() == SakuraMachineType.SAKURA_MIXER) {
                 return outBe.getMixerBottleStackLimit(stack);
             }

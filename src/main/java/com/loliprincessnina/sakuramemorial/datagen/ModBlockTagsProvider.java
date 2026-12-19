@@ -63,6 +63,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.NEEDS_IRON_TOOL).add(machineType.getBlock());
         }
 
+        for (com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier tier : com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier.values()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tier.getBlock());
+            tag(BlockTags.NEEDS_IRON_TOOL).add(tier.getBlock());
+        }
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SAKURA_MEMORIAL_DRIVE.get());
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.SAKURA_MEMORIAL_DRIVE.get());
     }

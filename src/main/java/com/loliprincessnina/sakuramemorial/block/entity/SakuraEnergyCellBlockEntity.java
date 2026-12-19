@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * AE2 ME network energy cell BlockEntity supporting 64-bit double capacity up to 104.8576 G AE.
+ * AE2 ME network energy cell BlockEntity supporting 64-bit double capacity up to 26.8435456 T AE.
  */
 public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorldGridNodeHost, IAEPowerStorage {
 

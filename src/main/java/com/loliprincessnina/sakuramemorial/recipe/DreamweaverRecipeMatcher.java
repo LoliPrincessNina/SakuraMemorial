@@ -9,14 +9,12 @@ import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.DistinctGenericKeyInv;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -51,7 +49,107 @@ public final class DreamweaverRecipeMatcher {
         void deliver(List<ItemStack> items, List<FluidStack> fluids, List<GenericStack> genericKeys);
     }
 
+    private static final double DEFAULT_FALLBACK_ENERGY = 16_000.0;
+    private static final int DEFAULT_FALLBACK_TIME = 200;
+
     private DreamweaverRecipeMatcher() {
+    }
+
+    /**
+     * FluidTank adapter backed by an {@link AEFluidKey} slot inside a {@link DistinctGenericKeyInv},
+     * allowing Create / Mekanism / AE2-addon matchers that expect a {@link FluidTank} to read and
+     * drain fluids directly from Dreamweaver's 4x4 AEKey slots.
+     */
+    private static final class KeyBackedFluidTank extends FluidTank {
+        private final DistinctGenericKeyInv keyInv;
+        private final AEFluidKey fluidKey;
+
+        KeyBackedFluidTank(DistinctGenericKeyInv keyInv, AEFluidKey fluidKey, int amount) {
+            super(Math.max(1, amount));
+            this.keyInv = keyInv;
+            this.fluidKey = fluidKey;
+            this.fluid = fluidKey.toStack(amount);
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            if (maxDrain <= 0 || fluidKey == null) {
+                return FluidStack.EMPTY;
+            }
+            int slot = keyInv.findSlot(fluidKey);
+            if (slot < 0) {
+                return FluidStack.EMPTY;
+            }
+            Actionable act = action.execute() ? Actionable.MODULATE : Actionable.SIMULATE;
+            long extracted = keyInv.extract(slot, fluidKey, maxDrain, act);
+            if (extracted <= 0L) {
+                return FluidStack.EMPTY;
+            }
+            if (action.execute()) {
+                long rem = keyInv.getAmountOf(fluidKey);
+                this.fluid = rem > 0L ? fluidKey.toStack((int) Math.min(Integer.MAX_VALUE, rem)) : FluidStack.EMPTY;
+            }
+            return fluidKey.toStack((int) Math.min(Integer.MAX_VALUE, extracted));
+        }
+    }
+
+    private static FluidTank[] buildFluidAdapters(@org.jetbrains.annotations.Nullable FluidTank f1,
+                                                  @org.jetbrains.annotations.Nullable FluidTank f2,
+                                                  @org.jetbrains.annotations.Nullable DistinctGenericKeyInv keyIn) {
+        if (f1 != null || f2 != null) {
+            return new FluidTank[]{f1, f2};
+        }
+        FluidTank a = null;
+        FluidTank b = null;
+        if (keyIn != null) {
+            for (int i = 0; i < keyIn.size(); i++) {
+                AEKey k = keyIn.getKey(i);
+                long amt = keyIn.getAmount(i);
+                if (k instanceof AEFluidKey fk && amt > 0L) {
+                    FluidTank t = new KeyBackedFluidTank(keyIn, fk, (int) Math.min(Integer.MAX_VALUE, amt));
+                    if (a == null) {
+                        a = t;
+                    } else if (b == null) {
+                        b = t;
+                        break;
+                    }
+                }
+            }
+        }
+        return new FluidTank[]{a, b};
+    }
+
+    /**
+     * Tries matching an AE2-addon recipe against every {@link AEFluidKey} present in {@code keyIn}
+     * (falling back to {@code fallbackFluid} / {@code null} for fluidless recipes), so recipes
+     * succeed even when multiple fluids are buffered across Dreamweaver's 16 generic AEKey slots.
+     */
+    private static Optional<MachineDynamicMatch> matchAe2AddonAcrossFluids(
+            Level level,
+            String modId,
+            List<String> recipeTypeIds,
+            ItemStackHandler inputItems,
+            @org.jetbrains.annotations.Nullable FluidTank fallbackFluid,
+            @org.jetbrains.annotations.Nullable DistinctGenericKeyInv keyIn,
+            int maxParallel,
+            MachineDynamicMatch.OutputSink sink
+    ) {
+        if (keyIn != null) {
+            for (int i = 0; i < keyIn.size(); i++) {
+                AEKey k = keyIn.getKey(i);
+                long amt = keyIn.getAmount(i);
+                if (k instanceof AEFluidKey fk && amt > 0L) {
+                    FluidTank tank = new KeyBackedFluidTank(keyIn, fk, (int) Math.min(Integer.MAX_VALUE, amt));
+                    Optional<MachineDynamicMatch> matched = com.loliprincessnina.sakuramemorial.compat.external.SoftModRecipeBridge.matchAe2AddonModule(
+                            level, modId, recipeTypeIds, inputItems, tank, maxParallel, sink);
+                    if (matched.isPresent()) {
+                        return matched;
+                    }
+                }
+            }
+        }
+        return com.loliprincessnina.sakuramemorial.compat.external.SoftModRecipeBridge.matchAe2AddonModule(
+                level, modId, recipeTypeIds, inputItems, fallbackFluid, maxParallel, sink);
     }
 
     public static Optional<MachineDynamicMatch> match(
@@ -69,77 +167,250 @@ public final class DreamweaverRecipeMatcher {
         if (fnStack.isEmpty()) {
             return Optional.empty();
         }
-        Item fn = fnStack.getItem();
-
-        if (fn == ModItems.BLANK_MODULE.get()) {
+        FluidTank[] adaptedFluids = buildFluidAdapters(fluidIn1, fluidIn2, keyIn);
+        FluidTank effFluid1 = adaptedFluids[0];
+        FluidTank effFluid2 = adaptedFluids[1];
+        if (ModuleRecipeGroups.isBlank(fnStack)) {
             return matchDefaultRecipes(inputItems, keyIn, maxParallel, sink);
         }
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(fnStack);
+        if (fnGroup == null) {
+            return Optional.empty();
+        }
         if (ModList.get().isLoaded("create")) {
-            if (fn == ModItems.CREATE_COMPACTING_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_COMPACTING.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:compacting", "NONE", true, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:compacting", "NONE", true, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_COMPACTING_HEATED_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_COMPACTING_HEATED.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:compacting", "HEATED", true, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:compacting", "HEATED", true, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_COMPACTING_SUPERHEATED_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_COMPACTING_SUPERHEATED.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:compacting", "SUPERHEATED", true, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:compacting", "SUPERHEATED", true, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_MIXING_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_MIXING.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:mixing", "NONE", false, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:mixing", "NONE", false, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_MIXING_HEATED_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_MIXING_HEATED.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:mixing", "HEATED", false, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:mixing", "HEATED", false, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_MIXING_SUPERHEATED_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_MIXING_SUPERHEATED.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchBasinRecipe(
-                        level, "create:mixing", "SUPERHEATED", false, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, "create:mixing", "SUPERHEATED", false, inputItems, effFluid1, effFluid2, maxParallel, sink);
             }
-            if (fn == ModItems.CREATE_SEQUENCED_ASSEMBLY_MODULE.get()) {
+            if (ModuleRecipeGroups.CREATE_SEQUENCED_ASSEMBLY.equals(fnGroup)) {
                 return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSequencedAssembly(
-                        level, inputItems, fluidIn1, fluidIn2, maxParallel, sink);
+                        level, inputItems, effFluid1, effFluid2, maxParallel, sink);
+            }
+            if (ModuleRecipeGroups.CREATE_MILLING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSingleItemProcessing(
+                        level, "create:milling", inputItems, maxParallel, 600.0, 30, toOutputSink(sink));
+            }
+            if (ModuleRecipeGroups.CREATE_CRUSHING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSingleItemProcessing(
+                        level, "create:crushing", inputItems, maxParallel, 1000.0, 40, toOutputSink(sink));
+            }
+            if (ModuleRecipeGroups.CREATE_SPLASHING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSingleItemProcessing(
+                        level, "create:splashing", inputItems, maxParallel, 600.0, 20, toOutputSink(sink));
+            }
+            if (ModuleRecipeGroups.CREATE_HAUNTING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSingleItemProcessing(
+                        level, "create:haunting", inputItems, maxParallel, 600.0, 20, toOutputSink(sink));
+            }
+            if (ModuleRecipeGroups.CREATE_POLISHING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchSingleItemProcessing(
+                        level, "create:sandpaper_polishing", inputItems, maxParallel, 600.0, 20, toOutputSink(sink));
+            }
+            if (ModuleRecipeGroups.CREATE_MECHANICAL_CRAFTING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat.matchMechanicalCrafting(
+                        level, inputItems, maxParallel, toOutputSink(sink));
             }
         }
-        if (ModList.get().isLoaded("mekanism") && ModList.get().isLoaded("appmek")) {
-            if (fn == ModItems.CHEMICAL_INFUSER_MODULE.get()) {
-                return matchMekChemChemToChem(level, "mekanism:chemical_infusing", keyIn, maxParallel, 1000.0, 40, sink);
+        if (ModuleRecipeGroups.CRYSTAL_ASSEMBLER.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "extendedae", List.of("extendedae:crystal_assembler"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.CRYSTAL_ASSEMBLER_PLUS.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "extendedae_plus", List.of("extendedae_plus:super_crystal_assembler", "extendedae_plus:crystal_assembler_plus", "extendedae:crystal_assembler"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ADVANCED_AE_REACTION.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "advanced_ae", List.of("advanced_ae:reaction", "advanced_ae:reaction_chamber"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ECO_WORKING_STATION.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "neoecoae", List.of("neoecoae:integrated_working_station"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ECO_LARGE_WORKING_STATION.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "neoecoae", List.of("neoecoae:large_integrated_working_station", "neoecoae:integrated_working_station"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.GENESIS_SYNTHESIZER.equals(fnGroup)) {
+            return matchAe2AddonAcrossFluids(
+                    level, "appgen", List.of("appgen:synthesizing"),
+                    inputItems, effFluid1, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ENDERIO_SLICING.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.SoftModRecipeBridge.matchEnderIoSlicing(
+                    level, inputItems, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ENDERIO_SOUL_BINDING.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.SoftModRecipeBridge.matchEnderIoSoulBinding(
+                    level, inputItems, effFluid1, effFluid2, keyIn, maxParallel, toOutputSink(sink));
+        }
+        if (ModList.get().isLoaded("mekanism")) {
+            if (ModuleRecipeGroups.MEK_EVAPORATING.equals(fnGroup)) {
+                return com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeBridge.matchEvaporating(
+                        level, effFluid1, effFluid2, maxParallel, toOutputSink(sink));
             }
-            if (fn == ModItems.PIGMENT_MIXER_MODULE.get()) {
-                return matchMekChemChemToChem(level, "mekanism:pigment_mixing", keyIn, maxParallel, 800.0, 40, sink);
-            }
-            if (fn == ModItems.ELECTROLYTIC_SEPARATOR_MODULE.get()) {
-                return matchMekSeparating(level, fluidIn1, fluidIn2, maxParallel, sink);
+            if (ModList.get().isLoaded("appmek")) {
+                if (ModuleRecipeGroups.MEK_CHEMICAL_INFUSING.equals(fnGroup)) {
+                    double infuserAe = com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                            .computeMachineEnergyAe("chemicalInfuser", 200L, 200);
+                    return matchMekChemChemToChem(level, "mekanism:chemical_infusing", keyIn, maxParallel, infuserAe, 40, sink);
+                }
+                if (ModuleRecipeGroups.MEK_PIGMENT_MIXING.equals(fnGroup)) {
+                    double mixerAe = com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                            .computeMachineEnergyAe("pigmentMixer", 200L, 200);
+                    return matchMekChemChemToChem(level, "mekanism:pigment_mixing", keyIn, maxParallel, mixerAe, 40, sink);
+                }
+                if (ModuleRecipeGroups.MEK_SEPARATING.equals(fnGroup)) {
+                    return matchMekSeparating(level, effFluid1, effFluid2, maxParallel, sink);
+                }
+                if (ModuleRecipeGroups.MEK_SPS.equals(fnGroup)) {
+                    return matchMekSps(keyIn, maxParallel, sink);
+                }
+                if (ModuleRecipeGroups.MEK_EXTRAS_NAQUADAH_REACTOR.equals(fnGroup)) {
+                    return com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeBridge
+                            .matchMekanismExtrasNaquadahReactor(effFluid1, effFluid2, keyIn, maxParallel, sink);
+                }
             }
         }
         if (ModList.get().isLoaded("ae2lt")) {
-            if (fn == ModItems.LIGHTNING_ASSEMBLY_MODULE.get()) {
+            if (ModuleRecipeGroups.AE2LT_LIGHTNING_ASSEMBLY.equals(fnGroup)) {
                 return matchAe2Lt(level, "ae2lt:lightning_assembly", inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, hasLightningMatrix, sink);
             }
-            if (fn == ModItems.LIGHTNING_SIMULATION_MODULE.get()) {
+            if (ModuleRecipeGroups.AE2LT_LIGHTNING_SIMULATION.equals(fnGroup)) {
                 return matchAe2Lt(level, "ae2lt:lightning_simulation", inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, hasLightningMatrix, sink);
             }
-            if (fn == ModItems.OVERLOAD_PROCESSING_MODULE.get()) {
+            if (ModuleRecipeGroups.AE2LT_OVERLOAD_PROCESSING.equals(fnGroup)) {
                 return matchAe2Lt(level, "ae2lt:overload_processing", inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, hasLightningMatrix, sink);
             }
         }
         if (ModList.get().isLoaded("data_energistics")) {
-            if (fn == ModItems.DATA_REASSEMBLER_MODULE.get()) {
+            if (ModuleRecipeGroups.DATA_REASSEMBLER.equals(fnGroup)) {
                 return matchDataReassembler(level, inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, hasMultiplicationCard, sink);
             }
-            if (fn == ModItems.DATA_INTEGRATED_CHARGER_MODULE.get()) {
-                Optional<MachineDynamicMatch> press = matchDataChargePress(level, inputItems, fluidIn1, fluidIn2, maxParallel, hasMultiplicationCard, sink);
+            if (ModuleRecipeGroups.DATA_INTEGRATED_CHARGER.equals(fnGroup)) {
+                Optional<MachineDynamicMatch> press = matchDataChargePress(level, inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, hasMultiplicationCard, sink);
                 if (press.isPresent()) {
                     return press;
                 }
-                return matchDataCharger(level, inputItems, maxParallel, hasMultiplicationCard, sink);
+                Optional<MachineDynamicMatch> integrated = matchDataIntegratedCharger(level, inputItems, keyIn, maxParallel, hasMultiplicationCard, sink);
+                if (integrated.isPresent()) {
+                    return integrated;
+                }
+                return matchDataCharger(level, inputItems, keyIn, maxParallel, hasMultiplicationCard, sink);
             }
         }
-        if (ModList.get().isLoaded("ae2_gvt") && fn == ModItems.GRAVITY_FACTORY_MODULE.get()) {
+        if (ModList.get().isLoaded("ae2_gvt") && ModuleRecipeGroups.AE2_GVT_GRAVITY_FACTORY.equals(fnGroup)) {
             return matchGravityFactory(level, inputItems, fluidIn1, fluidIn2, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.IE_ARC_FURNACE.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ImmersiveEngineeringRecipeCompat
+                    .matchArcFurnace(level, inputItems, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.IE_MIXER.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ImmersiveEngineeringRecipeCompat
+                    .matchMixer(level, inputItems, effFluid1, effFluid2, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.IE_REFINERY.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ImmersiveEngineeringRecipeCompat
+                    .matchRefinery(level, inputItems, effFluid1, effFluid2, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.IE_BLUEPRINT.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ImmersiveEngineeringRecipeCompat
+                    .matchBlueprint(level, inputItems, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.IF_DISSOLUTION_CHAMBER.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.IndustrialForegoingRecipeCompat
+                    .matchDissolutionChamber(level, inputItems, effFluid1, effFluid2, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.IFE_ARCANE_DRAGON_EGG_FORGING.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.IndustrialForegoingRecipeCompat
+                    .matchArcaneDragonEggForging(level, inputItems, effFluid1, effFluid2, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.MA_ENCHANTER.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.MysticalAgricultureRecipeCompat
+                    .matchEnchanter(level, inputItems, maxParallel, toOutputSink(sink));
+        }
+        if (ModuleRecipeGroups.ORITECH_REFINERY.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.OritechRecipeCompat
+                    .matchRefinery(level, inputItems, keyIn, fluidIn1, fluidIn2, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.PNC_REFINERY.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.PneumaticCraftRecipeCompat
+                    .matchRefinery(level, keyIn, fluidIn1, fluidIn2, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.PNC_FLUID_MIXER.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.PneumaticCraftRecipeCompat
+                    .matchFluidMixer(level, keyIn, fluidIn1, fluidIn2, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.ER_FLUIDIZER_FLUID_MIXING.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ExtremeReactorsRecipeCompat
+                    .matchFluidizerFluidMixing(level, keyIn, fluidIn1, fluidIn2, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.NC_CHEMICAL_REACTOR.equals(fnGroup)
+                || ModuleRecipeGroups.NC_CENTRIFUGE.equals(fnGroup)
+                || ModuleRecipeGroups.NC_ELECTROLYZER.equals(fnGroup)
+                || ModuleRecipeGroups.NC_LEACHER.equals(fnGroup)
+                || ModuleRecipeGroups.NC_FUSION_REACTOR.equals(fnGroup)
+                || ModuleRecipeGroups.NC_HEAT_EXCHANGER.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.NuclearCraftRecipeCompat
+                    .matchDreamweaverRecipe(level, fnGroup.toString(), inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.FA_HEPHAESTUS_FORGE_TIER_1.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                    .matchHephaestusForge(level, 1, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.FA_HEPHAESTUS_FORGE_TIER_2.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                    .matchHephaestusForge(level, 2, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.FA_HEPHAESTUS_FORGE_TIER_3.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                    .matchHephaestusForge(level, 3, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.FA_HEPHAESTUS_FORGE_TIER_4.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                    .matchHephaestusForge(level, 4, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.FA_HEPHAESTUS_FORGE_TIER_5.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                    .matchHephaestusForge(level, 5, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.ARS_IMBUEMENT.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ArsNouveauRecipeCompat
+                    .matchImbuement(level, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.ARS_ENCHANTING_APPARATUS.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ArsNouveauRecipeCompat
+                    .matchEnchantingApparatus(level, inputItems, keyIn, maxParallel, sink);
+        }
+        if (ModuleRecipeGroups.APOTHEOSIS_INFUSION.equals(fnGroup)) {
+            return com.loliprincessnina.sakuramemorial.compat.external.ApotheosisRecipeCompat
+                    .matchInfusion(level, inputItems, effFluid1, effFluid2, keyIn, maxParallel, toOutputSink(sink));
         }
         return Optional.empty();
     }
@@ -164,13 +435,25 @@ public final class DreamweaverRecipeMatcher {
             return blockMatch;
         }
         // Recipe B: 1x Sakura Ingot + 1,000 Sakura Memorial -> 1x Sakura Memorial Alloy
-        return matchSingleKeyRecipe(
+        Optional<MachineDynamicMatch> alloyMatch = matchSingleKeyRecipe(
                 inputItems, keyIn,
                 Ingredient.of(ModItems.SAKURA_INGOT.get()), 1,
                 SakuraMemorialKey.SAKURA_MEMORIAL, 1000L,
                 new ItemStack(ModItems.SAKURA_MEMORIAL_ALLOY.get(), 1),
                 4000.0, 40, maxParallel, sink
         );
+        if (alloyMatch.isPresent()) {
+            return alloyMatch;
+        }
+        // Recipe C: Forbidden & Arcanus essence items / storage -> radiant_gleam / abyssal_dread / chrono_echo / vitality_prima
+        Optional<MachineDynamicMatch> faEssenceMatch = com.loliprincessnina.sakuramemorial.compat.external.ForbiddenArcanusRecipeCompat
+                .matchEssenceConversion(inputItems, maxParallel, sink);
+        if (faEssenceMatch.isPresent()) {
+            return faEssenceMatch;
+        }
+        // Recipe D: Ars Energistique SourceKey -> genesis_quintessence (1:1)
+        return com.loliprincessnina.sakuramemorial.compat.external.ArsNouveauRecipeCompat
+                .matchArsEngSourceConversion(keyIn, maxParallel, sink);
     }
 
     private static Optional<MachineDynamicMatch> matchSingleKeyRecipe(
@@ -328,6 +611,98 @@ public final class DreamweaverRecipeMatcher {
         return Optional.empty();
     }
 
+    private static MachineDynamicMatch.OutputSink toOutputSink(DreamweaverSink sink) {
+        return new MachineDynamicMatch.OutputSink() {
+            @Override
+            public boolean canFit(List<ItemStack> items, Optional<FluidStack> fluid) {
+                List<FluidStack> fluids = fluid.filter(f -> !f.isEmpty()).map(List::of).orElse(List.of());
+                return sink.canFit(items, fluids, List.of());
+            }
+
+            @Override
+            public void deliver(List<ItemStack> items, Optional<FluidStack> fluid) {
+                List<FluidStack> fluids = fluid.filter(f -> !f.isEmpty()).map(List::of).orElse(List.of());
+                sink.deliver(items, fluids, List.of());
+            }
+        };
+    }
+
+    private static Optional<MachineDynamicMatch> matchMekSps(
+            DistinctGenericKeyInv keyIn,
+            int maxParallel,
+            DreamweaverSink sink
+    ) {
+        if (keyIn == null) {
+            return Optional.empty();
+        }
+        try {
+            Class<?> mekKeyClass = Class.forName("me.ramidzkh.mekae2.ae2.MekanismKey");
+            Class<?> chemStackClass = Class.forName("mekanism.api.chemical.ChemicalStack");
+            Method mekKeyOf = mekKeyClass.getMethod("of", chemStackClass);
+            Method mekKeyGetStack = mekKeyClass.getMethod("getStack");
+            Method chemGetTypeRegistryName = chemStackClass.getMethod("getTypeRegistryName");
+
+            final long poloniumPerAntimatter = com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                    .readSpsInputPerAntimatter();
+            final double spsEnergyAe = com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                    .computeSpsEnergyAe();
+            AEKey poloniumKey = null;
+            long poloniumAmt = 0L;
+            for (int i = 0; i < keyIn.size(); i++) {
+                AEKey k = keyIn.getKey(i);
+                long amt = keyIn.getAmount(i);
+                if (k != null && amt >= poloniumPerAntimatter && mekKeyClass.isInstance(k)) {
+                    Object chemStack = mekKeyGetStack.invoke(k);
+                    Object regName = chemGetTypeRegistryName.invoke(chemStack);
+                    if (ResourceLocation.parse("mekanism:polonium").equals(regName)) {
+                        poloniumKey = k;
+                        poloniumAmt = amt;
+                        break;
+                    }
+                }
+            }
+            if (poloniumKey == null) {
+                return Optional.empty();
+            }
+            Class<?> mekApiClass = Class.forName("mekanism.api.MekanismAPI");
+            Object chemRegistry = mekApiClass.getField("CHEMICAL_REGISTRY").get(null);
+            Method getHolder = chemRegistry.getClass().getMethod("getHolder", ResourceLocation.class);
+            Optional<?> antimatterHolder = (Optional<?>) getHolder.invoke(chemRegistry, ResourceLocation.parse("mekanism:antimatter"));
+            if (antimatterHolder.isEmpty()) {
+                return Optional.empty();
+            }
+            Object antimatterStack = chemStackClass
+                    .getConstructor(net.minecraft.core.Holder.class, long.class)
+                    .newInstance(antimatterHolder.get(), 1L);
+            Object outKeyObj = mekKeyOf.invoke(null, antimatterStack);
+            if (!(outKeyObj instanceof AEKey antimatterKey)) {
+                return Optional.empty();
+            }
+            int maxBatch = (int) Math.min(maxParallel, poloniumAmt / poloniumPerAntimatter);
+            final AEKey finalPolKey = poloniumKey;
+            for (int b = maxBatch; b >= 1; b--) {
+                GenericStack scaledOut = new GenericStack(antimatterKey, b);
+                if (sink.canFit(List.of(), List.of(), List.of(scaledOut))) {
+                    final int finalBatch = b;
+                    return Optional.of(new MachineDynamicMatch(
+                            spsEnergyAe,
+                            100,
+                            finalBatch,
+                            () -> {
+                                int slot = keyIn.findSlot(finalPolKey);
+                                if (slot >= 0) {
+                                    keyIn.extract(slot, finalPolKey, poloniumPerAntimatter * finalBatch, Actionable.MODULATE);
+                                }
+                                sink.deliver(List.of(), List.of(), List.of(new GenericStack(antimatterKey, finalBatch)));
+                            }
+                    ));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
     private static Optional<MachineDynamicMatch> matchMekSeparating(
             Level level,
             FluidTank fluidIn1,
@@ -369,8 +744,14 @@ public final class DreamweaverRecipeMatcher {
                     if (pair == null) {
                         continue;
                     }
-                    Object leftOut = invokeNoArg(pair, "getLeft");
-                    Object rightOut = invokeNoArg(pair, "getRight");
+                    Object leftOut = invokeNoArg(pair, "left");
+                    if (leftOut == null) {
+                        leftOut = invokeNoArg(pair, "getLeft");
+                    }
+                    Object rightOut = invokeNoArg(pair, "right");
+                    if (rightOut == null) {
+                        rightOut = invokeNoArg(pair, "getRight");
+                    }
                     List<GenericStack> keyOuts = new ArrayList<>();
                     if (leftOut != null && !((boolean) chemIsEmpty.invoke(leftOut))) {
                         Object lk = mekKeyOf.invoke(null, leftOut);
@@ -390,13 +771,15 @@ public final class DreamweaverRecipeMatcher {
                         continue;
                     }
                     int maxBatch = Math.min(maxParallel, inFluid.getAmount() / needFluid);
+                    double sepEnergyAe = com.loliprincessnina.sakuramemorial.compat.mekanism.MekanismRecipeCompat
+                            .computeSeparatingEnergyAe(recipe, needFluid);
                     for (int batch = maxBatch; batch >= 1; batch--) {
                         List<GenericStack> scaled = scaleKeys(keyOuts, batch);
                         if (sink.canFit(List.of(), List.of(), scaled)) {
                             final int finalBatch = batch;
                             final FluidTank chosenTank = ft;
                             return Optional.of(new MachineDynamicMatch(
-                                    1000.0,
+                                    sepEnergyAe,
                                     20,
                                     finalBatch,
                                     () -> {
@@ -452,10 +835,30 @@ public final class DreamweaverRecipeMatcher {
                 List<FluidStack> fluidOutputs = new ArrayList<>();
                 List<GenericStack> keyOutputs = new ArrayList<>();
 
-                // Extract inputs
-                Object inputsObj = invokeNoArg(recipe, "inputs");
+                List<FluidStack> fluidInputs = new ArrayList<>();
+                boolean needsEhv = false;
+                long ehvCost = 0L;
+
+                // Extract inputs (supports record-style and getter-style accessors, plus GenericStack/FluidStack elements)
+                Object inputsObj = invokeAny(recipe, "inputs", "getInputs", "itemInputs", "getItemInputs");
                 if (inputsObj instanceof List<?> list) {
                     for (Object elem : list) {
+                        if (elem instanceof GenericStack gs && gs.amount() > 0L) {
+                            if (gs.what() instanceof AEFluidKey fk) {
+                                fluidInputs.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                            } else if (DistinctGenericKeyInv.isAllowedGenericKey(gs.what())) {
+                                keyInputs.add(gs);
+                                if (gs.what().equals(ehvKey)) {
+                                    needsEhv = true;
+                                    ehvCost += gs.amount();
+                                }
+                            }
+                            continue;
+                        }
+                        if (elem instanceof FluidStack fs && !fs.isEmpty()) {
+                            fluidInputs.add(fs.copy());
+                            continue;
+                        }
                         Ingredient ing = extractIngredient(elem);
                         int count = extractCount(elem);
                         if (ing != null && !ing.isEmpty() && count > 0) {
@@ -464,32 +867,62 @@ public final class DreamweaverRecipeMatcher {
                         }
                     }
                 }
+                Object fluidInList = invokeAny(recipe, "fluidInputs", "getFluidInputs");
+                if (fluidInList instanceof List<?> list) {
+                    for (Object elem : list) {
+                        if (elem instanceof FluidStack fs && !fs.isEmpty()) {
+                            fluidInputs.add(fs.copy());
+                        } else if (elem instanceof GenericStack gs && gs.what() instanceof AEFluidKey fk && gs.amount() > 0L) {
+                            fluidInputs.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                        } else if (elem instanceof SizedFluidIngredient sfi && sfi.amount() > 0) {
+                            FluidStack[] matching = sfi.getFluids();
+                            if (matching.length > 0 && !matching[0].isEmpty()) {
+                                fluidInputs.add(matching[0].copyWithAmount(sfi.amount()));
+                            }
+                        }
+                    }
+                }
+                // OverloadProcessingRecipe single fluidInput()
+                Object singleFluidIn = invokeAny(recipe, "fluidInput", "getFluidInput");
+                if (singleFluidIn instanceof FluidStack fs && !fs.isEmpty()) {
+                    fluidInputs.add(fs.copy());
+                } else if (singleFluidIn instanceof SizedFluidIngredient sfi && sfi.amount() > 0) {
+                    FluidStack[] matching = sfi.getFluids();
+                    if (matching.length > 0 && !matching[0].isEmpty()) {
+                        fluidInputs.add(matching[0].copyWithAmount(sfi.amount()));
+                    }
+                }
 
-                // Extract lightning key requirement if present
-                Object costObj = invokeNoArg(recipe, "lightningCost");
-                Object tierObj = invokeNoArg(recipe, "lightningTier");
-                boolean needsEhv = false;
-                long ehvCost = 0L;
+                // Extract lightning key requirement (HV / EHV) if present
+                Object costObj = invokeAny(recipe, "lightningCost", "getLightningCost");
+                Object tierObj = invokeAny(recipe, "lightningTier", "getLightningTier");
                 if (costObj instanceof Number num && num.longValue() > 0 && tierObj != null && keyOfTier != null) {
                     Object lk = keyOfTier.invoke(null, tierObj);
                     if (lk instanceof AEKey aeKey) {
                         keyInputs.add(new GenericStack(aeKey, num.longValue()));
                         if (aeKey.equals(ehvKey)) {
                             needsEhv = true;
-                            ehvCost = num.longValue();
+                            ehvCost += num.longValue();
                         }
                     }
                 }
+                Object hvCostObj = invokeAny(recipe, "hvCost", "getHvCost", "highVoltageCost");
+                if (hvCostObj instanceof Number n && n.longValue() > 0 && hvKey != null) {
+                    keyInputs.add(new GenericStack(hvKey, n.longValue()));
+                }
+                Object ehvCostObj = invokeAny(recipe, "ehvCost", "getEhvCost", "extremeHighVoltageCost");
+                if (ehvCostObj instanceof Number n && n.longValue() > 0 && ehvKey != null) {
+                    keyInputs.add(new GenericStack(ehvKey, n.longValue()));
+                    needsEhv = true;
+                    ehvCost += n.longValue();
+                }
 
                 // Extract output(s)
-                Object resObj = invokeNoArg(recipe, "getResultStack");
-                if (resObj == null) {
-                    resObj = invokeNoArg(recipe, "result");
-                }
+                Object resObj = invokeAny(recipe, "getResultStack", "result", "getResult");
                 if (resObj instanceof ItemStack stack && !stack.isEmpty()) {
                     itemOutputs.add(stack.copy());
                 } else {
-                    Object resultsList = invokeNoArg(recipe, "results");
+                    Object resultsList = invokeAny(recipe, "itemResults", "getItemResults", "results", "getResults", "outputs", "getOutputs");
                     if (resultsList instanceof List<?> list) {
                         for (Object o : list) {
                             if (o instanceof ItemStack s && !s.isEmpty()) {
@@ -502,39 +935,55 @@ public final class DreamweaverRecipeMatcher {
                         }
                     }
                 }
+                Object fluidResObj = invokeAny(recipe, "fluidResult", "getFluidResult");
+                if (fluidResObj instanceof FluidStack fs && !fs.isEmpty()) {
+                    fluidOutputs.add(fs.copy());
+                }
 
-                if (itemIngs.isEmpty() && keyInputs.isEmpty()) {
+                if (itemIngs.isEmpty() && fluidInputs.isEmpty() && keyInputs.isEmpty()) {
                     continue;
                 }
                 if (itemOutputs.isEmpty() && fluidOutputs.isEmpty() && keyOutputs.isEmpty()) {
                     continue;
                 }
 
-                double energy = 4000.0;
-                Object energyObj = invokeNoArg(recipe, "totalEnergy");
+                double energy = DEFAULT_FALLBACK_ENERGY;
+                Object energyObj = invokeAny(recipe, "totalEnergy", "getTotalEnergy", "energy", "getEnergy");
                 if (energyObj instanceof Number n && n.doubleValue() > 0) {
                     energy = n.doubleValue();
+                }
+                int duration = DEFAULT_FALLBACK_TIME;
+                Object timeObj = invokeAny(recipe, "time", "getTime", "duration", "getDuration", "processTime", "getProcessTime");
+                if (timeObj instanceof Number n && n.intValue() > 0) {
+                    duration = n.intValue();
                 }
 
                 Optional<MachineDynamicMatch> match = tryMatchUnified(
                         inputItems, fluidIn1, fluidIn2, keyIn,
                         itemIngs, itemCounts, List.of(),
-                        List.of(), keyInputs,
+                        fluidInputs, keyInputs,
                         itemOutputs, fluidOutputs, keyOutputs,
-                        energy, 60, maxParallel, sink
+                        energy, duration, maxParallel, sink
                 );
                 if (match.isPresent()) {
                     return match;
                 }
-                // Task 2: Lightning Collapse Matrix allows substituting 8x HV for EHV!
+                // Lightning Collapse Matrix allows substituting 8x HV for EHV!
                 if (hasLightningMatrix && needsEhv && ehvCost > 0L && hvKey != null) {
-                    List<GenericStack> substituted = List.of(new GenericStack(hvKey, ehvCost * 8L));
+                    List<GenericStack> substituted = new ArrayList<>();
+                    for (GenericStack gs : keyInputs) {
+                        if (gs.what().equals(ehvKey)) {
+                            substituted.add(new GenericStack(hvKey, gs.amount() * 8L));
+                        } else {
+                            substituted.add(gs);
+                        }
+                    }
                     Optional<MachineDynamicMatch> subMatch = tryMatchUnified(
                             inputItems, fluidIn1, fluidIn2, keyIn,
                             itemIngs, itemCounts, List.of(),
-                            List.of(), substituted,
+                            fluidInputs, substituted,
                             itemOutputs, fluidOutputs, keyOutputs,
-                            energy, 60, maxParallel, sink
+                            energy, duration, maxParallel, sink
                     );
                     if (subMatch.isPresent()) {
                         return subMatch;
@@ -593,9 +1042,17 @@ public final class DreamweaverRecipeMatcher {
                     }
                 }
 
-                Object keyInObj = invokeNoArg(recipe, "getKeyInput");
-                if (keyInObj instanceof GenericStack gs && DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what()) && gs.amount() > 0) {
+                Object keyInObj = invokeAny(recipe, "getKeyInput", "keyInput", "getResourceInput", "resourceInput");
+                if (keyInObj instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
                     keyInputs.add(gs);
+                }
+                Object keyInsObj = invokeAny(recipe, "getKeyInputs", "keyInputs", "getResourceInputs", "resourceInputs");
+                if (keyInsObj instanceof List<?> list) {
+                    for (Object elem : list) {
+                        if (elem instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
+                            keyInputs.add(gs);
+                        }
+                    }
                 }
 
                 Object itemOutObj = invokeNoArg(recipe, "getItemOutputs");
@@ -616,13 +1073,21 @@ public final class DreamweaverRecipeMatcher {
                     }
                 }
 
-                Object keyOutObj = invokeNoArg(recipe, "getKeyOutput");
-                if (keyOutObj instanceof GenericStack gs && DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what()) && gs.amount() > 0) {
+                Object keyOutObj = invokeAny(recipe, "getKeyOutput", "keyOutput", "getResourceOutput", "resourceOutput");
+                if (keyOutObj instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
                     keyOutputs.add(new GenericStack(gs.what(), gs.amount() * outMult));
                 }
+                Object keyOutsObj = invokeAny(recipe, "getKeyOutputs", "keyOutputs", "getResourceOutputs", "resourceOutputs");
+                if (keyOutsObj instanceof List<?> list) {
+                    for (Object elem : list) {
+                        if (elem instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
+                            keyOutputs.add(new GenericStack(gs.what(), gs.amount() * outMult));
+                        }
+                    }
+                }
 
-                int duration = 60;
-                Object ticksObj = invokeNoArg(recipe, "getProcessTicks");
+                int duration = DEFAULT_FALLBACK_TIME;
+                Object ticksObj = invokeAny(recipe, "getProcessTicks", "processTicks", "getTime", "time");
                 if (ticksObj instanceof Number n && n.intValue() > 0) {
                     duration = n.intValue();
                 }
@@ -632,7 +1097,7 @@ public final class DreamweaverRecipeMatcher {
                         itemIngs, itemCounts, List.of(),
                         fluidInputs, keyInputs,
                         itemOutputs, fluidOutputs, keyOutputs,
-                        4000.0 * energyMult, duration, maxParallel, sink
+                        DEFAULT_FALLBACK_ENERGY * energyMult, duration, maxParallel, sink
                 );
                 if (match.isPresent()) {
                     return match;
@@ -648,6 +1113,7 @@ public final class DreamweaverRecipeMatcher {
             ItemStackHandler inputItems,
             FluidTank fluidIn1,
             FluidTank fluidIn2,
+            DistinctGenericKeyInv keyIn,
             int maxParallel,
             boolean hasMultiplicationCard,
             DreamweaverSink sink
@@ -661,8 +1127,9 @@ public final class DreamweaverRecipeMatcher {
                 List<Ingredient> itemIngs = new ArrayList<>();
                 List<Integer> itemCounts = new ArrayList<>();
                 List<FluidStack> fluidInputs = new ArrayList<>();
+                List<GenericStack> keyInputs = new ArrayList<>();
 
-                Object inputsObj = invokeNoArg(recipe, "inputs");
+                Object inputsObj = invokeAny(recipe, "inputs", "getInputs");
                 if (inputsObj instanceof List<?> list) {
                     for (Object elem : list) {
                         Ingredient ing = extractIngredient(elem);
@@ -674,22 +1141,73 @@ public final class DreamweaverRecipeMatcher {
                     }
                 }
 
-                Object fluidInObj = invokeNoArg(recipe, "getFluidInput");
+                Object fluidInObj = invokeAny(recipe, "getFluidInput", "fluidInput");
                 if (fluidInObj instanceof GenericStack gs && gs.what() instanceof AEFluidKey fk && gs.amount() > 0) {
                     fluidInputs.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
                 }
+                Object keyInObj = invokeAny(recipe, "getKeyInput", "keyInput");
+                if (keyInObj instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
+                    keyInputs.add(gs);
+                }
 
-                Object resObj = invokeNoArg(recipe, "result");
+                Object resObj = invokeAny(recipe, "result", "getResult");
                 if (!(resObj instanceof ItemStack out) || out.isEmpty()) {
                     continue;
                 }
 
                 Optional<MachineDynamicMatch> match = tryMatchUnified(
-                        inputItems, fluidIn1, fluidIn2, null,
+                        inputItems, fluidIn1, fluidIn2, keyIn,
                         itemIngs, itemCounts, List.of(),
-                        fluidInputs, List.of(),
+                        fluidInputs, keyInputs,
                         List.of(out.copyWithCount(out.getCount() * outMult)), List.of(), List.of(),
-                        4000.0 * energyMult, 40, maxParallel, sink
+                        DEFAULT_FALLBACK_ENERGY * energyMult, DEFAULT_FALLBACK_TIME, maxParallel, sink
+                );
+                if (match.isPresent()) {
+                    return match;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<MachineDynamicMatch> matchDataIntegratedCharger(
+            Level level,
+            ItemStackHandler inputItems,
+            DistinctGenericKeyInv keyIn,
+            int maxParallel,
+            boolean hasMultiplicationCard,
+            DreamweaverSink sink
+    ) {
+        try {
+            Collection<? extends RecipeHolder<?>> holders = getRecipesByType(level, "data_energistics:data_integrated_charger");
+            int outMult = hasMultiplicationCard ? 2 : 1;
+            double energyMult = hasMultiplicationCard ? 1.5 : 1.0;
+            for (RecipeHolder<?> holder : holders) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> itemIngs = new ArrayList<>();
+                List<Integer> itemCounts = new ArrayList<>();
+                Object inputsObj = invokeAny(recipe, "inputs", "getInputs");
+                if (inputsObj instanceof List<?> list) {
+                    for (Object elem : list) {
+                        Ingredient ing = extractIngredient(elem);
+                        int count = extractCount(elem);
+                        if (ing != null && !ing.isEmpty() && count > 0) {
+                            itemIngs.add(ing);
+                            itemCounts.add(count);
+                        }
+                    }
+                }
+                Object resObj = invokeAny(recipe, "result", "getResult");
+                if (itemIngs.isEmpty() || !(resObj instanceof ItemStack out) || out.isEmpty()) {
+                    continue;
+                }
+                Optional<MachineDynamicMatch> match = tryMatchUnified(
+                        inputItems, null, null, keyIn,
+                        itemIngs, itemCounts, List.of(),
+                        List.of(), List.of(),
+                        List.of(out.copyWithCount(out.getCount() * outMult)), List.of(), List.of(),
+                        DEFAULT_FALLBACK_ENERGY * energyMult, DEFAULT_FALLBACK_TIME, maxParallel, sink
                 );
                 if (match.isPresent()) {
                     return match;
@@ -703,6 +1221,7 @@ public final class DreamweaverRecipeMatcher {
     private static Optional<MachineDynamicMatch> matchDataCharger(
             Level level,
             ItemStackHandler inputItems,
+            DistinctGenericKeyInv keyIn,
             int maxParallel,
             boolean hasMultiplicationCard,
             DreamweaverSink sink
@@ -711,6 +1230,12 @@ public final class DreamweaverRecipeMatcher {
             Collection<? extends RecipeHolder<?>> holders = getRecipesByType(level, "data_energistics:data_charger");
             int outMult = hasMultiplicationCard ? 2 : 1;
             double energyMult = hasMultiplicationCard ? 1.5 : 1.0;
+            AEKey dataFlowKey = null;
+            try {
+                Class<?> dfClass = Class.forName("com.fish_dan_.data_energistics.integration.ae.ae2.key.DataFlowKey");
+                dataFlowKey = (AEKey) dfClass.getField("INSTANCE").get(null);
+            } catch (Throwable ignored) {
+            }
             for (RecipeHolder<?> holder : holders) {
                 Recipe<?> recipe = holder.value();
                 List<Ingredient> ings = recipe.getIngredients();
@@ -725,12 +1250,27 @@ public final class DreamweaverRecipeMatcher {
                 for (int i = 0; i < ings.size(); i++) {
                     counts.add(1);
                 }
+                List<GenericStack> keyInputs = new ArrayList<>();
+                Object keyInObj = invokeAny(recipe, "getKeyInput", "keyInput");
+                if (keyInObj instanceof GenericStack gs && DistinctGenericKeyInv.isAllowedGenericKey(gs.what()) && gs.amount() > 0) {
+                    keyInputs.add(gs);
+                } else if (dataFlowKey != null) {
+                    Object dfObj = invokeAny(recipe, "getDataFlow", "dataFlow");
+                    if (dfObj instanceof Number n && n.longValue() > 0L) {
+                        keyInputs.add(new GenericStack(dataFlowKey, n.longValue()));
+                    }
+                }
+                double energy = DEFAULT_FALLBACK_ENERGY;
+                Object powerObj = invokeAny(recipe, "getPower", "power");
+                if (powerObj instanceof Number n && n.doubleValue() > 0.0) {
+                    energy = Math.max(400.0, n.doubleValue());
+                }
                 Optional<MachineDynamicMatch> match = tryMatchUnified(
-                        inputItems, null, null, null,
+                        inputItems, null, null, keyIn,
                         ings, counts, List.of(),
-                        List.of(), List.of(),
+                        List.of(), keyInputs,
                         List.of(out.copyWithCount(out.getCount() * outMult)), List.of(), List.of(),
-                        2000.0 * energyMult, 20, maxParallel, sink
+                        energy * energyMult, DEFAULT_FALLBACK_TIME, maxParallel, sink
                 );
                 if (match.isPresent()) {
                     return match;
@@ -803,22 +1343,22 @@ public final class DreamweaverRecipeMatcher {
                     }
                 }
 
-                Object gravObj = invokeNoArg(recipe, "gravitons");
+                Object gravObj = invokeAny(recipe, "gravitons", "getGravitons", "gravitonCost", "getGravitonCost");
                 if (gravObj instanceof Number n && n.longValue() > 0) {
                     keyInputs.add(new GenericStack(gravitonKey, n.longValue()));
                 }
-                Object antiGravObj = invokeNoArg(recipe, "antigravitons");
+                Object antiGravObj = invokeAny(recipe, "antigravitons", "getAntigravitons", "antiGravitons", "getAntiGravitons", "antigravitonCost", "getAntiGravitonCost");
                 if (antiGravObj instanceof Number n && n.longValue() > 0) {
                     keyInputs.add(new GenericStack(antiGravitonKey, n.longValue()));
                 }
 
-                Object netCostsObj = invokeNoArg(recipe, "networkCosts");
+                Object netCostsObj = invokeAny(recipe, "networkCosts", "getNetworkCosts");
                 if (netCostsObj instanceof List<?> list) {
                     for (Object elem : list) {
                         if (elem instanceof GenericStack gs && gs.amount() > 0) {
                             if (gs.what() instanceof AEFluidKey fk) {
                                 fluidInputs.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
-                            } else if (DistinctGenericKeyInv.isNonItemNonFluidKey(gs.what())) {
+                            } else if (DistinctGenericKeyInv.isAllowedGenericKey(gs.what())) {
                                 keyInputs.add(gs);
                             }
                         }
@@ -857,13 +1397,13 @@ public final class DreamweaverRecipeMatcher {
                     }
                 }
 
-                int duration = 60;
-                Object timeObj = invokeNoArg(recipe, "time");
+                int duration = DEFAULT_FALLBACK_TIME;
+                Object timeObj = invokeAny(recipe, "time", "getTime", "duration", "getDuration");
                 if (timeObj instanceof Number n && n.intValue() > 0) {
                     duration = n.intValue();
                 }
-                double energy = 4000.0;
-                Object energyObj = invokeNoArg(recipe, "energy");
+                double energy = DEFAULT_FALLBACK_ENERGY;
+                Object energyObj = invokeAny(recipe, "energy", "getEnergy", "totalEnergy", "getTotalEnergy");
                 if (energyObj instanceof Number n && n.doubleValue() > 0) {
                     energy = n.doubleValue();
                 }
@@ -912,28 +1452,37 @@ public final class DreamweaverRecipeMatcher {
             return Optional.empty();
         }
 
-        // 2. Check fluid inputs against dual tanks
+        // 2. Check fluid inputs (route directly into AEKey slots as AEFluidKey when standalone tanks are absent)
+        boolean fluidsInGenericKeys = (fluidIn1 == null && fluidIn2 == null && keyIn != null);
         int[] fluidTankAssignments = new int[fluidInputs.size()];
         int maxFluidBatch = maxParallel;
-        for (int i = 0; i < fluidInputs.size(); i++) {
-            FluidStack req = fluidInputs.get(i);
-            if (fluidIn1 != null && !fluidIn1.isEmpty()
-                    && FluidStack.isSameFluidSameComponents(fluidIn1.getFluid(), req)
-                    && fluidIn1.getFluidAmount() >= req.getAmount()) {
-                fluidTankAssignments[i] = 1;
-                maxFluidBatch = Math.min(maxFluidBatch, fluidIn1.getFluidAmount() / req.getAmount());
-            } else if (fluidIn2 != null && !fluidIn2.isEmpty()
-                    && FluidStack.isSameFluidSameComponents(fluidIn2.getFluid(), req)
-                    && fluidIn2.getFluidAmount() >= req.getAmount()) {
-                fluidTankAssignments[i] = 2;
-                maxFluidBatch = Math.min(maxFluidBatch, fluidIn2.getFluidAmount() / req.getAmount());
-            } else {
-                return Optional.empty();
+        Map<AEKey, Long> mergedKeys = new LinkedHashMap<>();
+        if (fluidsInGenericKeys) {
+            for (FluidStack req : fluidInputs) {
+                if (req != null && !req.isEmpty()) {
+                    mergedKeys.merge(AEFluidKey.of(req), (long) req.getAmount(), Long::sum);
+                }
+            }
+        } else {
+            for (int i = 0; i < fluidInputs.size(); i++) {
+                FluidStack req = fluidInputs.get(i);
+                if (fluidIn1 != null && !fluidIn1.isEmpty()
+                        && FluidStack.isSameFluidSameComponents(fluidIn1.getFluid(), req)
+                        && fluidIn1.getFluidAmount() >= req.getAmount()) {
+                    fluidTankAssignments[i] = 1;
+                    maxFluidBatch = Math.min(maxFluidBatch, fluidIn1.getFluidAmount() / req.getAmount());
+                } else if (fluidIn2 != null && !fluidIn2.isEmpty()
+                        && FluidStack.isSameFluidSameComponents(fluidIn2.getFluid(), req)
+                        && fluidIn2.getFluidAmount() >= req.getAmount()) {
+                    fluidTankAssignments[i] = 2;
+                    maxFluidBatch = Math.min(maxFluidBatch, fluidIn2.getFluidAmount() / req.getAmount());
+                } else {
+                    return Optional.empty();
+                }
             }
         }
 
-        // 3. Check generic AEKey inputs (merge duplicate keys)
-        Map<AEKey, Long> mergedKeys = new LinkedHashMap<>();
+        // 3. Check generic AEKey inputs (merge duplicate keys, including fluid keys if merged above)
         for (GenericStack gs : keyInputs) {
             if (gs != null && gs.amount() > 0L) {
                 mergedKeys.merge(gs.what(), gs.amount(), Long::sum);
@@ -1075,13 +1624,18 @@ public final class DreamweaverRecipeMatcher {
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     private static Collection<? extends RecipeHolder<?>> getRecipesByType(Level level, String typeId) {
-        RecipeType<?> type = BuiltInRegistries.RECIPE_TYPE.get(ResourceLocation.parse(typeId));
-        if (type == null) {
-            return List.of();
+        return GlobalRecipeSortCache.getSortedExternalRecipes(level, typeId);
+    }
+
+    private static Object invokeAny(Object target, String... methodNames) {
+        for (String name : methodNames) {
+            Object val = invokeNoArg(target, name);
+            if (val != null) {
+                return val;
+            }
         }
-        return level.getRecipeManager().getAllRecipesFor((RecipeType) type);
+        return null;
     }
 
     private static Object invokeNoArg(Object target, String methodName) {

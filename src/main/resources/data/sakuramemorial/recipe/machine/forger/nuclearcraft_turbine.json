@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nuclearcraft"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:turbine_controller",
+      "count": 1
+    },
+    {
+      "item": "nuclearcraft:turbine_casing",
+      "count": 150
+    },
+    {
+      "item": "nuclearcraft:turbine_port",
+      "count": 4
+    },
+    {
+      "item": "nuclearcraft:turbine_bearing",
+      "count": 2
+    },
+    {
+      "item": "nuclearcraft:turbine_rotor_shaft",
+      "count": 16
+    },
+    {
+      "item": "nuclearcraft:turbine_sic_sic_cmc_rotor_blade",
+      "count": 64
+    },
+    {
+      "item": "nuclearcraft:turbine_gold_coil",
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "nuclearcraft:turbine"
+      }
+    }
+  ]
+}

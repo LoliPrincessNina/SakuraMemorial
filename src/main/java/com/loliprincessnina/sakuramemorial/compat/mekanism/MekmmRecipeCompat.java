@@ -1,5 +1,6 @@
 package com.loliprincessnina.sakuramemorial.compat.mekanism;
 
+import com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache;
 import com.loliprincessnina.sakuramemorial.recipe.MachineDynamicMatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -233,5 +235,102 @@ public final class MekmmRecipeCompat {
         Method matchMethod = ing.getClass().getMethod("getMatchingInstance", ItemStack.class);
         Object res = matchMethod.invoke(ing, stack);
         return res instanceof ItemStack s ? s : ItemStack.EMPTY;
+    }
+
+    public static List<com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe> collectJeiRecipes(Level level) {
+        List<com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe> out = new ArrayList<>();
+        // Mekmm Pressing (Pressing -> Polymerizer)
+        net.minecraft.world.item.crafting.Ingredient pressFn = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(
+                com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.MEKMM_PRESSING);
+        for (RecipeHolder<?> holder : GlobalRecipeSortCache.getSortedExternalRecipes(level, PRESSING_TYPE_ID.toString())) {
+            try {
+                Recipe<?> raw = holder.value();
+                List<net.neoforged.neoforge.common.crafting.SizedIngredient> ins = new ArrayList<>();
+                Object ing1 = raw.getClass().getMethod("getFirstInput").invoke(raw);
+                Object ing2 = raw.getClass().getMethod("getSecondInput").invoke(raw);
+                Object ing3 = raw.getClass().getMethod("getThirdInput").invoke(raw);
+                ItemStack repMain = firstItemRep(ing1);
+                ItemStack repExtra = firstItemRep(ing2);
+                ItemStack repSecond = firstItemRep(ing3);
+                if (repMain.isEmpty() || repExtra.isEmpty() || repSecond.isEmpty()) {
+                    continue;
+                }
+                ins.add(extractSizedIngredient(ing1, repMain));
+                ins.add(extractSizedIngredient(ing2, repExtra));
+                ins.add(extractSizedIngredient(ing3, repSecond));
+                Object outObj = raw.getClass().getMethod("getOutput", ItemStack.class, ItemStack.class, ItemStack.class)
+                        .invoke(raw, repMain, repExtra, repSecond);
+                if (outObj instanceof ItemStack res && !res.isEmpty()) {
+                    out.add(new com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe(
+                            com.loliprincessnina.sakuramemorial.machine.SakuraMachineType.SAKURA_POLYMERIZER,
+                            com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode.POLYMERIZE,
+                            pressFn, Optional.empty(), ins, Optional.empty(), List.of(res.copy()), Optional.empty(),
+                            1600.0, 60, null, null
+                    ).withRecipeId(holder.id()));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        // Mekmm Recycling (with output chance -> Disintegrator)
+        net.minecraft.world.item.crafting.Ingredient recycleFn = com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.ingredientOf(
+                com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups.MEKMM_RECYCLING);
+        for (RecipeHolder<?> holder : GlobalRecipeSortCache.getSortedExternalRecipes(level, RECYCLING_TYPE_ID.toString())) {
+            try {
+                Recipe<?> raw = holder.value();
+                Object inIng = raw.getClass().getMethod("getInput").invoke(raw);
+                ItemStack repIn = firstItemRep(inIng);
+                if (repIn.isEmpty()) {
+                    continue;
+                }
+                Object chanceOut = raw.getClass().getMethod("getOutput", ItemStack.class).invoke(raw, repIn);
+                if (chanceOut == null) {
+                    continue;
+                }
+                Object maxOutObj = chanceOut.getClass().getMethod("getMaxChanceOutput").invoke(chanceOut);
+                Object chanceObj = raw.getClass().getMethod("getOutputChance").invoke(raw);
+                if (maxOutObj instanceof ItemStack maxOut && !maxOut.isEmpty()) {
+                    float ch = chanceObj instanceof Number n ? n.floatValue() : 1.0F;
+                    if (ch > 0.0F) {
+                        out.add(new com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe(
+                                com.loliprincessnina.sakuramemorial.machine.SakuraMachineType.SAKURA_DISINTEGRATOR,
+                                com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode.CRUSHING,
+                                recycleFn, Optional.empty(),
+                                List.of(extractSizedIngredient(inIng, repIn)),
+                                Optional.empty(), List.of(maxOut.copy()), Optional.empty(),
+                                1000.0, 60, null, null
+                        ).withOutputChances(List.of(ch)).withRecipeId(holder.id()));
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return out;
+    }
+
+    private static net.neoforged.neoforge.common.crafting.SizedIngredient extractSizedIngredient(Object ing, ItemStack fallback) {
+        if (ing != null) {
+            try {
+                Object inner = ing.getClass().getMethod("ingredient").invoke(ing);
+                if (inner instanceof net.neoforged.neoforge.common.crafting.SizedIngredient si) {
+                    return si;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return net.neoforged.neoforge.common.crafting.SizedIngredient.of(fallback.getItem(), Math.max(1, fallback.getCount()));
+    }
+
+    private static ItemStack firstItemRep(Object ing) {
+        if (ing == null) {
+            return ItemStack.EMPTY;
+        }
+        try {
+            Object reps = ing.getClass().getMethod("getRepresentations").invoke(ing);
+            if (reps instanceof List<?> list && !list.isEmpty() && list.getFirst() instanceof ItemStack st) {
+                return st.copy();
+            }
+        } catch (Throwable ignored) {
+        }
+        return ItemStack.EMPTY;
     }
 }

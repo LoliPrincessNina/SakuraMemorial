@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia_delight"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "type": "neoforge:components",
+      "items": "sakuramemorial:filled_module",
+      "components": {
+        "sakuramemorial:recipe_group": "avaritia_delight:stove"
+      },
+      "strict": false,
+      "count": 1
+    },
+    {
+      "item": "avaritia_delight:extreme_cooking_pot",
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "avaritia_delight:cooking"
+      }
+    }
+  ]
+}

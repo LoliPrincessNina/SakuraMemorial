@@ -5,6 +5,7 @@ import com.loliprincessnina.sakuramemorial.compat.jei.SakuraJeiRecipe;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineMode;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
+import com.loliprincessnina.sakuramemorial.module.ModuleRecipeGroups;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -57,7 +58,7 @@ public final class VanillaPackingRecipeHelper {
     private static final ResourceLocation SINGULARITY_BLOCK_ID = ResourceLocation.parse("data_energistics:singularity_block");
 
     public static boolean isExcludedFromMatterBallCondense(ItemStack stack) {
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() || ModItems.isPlaceholder(stack)) {
             return true;
         }
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
@@ -71,12 +72,12 @@ public final class VanillaPackingRecipeHelper {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        if (functionStack.isEmpty()) {
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(functionStack);
+        if (fnGroup == null) {
             return Optional.empty();
         }
-        Item fn = functionStack.getItem();
 
-        if (fn == ModItems.MATTER_BALL_MODULE.get()) {
+        if (ModuleRecipeGroups.MATTER_BALL.equals(fnGroup)) {
             Item matterBall = BuiltInRegistries.ITEM.get(MATTER_BALL_ID);
             if (matterBall == Items.AIR) {
                 return Optional.empty();
@@ -88,7 +89,7 @@ public final class VanillaPackingRecipeHelper {
             return matchAnyFluidForMatterBall(inputFluidTank, matterBall, maxParallel, sink);
         }
 
-        if (fn == ModItems.SINGULARITY_MODULE.get()) {
+        if (ModuleRecipeGroups.SINGULARITY.equals(fnGroup)) {
             Item matterBall = BuiltInRegistries.ITEM.get(MATTER_BALL_ID);
             Item singularity = BuiltInRegistries.ITEM.get(SINGULARITY_ID);
             if (matterBall == Items.AIR || singularity == Items.AIR) {
@@ -98,7 +99,7 @@ public final class VanillaPackingRecipeHelper {
                     new ItemStack(singularity, 1), 8000.0, 100, maxParallel, sink);
         }
 
-        if (fn == ModItems.SINGULARITY_BLOCK_MODULE.get() && ModList.get().isLoaded("data_energistics")) {
+        if (ModuleRecipeGroups.SINGULARITY_BLOCK.equals(fnGroup) && ModList.get().isLoaded("data_energistics")) {
             Item singularity = BuiltInRegistries.ITEM.get(SINGULARITY_ID);
             Optional<Item> singularityBlock = DataEnergisticsCompat.getSingularityBlock();
             if (singularity == Items.AIR || singularityBlock.isEmpty()) {
@@ -240,16 +241,16 @@ public final class VanillaPackingRecipeHelper {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        if (functionStack.isEmpty()) {
+        ResourceLocation fnGroup = ModuleRecipeGroups.getRecipeGroup(functionStack);
+        if (fnGroup == null) {
             return Optional.empty();
         }
-        Item fn = functionStack.getItem();
-        if (fn == ModItems.COIN_MOLD.get()) {
+        if (ModuleRecipeGroups.COIN_MOLD.equals(fnGroup)) {
             return matchOptionalCoinNuggets(inputItems, maxParallel, sink);
         }
-        boolean isUnpack = fn == ModItems.UNPACKING_MOLD.get();
-        boolean isPack2 = fn == ModItems.PACKING_MOLD_2X2.get();
-        boolean isPack3 = fn == ModItems.PACKING_MOLD_3X3.get();
+        boolean isUnpack = ModuleRecipeGroups.UNPACKING_MOLD.equals(fnGroup);
+        boolean isPack2 = ModuleRecipeGroups.PACKING_MOLD_2X2.equals(fnGroup);
+        boolean isPack3 = ModuleRecipeGroups.PACKING_MOLD_3X3.equals(fnGroup);
         if (!isUnpack && !isPack2 && !isPack3) {
             return Optional.empty();
         }
@@ -303,30 +304,30 @@ public final class VanillaPackingRecipeHelper {
     ) {
         Set<String> existingKeys = new HashSet<>();
         for (SakuraJeiRecipe existing : existingSynthesizerRecipes) {
-            Item mold = firstItem(existing.functionItem());
+            ResourceLocation moldId = firstFunctionId(existing.functionItem());
             Item out = existing.itemOutputs().isEmpty() ? Items.AIR : existing.itemOutputs().getFirst().getItem();
             Item in = existing.itemInputs().isEmpty() ? Items.AIR : firstItem(existing.itemInputs().getFirst().ingredient());
-            if (mold != Items.AIR && in != Items.AIR && out != Items.AIR) {
-                existingKeys.add(recipeKey(mold, in, out));
+            if (moldId != null && in != Items.AIR && out != Items.AIR) {
+                existingKeys.add(recipeKey(moldId, in, out));
             }
         }
 
         List<SakuraJeiRecipe> results = new ArrayList<>();
-        Ingredient pack2Mold = Ingredient.of(ModItems.PACKING_MOLD_2X2.get());
-        Ingredient pack3Mold = Ingredient.of(ModItems.PACKING_MOLD_3X3.get());
-        Ingredient unpackMold = Ingredient.of(ModItems.UNPACKING_MOLD.get());
+        Ingredient pack2Mold = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.PACKING_MOLD_2X2);
+        Ingredient pack3Mold = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.PACKING_MOLD_3X3);
+        Ingredient unpackMold = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.UNPACKING_MOLD);
 
         for (UniformCraftingEntry entry : scanUniformCraftingRecipes(level)) {
-            Item packMoldItem = entry.gridSide() == 3
-                    ? ModItems.PACKING_MOLD_3X3.get()
-                    : ModItems.PACKING_MOLD_2X2.get();
+            ResourceLocation packMoldId = entry.gridSide() == 3
+                    ? ModuleRecipeGroups.PACKING_MOLD_3X3
+                    : ModuleRecipeGroups.PACKING_MOLD_2X2;
             Ingredient packMold = entry.gridSide() == 3 ? pack3Mold : pack2Mold;
 
             Item repIn = entry.unpackOutput().getItem();
             Item outItem = entry.output().getItem();
 
             // 1. Packing recipe
-            String pKey = recipeKey(packMoldItem, repIn, outItem);
+            String pKey = recipeKey(packMoldId, repIn, outItem);
             if (existingKeys.add(pKey)) {
                 results.add(new SakuraJeiRecipe(
                         SakuraMachineType.SAKURA_SYNTHESIZER,
@@ -345,7 +346,7 @@ public final class VanillaPackingRecipeHelper {
             }
 
             // 2. Unpacking recipe
-            String uKey = recipeKey(ModItems.UNPACKING_MOLD.get(), outItem, repIn);
+            String uKey = recipeKey(ModuleRecipeGroups.UNPACKING_MOLD, outItem, repIn);
             if (!entry.unpackOutput().isEmpty() && existingKeys.add(uKey)) {
                 results.add(new SakuraJeiRecipe(
                         SakuraMachineType.SAKURA_SYNTHESIZER,
@@ -364,7 +365,7 @@ public final class VanillaPackingRecipeHelper {
             }
         }
         // Optional nugget -> coin recipes (when modded #c:nuggets/copper, diamond, or netherite exist)
-        Ingredient coinMold = Ingredient.of(ModItems.COIN_MOLD.get());
+        Ingredient coinMold = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.COIN_MOLD);
         for (OptionalCoinNuggetEntry entry : getOptionalCoinNuggetEntries()) {
             results.add(new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_SYNTHESIZER,
@@ -582,8 +583,17 @@ public final class VanillaPackingRecipeHelper {
         return items.length > 0 && !items[0].isEmpty() ? items[0].getItem() : Items.AIR;
     }
 
-    private static String recipeKey(Item mold, Item input, Item output) {
-        return BuiltInRegistries.ITEM.getKey(mold) + "|"
+    private static ResourceLocation firstFunctionId(Ingredient ing) {
+        ItemStack[] items = ing.getItems();
+        if (items.length == 0 || items[0].isEmpty()) {
+            return null;
+        }
+        ResourceLocation group = ModuleRecipeGroups.getRecipeGroup(items[0]);
+        return group != null ? group : BuiltInRegistries.ITEM.getKey(items[0].getItem());
+    }
+
+    private static String recipeKey(ResourceLocation moldId, Item input, Item output) {
+        return moldId + "|"
                 + BuiltInRegistries.ITEM.getKey(input) + "->"
                 + BuiltInRegistries.ITEM.getKey(output);
     }

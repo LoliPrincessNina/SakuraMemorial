@@ -138,4 +138,12 @@ public final class PhasorChemicalBridge {
         PhasorChemicalCompat.interactChemicalTankWithCarriedItem(
                 handler, tankIndex, isOutputTank, hasDualChemicalTanks, player, menu, isExtract, isShift);
     }
+
+    @Nullable
+    public static net.minecraft.resources.ResourceLocation getContainedChemicalId(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty() || !isMekanismLoaded()) {
+            return null;
+        }
+        return PhasorChemicalCompat.getContainedChemicalId(stack);
+    }
 }

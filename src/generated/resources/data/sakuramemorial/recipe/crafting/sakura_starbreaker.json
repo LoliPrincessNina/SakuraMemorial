@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:annihilation_core"
+    },
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "P": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "S": {
+      "item": "minecraft:diamond_shovel"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "ACA",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_starbreaker"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bigreactors"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorcontroller",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorwasteinjector",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorfluidinjector",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessoroutputport",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorpowerport",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorcollector",
+      "count": 1
+    },
+    {
+      "item": "bigreactors:reprocessorcasing",
+      "count": 52
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "bigreactors:reprocessor"
+      }
+    }
+  ]
+}

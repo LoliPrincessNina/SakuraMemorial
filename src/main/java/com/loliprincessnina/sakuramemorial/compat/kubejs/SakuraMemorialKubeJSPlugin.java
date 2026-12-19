@@ -18,7 +18,7 @@ public class SakuraMemorialKubeJSPlugin implements KubeJSPlugin {
                 SakuraMachineRecipeSchema.GENERIC_SCHEMA
         );
         for (SakuraMachineType machineType : SakuraMachineType.values()) {
-            if (machineType == SakuraMachineType.OMNI_GALVANIZER || machineType == SakuraMachineType.SAKURA_GENERATOR) {
+            if (machineType == SakuraMachineType.SAKURA_GALVANIZER || machineType == SakuraMachineType.SAKURA_GENERATOR) {
                 continue;
             }
             registry.register(

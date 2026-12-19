@@ -14,6 +14,6 @@
     }
   ],
   "machine": "sakura_synthesizer",
-  "module": "sakuramemorial:enlightened_astral_press",
+  "recipe_group": "sakuramemorial:enlightened_astral_press",
   "time": 150
 }
