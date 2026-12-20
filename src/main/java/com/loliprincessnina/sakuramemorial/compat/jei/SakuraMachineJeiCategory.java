@@ -1,6 +1,5 @@
 package com.loliprincessnina.sakuramemorial.compat.jei;
 
-import appeng.api.client.AEKeyRendering;
 import appeng.api.stacks.GenericStack;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
@@ -15,6 +14,7 @@ import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -48,6 +48,49 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
     private static final int AE_BORDER = 0xFF624252;
     private static final int AE_HIGHLIGHT = 0xFFFFF2F7;
     private static final int AE_SHADOW = 0xFFCE98AE;
+
+    private static final IIngredientRenderer<ItemStack> LARGE_STACK_ITEM_RENDERER = new IIngredientRenderer<>() {
+        @Override
+        public void render(GuiGraphics guiGraphics, @org.jetbrains.annotations.Nullable ItemStack ingredient) {
+            if (ingredient == null || ingredient.isEmpty()) {
+                return;
+            }
+            RenderSystem.enableDepthTest();
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            var font = net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(ingredient)
+                    .getFont(ingredient, net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.FontContext.ITEM_COUNT);
+            if (font == null) {
+                font = mc.font;
+            }
+            guiGraphics.renderFakeItem(ingredient, 0, 0);
+            if (ingredient.getCount() > 99) {
+                guiGraphics.renderItemDecorations(font, ingredient, 0, 0, "");
+                String compact = com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats
+                        .formatCompactNumber(ingredient.getCount());
+                guiGraphics.pose().pushPose();
+                guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
+                float scale = 0.65F;
+                guiGraphics.pose().scale(scale, scale, 1.0F);
+                int drawX = Math.round(16.0F / scale) - font.width(compact);
+                int drawY = Math.round(16.0F / scale) - font.lineHeight;
+                guiGraphics.drawString(font, compact, drawX, drawY, 0xFFFFFF, true);
+                guiGraphics.pose().popPose();
+            } else {
+                guiGraphics.renderItemDecorations(font, ingredient, 0, 0);
+            }
+            RenderSystem.disableBlend();
+        }
+
+        @Override
+        public List<Component> getTooltip(ItemStack ingredient, net.minecraft.world.item.TooltipFlag tooltipFlag) {
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            return ingredient.getTooltipLines(
+                    net.minecraft.world.item.Item.TooltipContext.of(mc.level),
+                    mc.player,
+                    tooltipFlag
+            );
+        }
+    };
 
     private final SakuraMachineType machineType;
     private final RecipeType<SakuraJeiRecipe> recipeType;
@@ -234,8 +277,11 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
             List<ItemStack> stacks = Arrays.stream(sized.getItems())
                     .map(s -> s.copyWithCount(sized.count()))
                     .toList();
-            IRecipeSlotBuilder slot = builder.addSlot(RecipeIngredientRole.INPUT, sx, sy)
-                    .addItemStacks(stacks);
+            IRecipeSlotBuilder slot = builder.addSlot(RecipeIngredientRole.INPUT, sx, sy);
+            if (sized.count() > 99) {
+                slot.setCustomRenderer(VanillaTypes.ITEM_STACK, LARGE_STACK_ITEM_RENDERER);
+            }
+            slot.addItemStacks(stacks);
             attachExactCountTooltip(slot, 1.0F, recipe.isInputUnconsumed(i));
             if (recipe.extraRequiresHint() != null && !recipe.extraRequiresHint().isEmpty()) {
                 String hintKey = recipe.extraRequiresHint();
@@ -253,8 +299,12 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
             int row = i / outCols;
             int sx = machineType.getOutputX() + col * 18 + 1;
             int sy = machineType.getOutputY() - CROP_TOP + row * 18 + 1;
-            IRecipeSlotBuilder slot = builder.addSlot(RecipeIngredientRole.OUTPUT, sx, sy)
-                    .addItemStack(outputs.get(i));
+            ItemStack outStack = outputs.get(i);
+            IRecipeSlotBuilder slot = builder.addSlot(RecipeIngredientRole.OUTPUT, sx, sy);
+            if (outStack.getCount() > 99) {
+                slot.setCustomRenderer(VanillaTypes.ITEM_STACK, LARGE_STACK_ITEM_RENDERER);
+            }
+            slot.addItemStack(outStack);
             attachExactCountTooltip(slot, recipe.getOutputChance(i), false);
         }
 
@@ -433,9 +483,6 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                 int sx = baseInX + (inSlotIdx % 4) * 18 + 1;
                 int sy = baseInY + (inSlotIdx / 4) * 18 + 1;
                 inSlotIdx++;
-                if (!(keyStack.what() instanceof SakuraMemorialKey)) {
-                    drawClippedGenericKeyIcon(mc, guiGraphics, sx, sy, keyStack.what());
-                }
                 drawCompactLabel(guiGraphics, font, sx, sy,
                         isMbKey(keyStack.what()) ? formatMbCompact(keyStack.amount()) : Long.toString(keyStack.amount()));
             }
@@ -475,9 +522,6 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                     int sx = baseOutX + (outSlotIdx % 4) * 18 + 1;
                     int sy = baseOutY + (outSlotIdx / 4) * 18 + 1;
                     outSlotIdx++;
-                    if (!(keyStack.what() instanceof SakuraMemorialKey)) {
-                        AEKeyRendering.drawInGui(mc, guiGraphics, sx, sy, keyStack.what());
-                    }
                     drawCompactLabel(guiGraphics, font, sx, sy,
                             isMbKey(keyStack.what()) ? formatMbCompact(keyStack.amount()) : Long.toString(keyStack.amount()));
                 }
@@ -505,28 +549,6 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
                     drawCompactLabel(guiGraphics, font, sx, sy, formatMbCompact(amt));
                 }
             }
-        }
-    }
-
-    private static void drawClippedGenericKeyIcon(
-            net.minecraft.client.Minecraft mc,
-            GuiGraphics guiGraphics,
-            int sx,
-            int sy,
-            appeng.api.stacks.AEKey key
-    ) {
-        var pose = guiGraphics.pose().last().pose();
-        var topLeft = new org.joml.Vector4f(sx, sy, 0.0F, 1.0F).mul(pose);
-        var bottomRight = new org.joml.Vector4f(sx + 16, sy + 16, 0.0F, 1.0F).mul(pose);
-        int minX = (int) Math.floor(Math.min(topLeft.x(), bottomRight.x()));
-        int minY = (int) Math.floor(Math.min(topLeft.y(), bottomRight.y()));
-        int maxX = (int) Math.ceil(Math.max(topLeft.x(), bottomRight.x()));
-        int maxY = (int) Math.ceil(Math.max(topLeft.y(), bottomRight.y()));
-        guiGraphics.enableScissor(minX, minY, maxX, maxY);
-        try {
-            AEKeyRendering.drawInGui(mc, guiGraphics, sx, sy, key);
-        } finally {
-            guiGraphics.disableScissor();
         }
     }
 
@@ -563,53 +585,6 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
 
     @Override
     public void getTooltip(ITooltipBuilder tooltip, SakuraJeiRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
-        // Generic AEKey slot hover (fallback for non-SakuraMemorialKey AEKeys when ae2jeiintegration has no slot)
-        if (machineType.hasGenericKeySlots()) {
-            List<GenericStack> keyIns = recipe.allGenericKeyInputs();
-            int baseInX = machineType.getGenericKeyInX();
-            int baseInY = machineType.getGenericKeyInY() - CROP_TOP;
-            for (int i = 0; i < Math.min(keyIns.size(), 16); i++) {
-                GenericStack keyStack = keyIns.get(i);
-                if (keyStack.what() instanceof SakuraMemorialKey) {
-                    continue;
-                }
-                int gx = baseInX + (i % 4) * 18;
-                int gy = baseInY + (i / 4) * 18;
-                if (isInside(mouseX, mouseY, gx, gy, 18, 18)) {
-                    tooltip.add(keyStack.what().getDisplayName().copy().withStyle(ChatFormatting.WHITE));
-                    String exact = String.format(Locale.ROOT, "%,d", keyStack.amount())
-                            + (isMbKey(keyStack.what()) ? " mB" : "");
-                    tooltip.add(Component.translatable("gui.sakuramemorial.exact_count", exact)
-                            .withStyle(ChatFormatting.AQUA));
-                    return;
-                }
-            }
-            List<GenericStack> keyOuts = recipe.genericKeyOutputs();
-            if (keyOuts != null && !keyOuts.isEmpty()) {
-                int baseOutX = machineType.getGenericKeyOutX();
-                int baseOutY = machineType.getGenericKeyOutY() - CROP_TOP;
-                int idx = 0;
-                for (GenericStack keyStack : keyOuts) {
-                    if (keyStack == null || keyStack.amount() <= 0L || idx >= 16) {
-                        continue;
-                    }
-                    int gx = baseOutX + (idx % 4) * 18;
-                    int gy = baseOutY + (idx / 4) * 18;
-                    idx++;
-                    if (keyStack.what() instanceof SakuraMemorialKey) {
-                        continue;
-                    }
-                    if (isInside(mouseX, mouseY, gx, gy, 18, 18)) {
-                        tooltip.add(keyStack.what().getDisplayName().copy().withStyle(ChatFormatting.WHITE));
-                        String exact = String.format(Locale.ROOT, "%,d", keyStack.amount());
-                        tooltip.add(Component.translatable("gui.sakuramemorial.exact_count", exact)
-                                .withStyle(ChatFormatting.AQUA));
-                        return;
-                    }
-                }
-            }
-        }
-
         // Energy Bar hover -> "XX AE"
         int ex = machineType.getEnergyBarX();
         int ey = machineType.getEnergyBarY() - CROP_TOP;

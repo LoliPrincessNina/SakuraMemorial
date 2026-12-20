@@ -125,6 +125,13 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
                 SakuraMemorialKeyJeiIngredients.RENDERER,
                 SakuraMemorialKeyJeiIngredients.CODEC
         );
+        registration.register(
+                SakuraMemorialKeyJeiIngredients.EXTERNAL_TYPE,
+                List.of(),
+                SakuraMemorialKeyJeiIngredients.EXTERNAL_HELPER,
+                SakuraMemorialKeyJeiIngredients.EXTERNAL_RENDERER,
+                SakuraMemorialKeyJeiIngredients.EXTERNAL_CODEC
+        );
         SakuraMemorialKeyJeiIngredients.registerAe2JeiConverterIfLoaded();
     }
 
@@ -156,14 +163,22 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             byMachine.put(type, new ArrayList<>());
         }
 
-        // 1. Custom SakuraMachineRecipes
-        for (RecipeHolder<SakuraMachineRecipe> holder : level.getRecipeManager().getAllRecipesFor(ModRecipes.SAKURA_MACHINE_TYPE.get())) {
+        // 1. Custom SakuraMachineRecipes (sorted deterministically with Memorial Riuri Armor right after Cosmilite Omni-Tool)
+        List<RecipeHolder<SakuraMachineRecipe>> customHolders = new ArrayList<>(
+                level.getRecipeManager().getAllRecipesFor(ModRecipes.SAKURA_MACHINE_TYPE.get()));
+        customHolders.sort(java.util.Comparator
+                .comparingInt((RecipeHolder<SakuraMachineRecipe> h) -> getCustomJeiOrderPriority(h.id()))
+                .thenComparing(h -> h.id().toString()));
+        for (RecipeHolder<SakuraMachineRecipe> holder : customHolders) {
             SakuraMachineRecipe recipe = holder.value();
             List<SakuraJeiRecipe> list = byMachine.get(recipe.machine());
             if (list != null) {
                 list.add(SakuraJeiRecipe.fromMachineRecipe(holder));
             }
         }
+
+        // 1b. Sakura Calciner: vanilla Smelting, Blasting, Smoking & Campfire Cooking module recipes
+        collectVanillaCalcinerJeiRecipes(level, byMachine.get(SakuraMachineType.SAKURA_CALCINER));
 
         // 2. Sakura Collapsor: 3 strict fixed recipes
         addCollapsorJeiRecipes(byMachine.get(SakuraMachineType.SAKURA_COLLAPSOR));
@@ -416,6 +431,77 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         }
     }
 
+    private static int getCustomJeiOrderPriority(ResourceLocation recipeId) {
+        String path = recipeId.getPath();
+        if (path.endsWith("/cryo_saber")) return 98;
+        if (path.endsWith("/aurora_bow")) return 99;
+        if (path.endsWith("/cosmilite_omni_tool")) return 100;
+        if (path.endsWith("/memorial_riuri_veil")) return 101;
+        if (path.endsWith("/memorial_riuri_plume")) return 102;
+        if (path.endsWith("/memorial_riuri_silks")) return 103;
+        if (path.endsWith("/memorial_riuri_chimes")) return 104;
+        return 0;
+    }
+
+    private static void collectVanillaCalcinerJeiRecipes(Level level, List<SakuraJeiRecipe> out) {
+        if (out == null) {
+            return;
+        }
+        collectVanillaCookingGroup(level, "minecraft:smelting",
+                ModuleRecipeGroups.FURNACE, SakuraMachineMode.SMELTING, "calciner_smelting", out);
+        collectVanillaCookingGroup(level, "minecraft:blasting",
+                ModuleRecipeGroups.BLAST_FURNACE, SakuraMachineMode.BLASTING, "calciner_blasting", out);
+        collectVanillaCookingGroup(level, "minecraft:smoking",
+                ModuleRecipeGroups.SMOKER, SakuraMachineMode.SMOKING, "calciner_smoking", out);
+        collectVanillaCookingGroup(level, "minecraft:campfire_cooking",
+                ModuleRecipeGroups.CAMPFIRE, SakuraMachineMode.CAMPFIRE, "calciner_campfire", out);
+    }
+
+    private static void collectVanillaCookingGroup(
+            Level level,
+            String recipeTypeId,
+            ResourceLocation moduleGroup,
+            SakuraMachineMode mode,
+            String idPrefix,
+            List<SakuraJeiRecipe> out
+    ) {
+        Ingredient fn = ModuleRecipeGroups.ingredientOf(moduleGroup);
+        for (RecipeHolder<?> holder : com.loliprincessnina.sakuramemorial.recipe.GlobalRecipeSortCache
+                .getSortedExternalRecipes(level, recipeTypeId)) {
+            if (!(holder.value() instanceof net.minecraft.world.item.crafting.AbstractCookingRecipe recipe)) {
+                continue;
+            }
+            if (recipe.isSpecial() || recipe.getIngredients().isEmpty() || recipe.getIngredients().getFirst().isEmpty()) {
+                continue;
+            }
+            ItemStack result = recipe.getResultItem(level.registryAccess());
+            if (result == null || result.isEmpty()) {
+                continue;
+            }
+            int cookTime = Math.max(1, recipe.getCookingTime());
+            double energyAe = cookTime
+                    * com.loliprincessnina.sakuramemorial.block.entity.SakuraMachineBlockEntity.VANILLA_SMELT_AE_PER_TICK;
+            ResourceLocation synthId = ResourceLocation.fromNamespaceAndPath(
+                    SakuraMemorial.MOD_ID,
+                    idPrefix + "/" + holder.id().getNamespace() + "_" + holder.id().getPath().replace('/', '_')
+            );
+            out.add(new SakuraJeiRecipe(
+                    SakuraMachineType.SAKURA_CALCINER,
+                    mode,
+                    fn,
+                    Optional.empty(),
+                    List.of(new SizedIngredient(recipe.getIngredients().getFirst(), 1)),
+                    Optional.empty(),
+                    List.of(result.copy()),
+                    Optional.empty(),
+                    energyAe,
+                    cookTime,
+                    null,
+                    null
+            ).withRecipeId(synthId));
+        }
+    }
+
     private static void addCollapsorJeiRecipes(List<SakuraJeiRecipe> list) {
         Item matterBall = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:matter_ball"));
         Item singularity = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:singularity"));
@@ -584,7 +670,11 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             }
         }
         if (!variantItemsToHide.isEmpty()) {
-            ingredientManager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, variantItemsToHide);
+            jeiRuntime.getJeiHelpers().getIngredientVisibility().hideIngredients(
+                    VanillaTypes.ITEM_STACK,
+                    variantItemsToHide,
+                    List.of(UidContext.Ingredient)
+            );
         }
 
         // 4. Fluids (strict registration order)

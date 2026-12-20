@@ -20,16 +20,18 @@ import net.minecraft.world.item.ItemStack;
  *     <li>13 mold-like {@code recipe_group}s: renders their dedicated redrawn mold baked model directly
  *         (no dynamic machine icon overlay).</li>
  *     <li>All other {@code recipe_group}s: renders the {@code blank} module base texture plus the
- *         corresponding machine/item icon dynamically overlaid in the bottom-right corner
+ *         corresponding machine/item icon dynamically centered and fitted inside the recessed cavity
  *         (following the {@code ae2ltpp} BEWLR compositing pattern).</li>
  * </ul>
  */
 public final class SakuraModuleItemRenderer extends BlockEntityWithoutLevelRenderer {
 
+    // Aligned to the central recessed area on 32x32 blank.png, leaving only ~1px clearance from the metallic border
     private static final float TARGET_CENTER_X = 0.50F;
-    private static final float TARGET_CENTER_Y = 0.59F;
+    private static final float TARGET_CENTER_Y = 0.515625F;
     private static final float TARGET_CENTER_Z = 0.57F;
-    private static final float TARGET_SCALE = 0.56F;
+    private static final float TARGET_SCALE_3D = 0.625F;
+    private static final float TARGET_SCALE_2D = 0.625F;
     private static final float TARGET_DEPTH_SCALE = 0.009F;
 
     private ItemStack blankStackCache;
@@ -130,10 +132,14 @@ public final class SakuraModuleItemRenderer extends BlockEntityWithoutLevelRende
             int packedLight,
             int packedOverlay
     ) {
+        ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
+        BakedModel targetModel = itemRenderer.getModel(target, null, null, 0);
+        float scale = (targetModel != null && targetModel.isGui3d()) ? TARGET_SCALE_3D : TARGET_SCALE_2D;
+
         poseStack.pushPose();
         poseStack.translate(TARGET_CENTER_X, TARGET_CENTER_Y, TARGET_CENTER_Z);
-        poseStack.scale(TARGET_SCALE, TARGET_SCALE, TARGET_DEPTH_SCALE);
-        Minecraft.getInstance().getItemRenderer().renderStatic(
+        poseStack.scale(scale, scale, TARGET_DEPTH_SCALE);
+        itemRenderer.renderStatic(
                 target,
                 ItemDisplayContext.GUI,
                 packedLight,

@@ -1,11 +1,11 @@
 ---
 navigation:
   title: 並行卡
-  icon: sakuramemorial:parallel_card
+  icon: sakuramemorial:basic_parallel_card
   parent: sakuramemorial/upgrades/index.md
   position: 2
 item_ids:
-  - sakuramemorial:parallel_card
+  - sakuramemorial:basic_parallel_card
   - sakuramemorial:advanced_parallel_card
   - sakuramemorial:elite_parallel_card
   - sakuramemorial:ultimate_parallel_card
@@ -21,7 +21,7 @@ item_ids:
 | 卡片 | 一次最多加工 |
 | :--- | :--- |
 | （沒有卡） | 1 份 |
-| <ItemLink id="sakuramemorial:parallel_card" /> | 4 份 |
+| <ItemLink id="sakuramemorial:basic_parallel_card" /> | 4 份 |
 | <ItemLink id="sakuramemorial:advanced_parallel_card" /> | 16 份 |
 | <ItemLink id="sakuramemorial:elite_parallel_card" /> | 64 份 |
 | <ItemLink id="sakuramemorial:ultimate_parallel_card" /> | 256 份 |
@@ -48,7 +48,7 @@ item_ids:
 - **繁櫻灌裝站／真空站**：處理一般容器時，每次可轉移 1000 mB × 並行數。
 
 ## 合成
-- 基礎：<ItemLink id="sakuramemorial:sakura_memorial_card" /> + 海洋之心 + 下界之星 + 終界水晶（無序）。
-- 高級以上：8 張前一階並行卡 圍繞 1 張繁櫻幻憶卡。
+- 基礎：<ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> + 海洋之心 + 下界之星 + 終界水晶（無序）。
+- 高級以上：8 張前一階並行卡 圍繞 1 張空白繁櫻幻憶卡。
 
-<RecipeFor id="sakuramemorial:parallel_card" />
+<RecipeFor id="sakuramemorial:basic_parallel_card" />

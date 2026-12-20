@@ -51,7 +51,7 @@ navigation:
 1. **压印模板**：挖掘 AE2 陨石中的 **神秘方块** 时会额外掉落 <ItemLink id="sakuramemorial:sakura_memorial_press" /> 与 <ItemLink id="sakuramemorial:enlightened_astral_press" />（也可以合成）。
 2. **辉光星宇锭**：繁樱回流仪装 <ModuleLink group="sakuramemorial:enlightening" />，把星宇锭变成 <ItemLink id="sakuramemorial:enlightened_astral_ingot" />。
 3. **印刷电路**：在 AE2 压印器中，用压印模板压印繁樱幻忆合金与辉光星宇锭。
-4. **处理器**：在 AE2 压印器（或繁樱汇铸仪 + <ModuleLink group="ae2:processor" />）把两种印刷电路 + 末影水晶组成 <ItemLink id="sakuramemorial:sakura_memorial_processor" />。
+4. **处理器**：在 AE2 压印器（或繁樱汇铸仪 + <ModuleLink group="ae2:processor" />）把两种印刷电路 + <ItemLink id="sakuramemorial:glacial_prism" /> 组成 <ItemLink id="sakuramemorial:sakura_memorial_processor" />。
 5. **幻忆琉璃**：繁樱回流仪染色：繁樱染料 + 繁樱琉璃 + 4 繁樱幻忆合金 → <ItemLink id="sakuramemorial:sakura_memorial_riuri" />。
 6. 合成 **繁樱幻忆机器核心**。
 

@@ -20,7 +20,7 @@ import java.util.List;
  * BlockItem for 4-tier Sakura Memorial Energy Cells.
  * Implements {@link IAEItemPowerStorage} so Omni Galvanizer and AE2 Charger can charge them directly.
  */
-public class SakuraEnergyCellBlockItem extends BlockItem implements IAEItemPowerStorage {
+public class SakuraEnergyCellBlockItem extends BlockItem implements IAEItemPowerStorage, IDynamicNameItem {
 
     private static final String TAG_STORED_AE = "SakuraCellEnergy";
     private final SakuraEnergyCellTier tier;
@@ -31,8 +31,23 @@ public class SakuraEnergyCellBlockItem extends BlockItem implements IAEItemPower
     }
 
     @Override
-    public Component getName(ItemStack stack) {
+    public boolean hasDynamicName(ItemStack stack) {
+        return SakuraNameStyle.forEnergyCell(tier).isRainbow();
+    }
+
+    @Override
+    public Component getStaticGradientName(ItemStack stack) {
         return SakuraNameStyle.forEnergyCell(tier).apply(super.getName(stack));
+    }
+
+    @Override
+    public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+        return SakuraNameStyle.forEnergyCell(tier).applyDynamic(base, italic);
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return getStaticGradientName(stack);
     }
 
     public static double getStoredEnergy(ItemStack stack) {

@@ -277,6 +277,8 @@ public final class Ae2AddonsRecipeCompat {
                             }
                         }
                     }
+                    double fallbackEnergy = "ae2lt:firmament_conversion".equals(typeId) ? 6_000.0 : 16_000.0;
+                    int fallbackTime = "ae2lt:firmament_conversion".equals(typeId) ? 80 : 200;
                     results.add(new SakuraJeiRecipe(
                             machine,
                             null,
@@ -286,8 +288,8 @@ public final class Ae2AddonsRecipeCompat {
                             jeiFluidIn,
                             itemOutputs,
                             jeiFluidOut,
-                            extractEnergy(recipe, 16_000.0),
-                            extractTime(recipe, 200),
+                            extractEnergy(recipe, fallbackEnergy),
+                            extractTime(recipe, fallbackTime),
                             null,
                             null,
                             null,
@@ -417,9 +419,17 @@ public final class Ae2AddonsRecipeCompat {
             return;
         }
 
-        // 1. Multi-input list getters
-        for (String method : List.of("getInputs", "getItemInputs", "getInputItems", "inputs", "inputItems", "ingredients")) {
+        // 1. Multi-input list getters & fields (e.g. OverloadProcessingRecipe#itemInputs, LightningAssemblyRecipe#inputs)
+        for (String method : List.of(
+                "getInputs", "getItemInputs", "getInputItems", "itemInputs",
+                "inputs", "inputItems", "getSizedIngredients", "sizedIngredients", "ingredients")) {
             Object raw = invokeRaw(recipe, method);
+            if (collectItemEntries(raw, ings, counts)) {
+                return;
+            }
+        }
+        for (String field : List.of("itemInputs", "inputs", "inputItems", "sizedIngredients", "ingredients")) {
+            Object raw = readFieldRaw(recipe, field);
             if (collectItemEntries(raw, ings, counts)) {
                 return;
             }
@@ -509,21 +519,31 @@ public final class Ae2AddonsRecipeCompat {
         if (isEmpty instanceof Boolean b && b) {
             return false;
         }
+        Object amtObj = invokeRaw(elem, "getAmount");
+        if (amtObj == null) amtObj = invokeRaw(elem, "amount");
+        if (amtObj == null) amtObj = invokeRaw(elem, "getCount");
+        if (amtObj == null) amtObj = invokeRaw(elem, "count");
+        if (amtObj == null) amtObj = readFieldRaw(elem, "amount");
+        if (amtObj == null) amtObj = readFieldRaw(elem, "count");
+
         Object innerIng = invokeRaw(elem, "getIngredient");
         if (innerIng == null) innerIng = invokeRaw(elem, "ingredient");
         if (innerIng == null) innerIng = readFieldRaw(elem, "ingredient");
         if (innerIng instanceof Ingredient ing && !ing.isEmpty()) {
-            int amt = 1;
-            Object amtObj = invokeRaw(elem, "getAmount");
-            if (amtObj == null) amtObj = invokeRaw(elem, "amount");
-            if (amtObj == null) amtObj = invokeRaw(elem, "getCount");
-            if (amtObj == null) amtObj = invokeRaw(elem, "count");
-            if (amtObj == null) amtObj = readFieldRaw(elem, "amount");
-            if (amtObj == null) amtObj = readFieldRaw(elem, "count");
-            if (amtObj instanceof Number n && n.intValue() > 0) {
-                amt = n.intValue();
-            }
+            int amt = (amtObj instanceof Number n && n.intValue() > 0) ? n.intValue() : 1;
             ings.add(ing);
+            counts.add(amt);
+            return true;
+        }
+
+        Object innerStack = invokeRaw(elem, "getStack");
+        if (innerStack == null) innerStack = invokeRaw(elem, "stack");
+        if (innerStack == null) innerStack = invokeRaw(elem, "item");
+        if (innerStack == null) innerStack = readFieldRaw(elem, "stack");
+        if (innerStack == null) innerStack = readFieldRaw(elem, "item");
+        if (innerStack instanceof ItemStack st && !st.isEmpty()) {
+            int amt = (amtObj instanceof Number n && n.intValue() > 0) ? n.intValue() : Math.max(1, st.getCount());
+            ings.add(Ingredient.of(st.copyWithCount(1)));
             counts.add(amt);
             return true;
         }
@@ -645,6 +665,23 @@ public final class Ae2AddonsRecipeCompat {
         if (fieldRaw != null) {
             parseFluidReq(fieldRaw).ifPresent(result::add);
         }
+        if (result.isEmpty()) {
+            Object borrowedFluid = readFieldRaw(recipe, "borrowedFluidInput");
+            if (borrowedFluid != null) {
+                parseFluidReq(borrowedFluid).ifPresent(result::add);
+            }
+        }
+        if (result.isEmpty()) {
+            Object alts = invokeRaw(recipe, "fluidInputAlternatives");
+            if (alts instanceof Collection<?> col) {
+                for (Object elem : col) {
+                    if (elem instanceof FluidStack fs && !fs.isEmpty()) {
+                        parseFluidReq(fs).ifPresent(result::add);
+                        break;
+                    }
+                }
+            }
+        }
         return result;
     }
 
@@ -724,25 +761,17 @@ public final class Ae2AddonsRecipeCompat {
             }
         }
 
-        // Multi-output list (e.g. CrystalInfuserRecipe#results, OverloadProcessingRecipe#itemResults, DataRipperReassemblerRecipe#getItemOutputs)
+        // Multi-output list (e.g. CrystalInfuserRecipe#results, OverloadProcessingRecipe#itemResults, FirmamentConversionRecipe#getResultStacks)
         for (String method : List.of("results", "getResults", "itemResults", "getItemResults", "getResultStacks", "getItemOutputs", "getOutputs", "products", "getProducts")) {
             Object raw = invokeRaw(recipe, method);
-            if (raw instanceof Collection<?> col) {
-                for (Object elem : col) {
-                    if (elem instanceof ItemStack st && !st.isEmpty()) {
-                        out.add(st.copy());
-                    } else if (elem != null) {
-                        Object stObj = invokeRaw(elem, "getStack");
-                        if (stObj == null) stObj = invokeRaw(elem, "stack");
-                        if (stObj == null) stObj = invokeRaw(elem, "item");
-                        if (stObj instanceof ItemStack st && !st.isEmpty()) {
-                            out.add(st.copy());
-                        }
-                    }
-                }
-                if (!out.isEmpty()) {
-                    return out;
-                }
+            if (collectOutputStackList(raw, out)) {
+                return out;
+            }
+        }
+        for (String field : List.of("itemResults", "results", "outputs", "products")) {
+            Object raw = readFieldRaw(recipe, field);
+            if (collectOutputStackList(raw, out)) {
+                return out;
             }
         }
 
@@ -761,13 +790,19 @@ public final class Ae2AddonsRecipeCompat {
             }
         }
 
-        // Direct GenericStack field fallback (AdvancedAE ReactionChamberRecipe#output)
-        Object gsField = readFieldRaw(recipe, "output");
-        if (gsField instanceof appeng.api.stacks.GenericStack gs
-                && gs.amount() > 0L
-                && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
-            out.add(ik.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
-            return out;
+        // Direct ItemStack / GenericStack field fallback (e.g. LightningTransformRecipe#result, ReactionChamberRecipe#output)
+        for (String field : List.of("result", "output", "itemOutput")) {
+            Object fieldVal = readFieldRaw(recipe, field);
+            if (fieldVal instanceof ItemStack st && !st.isEmpty()) {
+                out.add(st.copy());
+                return out;
+            }
+            if (fieldVal instanceof appeng.api.stacks.GenericStack gs
+                    && gs.amount() > 0L
+                    && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
+                out.add(ik.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+                return out;
+            }
         }
 
         ItemStack vanillaRes = recipe.getResultItem(level.registryAccess());
@@ -775,6 +810,32 @@ public final class Ae2AddonsRecipeCompat {
             out.add(vanillaRes.copy());
         }
         return out;
+    }
+
+    private static boolean collectOutputStackList(Object raw, List<ItemStack> out) {
+        if (!(raw instanceof Collection<?> col) || col.isEmpty()) {
+            return false;
+        }
+        int before = out.size();
+        for (Object elem : col) {
+            if (elem instanceof ItemStack st && !st.isEmpty()) {
+                out.add(st.copy());
+            } else if (elem instanceof appeng.api.stacks.GenericStack gs
+                    && gs.amount() > 0L
+                    && gs.what() instanceof appeng.api.stacks.AEItemKey ik) {
+                out.add(ik.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
+            } else if (elem != null) {
+                Object stObj = invokeRaw(elem, "getStack");
+                if (stObj == null) stObj = invokeRaw(elem, "stack");
+                if (stObj == null) stObj = invokeRaw(elem, "item");
+                if (stObj == null) stObj = readFieldRaw(elem, "stack");
+                if (stObj == null) stObj = readFieldRaw(elem, "item");
+                if (stObj instanceof ItemStack st && !st.isEmpty()) {
+                    out.add(st.copy());
+                }
+            }
+        }
+        return out.size() > before;
     }
 
     private static Optional<FluidStack> extractFluidOutput(Recipe<?> recipe) {
@@ -845,8 +906,10 @@ public final class Ae2AddonsRecipeCompat {
             // 1. AE2LT: lightningCost + lightningTier (HV / EHV)
             Object costObj = invokeRaw(recipe, "lightningCost");
             if (costObj == null) costObj = invokeRaw(recipe, "getLightningCost");
+            if (costObj == null) costObj = readFieldRaw(recipe, "lightningCost");
             Object tierObj = invokeRaw(recipe, "lightningTier");
             if (tierObj == null) tierObj = invokeRaw(recipe, "getLightningTier");
+            if (tierObj == null) tierObj = readFieldRaw(recipe, "lightningTier");
             if (costObj instanceof Number num && num.longValue() > 0L && tierObj != null) {
                 Class<?> lightningKeyClass = Class.forName("com.moakiee.ae2lt.me.key.LightningKey");
                 for (Method m : lightningKeyClass.getMethods()) {

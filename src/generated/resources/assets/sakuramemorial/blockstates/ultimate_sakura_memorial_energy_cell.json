@@ -1,18 +1,33 @@
 {
   "variants": {
-    "fullness=0": {
+    "fullness=0,online=false": {
+      "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_0_off"
+    },
+    "fullness=0,online=true": {
       "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_0"
     },
-    "fullness=1": {
+    "fullness=1,online=false": {
+      "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_1_off"
+    },
+    "fullness=1,online=true": {
       "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_1"
     },
-    "fullness=2": {
+    "fullness=2,online=false": {
+      "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_2_off"
+    },
+    "fullness=2,online=true": {
       "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_2"
     },
-    "fullness=3": {
+    "fullness=3,online=false": {
+      "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_3_off"
+    },
+    "fullness=3,online=true": {
       "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_3"
     },
-    "fullness=4": {
+    "fullness=4,online=false": {
+      "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_4_off"
+    },
+    "fullness=4,online=true": {
       "model": "sakuramemorial:block/ultimate_sakura_memorial_energy_cell_4"
     }
   }

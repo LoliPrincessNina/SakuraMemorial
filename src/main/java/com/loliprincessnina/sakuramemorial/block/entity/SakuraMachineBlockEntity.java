@@ -211,6 +211,8 @@ public class SakuraMachineBlockEntity extends BlockEntity
     private int genActiveParallel = 0;
     private long genBonusAePerTick = 0L;
     private long genCurrentTotalAePerTick = 100L;
+    private int genCoolantTicks = 0;
+    private int genCoolantMultiplierTenths = 10;
 
     // Task 5: Sakura Collapsor cumulative singularity compression buffer (persisted
     // in NBT for >64 large counts)
@@ -248,7 +250,10 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 case 10 -> isGridPowered() ? 1 : 0;
                 case 11 -> (int) (genCurrentTotalAePerTick & 0xFFFFL);
                 case 12 -> (int) ((genCurrentTotalAePerTick >>> 16) & 0xFFFFL);
-                case 13 -> genActiveParallel;
+                case 13 -> (int) ((genCurrentTotalAePerTick >>> 32) & 0xFFFFL);
+                case 14 -> (int) ((genCurrentTotalAePerTick >>> 48) & 0xFFFFL);
+                case 15 -> genActiveParallel;
+                case 16 -> genCoolantMultiplierTenths;
                 default -> 0;
             };
         }
@@ -270,7 +275,10 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 case 10 -> clientGridPowered = value != 0;
                 case 11 -> genCurrentTotalAePerTick = (genCurrentTotalAePerTick & ~0xFFFFL) | bits;
                 case 12 -> genCurrentTotalAePerTick = (genCurrentTotalAePerTick & ~(0xFFFFL << 16)) | (bits << 16);
-                case 13 -> genActiveParallel = value;
+                case 13 -> genCurrentTotalAePerTick = (genCurrentTotalAePerTick & ~(0xFFFFL << 32)) | (bits << 32);
+                case 14 -> genCurrentTotalAePerTick = (genCurrentTotalAePerTick & ~(0xFFFFL << 48)) | (bits << 48);
+                case 15 -> genActiveParallel = value;
+                case 16 -> genCoolantMultiplierTenths = value;
                 default -> {
                 }
             }
@@ -278,7 +286,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
 
         @Override
         public int getCount() {
-            return 14;
+            return 17;
         }
     };
 
@@ -361,10 +369,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                         && slot >= SakuraMixerRecipeHelper.BOTTLE_SLOT_START) {
                     return getMixerBottleStackLimit(stack);
                 }
-                if (ModItems.isPlaceholder(stack) || stack.getMaxStackSize() == 1) {
-                    return 1;
-                }
-                return getSlotLimit(slot);
+                return getEffectiveItemStackLimit(stack, getSlotLimit(slot));
             }
 
             @Override
@@ -454,10 +459,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 if (machineType == SakuraMachineType.SAKURA_MIXER) {
                     return getMixerBottleStackLimit(stack);
                 }
-                if (stack.getMaxStackSize() == 1) {
-                    return 1;
-                }
-                return getSlotLimit(slot);
+                return getEffectiveItemStackLimit(stack, getSlotLimit(slot));
             }
 
             @Override
@@ -478,12 +480,14 @@ public class SakuraMachineBlockEntity extends BlockEntity
         };
 
         this.inputFluidTank = machineType.hasFluidInput() ? createFluidTank() : new FluidTank(0);
-        this.inputFluidTank2 = machineType.hasDualFluidTanks() ? createFluidTank() : new FluidTank(0);
+        this.inputFluidTank2 = machineType.hasSecondaryInputFluidTank() ? createFluidTank() : new FluidTank(0);
         this.outputFluidTank = machineType.hasFluidOutput() ? createFluidTank() : new FluidTank(0);
         this.outputFluidTank2 = machineType.hasDualFluidTanks() ? createFluidTank() : new FluidTank(0);
 
         this.chemicalHandler = machineType.hasChemicalSlots()
-                ? PhasorChemicalBridge.create(this::onFluidChanged)
+                ? (machineType == SakuraMachineType.SAKURA_GENERATOR
+                        ? PhasorChemicalBridge.createGeneratorChemicalHandler(this::onFluidChanged)
+                        : PhasorChemicalBridge.create(this::onFluidChanged))
                 : null;
         this.dreamweaverSpecialSlots = machineType == SakuraMachineType.SAKURA_DREAMWEAVER
                 ? new ItemStackHandler(2) {
@@ -590,16 +594,31 @@ public class SakuraMachineBlockEntity extends BlockEntity
         return limit;
     }
 
+    /**
+     * Effective per-slot stack limit for machine item input and output inventories.
+     * Sakura Dreamweaver and Sakura Refluentor allow stacking identical {@code maxStackSize == 1}
+     * items (e.g. {@code 64x minecraft:totem_of_undying} or {@code 16x minecraft:milk_bucket}
+     * required by AE2LT Lightning Assembly recipes) up to the machine's slot capacity.
+     */
+    public int getEffectiveItemStackLimit(ItemStack stack, int slotLimit) {
+        if (ModItems.isPlaceholder(stack)) {
+            return 1;
+        }
+        if (stack.getMaxStackSize() == 1
+                && machineType != SakuraMachineType.SAKURA_DREAMWEAVER
+                && machineType != SakuraMachineType.SAKURA_REFLUENTOR) {
+            return 1;
+        }
+        return slotLimit;
+    }
+
     public void rebalanceInputsIfEnabled() {
         if (!autoBalance) {
             return;
         }
         if (machineType == SakuraMachineType.SAKURA_MIXER) {
             rebalanceMixerBottleSlots();
-        } else if (machineType == SakuraMachineType.SAKURA_CALCINER
-                || machineType == SakuraMachineType.SAKURA_DISINTEGRATOR
-                || machineType == SakuraMachineType.SAKURA_HARMONIZER
-                || machineType == SakuraMachineType.SAKURA_STARBREAKER) {
+        } else if (machineType.supportsInputGridAutoBalance()) {
             rebalanceCalcinerInputSlots();
         } else if (machineType == SakuraMachineType.SAKURA_GERMINATOR) {
             rebalanceGerminatorCatalystSlots();
@@ -709,10 +728,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
     }
 
     public void rebalanceCalcinerInputSlots() {
-        if ((machineType != SakuraMachineType.SAKURA_CALCINER
-                && machineType != SakuraMachineType.SAKURA_DISINTEGRATOR
-                && machineType != SakuraMachineType.SAKURA_HARMONIZER
-                && machineType != SakuraMachineType.SAKURA_STARBREAKER)
+        if (!machineType.supportsInputGridAutoBalance()
                 || !autoBalance || balancingInputSlots) {
             return;
         }
@@ -1046,7 +1062,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 inputFluidTank.getFluid().setAmount(fluidCap);
             }
         }
-        if (machineType.hasDualFluidTanks()) {
+        if (machineType.hasSecondaryInputFluidTank()) {
             inputFluidTank2.setCapacity(fluidCap);
             if (!inputFluidTank2.getFluid().isEmpty() && inputFluidTank2.getFluidAmount() > fluidCap) {
                 inputFluidTank2.getFluid().setAmount(fluidCap);
@@ -1543,10 +1559,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                         moved = true;
                     }
                 }
-                if (moved && (machineType == SakuraMachineType.SAKURA_CALCINER
-                        || machineType == SakuraMachineType.SAKURA_DISINTEGRATOR
-                        || machineType == SakuraMachineType.SAKURA_HARMONIZER
-                        || machineType == SakuraMachineType.SAKURA_STARBREAKER) && autoBalance) {
+                if (moved && machineType.supportsInputGridAutoBalance() && autoBalance) {
                     rebalanceCalcinerInputSlots();
                 }
             }
@@ -1680,9 +1693,21 @@ public class SakuraMachineBlockEntity extends BlockEntity
     }
 
     public static boolean isBatterySlotAllowed(SakuraMachineType type, ItemStack stack) {
-        return type == SakuraMachineType.SAKURA_GENERATOR
-                ? isChargeableBatteryItem(stack)
-                : isBatteryItem(stack);
+        if (ModItems.isPlaceholder(stack)) {
+            return true;
+        }
+        if (type == SakuraMachineType.SAKURA_GENERATOR) {
+            return isChargeableBatteryItem(stack);
+        }
+        // Reject all Sakura Memorial power-storing items (tools, weapons, armor, staff, portable cells, etc.)
+        // from non-Generator machine battery slots, EXCEPT Sakura Memorial Energy Cells.
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (itemId != null
+                && com.loliprincessnina.sakuramemorial.SakuraMemorial.MOD_ID.equals(itemId.getNamespace())
+                && !(stack.getItem() instanceof com.loliprincessnina.sakuramemorial.item.SakuraEnergyCellBlockItem)) {
+            return false;
+        }
+        return isBatteryItem(stack);
     }
 
     public static boolean isChargeableBatteryItem(ItemStack stack) {
@@ -1749,7 +1774,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
             return;
         }
         ItemStack stack = batterySlot.getStackInSlot(0);
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() || ModItems.isPlaceholder(stack)) {
             return;
         }
         if (isCreativeAeEnergyCell(stack)) {
@@ -1808,7 +1833,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
             return;
         }
         ItemStack stack = batterySlot.getStackInSlot(0);
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() || ModItems.isPlaceholder(stack)) {
             return;
         }
         long maxPushAe = Math.min(storedEnergy,
@@ -1972,7 +1997,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (exportInput) {
             exportItemsAndFluidToAe(inputItems, inputFluidTank, machineType.hasFluidInput(),
                     IPhasorChemicalHandler.INPUT_TANK);
-            if (machineType.hasDualFluidTanks()) {
+            if (machineType.hasSecondaryInputFluidTank()) {
                 exportItemsAndFluidToAe(inputItems, inputFluidTank2, true, IPhasorChemicalHandler.INPUT_TANK_2);
             }
             if (inputGenericKeys != null) {
@@ -2025,8 +2050,12 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 }
             }
             case 4 -> {
-                if (machineType.hasDualFluidTanks() && !inputFluidTank2.isEmpty()) {
+                if (machineType.hasSecondaryInputFluidTank() && !inputFluidTank2.isEmpty()) {
                     inputFluidTank2.setFluid(FluidStack.EMPTY);
+                    if (machineType == SakuraMachineType.SAKURA_GENERATOR) {
+                        genCoolantTicks = 0;
+                        genCoolantMultiplierTenths = 10;
+                    }
                     onFluidChanged();
                 }
             }
@@ -2249,7 +2278,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
         FluidTank targetTank = switch (tankKind) {
             case 0 -> machineType.hasFluidInput() ? inputFluidTank : null;
             case 1 -> machineType.hasFluidOutput() ? outputFluidTank : null;
-            case 4 -> machineType.hasDualFluidTanks() ? inputFluidTank2 : null;
+            case 4 -> machineType.hasSecondaryInputFluidTank() ? inputFluidTank2 : null;
             case 5 -> machineType.hasDualFluidTanks() ? outputFluidTank2 : null;
             default -> null;
         };
@@ -2463,8 +2492,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (stack.isEmpty() || !targetTank.isFluidValid(stack)) {
             return false;
         }
-        if (machineType == SakuraMachineType.SAKURA_GENERATOR
-                && !com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(stack)) {
+        if (machineType == SakuraMachineType.SAKURA_GENERATOR) {
+            if (targetTank == inputFluidTank) {
+                return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(stack);
+            }
+            if (targetTank == inputFluidTank2) {
+                return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedCoolant(stack);
+            }
             return false;
         }
         if (otherInputTank != null && !otherInputTank.isEmpty()
@@ -2707,13 +2741,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
     }
 
     private void updateWorkingBlockState(boolean working) {
-        if (level == null || this.isWorking == working) {
+        this.isWorking = working;
+        if (level == null || level.isClientSide) {
             return;
         }
-        this.isWorking = working;
         BlockState state = getBlockState();
         if (state.hasProperty(SakuraMachineBlock.WORKING) && state.getValue(SakuraMachineBlock.WORKING) != working) {
-            level.setBlock(worldPosition, state.setValue(SakuraMachineBlock.WORKING, working), Block.UPDATE_CLIENTS);
+            level.setBlock(worldPosition, state.setValue(SakuraMachineBlock.WORKING, working), Block.UPDATE_ALL);
         }
     }
 
@@ -3238,11 +3272,10 @@ public class SakuraMachineBlockEntity extends BlockEntity
                             .matchAlloying(level, inputItems, maxParallel, sink));
                 }
                 if (ModuleRecipeGroups.ALLOYING_2X.equals(fnGroup)) {
-                    Optional<ResolvedTask> eio = wrapDynamic(
+                    yield wrapDynamic(
                             SoftModRecipeBridge.matchEnderIoAlloySmelter(level, 2, inputItems, maxParallel, sink));
-                    if (eio.isPresent()) {
-                        yield eio;
-                    }
+                }
+                if (ModuleRecipeGroups.CREATE_ITEM_APPLICATION.equals(fnGroup)) {
                     if (net.neoforged.fml.ModList.get().isLoaded("create")) {
                         yield wrapDynamic(com.loliprincessnina.sakuramemorial.compat.external.CreateRecipeCompat
                                 .matchDeployingOrItemApplication(
@@ -3570,7 +3603,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
         dispatchGeneratorPower(grid, effTicks);
 
         // Full-buffer auto-stop: when internal buffer is full and ME network cannot
-        // accept more, stop completely (0 AE/t)
+        // accept more, stop completely (0 AE/t) without consuming fuel or coolant
         if (storedEnergy >= maxEnergy) {
             genCurrentTotalAePerTick = 0L;
             this.progress = genBurnTicks;
@@ -3578,7 +3611,64 @@ public class SakuraMachineBlockEntity extends BlockEntity
             return false;
         }
 
-        double generated = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK
+        // 0b. Resolve active coolant efficiency multiplier (1.5x Water, 16x Glacial Aether)
+        double coolantMult = 1.0;
+        if (genCoolantTicks <= 0 && !inputFluidTank2.isEmpty()) {
+            double candidateMult = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper
+                    .getCoolantMultiplier(inputFluidTank2.getFluid());
+            if (candidateMult > 1.0) {
+                int batchMb = Math.max(effTicks,
+                        com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.COOLANT_BATCH_MB);
+                FluidStack drained = inputFluidTank2.drain(batchMb, IFluidHandler.FluidAction.EXECUTE);
+                if (!drained.isEmpty()) {
+                    genCoolantTicks = drained.getAmount();
+                    genCoolantMultiplierTenths = (int) Math.round(candidateMult * 10.0);
+                }
+            }
+        }
+        if (genCoolantTicks > 0) {
+            int usedCoolantTicks = Math.min(genCoolantTicks, effTicks);
+            double activeMult = Math.max(1.0, genCoolantMultiplierTenths / 10.0);
+            genCoolantTicks -= usedCoolantTicks;
+            if (usedCoolantTicks >= effTicks) {
+                coolantMult = activeMult;
+            } else {
+                // Remaining ticks in this call try to refill from coolant tank if available
+                int remaining = effTicks - usedCoolantTicks;
+                double nextMult = 1.0;
+                if (!inputFluidTank2.isEmpty()) {
+                    double candidateMult = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper
+                            .getCoolantMultiplier(inputFluidTank2.getFluid());
+                    if (candidateMult > 1.0) {
+                        int batchMb = Math.max(remaining,
+                                com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.COOLANT_BATCH_MB);
+                        FluidStack drained = inputFluidTank2.drain(batchMb, IFluidHandler.FluidAction.EXECUTE);
+                        if (!drained.isEmpty()) {
+                            int extraUsed = Math.min(drained.getAmount(), remaining);
+                            genCoolantTicks = drained.getAmount() - extraUsed;
+                            genCoolantMultiplierTenths = (int) Math.round(candidateMult * 10.0);
+                            nextMult = candidateMult;
+                            coolantMult = (usedCoolantTicks * activeMult + extraUsed * nextMult
+                                    + (remaining - extraUsed) * 1.0) / (double) effTicks;
+                        } else {
+                            coolantMult = (usedCoolantTicks * activeMult + remaining * 1.0) / (double) effTicks;
+                        }
+                    } else {
+                        coolantMult = (usedCoolantTicks * activeMult + remaining * 1.0) / (double) effTicks;
+                    }
+                } else {
+                    coolantMult = (usedCoolantTicks * activeMult + remaining * 1.0) / (double) effTicks;
+                }
+            }
+            if (genCoolantTicks <= 0 && inputFluidTank2.isEmpty()) {
+                genCoolantTicks = 0;
+                genCoolantMultiplierTenths = 10;
+            }
+        } else {
+            genCoolantMultiplierTenths = 10;
+        }
+
+        double baseGenerated = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK
                 * effTicks;
 
         // 1. If no active burn remaining, immediately consume up to maxParallel fuel
@@ -3618,6 +3708,26 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 }
             }
 
+            if (unitsConsumed < maxParallel && chemicalHandler != null
+                    && !chemicalHandler.isTankEmpty(IPhasorChemicalHandler.INPUT_TANK)) {
+                double chemTicksPerMb = PhasorChemicalBridge.getGeneratorChemicalBurnTicksPerMb(
+                        chemicalHandler, IPhasorChemicalHandler.INPUT_TANK);
+                long chemAmt = chemicalHandler.getChemicalAmount(IPhasorChemicalHandler.INPUT_TANK);
+                int unitMb = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.CHEMICAL_UNIT_MB;
+                if (chemTicksPerMb > 0.0 && chemAmt > 0L) {
+                    long availUnits = chemAmt >= unitMb ? (chemAmt / unitMb) : 1L;
+                    int takeUnits = (int) Math.min(maxParallel - unitsConsumed, availUnits);
+                    long drainMb = chemAmt >= unitMb ? (long) takeUnits * unitMb : chemAmt;
+                    long drained = PhasorChemicalBridge.drainChemical(
+                            chemicalHandler, IPhasorChemicalHandler.INPUT_TANK, drainMb);
+                    if (drained > 0L) {
+                        int actualUnits = drained >= unitMb ? Math.max(1, (int) (drained / unitMb)) : 1;
+                        unitsConsumed += actualUnits;
+                        totalBurnTicks += drained * chemTicksPerMb;
+                    }
+                }
+            }
+
             if (unitsConsumed > 0) {
                 genActiveParallel = unitsConsumed;
                 genMaxBurnTicks = Math.max(1, (int) Math.round(totalBurnTicks / (double) unitsConsumed));
@@ -3629,15 +3739,16 @@ public class SakuraMachineBlockEntity extends BlockEntity
         }
 
         // 2. Burn active ticks (Acceleration Card speeds up burn & output
-        // proportionally, strictly conserving total AE)
+        // proportionally; Coolant multiplies total generation efficiency)
         boolean burning = false;
+        double displayMult = Math.max(1.0, genCoolantMultiplierTenths / 10.0);
         if (genBurnTicks > 0) {
             int step = Math.min(genBurnTicks, speedMult * effTicks);
-            generated += step * (double) genBonusAePerTick;
+            baseGenerated += step * (double) genBonusAePerTick;
             genBurnTicks -= step;
-            genCurrentTotalAePerTick = Math
-                    .round(com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK)
-                    + (genBonusAePerTick * speedMult);
+            double ratePerTick = (com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK
+                    + (double) genBonusAePerTick * speedMult) * displayMult;
+            genCurrentTotalAePerTick = Math.round(ratePerTick);
             burning = true;
             if (genBurnTicks <= 0) {
                 genBurnTicks = 0;
@@ -3646,9 +3757,12 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 genBonusAePerTick = 0L;
             }
         } else {
-            genCurrentTotalAePerTick = Math
-                    .round(com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK);
+            genCurrentTotalAePerTick = Math.round(
+                    com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK
+                            * displayMult);
         }
+
+        double generated = baseGenerated * coolantMult;
 
         // 3. Buffer into storedEnergy and dispatch according to AE Output Card priority
         long genLong = Math.round(generated);
@@ -3660,7 +3774,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
         this.progress = genBurnTicks;
         this.maxProgress = genMaxBurnTicks;
         setChanged();
-        return burning;
+        return burning || genLong > 0L;
     }
 
     private void dispatchGeneratorPower(@Nullable IGrid grid, int effTicks) {
@@ -3724,6 +3838,10 @@ public class SakuraMachineBlockEntity extends BlockEntity
 
     public int getGeneratorRemainingBurnTicks() {
         return genBurnTicks;
+    }
+
+    public int getGeneratorCoolantMultiplierTenths() {
+        return genCoolantMultiplierTenths;
     }
 
     // ==================== Omni Galvanizer (24-Slot Parallel AE + FE Charger)
@@ -4819,7 +4937,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
             if (remaining <= 0) {
                 continue;
             }
-            int maxStack = toInsert.getMaxStackSize() == 1 ? 1 : slotLimit;
+            int maxStack = getEffectiveItemStackLimit(toInsert, slotLimit);
             for (ItemStack slotStack : simulated) {
                 if (!slotStack.isEmpty() && ItemStack.isSameItemSameComponents(slotStack, toInsert)) {
                     int space = maxStack - slotStack.getCount();
@@ -5486,7 +5604,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
             inputFluidTank.writeToNBT(registries, fluidInTag);
             tag.put("InputFluid", fluidInTag);
         }
-        if (machineType.hasDualFluidTanks()) {
+        if (machineType.hasSecondaryInputFluidTank()) {
             CompoundTag fluidInTag2 = new CompoundTag();
             inputFluidTank2.writeToNBT(registries, fluidInTag2);
             tag.put("InputFluid2", fluidInTag2);
@@ -5537,6 +5655,8 @@ public class SakuraMachineBlockEntity extends BlockEntity
             tag.putInt("GenActiveParallel", genActiveParallel);
             tag.putLong("GenBonusAePerTick", genBonusAePerTick);
             tag.putLong("GenCurrentTotalAe", genCurrentTotalAePerTick);
+            tag.putInt("GenCoolantTicks", genCoolantTicks);
+            tag.putInt("GenCoolantMultTenths", genCoolantMultiplierTenths);
         }
         if (machineType == SakuraMachineType.SAKURA_COLLAPSOR && singularityRecipeId != null
                 && singularityAccumulated > 0L) {
@@ -5587,7 +5707,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
             if (machineType.hasFluidInput() && tag.contains("InputFluid", Tag.TAG_COMPOUND)) {
                 inputFluidTank.readFromNBT(registries, tag.getCompound("InputFluid"));
             }
-            if (machineType.hasDualFluidTanks() && tag.contains("InputFluid2", Tag.TAG_COMPOUND)) {
+            if (machineType.hasSecondaryInputFluidTank() && tag.contains("InputFluid2", Tag.TAG_COMPOUND)) {
                 inputFluidTank2.readFromNBT(registries, tag.getCompound("InputFluid2"));
             }
             if (machineType.hasFluidOutput() && tag.contains("OutputFluid", Tag.TAG_COMPOUND)) {
@@ -5616,6 +5736,8 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 this.genActiveParallel = Math.max(0, tag.getInt("GenActiveParallel"));
                 this.genBonusAePerTick = Math.max(0L, tag.getLong("GenBonusAePerTick"));
                 this.genCurrentTotalAePerTick = Math.max(100L, tag.getLong("GenCurrentTotalAe"));
+                this.genCoolantTicks = Math.max(0, tag.getInt("GenCoolantTicks"));
+                this.genCoolantMultiplierTenths = Math.max(10, tag.getInt("GenCoolantMultTenths"));
             }
             if (machineType == SakuraMachineType.SAKURA_COLLAPSOR) {
                 this.singularityRecipeId = tag.contains("SingularityRecipeId", Tag.TAG_STRING)
@@ -5709,7 +5831,10 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (machineType.hasFluidInput() && !inputFluidTank.isEmpty()) {
             return true;
         }
-        if (machineType.hasDualFluidTanks() && (!inputFluidTank2.isEmpty() || !outputFluidTank2.isEmpty())) {
+        if (machineType.hasSecondaryInputFluidTank() && !inputFluidTank2.isEmpty()) {
+            return true;
+        }
+        if (machineType.hasDualFluidTanks() && !outputFluidTank2.isEmpty()) {
             return true;
         }
         if (machineType.hasFluidOutput() && !outputFluidTank.isEmpty()) {
@@ -5782,6 +5907,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
         tag.putInt("RedstoneMode", redstoneMode.getId());
         tag.putBoolean("AutoBalance", autoBalance);
         tag.put("WhitelistItems", whitelistItems.serializeNBT(registries));
+        tag.put("UpgradeItems", upgradeItems.serializeNBT(registries));
+        if (machineType.hasFunctionSlot()) {
+            tag.put("FunctionSlot", functionSlot.serializeNBT(registries));
+        }
+        if (machineType == SakuraMachineType.SAKURA_TIDEVEIL && catalystItems.getSlots() > 0) {
+            tag.put("TideveilRodSlot", catalystItems.serializeNBT(registries));
+        }
         return tag;
     }
 
@@ -5795,6 +5927,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
             boolean syncWhitelist,
             boolean syncRedstone,
             boolean syncAutoBalance,
+            boolean syncUpgrades,
+            boolean syncModule,
+            @Nullable com.loliprincessnina.sakuramemorial.item.SakuraMemoryCardItem.MemoryCardItemAccess itemAccess,
             HolderLookup.Provider registries) {
         boolean ioChanged = false;
         boolean anyChanged = false;
@@ -5821,6 +5956,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 this.autoOutput = newAutoOut;
                 anyChanged = true;
             }
+        }
+
+        if (syncIo || syncUpgrades) {
             boolean newAeFirst = !tag.contains("AeExportFirst") || tag.getBoolean("AeExportFirst");
             if (this.aeExportFirst != newAeFirst) {
                 this.aeExportFirst = newAeFirst;
@@ -5860,6 +5998,18 @@ public class SakuraMachineBlockEntity extends BlockEntity
             }
         }
 
+        if (syncUpgrades && itemAccess != null && tag.contains("UpgradeItems", Tag.TAG_COMPOUND)) {
+            if (applyMemoryCardUpgrades(tag.getCompound("UpgradeItems"), itemAccess, registries)) {
+                anyChanged = true;
+            }
+        }
+
+        if (syncModule && itemAccess != null) {
+            if (applyMemoryCardModuleOrToolSlot(tag, itemAccess, registries)) {
+                anyChanged = true;
+            }
+        }
+
         if (anyChanged) {
             setChanged();
             if (ioChanged && level != null && !level.isClientSide) {
@@ -5868,6 +6018,157 @@ public class SakuraMachineBlockEntity extends BlockEntity
             wakeTicking();
             syncToClients();
         }
+    }
+
+    private boolean applyMemoryCardUpgrades(
+            CompoundTag upgradesTag,
+            com.loliprincessnina.sakuramemorial.item.SakuraMemoryCardItem.MemoryCardItemAccess itemAccess,
+            HolderLookup.Provider registries) {
+        int slotCount = upgradeItems.getSlots();
+        LargeStackItemHandler parsed = new LargeStackItemHandler(slotCount);
+        parsed.deserializeNBT(registries, upgradesTag);
+
+        ItemStack[] desired = new ItemStack[slotCount];
+        ItemStack[] working = new ItemStack[slotCount];
+        boolean allIdentical = true;
+        for (int s = 0; s < slotCount; s++) {
+            ItemStack des = parsed.getStackInSlot(s);
+            if (!des.isEmpty()) {
+                des = des.copyWithCount(1);
+                if (!machineType.isUpgradeAllowedForSlot(s, des)) {
+                    des = ItemStack.EMPTY;
+                }
+            }
+            desired[s] = des;
+            working[s] = upgradeItems.getStackInSlot(s).copy();
+            if (!itemAccess.matches(working[s], desired[s], false)) {
+                allIdentical = false;
+            }
+        }
+        if (allIdentical) {
+            return false;
+        }
+
+        // First reuse any matching general upgrade cards already installed in different general slots (1..4)
+        boolean reorderedInPlace = false;
+        for (int i = 1; i < slotCount; i++) {
+            if (desired[i].isEmpty() || itemAccess.matches(working[i], desired[i], false)) {
+                continue;
+            }
+            for (int j = 1; j < slotCount; j++) {
+                if (i == j || working[j].isEmpty() || itemAccess.matches(working[j], desired[j], false)) {
+                    continue;
+                }
+                if (itemAccess.matches(working[j], desired[i], false)
+                        && machineType.isUpgradeAllowedForSlot(i, working[j])) {
+                    ItemStack tmp = working[i];
+                    working[i] = working[j];
+                    working[j] = tmp;
+                    reorderedInPlace = true;
+                    break;
+                }
+            }
+        }
+
+        boolean changed = reorderedInPlace;
+        for (int s = 0; s < slotCount; s++) {
+            ItemStack cur = working[s];
+            ItemStack des = desired[s];
+            if (itemAccess.matches(cur, des, false)) {
+                if (reorderedInPlace && !itemAccess.matches(upgradeItems.getStackInSlot(s), cur, false)) {
+                    upgradeItems.setStackInSlot(s, cur);
+                }
+                continue;
+            }
+            if (des.isEmpty()) {
+                working[s] = ItemStack.EMPTY;
+                upgradeItems.setStackInSlot(s, ItemStack.EMPTY);
+                itemAccess.refund(cur);
+                changed = true;
+            } else {
+                ItemStack acquired = itemAccess.acquire(des, false);
+                if (!acquired.isEmpty()) {
+                    working[s] = acquired;
+                    upgradeItems.setStackInSlot(s, acquired);
+                    if (!cur.isEmpty()) {
+                        itemAccess.refund(cur);
+                    }
+                    changed = true;
+                } else {
+                    if (reorderedInPlace && !itemAccess.matches(upgradeItems.getStackInSlot(s), cur, false)) {
+                        upgradeItems.setStackInSlot(s, cur);
+                    }
+                    itemAccess.recordMissing();
+                }
+            }
+        }
+        return changed;
+    }
+
+    private boolean applyMemoryCardModuleOrToolSlot(
+            CompoundTag tag,
+            com.loliprincessnina.sakuramemorial.item.SakuraMemoryCardItem.MemoryCardItemAccess itemAccess,
+            HolderLookup.Provider registries) {
+        if (machineType == SakuraMachineType.SAKURA_TIDEVEIL) {
+            if (!tag.contains("TideveilRodSlot", Tag.TAG_COMPOUND) || catalystItems.getSlots() <= 0) {
+                return false;
+            }
+            LargeStackItemHandler parsed = new LargeStackItemHandler(catalystItems.getSlots());
+            parsed.deserializeNBT(registries, tag.getCompound("TideveilRodSlot"));
+            ItemStack des = parsed.getStackInSlot(0);
+            if (!des.isEmpty()) {
+                des = des.copyWithCount(1);
+                if (!catalystItems.isItemValid(0, des)) {
+                    return false;
+                }
+            }
+            return syncSingleManagedSlot(catalystItems, 0, des, true, itemAccess);
+        }
+
+        if (machineType.hasFunctionSlot() && tag.contains("FunctionSlot", Tag.TAG_COMPOUND)) {
+            LargeStackItemHandler parsed = new LargeStackItemHandler(1);
+            parsed.deserializeNBT(registries, tag.getCompound("FunctionSlot"));
+            ItemStack des = parsed.getStackInSlot(0);
+            if (!des.isEmpty()) {
+                des = des.copyWithCount(1);
+                if (!machineType.isFunctionItemAllowed(des)) {
+                    return false;
+                }
+            }
+            boolean isToolSlot = (machineType == SakuraMachineType.SAKURA_STARBREAKER);
+            return syncSingleManagedSlot(functionSlot, 0, des, isToolSlot, itemAccess);
+        }
+
+        return false;
+    }
+
+    private static boolean syncSingleManagedSlot(
+            ItemStackHandler handler,
+            int slot,
+            ItemStack desired,
+            boolean allowDamageVariance,
+            com.loliprincessnina.sakuramemorial.item.SakuraMemoryCardItem.MemoryCardItemAccess itemAccess) {
+        ItemStack cur = handler.getStackInSlot(slot);
+        if (itemAccess.matches(cur, desired, allowDamageVariance)) {
+            return false;
+        }
+        if (desired.isEmpty()) {
+            ItemStack old = cur.copy();
+            handler.setStackInSlot(slot, ItemStack.EMPTY);
+            itemAccess.refund(old);
+            return true;
+        }
+        ItemStack acquired = itemAccess.acquire(desired, allowDamageVariance);
+        if (!acquired.isEmpty()) {
+            ItemStack old = cur.copy();
+            handler.setStackInSlot(slot, acquired);
+            if (!old.isEmpty()) {
+                itemAccess.refund(old);
+            }
+            return true;
+        }
+        itemAccess.recordMissing();
+        return false;
     }
 
     @Override
@@ -6074,10 +6375,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                     return inputItems.insertItem(slot, stack, simulate);
                 }
                 ItemStack rem = inputItems.insertItem(slot, stack, simulate);
-                if (!simulate && (machineType == SakuraMachineType.SAKURA_CALCINER
-                        || machineType == SakuraMachineType.SAKURA_DISINTEGRATOR
-                        || machineType == SakuraMachineType.SAKURA_HARMONIZER
-                        || machineType == SakuraMachineType.SAKURA_STARBREAKER) && autoBalance
+                if (!simulate && machineType.supportsInputGridAutoBalance() && autoBalance
                         && rem.getCount() < stack.getCount()) {
                     rebalanceCalcinerInputSlots();
                 }
@@ -6153,6 +6451,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
             if (machineType.hasDualFluidTanks()) {
                 return 4;
             }
+            if (machineType.hasCoolantTank()) {
+                return 2;
+            }
             return (machineType.hasFluidInput() ? 1 : 0) + (machineType.hasFluidOutput() ? 1 : 0);
         }
 
@@ -6164,6 +6465,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
                     case 1 -> inputFluidTank2.getFluid();
                     case 2 -> outputFluidTank.getFluid();
                     case 3 -> outputFluidTank2.getFluid();
+                    default -> FluidStack.EMPTY;
+                };
+            }
+            if (machineType.hasCoolantTank()) {
+                return switch (tank) {
+                    case 0 -> inputFluidTank.getFluid();
+                    case 1 -> inputFluidTank2.getFluid();
                     default -> FluidStack.EMPTY;
                 };
             }
@@ -6184,8 +6492,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 return false;
             }
             if (machineType == SakuraMachineType.SAKURA_GENERATOR) {
-                return tank == 0
-                        && com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(stack);
+                if (tank == 0) {
+                    return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(stack);
+                }
+                if (tank == 1) {
+                    return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedCoolant(stack);
+                }
+                return false;
             }
             if (machineType == SakuraMachineType.SAKURA_MIXER) {
                 return tank == 0 && stack.getFluid() == net.minecraft.world.level.material.Fluids.WATER;
@@ -6209,8 +6522,13 @@ public class SakuraMachineBlockEntity extends BlockEntity
             if (!allowInput || !machineType.hasFluidInput() || resource.isEmpty()) {
                 return 0;
             }
-            if (machineType == SakuraMachineType.SAKURA_GENERATOR
-                    && !com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(resource)) {
+            if (machineType == SakuraMachineType.SAKURA_GENERATOR) {
+                if (com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedFluidFuel(resource)) {
+                    return inputFluidTank.fill(resource, action);
+                }
+                if (com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedCoolant(resource)) {
+                    return inputFluidTank2.fill(resource, action);
+                }
                 return 0;
             }
             if (machineType == SakuraMachineType.SAKURA_MIXER
@@ -6264,8 +6582,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
         }
     }
 
+    public static final int FE_PER_AE = 2;
+
     private class ForgeEnergyBridge implements IEnergyStorage {
-        private static final int FE_PER_AE = 2;
 
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {

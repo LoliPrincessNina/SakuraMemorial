@@ -3,7 +3,7 @@ navigation:
   title: 硬币与熔融流体
   icon: sakuramemorial:sakura_memorial_coin
   parent: sakuramemorial/materials/index.md
-  position: 6
+  position: 7
 item_ids:
   - sakuramemorial:copper_coin
   - sakuramemorial:iron_coin

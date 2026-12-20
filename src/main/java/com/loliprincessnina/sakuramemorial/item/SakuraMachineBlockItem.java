@@ -81,6 +81,8 @@ public class SakuraMachineBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.sakuramemorial." + machineType.getId())
+                .withStyle(ChatFormatting.GRAY));
         CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         if (data == null || data.isEmpty()) {
             return;

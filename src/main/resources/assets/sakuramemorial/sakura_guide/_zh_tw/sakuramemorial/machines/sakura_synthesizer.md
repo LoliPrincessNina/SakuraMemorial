@@ -18,6 +18,7 @@ item_ids:
 | :--- | :--- |
 | 輸入／輸出 | 16 格 ／ 16 格 |
 | 功能槽 | ✅（也接受壓印模板） |
+| 自動平均分配 | ✅ 支援 |
 
 ## 壓印模式：功能槽直接放壓印模板
 - 任何 AE2 壓印模板（矽、邏輯、運算、工程……）→ 對應的 AE2 壓印配方。
@@ -47,6 +48,9 @@ item_ids:
 | <ModuleLink group="immersiveengineering:metal_press" /> | Immersive Engineering |
 | <ModuleLink group="pneumaticcraft:assembly_drill" />、<ModuleLink group="pneumaticcraft:assembly_laser" /> | PneumaticCraft |
 | <ModuleLink group="ad_astra:compressing" /> | Ad Astra |
+
+## 小技巧
+點擊進度箭頭下方的 **自動平均分配** 按鈕開啟均分後，投入或由管道／AE 輸入的原料會自動平均分散到 16 個輸入槽中（放入 [繁櫻占位符](../tools/placeholder.md) 的槽位會被跳過）。
 
 ## 合成
 <RecipeFor id="sakuramemorial:sakura_synthesizer" />

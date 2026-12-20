@@ -27,7 +27,8 @@ Combines multiple ingredients **into one**: alloys, processors, and assemblies.
 | Module | Purpose | Required Mod |
 | :--- | :--- | :--- |
 | <ModuleLink group="ae2:processor" /> | AE2 Processor Assembly (3-input Inscriber recipes) | — |
-| <ModuleLink group="enderio:alloying_2x" /> | 2-input Alloy Smelter recipes | Ender IO (also works for Create Deploying / Item Application) |
+| <ModuleLink group="enderio:alloying_2x" /> | 2-input Alloy Smelter recipes | Ender IO |
+| <ModuleLink group="create:item_application" /> | Deploying & Manual Item Application recipes (deduplicated) | Create |
 | <ModuleLink group="enderio:alloying_3x" /> | 3-input Alloy Smelter recipes | Ender IO |
 | <ModuleLink group="mekanism:combining" /> | Combiner | Mekanism |
 | <ModuleLink group="mekmm:pressing" /> | Pressing | Mekanism: More Machine |

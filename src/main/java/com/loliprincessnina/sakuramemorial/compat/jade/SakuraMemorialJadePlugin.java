@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -27,6 +28,7 @@ public class SakuraMemorialJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(SakuraMachineJadeProvider.INSTANCE, SakuraMachineBlockEntity.class);
+        registration.registerEnergyStorage(SakuraMachineJadeEnergyProvider.INSTANCE, SakuraMachineBlockEntity.class);
         registration.registerBlockDataProvider(SakuraDriveJadeProvider.INSTANCE, SakuraMemorialDriveBlockEntity.class);
         registration.registerBlockDataProvider(SakuraEnergyCellJadeProvider.INSTANCE, SakuraEnergyCellBlockEntity.class);
     }
@@ -34,6 +36,8 @@ public class SakuraMemorialJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(SakuraMachineJadeProvider.INSTANCE, SakuraMachineBlock.class);
+        registration.registerBlockComponent(SakuraMachineJadeEnergyProvider.NativeBarPreserver.INSTANCE, SakuraMachineBlock.class);
+        registration.registerEnergyStorageClient(SakuraMachineJadeEnergyProvider.INSTANCE);
         registration.registerBlockComponent(SakuraDriveJadeProvider.INSTANCE, SakuraMemorialDriveBlock.class);
         registration.registerBlockComponent(SakuraEnergyCellJadeProvider.INSTANCE, SakuraEnergyCellBlock.class);
 
@@ -51,6 +55,14 @@ public class SakuraMemorialJadePlugin implements IWailaPlugin {
             if (accessor instanceof BlockAccessor blockAccessor) {
                 ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(blockAccessor.getBlock());
                 if (SakuraMemorial.MOD_ID.equals(blockId.getNamespace())) {
+                    box.getTooltip().replace(
+                            JadeIds.CORE_MOD_NAME,
+                            IThemeHelper.get().modName(Component.translatable("sakuramemorial.mod_name"))
+                    );
+                }
+            } else if (accessor instanceof EntityAccessor entityAccessor) {
+                ResourceLocation entityId = BuiltInRegistries.ENTITY_TYPE.getKey(entityAccessor.getEntity().getType());
+                if (SakuraMemorial.MOD_ID.equals(entityId.getNamespace())) {
                     box.getTooltip().replace(
                             JadeIds.CORE_MOD_NAME,
                             IThemeHelper.get().modName(Component.translatable("sakuramemorial.mod_name"))

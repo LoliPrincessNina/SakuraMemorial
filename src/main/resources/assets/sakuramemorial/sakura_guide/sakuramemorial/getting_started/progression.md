@@ -51,7 +51,7 @@ Not sure what to do next? Follow this roadmap and you won't get lost. The whole 
 1. **Inscriber Presses**: Mining **Mysterious Cubes** inside AE2 meteorites drops bonus <ItemLink id="sakuramemorial:sakura_memorial_press" /> and <ItemLink id="sakuramemorial:enlightened_astral_press" /> (they can also be crafted).
 2. **Enlightened Astral Ingot**: Install <ModuleLink group="sakuramemorial:enlightening" /> in a Sakura Refluentor to turn Astral Ingots into <ItemLink id="sakuramemorial:enlightened_astral_ingot" />.
 3. **Printed Circuits**: In an AE2 Inscriber, press Sakura Memorial Alloy and Enlightened Astral Ingots using their presses.
-4. **Processor**: In an AE2 Inscriber (or a Sakura Polymerizer with <ModuleLink group="ae2:processor" />), combine the two printed circuits + an End Crystal to make <ItemLink id="sakuramemorial:sakura_memorial_processor" />.
+4. **Processor**: In an AE2 Inscriber (or a Sakura Polymerizer with <ModuleLink group="ae2:processor" />), combine the two printed circuits + a <ItemLink id="sakuramemorial:glacial_prism" /> to make <ItemLink id="sakuramemorial:sakura_memorial_processor" />.
 5. **Sakura Memorial Riuri**: Dye in a Sakura Refluentor: Sakura Dye + Sakura Riuri + 4 Sakura Memorial Alloy → <ItemLink id="sakuramemorial:sakura_memorial_riuri" />.
 6. Craft the **Sakura Memorial Machine Core**.
 

@@ -3,7 +3,7 @@ navigation:
   title: Astral Series
   icon: sakuramemorial:enlightened_astral_ingot
   parent: sakuramemorial/materials/index.md
-  position: 3
+  position: 4
 item_ids:
   - sakuramemorial:astral_dust
   - sakuramemorial:astral_ingot

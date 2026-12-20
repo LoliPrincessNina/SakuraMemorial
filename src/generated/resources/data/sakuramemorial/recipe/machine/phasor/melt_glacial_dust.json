@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "fluid_output": {
+    "amount": 1000,
+    "id": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_dust"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "recipe_group": "sakuramemorial:melting",
+  "time": 60
+}

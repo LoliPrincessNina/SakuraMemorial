@@ -59,5 +59,40 @@ public final class ModNetwork {
                 ApplyMemoryCardPayload.STREAM_CODEC,
                 ApplyMemoryCardPayload::handle
         );
+        registrar.playToServer(
+                UpdateMemorialStaffConfigPayload.TYPE,
+                UpdateMemorialStaffConfigPayload.STREAM_CODEC,
+                UpdateMemorialStaffConfigPayload::handle
+        );
+        registrar.playToServer(
+                UpdateCosmiliteOmniToolConfigPayload.TYPE,
+                UpdateCosmiliteOmniToolConfigPayload.STREAM_CODEC,
+                UpdateCosmiliteOmniToolConfigPayload::handle
+        );
+        registrar.playToServer(
+                SyncChainCtrlKeyPayload.TYPE,
+                SyncChainCtrlKeyPayload.STREAM_CODEC,
+                SyncChainCtrlKeyPayload::handle
+        );
+        registrar.playToServer(
+                AuroraBowLeftClickPayload.TYPE,
+                AuroraBowLeftClickPayload.STREAM_CODEC,
+                AuroraBowLeftClickPayload::handle
+        );
+        registrar.playToClient(
+                SyncCryoSaberCooldownPayload.TYPE,
+                SyncCryoSaberCooldownPayload.STREAM_CODEC,
+                SyncCryoSaberCooldownPayload::handle
+        );
+        registrar.playToClient(
+                SyncAuroraBowCooldownPayload.TYPE,
+                SyncAuroraBowCooldownPayload.STREAM_CODEC,
+                SyncAuroraBowCooldownPayload::handle
+        );
+        registrar.playToClient(
+                SyncMemorialRiuriCooldownPayload.TYPE,
+                SyncMemorialRiuriCooldownPayload.STREAM_CODEC,
+                SyncMemorialRiuriCooldownPayload::handle
+        );
     }
 }

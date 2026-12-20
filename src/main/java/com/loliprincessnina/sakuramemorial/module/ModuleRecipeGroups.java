@@ -149,6 +149,7 @@ public final class ModuleRecipeGroups {
     public static final ResourceLocation MEKMM_PRESSING = rl("mekmm:pressing");
     public static final ResourceLocation CIRCUIT_ETCHER = rl("ae2cs:circuit_etcher");
     public static final ResourceLocation CRYSTAL_AGGREGATOR = rl("ae2cs:crystal_aggregator");
+    public static final ResourceLocation CREATE_ITEM_APPLICATION = rl("create:item_application");
 
     // ==================== Sakura Refluentor ====================
     public static final ResourceLocation DYEING = sm("dyeing");
@@ -393,6 +394,7 @@ public final class ModuleRecipeGroups {
         reg(MEKMM_PRESSING, "mekmm", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
         reg(ALLOYING_2X, null, SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
         reg(ALLOYING_3X, null, SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
+        reg(CREATE_ITEM_APPLICATION, "create", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
         reg(IE_ALLOY, "immersiveengineering", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
         reg(ORITECH_ASSEMBLER, "oritech", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);
         reg(ORITECH_FOUNDRY, "oritech", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE);

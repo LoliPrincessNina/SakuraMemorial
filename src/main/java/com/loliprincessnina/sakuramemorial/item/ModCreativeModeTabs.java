@@ -34,9 +34,9 @@ public class ModCreativeModeTabs {
     private static List<DeferredItem<? extends Item>> getToolsTabItems() {
         return List.of(
                 // 1. Upgrade Cards
-                ModItems.SAKURA_CARD,
-                ModItems.SAKURA_MEMORIAL_CARD,
-                ModItems.ACCELERATION_CARD,
+                ModItems.BLANK_SAKURA_CARD,
+                ModItems.BLANK_SAKURA_MEMORIAL_CARD,
+                ModItems.BASIC_ACCELERATION_CARD,
                 ModItems.ADVANCED_ACCELERATION_CARD,
                 ModItems.ELITE_ACCELERATION_CARD,
                 ModItems.ULTIMATE_ACCELERATION_CARD,
@@ -44,7 +44,7 @@ public class ModCreativeModeTabs {
                 ModItems.SUPREME_ACCELERATION_CARD,
                 ModItems.COSMIC_ACCELERATION_CARD,
                 ModItems.INFINITE_ACCELERATION_CARD,
-                ModItems.ENERGY_CARD,
+                ModItems.BASIC_ENERGY_CARD,
                 ModItems.ADVANCED_ENERGY_CARD,
                 ModItems.ELITE_ENERGY_CARD,
                 ModItems.ULTIMATE_ENERGY_CARD,
@@ -52,7 +52,7 @@ public class ModCreativeModeTabs {
                 ModItems.SUPREME_ENERGY_CARD,
                 ModItems.COSMIC_ENERGY_CARD,
                 ModItems.INFINITE_ENERGY_CARD,
-                ModItems.CAPACITY_CARD,
+                ModItems.BASIC_CAPACITY_CARD,
                 ModItems.ADVANCED_CAPACITY_CARD,
                 ModItems.ELITE_CAPACITY_CARD,
                 ModItems.ULTIMATE_CAPACITY_CARD,
@@ -60,7 +60,7 @@ public class ModCreativeModeTabs {
                 ModItems.SUPREME_CAPACITY_CARD,
                 ModItems.COSMIC_CAPACITY_CARD,
                 ModItems.INFINITE_CAPACITY_CARD,
-                ModItems.PARALLEL_CARD,
+                ModItems.BASIC_PARALLEL_CARD,
                 ModItems.ADVANCED_PARALLEL_CARD,
                 ModItems.ELITE_PARALLEL_CARD,
                 ModItems.ULTIMATE_PARALLEL_CARD,
@@ -110,7 +110,7 @@ public class ModCreativeModeTabs {
     public static final Supplier<CreativeModeTab> SAKURA_MEMORIAL_TOOLS_TAB = CREATIVE_MODE_TAB.register(
             "sakura_memorial_tools_tab",
             () -> CreativeModeTab.builder()
-                    .icon(() -> new ItemStack(ModItems.SAKURA_MEMORIAL_CARD.get()))
+                    .icon(() -> new ItemStack(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get()))
                     .title(Component.translatable("creativetab.sakuramemorial.tools_tab"))
                     .displayItems((params, output) -> {
                         for (DeferredItem<? extends Item> item : getToolsTabItems()) {

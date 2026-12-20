@@ -7,6 +7,7 @@ import guideme.Guides;
 import guideme.GuidesCommon;
 import guideme.PageAnchor;
 import guideme.compiler.TagCompiler;
+import guideme.compiler.tags.RecipeTypeMappingSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -52,6 +53,8 @@ public final class GuideMeCompat {
                     .folder("sakura_guide")
                     .startPage(START_PAGE)
                     .extension(TagCompiler.EXTENSION_POINT, new SakuraModuleLinkCompiler())
+                    .extension(TagCompiler.EXTENSION_POINT, new SakuraChargedItemImageCompiler())
+                    .extension(RecipeTypeMappingSupplier.EXTENSION_POINT, new SakuraMachineRecipeMappingSupplier())
                     .itemSettings(new GuideItemSettings(
                             Optional.of(Component.translatable("item.sakuramemorial.guide")),
                             List.of(Component.translatable("tooltip.sakuramemorial.guide")

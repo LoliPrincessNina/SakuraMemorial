@@ -296,13 +296,15 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
     }
 
     public long getGeneratorAePerTick() {
-        long lo = data.get(11) & 0xFFFFL;
-        long hi = data.get(12) & 0xFFFFL;
-        return lo | (hi << 16);
+        return unpackLong(11);
     }
 
     public int getGeneratorActiveParallel() {
-        return data.get(13);
+        return data.get(15);
+    }
+
+    public int getGeneratorCoolantMultiplierTenths() {
+        return Math.max(10, data.get(16));
     }
 
     private long unpackLong(int startIndex) {
@@ -423,11 +425,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
             return false;
         }
         if (inputEndIndex > inputStartIndex && moveItemStackTo(stack, inputStartIndex, inputEndIndex, false)) {
-            if ((machineType == SakuraMachineType.SAKURA_CALCINER
-                    || machineType == SakuraMachineType.SAKURA_DISINTEGRATOR
-                    || machineType == SakuraMachineType.SAKURA_HARMONIZER
-                    || machineType == SakuraMachineType.SAKURA_STARBREAKER)
-                    && blockEntity.isAutoBalance()) {
+            if (machineType.supportsInputGridAutoBalance() && blockEntity.isAutoBalance()) {
                 blockEntity.rebalanceCalcinerInputSlots();
             }
             return true;
@@ -492,7 +490,13 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
 
         @Override
         public int getMaxStackSize(ItemStack stack) {
-            if (com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack) || stack.getMaxStackSize() == 1) {
+            if (com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(stack)) {
+                return 1;
+            }
+            if (getItemHandler() == blockEntity.getInputItems() || getItemHandler() == blockEntity.getOutputItems()) {
+                return blockEntity.getEffectiveItemStackLimit(stack, getMaxStackSize());
+            }
+            if (stack.getMaxStackSize() == 1) {
                 return 1;
             }
             return getMaxStackSize();
@@ -506,10 +510,7 @@ public class SakuraMachineMenu extends AbstractContainerMenu {
                     && !com.loliprincessnina.sakuramemorial.item.ModItems.isPlaceholder(newStack)
                     && (oldStack.isEmpty() || newStack.getCount() > oldStack.getCount())) {
                 if (getItemHandler() == blockEntity.getInputItems()
-                        && (blockEntity.getMachineType() == SakuraMachineType.SAKURA_CALCINER
-                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_DISINTEGRATOR
-                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_HARMONIZER
-                                || blockEntity.getMachineType() == SakuraMachineType.SAKURA_STARBREAKER)) {
+                        && blockEntity.getMachineType().supportsInputGridAutoBalance()) {
                     blockEntity.rebalanceCalcinerInputSlots();
                 } else if (getItemHandler() == blockEntity.getCatalystItems()
                         && blockEntity.getMachineType() == SakuraMachineType.SAKURA_GERMINATOR) {

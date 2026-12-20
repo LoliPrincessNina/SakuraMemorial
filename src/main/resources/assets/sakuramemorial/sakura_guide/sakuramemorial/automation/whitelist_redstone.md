@@ -13,9 +13,9 @@ Click the **Redstone button** on the left side of the UI (left-click for next, r
 | Color | Mode | Effect |
 | :--- | :--- | :--- |
 | Gray | **Ignore** (default) | Always runs regardless of redstone |
-| Red | **Active High** | Runs only with a redstone signal |
-| Gold | **Active Low** | Runs only without a redstone signal |
-| Purple | **Pulse** | Runs the recipe **once** each time a signal turns on |
+| Red | **Active with Signal** | Runs only with a redstone signal |
+| Gold | **Active without Signal** | Runs only without a redstone signal |
+| Purple | **Active on Pulse** | Runs the recipe **once** each time a signal turns on |
 
 > 💡 The Sakura Generator also obeys redstone control (including its base generation).
 
@@ -41,7 +41,7 @@ A **green dot** on the bottom-right of the Whitelist button shows it's active. C
 - The [Sakura Emporium](../machines/sakura_emporium.md) **requires** a Whitelist to choose which trade to perform.
 
 ## Auto-Balance
-**Only these machines have this feature**: Sakura Calciner, Sakura Disintegrator, Sakura Germinator, Sakura Mixer, and Sakura Harmonizer.
+**Only these machines have this feature**: Sakura Calciner, Sakura Disintegrator, Sakura Germinator, Sakura Mixer, Sakura Harmonizer, Sakura Starbreaker, and Sakura Synthesizer.
 
 There's a small button under the progress arrow:
 - **Three equal bars** = On

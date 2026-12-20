@@ -1,5 +1,6 @@
 package com.loliprincessnina.sakuramemorial.machine;
 
+import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -28,17 +29,39 @@ import java.util.Map;
 public final class GeneratorFuelHelper {
 
     public static final int FLUID_UNIT_MB = 100;
+    public static final int CHEMICAL_UNIT_MB = 10;
+    public static final int COOLANT_BATCH_MB = 10;
     public static final double PASSIVE_AE_PER_TICK = 100.0;
     public static final double AE_PER_BURN_TICK = 20.0;
+    /**
+     * Mekanism Generators Bio-Generator yields 70,000 J (28,000 FE = 14,000 AE) per Bio-Fuel item
+     * (200 ticks at 350 J/t = 70 AE/t). At 20 AE/burn tick, 14,000 / 20 = 700 burn ticks.
+     */
+    public static final int BIO_FUEL_BURN_TICKS = 700;
+    public static final double WATER_COOLANT_MULTIPLIER = 1.5;
+    public static final double GLACIAL_AETHER_COOLANT_MULTIPLIER = 16.0;
 
     private static final TagKey<Fluid> TAG_FUELS =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "fuels"));
     private static final TagKey<Fluid> TAG_LIQUID_FUELS =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "liquid_fuels"));
+    private static final TagKey<Item> TAG_BIO_FUELS =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "fuels/bio"));
     private static final TagKey<Item> TAG_REDSTONE_DUST =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/redstone"));
     private static final TagKey<Item> TAG_REDSTONE_BLOCK =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/redstone"));
+
+    /**
+     * Fallback Mekanism Gas-Burning Generator chemical fuel densities (in burn ticks per 1 mB,
+     * where 1 burn tick = 20 AE = 40 FE = 100 J):
+     * - Hydrogen: 200 J/mB = 40 AE/mB -> 2.0 burn ticks/mB
+     * - Ethene (Ethylene): 56,320 J/mB (40 ticks * 1,408 J/t) = 11,264 AE/mB -> 563.2 burn ticks/mB
+     */
+    private static final Map<ResourceLocation, Double> KNOWN_CHEMICAL_FUEL_TICKS_PER_MB = Map.of(
+            ResourceLocation.parse("mekanism:hydrogen"), 2.0,
+            ResourceLocation.parse("mekanism:ethene"), 563.2
+    );
 
     private static final Map<ResourceLocation, Double> KNOWN_MOD_FLUID_TICKS_PER_MB = Map.ofEntries(
             // Ender IO
@@ -66,18 +89,51 @@ public final class GeneratorFuelHelper {
         if (stack.getItem() instanceof BucketItem || stack.hasCraftingRemainingItem()) {
             return false;
         }
-        return stack.getBurnTime(RecipeType.SMELTING) > 0 || getMekanismEnergyConversionBurnTicks(stack) > 0;
+        return getBioFuelBurnTicks(stack) > 0
+                || stack.getBurnTime(RecipeType.SMELTING) > 0
+                || getMekanismEnergyConversionBurnTicks(stack) > 0;
     }
 
     public static int getSolidBurnTicks(ItemStack stack) {
         if (!isAllowedSolidFuel(stack)) {
             return 0;
         }
+        // Priority 1: #c:fuels/bio (Mekanism Bio-Generator fuel) strictly before vanilla furnace fuel
+        int bioTicks = getBioFuelBurnTicks(stack);
+        if (bioTicks > 0) {
+            return bioTicks;
+        }
+        // Priority 2: Standard furnace fuels
         int vanilla = Math.max(0, stack.getBurnTime(RecipeType.SMELTING));
         if (vanilla > 0) {
             return vanilla;
         }
+        // Priority 3: Mekanism energy conversion items (Redstone Dust / Block)
         return getMekanismEnergyConversionBurnTicks(stack);
+    }
+
+    /**
+     * Recognizes {@code #c:fuels/bio} items (e.g. Mekanism Bio-Fuel) with Mekanism Bio-Generator
+     * energy equivalence before generic furnace burn-time checks.
+     */
+    public static int getBioFuelBurnTicks(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        if (stack.is(TAG_BIO_FUELS)) {
+            return BIO_FUEL_BURN_TICKS;
+        }
+        return 0;
+    }
+
+    /**
+     * Fallback lookup for known Mekanism Gas-Burning Generator chemical fuels by registry ID.
+     */
+    public static double getKnownChemicalFuelBurnTicksPerMb(@org.jetbrains.annotations.Nullable ResourceLocation chemId) {
+        if (chemId == null) {
+            return 0.0;
+        }
+        return KNOWN_CHEMICAL_FUEL_TICKS_PER_MB.getOrDefault(chemId, 0.0);
     }
 
     /**
@@ -138,5 +194,34 @@ public final class GeneratorFuelHelper {
 
     public static boolean isAllowedFluidFuel(FluidStack stack) {
         return getFluidBurnTicksPerMb(stack) > 0.0;
+    }
+
+    /**
+     * Returns the efficiency multiplier for generator coolants, or 1.0 if the fluid is not a coolant.
+     * - Glacial Aether ({@code sakuramemorial:glacial_aether}): 16.0x
+     * - Water ({@code minecraft:water}): 1.5x
+     */
+    public static double getCoolantMultiplier(FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return 1.0;
+        }
+        return getCoolantMultiplier(stack.getFluid());
+    }
+
+    public static double getCoolantMultiplier(Fluid fluid) {
+        if (fluid == null || fluid == Fluids.EMPTY) {
+            return 1.0;
+        }
+        if (fluid == ModFluids.GLACIAL_AETHER.source().get() || fluid == ModFluids.GLACIAL_AETHER.flowing().get()) {
+            return GLACIAL_AETHER_COOLANT_MULTIPLIER;
+        }
+        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) {
+            return WATER_COOLANT_MULTIPLIER;
+        }
+        return 1.0;
+    }
+
+    public static boolean isAllowedCoolant(FluidStack stack) {
+        return getCoolantMultiplier(stack) > 1.0;
     }
 }

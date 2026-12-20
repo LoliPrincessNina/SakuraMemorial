@@ -27,7 +27,8 @@ item_ids:
 | 模塊 | 用途 | 需要模組 |
 | :--- | :--- | :--- |
 | <ModuleLink group="ae2:processor" /> | AE2 處理器組裝（3 輸入壓印配方） | — |
-| <ModuleLink group="enderio:alloying_2x" /> | 雙材料合金爐配方 | Ender IO（亦可用於 Create 部署／物品應用） |
+| <ModuleLink group="enderio:alloying_2x" /> | 雙材料合金爐配方 | Ender IO |
+| <ModuleLink group="create:item_application" /> | 機械手部署與手動物品使用配方（自動去重） | Create |
 | <ModuleLink group="enderio:alloying_3x" /> | 三材料合金爐配方 | Ender IO |
 | <ModuleLink group="mekanism:combining" /> | 融合機 | Mekanism |
 | <ModuleLink group="mekmm:pressing" /> | 壓製機 | Mekanism: More Machine |

@@ -88,6 +88,12 @@ public class ModBlockEntities {
             BlockEntityType<SakuraEnergyCellBlockEntity> cellType = getEnergyCellType(tier);
             event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, cellType, (be, side) -> be);
         }
+
+        event.registerItem(
+                Capabilities.FluidHandler.ITEM,
+                (stack, ctx) -> new com.loliprincessnina.sakuramemorial.item.CryoSaberItem.FluidHandler(stack),
+                com.loliprincessnina.sakuramemorial.item.ModItems.CRYO_SABER.get()
+        );
     }
 
     public static void register(IEventBus eventBus) {

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sakuramemorial:item/cosmilite_omni_tool_offline"
+  }
+}

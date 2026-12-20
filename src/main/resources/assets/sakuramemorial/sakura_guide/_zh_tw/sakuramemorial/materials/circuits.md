@@ -3,7 +3,7 @@ navigation:
   title: 電路、處理器與壓印模板
   icon: sakuramemorial:sakura_memorial_processor
   parent: sakuramemorial/materials/index.md
-  position: 5
+  position: 6
 item_ids:
   - sakuramemorial:enlightened_astral_press
   - sakuramemorial:sakura_memorial_press
@@ -16,7 +16,7 @@ item_ids:
 
 <ItemImage id="sakuramemorial:sakura_memorial_processor" scale="2" />
 
-<ItemLink id="sakuramemorial:sakura_memorial_processor" /> 是高階機器、升級卡、能源元件與幻憶手杖的核心零件。做法和 AE2 的處理器完全一樣：**壓印模板 → 印刷電路 → 組裝處理器**。
+<ItemLink id="sakuramemorial:sakura_memorial_processor" /> 是高階機器、升級卡與能源元件的核心零件。做法和 AE2 的處理器完全一樣：**壓印模板 → 印刷電路 → 組裝處理器**。
 
 ## 1. 取得壓印模板
 | 模板 | 取得方式 |
@@ -40,4 +40,4 @@ item_ids:
 
 ## 3. 組裝處理器
 在 **AE2 壓印器**，或 [繁櫻匯鑄儀](../machines/sakura_polymerizer.md) + <ModuleLink group="ae2:processor" />：
-- 印刷繁櫻幻憶電路 + **終界水晶** + 印刷輝光星宇電路 → **繁櫻幻憶處理器**
+- 印刷繁櫻幻憶電路 + <ItemLink id="sakuramemorial:glacial_prism" /> + 印刷輝光星宇電路 → **繁櫻幻憶處理器**

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_sakura_memorial_card": {
+    "has_blank_sakura_memorial_card": {
       "conditions": {
         "items": [
           {
-            "items": "sakuramemorial:sakura_memorial_card"
+            "items": "sakuramemorial:blank_sakura_memorial_card"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_sakura_memorial_card"
+      "has_blank_sakura_memorial_card"
     ]
   ],
   "rewards": {

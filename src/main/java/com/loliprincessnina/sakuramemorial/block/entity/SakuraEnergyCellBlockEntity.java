@@ -9,6 +9,8 @@ import appeng.api.networking.IGridNodeListener;
 import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.networking.IManagedGridNode;
 import appeng.api.networking.energy.IAEPowerStorage;
+import appeng.api.networking.events.GridPowerStorageStateChanged;
+import appeng.api.networking.events.GridPowerStorageStateChanged.PowerEventType;
 import appeng.api.util.AECableType;
 import com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellBlock;
 import com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier;
@@ -30,6 +32,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorldGridNodeHost, IAEPowerStorage {
 
+    private static final double EPSILON = 0.001;
+
     private static final IGridNodeListener<SakuraEnergyCellBlockEntity> NODE_LISTENER = new IGridNodeListener<>() {
         @Override
         public void onSaveChanges(SakuraEnergyCellBlockEntity host, IGridNode node) {
@@ -38,14 +42,23 @@ public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorld
 
         @Override
         public void onStateChanged(SakuraEnergyCellBlockEntity host, IGridNode node, State state) {
-            host.setChanged();
+            host.onGridStateChanged();
+        }
+
+        @Override
+        public void onGridChanged(SakuraEnergyCellBlockEntity host, IGridNode node) {
+            host.onGridStateChanged();
+        }
+
+        @Override
+        public void onInWorldConnectionChanged(SakuraEnergyCellBlockEntity host, IGridNode node) {
+            host.onGridStateChanged();
         }
     };
 
     private final SakuraEnergyCellTier tier;
     private final IManagedGridNode mainNode;
     private double internalCurrentPower = 0.0;
-    private int lastFullness = -1;
 
     public SakuraEnergyCellBlockEntity(
             BlockEntityType<?> type,
@@ -72,11 +85,15 @@ public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorld
     }
 
     @Override
-    public void onLoad() {
-        super.onLoad();
+    public void clearRemoved() {
+        super.clearRemoved();
+        GridHelper.onFirstTick(this, SakuraEnergyCellBlockEntity::onFirstTick);
+    }
+
+    private void onFirstTick() {
         if (level != null && !level.isClientSide) {
             mainNode.create(level, worldPosition);
-            updateFullnessState();
+            updateBlockState();
         }
     }
 
@@ -103,30 +120,62 @@ public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorld
         return AECableType.COVERED;
     }
 
-    public void setStoredPower(double power) {
-        this.internalCurrentPower = Math.max(0.0, Math.min(tier.getMaxPower(), power));
-        updateFullnessState();
+    public boolean isOnline() {
+        if (level != null && level.isClientSide) {
+            BlockState state = getBlockState();
+            return state.hasProperty(SakuraEnergyCellBlock.ONLINE) && state.getValue(SakuraEnergyCellBlock.ONLINE);
+        }
+        IGridNode node = mainNode.getNode();
+        return node != null && !node.getConnections().isEmpty() && mainNode.isOnline();
+    }
+
+    private void onGridStateChanged() {
+        updateBlockState();
         setChanged();
     }
 
-    private void updateFullnessState() {
+    private void emitPowerEvent(PowerEventType type) {
+        mainNode.ifPresent(grid -> grid.postEvent(new GridPowerStorageStateChanged(this, type)));
+    }
+
+    public void setStoredPower(double power) {
+        double max = tier.getMaxPower();
+        boolean wasEmpty = this.internalCurrentPower <= EPSILON;
+        boolean wasFull = this.internalCurrentPower >= max - EPSILON;
+        this.internalCurrentPower = Math.max(0.0, Math.min(max, power));
+        if (wasEmpty && this.internalCurrentPower > EPSILON) {
+            emitPowerEvent(PowerEventType.PROVIDE_POWER);
+        }
+        if (wasFull && this.internalCurrentPower < max - EPSILON) {
+            emitPowerEvent(PowerEventType.RECEIVE_POWER);
+        }
+        updateBlockState();
+        setChanged();
+    }
+
+    private void updateBlockState() {
         if (level == null || level.isClientSide) {
             return;
         }
         double max = tier.getMaxPower();
         int fullness;
-        if (internalCurrentPower <= 0.001) {
+        if (internalCurrentPower <= EPSILON) {
             fullness = 0;
         } else {
             double ratio = internalCurrentPower / max;
             fullness = Math.min(SakuraEnergyCellBlock.MAX_FULLNESS, 1 + (int) Math.floor(ratio * 3.999));
         }
-        if (fullness != lastFullness) {
-            lastFullness = fullness;
-            BlockState state = getBlockState();
-            if (state.hasProperty(SakuraEnergyCellBlock.FULLNESS) && state.getValue(SakuraEnergyCellBlock.FULLNESS) != fullness) {
-                level.setBlock(worldPosition, state.setValue(SakuraEnergyCellBlock.FULLNESS, fullness), Block.UPDATE_CLIENTS);
-            }
+        boolean online = isOnline();
+        BlockState state = getBlockState();
+        BlockState next = state;
+        if (next.hasProperty(SakuraEnergyCellBlock.FULLNESS) && next.getValue(SakuraEnergyCellBlock.FULLNESS) != fullness) {
+            next = next.setValue(SakuraEnergyCellBlock.FULLNESS, fullness);
+        }
+        if (next.hasProperty(SakuraEnergyCellBlock.ONLINE) && next.getValue(SakuraEnergyCellBlock.ONLINE) != online) {
+            next = next.setValue(SakuraEnergyCellBlock.ONLINE, online);
+        }
+        if (next != state) {
+            level.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
         }
     }
 
@@ -141,8 +190,12 @@ public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorld
         double space = Math.max(0.0, max - internalCurrentPower);
         double accepted = Math.min(amt, space);
         if (mode == Actionable.MODULATE && accepted > 0.0) {
+            boolean wasEmpty = internalCurrentPower <= EPSILON;
             internalCurrentPower += accepted;
-            updateFullnessState();
+            if (wasEmpty && internalCurrentPower > EPSILON) {
+                emitPowerEvent(PowerEventType.PROVIDE_POWER);
+            }
+            updateBlockState();
             setChanged();
         }
         return amt - accepted;
@@ -153,11 +206,16 @@ public class SakuraEnergyCellBlockEntity extends BlockEntity implements IInWorld
         if (amt <= 0.0 || internalCurrentPower <= 0.0) {
             return 0.0;
         }
+        double max = tier.getMaxPower();
         double requested = usePowerMultiplier.multiply(amt);
         double extracted = Math.min(requested, internalCurrentPower);
         if (mode == Actionable.MODULATE && extracted > 0.0) {
+            boolean wasFull = internalCurrentPower >= max - EPSILON;
             internalCurrentPower -= extracted;
-            updateFullnessState();
+            if (wasFull && internalCurrentPower < max - EPSILON) {
+                emitPowerEvent(PowerEventType.RECEIVE_POWER);
+            }
+            updateBlockState();
             setChanged();
         }
         return usePowerMultiplier.divide(extracted);

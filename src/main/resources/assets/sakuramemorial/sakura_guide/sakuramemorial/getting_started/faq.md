@@ -18,7 +18,7 @@ Check these in order:
 | **Is the required mod installed?** | For example, <ModuleLink group="mekanism:crushing" /> requires Mekanism — without it, the module won't go in. |
 | **Do you have enough ingredients?** | Click the progress arrow in JEI to check how many inputs the recipe needs. |
 | **Are the outputs full?** | Machines pause when outputs can't fit. Empty them, set up auto-export, or add an [AE Output Card](../upgrades/ae_output.md). |
-| **Is redstone mode right?** | If the redstone button is set to "High" or "Low", you need a matching redstone signal. When in doubt, switch back to "Ignore" (gray). |
+| **Is redstone mode right?** | If the redstone button is set to "Active with Signal" or "Active without Signal", you need a matching redstone signal. When in doubt, switch back to "Ignore" (gray). |
 | **Is the Whitelist turned on?** | A **green dot** on the bottom-right of the Whitelist button means it's active: the machine will **only** craft outputs listed in it. Clear the Whitelist to return to normal. |
 | **Enough fluid?** | Some recipes need fluids (for example, Sakura Refluentor infusion uses lava). |
 

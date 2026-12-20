@@ -1,11 +1,11 @@
 ---
 navigation:
   title: 能量卡
-  icon: sakuramemorial:energy_card
+  icon: sakuramemorial:basic_energy_card
   parent: sakuramemorial/upgrades/index.md
   position: 3
 item_ids:
-  - sakuramemorial:energy_card
+  - sakuramemorial:basic_energy_card
   - sakuramemorial:advanced_energy_card
   - sakuramemorial:elite_energy_card
   - sakuramemorial:ultimate_energy_card
@@ -21,7 +21,7 @@ item_ids:
 | 卡片 | 內部容量 | 每 tick 最大傳輸 |
 | :--- | :--- | :--- |
 | （沒有卡） | 32,000 AE | 容量的 25%（8,000 AE/t） |
-| <ItemLink id="sakuramemorial:energy_card" /> | 256K AE | 容量的 25% |
+| <ItemLink id="sakuramemorial:basic_energy_card" /> | 256K AE | 容量的 25% |
 | <ItemLink id="sakuramemorial:advanced_energy_card" /> | 2.05M AE | 容量的 25% |
 | <ItemLink id="sakuramemorial:elite_energy_card" /> | 16.4M AE | 容量的 25% |
 | <ItemLink id="sakuramemorial:ultimate_energy_card" /> | 131M AE | 容量的 25% |
@@ -31,7 +31,8 @@ item_ids:
 | <ItemLink id="sakuramemorial:infinite_energy_card" /> | 537G AE | **容量的 100%** |
 
 ## 我需要能量卡嗎？
-- **接著有電的 ME 網路時**：機器電不夠會直接從網路拿，所以能量卡主要是當作「緩衝」。
+- **抵消加速能耗懲罰**：每安裝 1 張能量卡，可 **抵消 1 張相同等級 [加速卡](acceleration.md) 帶來的額外能量懲罰**，保留完整加速效果的同時回歸原本耗能！
+- **接著有電的 ME 網路時**：機器電不夠會直接從網路拿，能量卡也能作為緩衝。
 - **只用 FE 或電池供電時**：能量卡能讓機器存更多電、充電更快，非常有用。
 - **繁櫻聚能儀**：能量卡會提高它的儲存量與最大輸出速度。
 
@@ -44,7 +45,7 @@ item_ids:
 基礎 **2G** → 飛龍 **200G** → 神龍 **20T** → 混沌 **2E** AE！
 
 ## 合成
-- 基礎：<ItemLink id="sakuramemorial:sakura_card" /> + AE2 **能源卡**（無序）。
-- 高級以上：8 張前一階能量卡 圍繞 1 張 <ItemLink id="sakuramemorial:sakura_memorial_card" />。
+- 基礎：<ItemLink id="sakuramemorial:blank_sakura_card" /> + AE2 **能源卡**（無序）。
+- 高級以上：8 張前一階能量卡 圍繞 1 張 <ItemLink id="sakuramemorial:blank_sakura_memorial_card" />。
 
-<RecipeFor id="sakuramemorial:energy_card" />
+<RecipeFor id="sakuramemorial:basic_energy_card" />

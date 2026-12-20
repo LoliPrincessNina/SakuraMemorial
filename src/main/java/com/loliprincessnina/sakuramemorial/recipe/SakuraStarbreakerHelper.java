@@ -2,6 +2,7 @@ package com.loliprincessnina.sakuramemorial.recipe;
 
 import appeng.api.config.Actionable;
 import appeng.api.implementations.items.IAEItemPowerStorage;
+import com.loliprincessnina.sakuramemorial.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -142,7 +143,7 @@ public final class SakuraStarbreakerHelper {
      * Meka-Tool, drills) work at full capability without ever draining the real tool in the slot.
      */
     public static ItemStack createVirtualToolCopy(ItemStack rawTool) {
-        if (rawTool == null || rawTool.isEmpty()) {
+        if (rawTool == null || rawTool.isEmpty() || ModItems.isPlaceholder(rawTool)) {
             return ItemStack.EMPTY;
         }
         ItemStack copy = rawTool.copy();

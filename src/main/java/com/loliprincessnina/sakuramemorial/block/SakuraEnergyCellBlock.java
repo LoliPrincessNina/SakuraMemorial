@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -31,6 +32,7 @@ public class SakuraEnergyCellBlock extends Block implements EntityBlock {
 
     public static final int MAX_FULLNESS = 4;
     public static final IntegerProperty FULLNESS = IntegerProperty.create("fullness", 0, MAX_FULLNESS);
+    public static final BooleanProperty ONLINE = BooleanProperty.create("online");
 
     private final SakuraEnergyCellTier tier;
 
@@ -40,9 +42,11 @@ public class SakuraEnergyCellBlock extends Block implements EntityBlock {
                 .requiresCorrectToolForDrops()
                 .sound(SoundType.METAL)
                 .mapColor(MapColor.COLOR_PINK)
-                .lightLevel(state -> state.getValue(FULLNESS) * 2));
+                .lightLevel(state -> state.getValue(ONLINE) ? state.getValue(FULLNESS) * 2 : 0));
         this.tier = tier;
-        this.registerDefaultState(this.stateDefinition.any().setValue(FULLNESS, 0));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FULLNESS, 0)
+                .setValue(ONLINE, false));
     }
 
     public SakuraEnergyCellTier getTier() {
@@ -51,7 +55,7 @@ public class SakuraEnergyCellBlock extends Block implements EntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FULLNESS);
+        builder.add(FULLNESS, ONLINE);
     }
 
     @Override

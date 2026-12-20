@@ -24,6 +24,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -810,7 +811,7 @@ public final class DreamweaverRecipeMatcher {
             DreamweaverSink sink
     ) {
         try {
-            Collection<? extends RecipeHolder<?>> holders = getRecipesByType(level, recipeTypeId);
+            Collection<? extends RecipeHolder<?>> holders = getAe2LtRecipes(level, recipeTypeId);
             if (holders.isEmpty()) {
                 return Optional.empty();
             }
@@ -839,9 +840,9 @@ public final class DreamweaverRecipeMatcher {
                 boolean needsEhv = false;
                 long ehvCost = 0L;
 
-                // Extract inputs (supports record-style and getter-style accessors, plus GenericStack/FluidStack elements)
-                Object inputsObj = invokeAny(recipe, "inputs", "getInputs", "itemInputs", "getItemInputs");
-                if (inputsObj instanceof List<?> list) {
+                // Extract inputs (supports record-style, getter-style, and private field accessors)
+                Object inputsObj = invokeOrReadAny(recipe, "inputs", "getInputs", "itemInputs", "getItemInputs", "inputItems", "getInputItems");
+                if (inputsObj instanceof Collection<?> list) {
                     for (Object elem : list) {
                         if (elem instanceof GenericStack gs && gs.amount() > 0L) {
                             if (gs.what() instanceof AEFluidKey fk) {
@@ -867,35 +868,48 @@ public final class DreamweaverRecipeMatcher {
                         }
                     }
                 }
-                Object fluidInList = invokeAny(recipe, "fluidInputs", "getFluidInputs");
-                if (fluidInList instanceof List<?> list) {
+                Object fluidInList = invokeOrReadAny(recipe, "fluidInputs", "getFluidInputs");
+                if (fluidInList instanceof Collection<?> list) {
                     for (Object elem : list) {
                         if (elem instanceof FluidStack fs && !fs.isEmpty()) {
                             fluidInputs.add(fs.copy());
                         } else if (elem instanceof GenericStack gs && gs.what() instanceof AEFluidKey fk && gs.amount() > 0L) {
                             fluidInputs.add(fk.toStack((int) Math.min(Integer.MAX_VALUE, gs.amount())));
                         } else if (elem instanceof SizedFluidIngredient sfi && sfi.amount() > 0) {
-                            FluidStack[] matching = sfi.getFluids();
-                            if (matching.length > 0 && !matching[0].isEmpty()) {
-                                fluidInputs.add(matching[0].copyWithAmount(sfi.amount()));
+                            FluidStack resolved = resolveMatchingFluidInput(sfi, fluidIn1, fluidIn2, keyIn);
+                            if (!resolved.isEmpty()) {
+                                fluidInputs.add(resolved);
                             }
                         }
                     }
                 }
-                // OverloadProcessingRecipe single fluidInput()
-                Object singleFluidIn = invokeAny(recipe, "fluidInput", "getFluidInput");
+                // OverloadProcessingRecipe single fluidInput() or borrowedFluidInput (SizedFluidIngredient)
+                boolean addedSingleFluid = false;
+                Object singleFluidIn = invokeOrReadAny(recipe, "fluidInput", "getFluidInput");
                 if (singleFluidIn instanceof FluidStack fs && !fs.isEmpty()) {
                     fluidInputs.add(fs.copy());
+                    addedSingleFluid = true;
                 } else if (singleFluidIn instanceof SizedFluidIngredient sfi && sfi.amount() > 0) {
-                    FluidStack[] matching = sfi.getFluids();
-                    if (matching.length > 0 && !matching[0].isEmpty()) {
-                        fluidInputs.add(matching[0].copyWithAmount(sfi.amount()));
+                    FluidStack resolved = resolveMatchingFluidInput(sfi, fluidIn1, fluidIn2, keyIn);
+                    if (!resolved.isEmpty()) {
+                        fluidInputs.add(resolved);
+                        addedSingleFluid = true;
+                    }
+                }
+                if (!addedSingleFluid) {
+                    Object borrowedFluid = readField(recipe, "borrowedFluidInput");
+                    if (borrowedFluid instanceof SizedFluidIngredient sfi && sfi.amount() > 0) {
+                        FluidStack resolved = resolveMatchingFluidInput(sfi, fluidIn1, fluidIn2, keyIn);
+                        if (!resolved.isEmpty()) {
+                            fluidInputs.add(resolved);
+                            addedSingleFluid = true;
+                        }
                     }
                 }
 
                 // Extract lightning key requirement (HV / EHV) if present
-                Object costObj = invokeAny(recipe, "lightningCost", "getLightningCost");
-                Object tierObj = invokeAny(recipe, "lightningTier", "getLightningTier");
+                Object costObj = invokeOrReadAny(recipe, "lightningCost", "getLightningCost");
+                Object tierObj = invokeOrReadAny(recipe, "lightningTier", "getLightningTier");
                 if (costObj instanceof Number num && num.longValue() > 0 && tierObj != null && keyOfTier != null) {
                     Object lk = keyOfTier.invoke(null, tierObj);
                     if (lk instanceof AEKey aeKey) {
@@ -906,38 +920,53 @@ public final class DreamweaverRecipeMatcher {
                         }
                     }
                 }
-                Object hvCostObj = invokeAny(recipe, "hvCost", "getHvCost", "highVoltageCost");
+                Object hvCostObj = invokeOrReadAny(recipe, "hvCost", "getHvCost", "highVoltageCost");
                 if (hvCostObj instanceof Number n && n.longValue() > 0 && hvKey != null) {
                     keyInputs.add(new GenericStack(hvKey, n.longValue()));
                 }
-                Object ehvCostObj = invokeAny(recipe, "ehvCost", "getEhvCost", "extremeHighVoltageCost");
+                Object ehvCostObj = invokeOrReadAny(recipe, "ehvCost", "getEhvCost", "extremeHighVoltageCost");
                 if (ehvCostObj instanceof Number n && n.longValue() > 0 && ehvKey != null) {
                     keyInputs.add(new GenericStack(ehvKey, n.longValue()));
                     needsEhv = true;
                     ehvCost += n.longValue();
                 }
 
-                // Extract output(s)
-                Object resObj = invokeAny(recipe, "getResultStack", "result", "getResult");
-                if (resObj instanceof ItemStack stack && !stack.isEmpty()) {
-                    itemOutputs.add(stack.copy());
-                } else {
-                    Object resultsList = invokeAny(recipe, "itemResults", "getItemResults", "results", "getResults", "outputs", "getOutputs");
-                    if (resultsList instanceof List<?> list) {
-                        for (Object o : list) {
-                            if (o instanceof ItemStack s && !s.isEmpty()) {
-                                itemOutputs.add(s.copy());
-                            } else if (o instanceof FluidStack f && !f.isEmpty()) {
-                                fluidOutputs.add(f.copy());
-                            } else if (o instanceof GenericStack gs) {
-                                distributeGenericOutput(gs, itemOutputs, fluidOutputs, keyOutputs);
-                            }
+                // Extract output(s): check multi-output lists BEFORE single-output getters so multi-output recipes never drop outputs 2..N
+                Object resultsList = invokeOrReadAny(
+                        recipe,
+                        "itemResults", "getItemResults", "getResultStacks",
+                        "results", "getResults", "getItemOutputs", "outputs", "getOutputs"
+                );
+                if (resultsList instanceof Collection<?> list) {
+                    for (Object o : list) {
+                        if (o instanceof ItemStack s && !s.isEmpty()) {
+                            itemOutputs.add(s.copy());
+                        } else if (o instanceof FluidStack f && !f.isEmpty()) {
+                            fluidOutputs.add(f.copy());
+                        } else if (o instanceof GenericStack gs) {
+                            distributeGenericOutput(gs, itemOutputs, fluidOutputs, keyOutputs);
                         }
                     }
                 }
-                Object fluidResObj = invokeAny(recipe, "fluidResult", "getFluidResult");
+                if (itemOutputs.isEmpty() && fluidOutputs.isEmpty() && keyOutputs.isEmpty()) {
+                    Object resObj = invokeOrReadAny(recipe, "getResultStack", "result", "getResult", "output", "getOutput");
+                    if (resObj instanceof ItemStack stack && !stack.isEmpty()) {
+                        itemOutputs.add(stack.copy());
+                    } else if (resObj instanceof FluidStack fs && !fs.isEmpty()) {
+                        fluidOutputs.add(fs.copy());
+                    } else if (resObj instanceof GenericStack gs) {
+                        distributeGenericOutput(gs, itemOutputs, fluidOutputs, keyOutputs);
+                    }
+                }
+                Object fluidResObj = invokeOrReadAny(recipe, "fluidResult", "getFluidResult");
                 if (fluidResObj instanceof FluidStack fs && !fs.isEmpty()) {
                     fluidOutputs.add(fs.copy());
+                }
+                if (itemOutputs.isEmpty() && fluidOutputs.isEmpty() && keyOutputs.isEmpty()) {
+                    ItemStack fallback = recipe.getResultItem(level.registryAccess());
+                    if (fallback != null && !fallback.isEmpty()) {
+                        itemOutputs.add(fallback.copy());
+                    }
                 }
 
                 if (itemIngs.isEmpty() && fluidInputs.isEmpty() && keyInputs.isEmpty()) {
@@ -1624,8 +1653,88 @@ public final class DreamweaverRecipeMatcher {
         }
     }
 
+    private static Collection<? extends RecipeHolder<?>> getAe2LtRecipes(Level level, String typeId) {
+        if ("ae2lt:overload_processing".equals(typeId)) {
+            try {
+                Class<?> catalogCls = Class.forName("com.moakiee.ae2lt.machine.overloadfactory.recipe.OverloadProcessingRecipeCatalog");
+                Method recipesMethod = catalogCls.getMethod("recipes", net.minecraft.world.item.crafting.RecipeManager.class);
+                Object raw = recipesMethod.invoke(null, level.getRecipeManager());
+                if (raw instanceof List<?> list && !list.isEmpty()) {
+                    List<RecipeHolder<?>> holders = new ArrayList<>(list.size());
+                    for (Object elem : list) {
+                        if (elem instanceof RecipeHolder<?> h) {
+                            holders.add(h);
+                        }
+                    }
+                    if (!holders.isEmpty()) {
+                        return holders;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return getRecipesByType(level, typeId);
+    }
+
+    private static FluidStack resolveMatchingFluidInput(
+            SizedFluidIngredient sfi,
+            @org.jetbrains.annotations.Nullable FluidTank fluidIn1,
+            @org.jetbrains.annotations.Nullable FluidTank fluidIn2,
+            @org.jetbrains.annotations.Nullable DistinctGenericKeyInv keyIn
+    ) {
+        int required = Math.max(1, sfi.amount());
+        FluidStack bestPresent = FluidStack.EMPTY;
+        long bestAvail = -1L;
+        if (fluidIn1 == null && fluidIn2 == null && keyIn != null) {
+            for (int i = 0; i < keyIn.size(); i++) {
+                AEKey k = keyIn.getKey(i);
+                long amt = keyIn.getAmount(i);
+                if (k instanceof AEFluidKey fk && amt > 0L) {
+                    FluidStack candidate = fk.toStack((int) Math.min(Integer.MAX_VALUE, amt));
+                    if (sfi.ingredient().test(candidate) && amt > bestAvail) {
+                        bestAvail = amt;
+                        bestPresent = fk.toStack(required);
+                    }
+                }
+            }
+        } else {
+            if (fluidIn1 != null && !fluidIn1.isEmpty() && sfi.ingredient().test(fluidIn1.getFluid())) {
+                bestAvail = fluidIn1.getFluidAmount();
+                bestPresent = fluidIn1.getFluid().copyWithAmount(required);
+            }
+            if (fluidIn2 != null && !fluidIn2.isEmpty() && sfi.ingredient().test(fluidIn2.getFluid())
+                    && fluidIn2.getFluidAmount() > bestAvail) {
+                bestAvail = fluidIn2.getFluidAmount();
+                bestPresent = fluidIn2.getFluid().copyWithAmount(required);
+            }
+        }
+        if (!bestPresent.isEmpty()) {
+            return bestPresent;
+        }
+        FluidStack[] matching = sfi.getFluids();
+        return (matching.length > 0 && !matching[0].isEmpty())
+                ? matching[0].copyWithAmount(required)
+                : FluidStack.EMPTY;
+    }
+
     private static Collection<? extends RecipeHolder<?>> getRecipesByType(Level level, String typeId) {
         return GlobalRecipeSortCache.getSortedExternalRecipes(level, typeId);
+    }
+
+    private static Object invokeOrReadAny(Object target, String... names) {
+        for (String name : names) {
+            Object val = invokeNoArg(target, name);
+            if (val != null) {
+                return val;
+            }
+        }
+        for (String name : names) {
+            Object val = readField(target, name);
+            if (val != null) {
+                return val;
+            }
+        }
+        return null;
     }
 
     private static Object invokeAny(Object target, String... methodNames) {
@@ -1639,6 +1748,9 @@ public final class DreamweaverRecipeMatcher {
     }
 
     private static Object invokeNoArg(Object target, String methodName) {
+        if (target == null) {
+            return null;
+        }
         try {
             Method m = target.getClass().getMethod(methodName);
             m.setAccessible(true);
@@ -1646,6 +1758,25 @@ public final class DreamweaverRecipeMatcher {
         } catch (Throwable ignored) {
             return null;
         }
+    }
+
+    private static Object readField(Object target, String fieldName) {
+        if (target == null) {
+            return null;
+        }
+        Class<?> cls = target.getClass();
+        while (cls != null && cls != Object.class) {
+            try {
+                Field f = cls.getDeclaredField(fieldName);
+                f.setAccessible(true);
+                return f.get(target);
+            } catch (NoSuchFieldException ignored) {
+                cls = cls.getSuperclass();
+            } catch (Throwable ignored) {
+                return null;
+            }
+        }
+        return null;
     }
 
     private static Ingredient extractIngredient(Object elem) {
@@ -1658,6 +1789,9 @@ public final class DreamweaverRecipeMatcher {
         Object o = invokeNoArg(elem, "ingredient");
         if (o == null) {
             o = invokeNoArg(elem, "getIngredient");
+        }
+        if (o == null) {
+            o = readField(elem, "ingredient");
         }
         return o instanceof Ingredient ing ? ing : null;
     }
@@ -1672,6 +1806,15 @@ public final class DreamweaverRecipeMatcher {
         }
         if (o == null) {
             o = invokeNoArg(elem, "amount");
+        }
+        if (o == null) {
+            o = invokeNoArg(elem, "getAmount");
+        }
+        if (o == null) {
+            o = readField(elem, "count");
+        }
+        if (o == null) {
+            o = readField(elem, "amount");
         }
         return o instanceof Number n ? n.intValue() : 1;
     }

@@ -5,8 +5,8 @@ navigation:
   max_depth: 2
   position: 40
 item_ids:
-  - sakuramemorial:sakura_card
-  - sakuramemorial:sakura_memorial_card
+  - sakuramemorial:blank_sakura_card
+  - sakuramemorial:blank_sakura_memorial_card
 ---
 # 升级卡与模块
 
@@ -50,14 +50,14 @@ item_ids:
 ## 升级卡的基础材料
 | 物品 | 合成 | 用途 |
 | :--- | :--- | :--- |
-| <ItemLink id="sakuramemorial:sakura_card" /> | AE2 基础卡 + 4 繁樱锭 | 制作基础加速卡、基础能量卡 |
-| <ItemLink id="sakuramemorial:sakura_memorial_card" /> | AE2 高级卡 + 4 繁樱幻忆处理器 | 制作其他所有卡片 |
+| <ItemLink id="sakuramemorial:blank_sakura_card" /> | AE2 基础卡 + 4 繁樱锭 | 制作基础加速卡、基础能量卡 |
+| <ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> | AE2 高级卡 + 4 繁樱幻忆处理器 | 制作其他所有卡片 |
 
-**升阶公式**：8 张低一阶的卡 围绕 1 张繁樱幻忆卡 → 1 张高一阶的卡。
+**升阶公式**：8 张低一阶的卡 围绕 1 张空白繁樱幻忆卡 → 1 张高一阶的卡。
 
-<RecipeFor id="sakuramemorial:sakura_card" />
+<RecipeFor id="sakuramemorial:blank_sakura_card" />
 
-<RecipeFor id="sakuramemorial:sakura_memorial_card" />
+<RecipeFor id="sakuramemorial:blank_sakura_memorial_card" />
 
 ## 模块与模具
 决定机器“做什么”的物品，请看 [模块与模具](modules_and_molds.md)。

@@ -18,4 +18,4 @@ Every Sakura machine has built-in automation features, so most of the time **you
 ## 3 Most Common Automation Setups
 1. **Simplest**: install an [AE Output Card](../upgrades/ae_output.md), then feed ingredients with an AE2 **ME Interface** or **Pattern Provider**. Outputs flow straight back into your network.
 2. **Pure pipes / chests**: set one side to "Input" next to a chest, another side to "Output" next to another chest, and turn on "Auto-Import / Auto-Export".
-3. **One-click copy**: use a [Sakura Memory Card](../tools/memory_card.md) to paste one machine's settings across an entire row of matching machines.
+3. **One-click copy**: use a [Sakura Memorial Card](../tools/memory_card.md) to paste one machine's settings across an entire row of matching machines.

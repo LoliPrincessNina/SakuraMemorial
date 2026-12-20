@@ -24,8 +24,9 @@ import java.util.Locale;
  * - Current processing recipe target icon & name
  * - Remaining processing time ("Xt (Y.Ys)") or highlighted 1t overclock text ("⚡ 超頻 · 1t")
  * - Active whitelist summary ("X/16") when whitelist is non-empty
- * - Energy stored / capacity (compact K/M/G AE format)
  * - AE2 ME Network online/offline status
+ *
+ * Energy is displayed natively by Jade's built-in FE energy bar provider via {@code IEnergyStorage}.
  */
 public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
     INSTANCE;
@@ -62,8 +63,6 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
             } else if (!be.getActiveTargetName().isEmpty()) {
                 data.putString("TargetName", be.getActiveTargetName());
             }
-            data.putLong("StoredEnergy", be.getStoredEnergy());
-            data.putLong("MaxEnergy", be.getMaxEnergy());
             data.putBoolean("GridOnline", be.isGridPowered());
             if (be.getMachineType() == com.loliprincessnina.sakuramemorial.machine.SakuraMachineType.SAKURA_GENERATOR) {
                 data.putBoolean("IsGenerator", true);
@@ -75,6 +74,15 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
                     data.putString("GenFluidName", fl.getHoverName().getString());
                     data.putInt("GenFluidAmount", fl.getAmount());
                 }
+                var cool = be.getInputFluidTank2().getFluid();
+                int coolantMultTenths = be.getGeneratorCoolantMultiplierTenths();
+                if (!cool.isEmpty() && coolantMultTenths <= 10) {
+                    coolantMultTenths = (int) Math.round(
+                            com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.getCoolantMultiplier(cool) * 10.0);
+                }
+                if (coolantMultTenths > 10 || !cool.isEmpty()) {
+                    data.putInt("GenCoolantMultTenths", Math.max(10, coolantMultTenths));
+                }
             }
         }
     }
@@ -82,7 +90,7 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         CompoundTag data = accessor.getServerData();
-        if (!data.contains("MaxEnergy")) {
+        if (!data.contains("GridOnline")) {
             return;
         }
 
@@ -92,6 +100,14 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
             int burnTicks = data.getInt("GenBurnTicks");
             tooltip.add(Component.translatable("gui.sakuramemorial.jade.gen_rate",
                     MachineUpgradeStats.formatCompactNumber(aePerTick)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            if (data.contains("GenCoolantMultTenths")) {
+                int multTenths = data.getInt("GenCoolantMultTenths");
+                String multStr = multTenths % 10 == 0
+                        ? Integer.toString(multTenths / 10)
+                        : String.format(Locale.ROOT, "%.1f", multTenths / 10.0);
+                tooltip.add(Component.translatable("gui.sakuramemorial.jade.gen_coolant", multStr)
+                        .withStyle(ChatFormatting.AQUA));
+            }
             if (parallel > 0) {
                 tooltip.add(Component.translatable("gui.sakuramemorial.jade.gen_parallel", parallel)
                         .withStyle(ChatFormatting.GOLD));
@@ -103,13 +119,6 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
                         data.getString("GenFluidName"),
                         MachineUpgradeStats.formatCompactNumber(data.getInt("GenFluidAmount"))).withStyle(ChatFormatting.AQUA));
             }
-            long stored = data.getLong("StoredEnergy");
-            long max = Math.max(1L, data.getLong("MaxEnergy"));
-            tooltip.add(Component.translatable(
-                    "gui.sakuramemorial.energy",
-                    MachineUpgradeStats.formatCompactNumber(stored),
-                    MachineUpgradeStats.formatCompactNumber(max)
-            ).withStyle(ChatFormatting.AQUA));
             boolean online = data.getBoolean("GridOnline");
             tooltip.add(Component.translatable(online
                     ? "gui.sakuramemorial.grid_online"
@@ -166,15 +175,6 @@ public enum SakuraMachineJadeProvider implements IBlockComponentProvider, IServe
                     SakuraMachineBlockEntity.WHITELIST_SLOTS
             ).withStyle(ChatFormatting.GREEN));
         }
-
-        // 4. Energy Stored / Capacity
-        long stored = data.getLong("StoredEnergy");
-        long max = Math.max(1L, data.getLong("MaxEnergy"));
-        tooltip.add(Component.translatable(
-                "gui.sakuramemorial.energy",
-                MachineUpgradeStats.formatCompactNumber(stored),
-                MachineUpgradeStats.formatCompactNumber(max)
-        ).withStyle(ChatFormatting.AQUA));
 
         // 4. AE2 Network Status
         boolean online = data.getBoolean("GridOnline");

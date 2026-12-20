@@ -23,6 +23,9 @@ public record UpdateMemoryCardConfigPayload(
         boolean syncWhitelist,
         boolean syncRedstone,
         boolean syncAutoBalance,
+        boolean syncUpgrades,
+        boolean syncModule,
+        boolean fuzzyMode,
         boolean chainEnabled,
         int chainLimit
 ) implements CustomPacketPayload {
@@ -40,6 +43,9 @@ public record UpdateMemoryCardConfigPayload(
                     ByteBufCodecs.BOOL.decode(buf),
                     ByteBufCodecs.BOOL.decode(buf),
                     ByteBufCodecs.BOOL.decode(buf),
+                    ByteBufCodecs.BOOL.decode(buf),
+                    ByteBufCodecs.BOOL.decode(buf),
+                    ByteBufCodecs.BOOL.decode(buf),
                     ByteBufCodecs.VAR_INT.decode(buf)
             );
         }
@@ -51,6 +57,9 @@ public record UpdateMemoryCardConfigPayload(
             ByteBufCodecs.BOOL.encode(buf, value.syncWhitelist);
             ByteBufCodecs.BOOL.encode(buf, value.syncRedstone);
             ByteBufCodecs.BOOL.encode(buf, value.syncAutoBalance);
+            ByteBufCodecs.BOOL.encode(buf, value.syncUpgrades);
+            ByteBufCodecs.BOOL.encode(buf, value.syncModule);
+            ByteBufCodecs.BOOL.encode(buf, value.fuzzyMode);
             ByteBufCodecs.BOOL.encode(buf, value.chainEnabled);
             ByteBufCodecs.VAR_INT.encode(buf, value.chainLimit);
         }
@@ -77,6 +86,9 @@ public record UpdateMemoryCardConfigPayload(
                     payload.syncWhitelist(),
                     payload.syncRedstone(),
                     payload.syncAutoBalance(),
+                    payload.syncUpgrades(),
+                    payload.syncModule(),
+                    payload.fuzzyMode(),
                     payload.chainEnabled(),
                     payload.chainLimit()
             );

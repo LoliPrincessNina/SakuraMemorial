@@ -3,7 +3,7 @@ navigation:
   title: Special Materials (AE Keys)
   icon: sakuramemorial:creative_sakura_memorial_cell
   parent: sakuramemorial/materials/index.md
-  position: 7
+  position: 8
 ---
 # Special Materials (AE Keys)
 

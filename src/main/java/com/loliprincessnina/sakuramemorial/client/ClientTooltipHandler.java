@@ -1,9 +1,13 @@
 package com.loliprincessnina.sakuramemorial.client;
 
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.item.CosmiliteOmniToolItem;
+import com.loliprincessnina.sakuramemorial.item.CryoSaberItem;
+import com.loliprincessnina.sakuramemorial.item.IDynamicNameItem;
 import com.loliprincessnina.sakuramemorial.machine.MachineUpgradeStats;
 import com.loliprincessnina.sakuramemorial.machine.SakuraMachineType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -28,6 +32,26 @@ public final class ClientTooltipHandler {
     private static final String ORIGINAL_MOD_NAME = "AE2: Sakura Memorial";
 
     private ClientTooltipHandler() {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onItemTooltipDynamicName(ItemTooltipEvent event) {
+        List<Component> tooltip = event.getToolTip();
+        if (tooltip.isEmpty()) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty() || !(stack.getItem() instanceof IDynamicNameItem dynamicItem) || !dynamicItem.hasDynamicName(stack)) {
+            return;
+        }
+        boolean hasCustomName = stack.has(DataComponents.CUSTOM_NAME);
+        Component base = hasCustomName ? stack.get(DataComponents.CUSTOM_NAME) : stack.getItem().getName(stack);
+        if (base != null) {
+            Component dynamicTitle = dynamicItem.getDynamicTooltipName(stack, base, hasCustomName);
+            if (dynamicTitle != null) {
+                tooltip.set(0, dynamicTitle);
+            }
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -96,6 +120,14 @@ public final class ClientTooltipHandler {
                             .withStyle(ChatFormatting.AQUA));
                 }
             }
+            return;
+        }
+
+        // Skip compatible-machine tooltip for Cryo-Saber, Aurora Bow, Cosmilite Omni-Tool, and Memorial Riuri Armor
+        if (stack.getItem() instanceof CryoSaberItem
+                || stack.getItem() instanceof com.loliprincessnina.sakuramemorial.item.AuroraBowItem
+                || stack.getItem() instanceof CosmiliteOmniToolItem
+                || stack.getItem() instanceof com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem) {
             return;
         }
 

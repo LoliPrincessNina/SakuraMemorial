@@ -1,9 +1,7 @@
 {
-  "parent": "minecraft:block/orientable_with_bottom",
+  "parent": "sakuramemorial:block/sakura_machine_base",
   "textures": {
-    "bottom": "sakuramemorial:block/sakura_polymerizer_bottom",
     "front": "sakuramemorial:block/sakura_polymerizer_front",
-    "side": "sakuramemorial:block/sakura_polymerizer_side",
     "top": "sakuramemorial:block/sakura_polymerizer_top"
   }
 }

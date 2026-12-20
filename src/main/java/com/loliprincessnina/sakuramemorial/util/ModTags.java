@@ -1,13 +1,27 @@
 package com.loliprincessnina.sakuramemorial.util;
 
+import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 public class ModTags {
 
+    public static class EntityTypes {
+        public static final TagKey<EntityType<?>> ICE_PROJECTILES = TagKey.create(
+                Registries.ENTITY_TYPE,
+                ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "ice_projectiles")
+        );
+    }
+
     public static class Blocks {
+        public static final TagKey<Block> INCORRECT_FOR_COSMILITE_OMNI_TOOL = TagKey.create(
+                Registries.BLOCK,
+                ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "incorrect_for_cosmilite_omni_tool")
+        );
     }
 
     public static class Items {
@@ -17,6 +31,7 @@ public class ModTags {
         public static final TagKey<Item> STORAGE_BLOCKS_GALVANIZED_SAKURA = tag("c", "storage_blocks/galvanized_sakura");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_CRYSTAL = tag("c", "storage_blocks/sakura_crystal");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_PEARL = tag("c", "storage_blocks/sakura_pearl");
+        public static final TagKey<Item> STORAGE_BLOCKS_GLACIAL_PRISM = tag("c", "storage_blocks/glacial_prism");
         public static final TagKey<Item> STORAGE_BLOCKS_SAKURA_MEMORIAL = tag("c", "storage_blocks/sakura_memorial");
         public static final TagKey<Item> GLASS_BLOCKS_SAKURA = tag("c", "glass_blocks/sakura");
 
@@ -28,6 +43,8 @@ public class ModTags {
         public static final TagKey<Item> DUSTS_SAKURA = tag("c", "dusts/sakura");
         public static final TagKey<Item> DUSTS_SAKURA_CRYSTAL = tag("c", "dusts/sakura_crystal");
         public static final TagKey<Item> DUSTS_SAKURA_PEARL = tag("c", "dusts/sakura_pearl");
+        public static final TagKey<Item> DUSTS_GLACIAL = tag("c", "dusts/glacial");
+        public static final TagKey<Item> DUSTS_GLACIAL_PRISM = tag("c", "dusts/glacial_prism");
         public static final TagKey<Item> DUSTS_SAKURA_MEMORIAL = tag("c", "dusts/sakura_memorial");
 
         public static final TagKey<Item> NUGGETS_ASTRAL = tag("c", "nuggets/astral");
@@ -44,6 +61,7 @@ public class ModTags {
         public static final TagKey<Item> GEMS_GALVANIZED_SAKURA_CRYSTAL = tag("c", "gems/galvanized_sakura_crystal");
         public static final TagKey<Item> GEMS_SAKURA_PEARL = tag("c", "gems/sakura_pearl");
         public static final TagKey<Item> GEMS_GALVANIZED_SAKURA_PEARL = tag("c", "gems/galvanized_sakura_pearl");
+        public static final TagKey<Item> GEMS_GLACIAL_PRISM = tag("c", "gems/glacial_prism");
 
         public static final TagKey<Item> CIRCUITS = tag("c", "circuits");
         public static final TagKey<Item> CIRCUITS_ENLIGHTENED_ASTRAL = tag("c", "circuits/enlightened_astral");

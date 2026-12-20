@@ -1,22 +1,18 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
-      "item": "ae2:advanced_card"
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_crystal"
     },
-    {
-      "item": "sakuramemorial:sakura_memorial_processor"
-    },
-    {
-      "item": "sakuramemorial:sakura_memorial_processor"
-    },
-    {
-      "item": "sakuramemorial:sakura_memorial_processor"
-    },
-    {
-      "item": "sakuramemorial:sakura_memorial_processor"
+    "M": {
+      "item": "ae2:memory_card"
     }
+  },
+  "pattern": [
+    "CCC",
+    "CMC",
+    "CCC"
   ],
   "result": {
     "count": 1,

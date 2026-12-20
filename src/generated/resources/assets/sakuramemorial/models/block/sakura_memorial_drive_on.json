@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "bottom": "sakuramemorial:block/sakura_memorial_drive_bottom",
-    "front": "sakuramemorial:block/sakura_memorial_drive_front_on",
-    "side": "sakuramemorial:block/sakura_memorial_drive_side",
-    "top": "sakuramemorial:block/sakura_memorial_drive_top"
-  }
-}

@@ -5,12 +5,12 @@
     "A": {
       "item": "sakuramemorial:enlightened_astral_ingot"
     },
-    "P": {
-      "item": "sakuramemorial:sakura_memorial_processor"
+    "M": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
     }
   },
   "pattern": [
-    "  P",
+    "  M",
     " A ",
     "A  "
   ],

@@ -32,6 +32,6 @@ Once the card is installed, three light-blue buttons appear in the top-right cor
 > ⚠️ The [Sakura Generator](../machines/sakura_generator.md) cannot use an AE Output Card.
 
 ## Crafting
-<ItemLink id="sakuramemorial:sakura_memorial_card" /> + AE2 Wireless Receiver + 4 Wireless Boosters + Storage Bus + ME Interface (shapeless).
+<ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> + AE2 Wireless Receiver + 4 Wireless Boosters + Storage Bus + ME Interface (shapeless).
 
 <RecipeFor id="sakuramemorial:ae_output_card" />

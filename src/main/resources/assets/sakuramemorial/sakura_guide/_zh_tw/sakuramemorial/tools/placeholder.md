@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻占位符
   icon: sakuramemorial:sakura_placeholder
   parent: sakuramemorial/tools/index.md
-  position: 3
+  position: 7
 item_ids:
   - sakuramemorial:sakura_placeholder
 ---

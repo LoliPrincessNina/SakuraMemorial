@@ -1,0 +1,31 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:snow_block"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "count": 8,
+      "tag": "c:dusts/redstone"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_prism"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

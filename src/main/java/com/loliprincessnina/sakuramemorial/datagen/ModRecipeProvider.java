@@ -163,6 +163,14 @@ public class ModRecipeProvider extends RecipeProvider {
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
                 .recipeGroup(ModuleRecipeGroups.SOLIDIFICATION)
+                .fluidInput(Fluids.WATER, 250)
+                .input(ModTags.Items.DUSTS_GLACIAL_PRISM, 1)
+                .output(ModItems.GLACIAL_PRISM.get(), 1)
+                .energy(1200.0).time(80)
+                .save(output, machineRecipeId("phasor/glacial_prism_from_water"));
+
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_PHASOR)
+                .recipeGroup(ModuleRecipeGroups.SOLIDIFICATION)
                 .fluidInput(Fluids.LAVA, 250)
                 .input(ModTags.Items.DUSTS_SAKURA, 1)
                 .output(ModItems.SAKURA_INGOT.get(), 1)
@@ -182,6 +190,11 @@ public class ModRecipeProvider extends RecipeProvider {
         addPhasorFluidPair(output, "magma_block", Items.MAGMA_BLOCK, ModFluids.MAGMA.source().get(), 1000, ModuleRecipeGroups.BLOCK_MOLD);
         addPhasorFluidPair(output, "slime_ball", Items.SLIME_BALL, ModFluids.SLIME.source().get(), 250, ModuleRecipeGroups.BALL_MOLD);
         addPhasorFluidPair(output, "slime_block", Items.SLIME_BLOCK, ModFluids.SLIME.source().get(), 2250, ModuleRecipeGroups.BLOCK_MOLD);
+
+        // Glacial Aether (Irreversible melting only: 1,000 mB per prism/dust, 9,000 mB per block)
+        addPhasorMeltOnly(output, "glacial_prism", ModItems.GLACIAL_PRISM.get(), ModFluids.GLACIAL_AETHER.source().get(), 1000);
+        addPhasorMeltOnly(output, "glacial_dust", ModItems.GLACIAL_DUST.get(), ModFluids.GLACIAL_AETHER.source().get(), 1000);
+        addPhasorMeltOnly(output, "glacial_prism_block", ModBlocks.GLACIAL_PRISM_BLOCK.get(), ModFluids.GLACIAL_AETHER.source().get(), 9000);
 
         // Mod's 3 Molten Fluids (90 mB/ingot: 10 mB nugget, 30 mB coin, 90 mB ingot/dust/crystal, 810 mB block)
         // 1) Molten Sakura (Sakura Crystal series is intentionally NOT meltable into Molten Sakura)
@@ -286,6 +299,13 @@ public class ModRecipeProvider extends RecipeProvider {
 
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
                 .recipeGroup(ModuleRecipeGroups.AE_CRUSHING)
+                .input(ModTags.Items.GEMS_GLACIAL_PRISM, 1)
+                .output(ModItems.GLACIAL_DUST.get(), 1)
+                .energy(AE).time(TICKS)
+                .save(output, machineRecipeId("disintegrator/glacial_dust"));
+
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DISINTEGRATOR)
+                .recipeGroup(ModuleRecipeGroups.AE_CRUSHING)
                 .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 1)
                 .output(ModItems.SAKURA_MEMORIAL_DUST.get(), 1)
                 .energy(AE).time(TICKS)
@@ -323,7 +343,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // ====== 7. Sakura Polymerizer (繁櫻匯鑄儀) ======
         // Processor Module dynamically adapts AE2 3-input Inscriber recipes.
-        // Blank Module: Sakura Memorial Alloy
+        // Blank Module: Sakura Memorial Alloy & Glacial Prism
         SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_POLYMERIZER)
                 .module(ModItems.BLANK_MODULE.get())
                 .input(ModTags.Items.INGOTS_GALVANIZED_SAKURA, 4)
@@ -332,6 +352,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .output(ModItems.SAKURA_MEMORIAL_ALLOY.get(), 1)
                 .energy(4000.0).time(TICKS)
                 .save(output, machineRecipeId("polymerizer/sakura_memorial_alloy"));
+
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_POLYMERIZER)
+                .module(ModItems.BLANK_MODULE.get())
+                .input(Items.BLUE_ICE, 1)
+                .input(Items.SNOW_BLOCK, 8)
+                .input(Items.SEA_LANTERN, 2)
+                .input(Tags.Items.DUSTS_REDSTONE, 8)
+                .output(ModItems.GLACIAL_PRISM.get(), 1)
+                .energy(4000.0).time(TICKS)
+                .save(output, machineRecipeId("polymerizer/glacial_prism"));
 
         // ====== 8. Sakura Refluentor (繁櫻迴流儀) ======
         // Dyeing Module
@@ -423,6 +453,83 @@ public class ModRecipeProvider extends RecipeProvider {
                 .output(ModItems.ASTRAL_INGOT.get(), 1)
                 .energy(2000.0).time(100)
                 .save(output, machineRecipeId("refluentor/astral_ingot_infusion"));
+
+        // Blank Module (Fluid Infusion: Cryo-Saber)
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
+                .module(ModItems.BLANK_MODULE.get())
+                .fluidInput(ModFluids.GLACIAL_AETHER.source().get(), 16_000)
+                .input(Items.DIAMOND_SWORD, 1)
+                .input(ModBlocks.SAKURA_MEMORIAL_RIURI.get(), 4)
+                .input(ModTags.Items.INGOTS_ENLIGHTENED_ASTRAL, 8)
+                .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 4)
+                .input(ModItems.GLACIAL_DUST.get(), 64)
+                .input(ModTags.Items.GEMS_GALVANIZED_SAKURA_PEARL, 64)
+                .input(ModItems.SAKURA_MEMORIAL_PROCESSOR.get(), 16)
+                .input(com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier.ELITE.getBlock(), 1)
+                .output(ModItems.CRYO_SABER.get(), 1)
+                .energy(64_000.0).time(200)
+                .save(output, machineRecipeId("refluentor/cryo_saber"));
+
+        // Blank Module (Fluid Infusion: Aurora Bow)
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
+                .module(ModItems.BLANK_MODULE.get())
+                .fluidInput(ModFluids.GLACIAL_AETHER.source().get(), 256_000)
+                .input(Items.BOW, 1)
+                .input(Items.CROSSBOW, 1)
+                .input(ModBlocks.SAKURA_MEMORIAL_RIURI.get(), 4)
+                .input(ModTags.Items.INGOTS_ENLIGHTENED_ASTRAL, 16)
+                .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 32)
+                .input(ModItems.GLACIAL_DUST.get(), 256)
+                .input(ModTags.Items.GEMS_GALVANIZED_SAKURA_CRYSTAL, 1024)
+                .input(ModItems.SAKURA_MEMORIAL_PROCESSOR.get(), 64)
+                .input(com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier.ELITE.getBlock(), 1)
+                .output(ModItems.AURORA_BOW.get(), 1)
+                .energy(128_000.0).time(200)
+                .save(output, machineRecipeId("refluentor/aurora_bow"));
+
+        // Blank Module (Fluid Infusion: Cosmilite Omni-Tool)
+        var certusWrench = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                ResourceLocation.parse("ae2:certus_quartz_wrench"));
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
+                .module(ModItems.BLANK_MODULE.get())
+                .fluidInput(ModFluids.GLACIAL_AETHER.source().get(), 32_000)
+                .input(ModTags.Items.INGOTS_SAKURA_MEMORIAL, 4)
+                .input(ModTags.Items.INGOTS_ENLIGHTENED_ASTRAL, 8)
+                .input(ModItems.GLACIAL_DUST.get(), 64)
+                .input(Items.DIAMOND_PICKAXE, 1)
+                .input(Items.DIAMOND_AXE, 1)
+                .input(Items.DIAMOND_SHOVEL, 1)
+                .input(Items.DIAMOND_HOE, 1)
+                .input(Items.SHEARS, 1)
+                .input(Items.FLINT_AND_STEEL, 1)
+                .input(Items.BRUSH, 1)
+                .input(certusWrench, 1)
+                .output(ModItems.COSMILITE_OMNI_TOOL.get(), 1)
+                .energy(128_000.0).time(200)
+                .save(output, machineRecipeId("refluentor/cosmilite_omni_tool"));
+
+        // Memorial Riuri Armor Set (4 pieces, immediately following Cosmilite Omni-Tool)
+        addMemorialRiuriArmorRecipe(output, Items.NETHERITE_HELMET, ModItems.MEMORIAL_RIURI_VEIL.get(), "memorial_riuri_veil");
+        addMemorialRiuriArmorRecipe(output, Items.NETHERITE_CHESTPLATE, ModItems.MEMORIAL_RIURI_PLUME.get(), "memorial_riuri_plume");
+        addMemorialRiuriArmorRecipe(output, Items.NETHERITE_LEGGINGS, ModItems.MEMORIAL_RIURI_SILKS.get(), "memorial_riuri_silks");
+        addMemorialRiuriArmorRecipe(output, Items.NETHERITE_BOOTS, ModItems.MEMORIAL_RIURI_CHIMES.get(), "memorial_riuri_chimes");
+    }
+
+    private void addMemorialRiuriArmorRecipe(RecipeOutput output, net.minecraft.world.level.ItemLike netheriteBase,
+                                             net.minecraft.world.level.ItemLike result, String idSuffix) {
+        SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_REFLUENTOR)
+                .module(ModItems.BLANK_MODULE.get())
+                .fluidInput(ModFluids.GLACIAL_AETHER.source().get(), 64_000)
+                .input(netheriteBase, 1)
+                .input(ModBlocks.SAKURA_MEMORIAL_RIURI.get(), 16)
+                .input(ModBlocks.ENLIGHTENED_ASTRAL_BLOCK.get(), 4)
+                .input(ModBlocks.SAKURA_MEMORIAL_BLOCK.get(), 4)
+                .input(ModItems.GLACIAL_PRISM.get(), 64)
+                .input(ModItems.SAKURA_MEMORIAL_PROCESSOR.get(), 16)
+                .input(com.loliprincessnina.sakuramemorial.block.SakuraEnergyCellTier.SUPREME.getBlock(), 1)
+                .output(result, 1)
+                .energy(256_000.0).time(200)
+                .save(output, machineRecipeId("refluentor/" + idSuffix));
     }
 
     private void buildModSpecificRecipes(RecipeOutput output) {
@@ -432,6 +539,10 @@ public class ModRecipeProvider extends RecipeProvider {
         packing3x3(ModBlocks.SAKURA_BLOCK.get(), ModItems.SAKURA_INGOT.get(), output);
         packing3x3(ModBlocks.SAKURA_CRYSTAL_BLOCK.get(), ModItems.SAKURA_CRYSTAL.get(), output);
         packing3x3(ModBlocks.SAKURA_PEARL_BLOCK.get(), ModItems.SAKURA_PEARL.get(), output);
+
+        // 霜華靈髓 ⇄ 霜華靈髓塊
+        packing3x3(ModBlocks.GLACIAL_PRISM_BLOCK.get(), ModItems.GLACIAL_PRISM.get(), output);
+        unpacking3x3(ModItems.GLACIAL_PRISM.get(), ModBlocks.GLACIAL_PRISM_BLOCK.get(), output);
 
         // 星宇粒、繁櫻粒：僅保留使用 1 個對應普通物品分解的合成表
         unpacking3x3(ModItems.ASTRAL_NUGGET.get(), ModItems.ASTRAL_INGOT.get(), output);
@@ -624,12 +735,12 @@ public class ModRecipeProvider extends RecipeProvider {
         // 繁櫻幻憶卡: CCC / CMC / CCC (C = 繁櫻水晶, M = AE2 記憶卡)
         net.minecraft.world.item.Item ae2MemoryCard = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:memory_card"));
         if (ae2MemoryCard != Items.AIR) {
-            net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.TOOLS, ModItems.SAKURA_MEMORY_CARD.get())
+            net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.TOOLS, ModItems.SAKURA_MEMORIAL_CARD.get())
                     .pattern("CCC").pattern("CMC").pattern("CCC")
                     .define('C', ModItems.SAKURA_CRYSTAL.get())
                     .define('M', ae2MemoryCard)
                     .unlockedBy("has_sakura_crystal", has(ModItems.SAKURA_CRYSTAL.get()))
-                    .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_memory_card"));
+                    .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_memorial_card"));
         }
 
         // 隱藏機器 NBT 清空配方（CustomRecipe，JEI 預設不顯示）
@@ -745,12 +856,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_core", has(ModBlocks.SAKURA_MEMORIAL_MACHINE_CORE.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/sakura_memorial_drive"));
 
-        // 幻憶手杖: 00P / 0A0 / A00
+        // 幻憶手杖: 00M / 0A0 / A00
         net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.TOOLS, ModItems.MEMORIAL_STAFF.get())
-                .pattern("  P").pattern(" A ").pattern("A  ")
+                .pattern("  M").pattern(" A ").pattern("A  ")
                 .define('A', ModItems.ENLIGHTENED_ASTRAL_INGOT.get())
-                .define('P', ModItems.SAKURA_MEMORIAL_PROCESSOR.get())
-                .unlockedBy("has_sakura_memorial_processor", has(ModItems.SAKURA_MEMORIAL_PROCESSOR.get()))
+                .define('M', ModItems.SAKURA_MEMORIAL_ALLOY.get())
+                .unlockedBy("has_sakura_memorial_alloy", has(ModItems.SAKURA_MEMORIAL_ALLOY.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/memorial_staff"));
 
         net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.BLANK_MODULE.get())
@@ -803,63 +914,63 @@ public class ModRecipeProvider extends RecipeProvider {
         var energyCard = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:energy_card"));
         var capacityCard = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:capacity_card"));
 
-        shapelessRecipe(output, "crafting/sakura_card", ModItems.SAKURA_CARD.get(), basicCard, 1, ModItems.SAKURA_INGOT.get(), 4);
-        shapelessRecipe(output, "crafting/sakura_memorial_card", ModItems.SAKURA_MEMORIAL_CARD.get(), advCard, 1, ModItems.SAKURA_MEMORIAL_PROCESSOR.get(), 4);
+        shapelessRecipe(output, "crafting/blank_sakura_card", ModItems.BLANK_SAKURA_CARD.get(), basicCard, 1, ModItems.SAKURA_INGOT.get(), 4);
+        shapelessRecipe(output, "crafting/blank_sakura_memorial_card", ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), advCard, 1, ModItems.SAKURA_MEMORIAL_PROCESSOR.get(), 4);
 
-        // 基礎升級卡：繁櫻卡 + 對應原版 AE2 升級卡（容量卡為繁櫻幻憶卡 + AE2 容量卡 + 潛影殼）
-        shapelessRecipe(output, "crafting/acceleration_card", ModItems.ACCELERATION_CARD.get(), ModItems.SAKURA_CARD.get(), 1, speedCard, 1);
-        shapelessRecipe(output, "crafting/energy_card", ModItems.ENERGY_CARD.get(), ModItems.SAKURA_CARD.get(), 1, energyCard, 1);
-        net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.CAPACITY_CARD.get())
-                .requires(ModItems.SAKURA_MEMORIAL_CARD.get())
+        // 基礎升級卡：空白繁櫻卡 + 對應原版 AE2 升級卡（容量卡為空白繁櫻幻憶卡 + AE2 容量卡 + 潛影殼）
+        shapelessRecipe(output, "crafting/basic_acceleration_card", ModItems.BASIC_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_CARD.get(), 1, speedCard, 1);
+        shapelessRecipe(output, "crafting/basic_energy_card", ModItems.BASIC_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_CARD.get(), 1, energyCard, 1);
+        net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.BASIC_CAPACITY_CARD.get())
+                .requires(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get())
                 .requires(capacityCard)
                 .requires(Items.SHULKER_SHELL)
-                .unlockedBy("has_sakura_memorial_card", has(ModItems.SAKURA_MEMORIAL_CARD.get()))
-                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/capacity_card"));
+                .unlockedBy("has_blank_sakura_memorial_card", has(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/basic_capacity_card"));
 
-        // 全系列進階升級卡：1 張繁櫻幻憶卡（置中） + 8 張低一級對應升級卡
-        upgradeCardSurround(output, "crafting/advanced_acceleration_card", ModItems.ADVANCED_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/elite_acceleration_card", ModItems.ELITE_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/ultimate_acceleration_card", ModItems.ULTIMATE_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/absolute_acceleration_card", ModItems.ABSOLUTE_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/supreme_acceleration_card", ModItems.SUPREME_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/cosmic_acceleration_card", ModItems.COSMIC_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_ACCELERATION_CARD.get());
-        upgradeCardSurround(output, "crafting/infinite_acceleration_card", ModItems.INFINITE_ACCELERATION_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_ACCELERATION_CARD.get());
+        // 全系列進階升級卡：1 張空白繁櫻幻憶卡（置中） + 8 張低一級對應升級卡
+        upgradeCardSurround(output, "crafting/advanced_acceleration_card", ModItems.ADVANCED_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.BASIC_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/elite_acceleration_card", ModItems.ELITE_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/ultimate_acceleration_card", ModItems.ULTIMATE_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/absolute_acceleration_card", ModItems.ABSOLUTE_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/supreme_acceleration_card", ModItems.SUPREME_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/cosmic_acceleration_card", ModItems.COSMIC_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_ACCELERATION_CARD.get());
+        upgradeCardSurround(output, "crafting/infinite_acceleration_card", ModItems.INFINITE_ACCELERATION_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_ACCELERATION_CARD.get());
 
-        upgradeCardSurround(output, "crafting/advanced_energy_card", ModItems.ADVANCED_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/elite_energy_card", ModItems.ELITE_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/ultimate_energy_card", ModItems.ULTIMATE_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/absolute_energy_card", ModItems.ABSOLUTE_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/supreme_energy_card", ModItems.SUPREME_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/cosmic_energy_card", ModItems.COSMIC_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_ENERGY_CARD.get());
-        upgradeCardSurround(output, "crafting/infinite_energy_card", ModItems.INFINITE_ENERGY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/advanced_energy_card", ModItems.ADVANCED_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.BASIC_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/elite_energy_card", ModItems.ELITE_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/ultimate_energy_card", ModItems.ULTIMATE_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/absolute_energy_card", ModItems.ABSOLUTE_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/supreme_energy_card", ModItems.SUPREME_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/cosmic_energy_card", ModItems.COSMIC_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_ENERGY_CARD.get());
+        upgradeCardSurround(output, "crafting/infinite_energy_card", ModItems.INFINITE_ENERGY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_ENERGY_CARD.get());
 
-        upgradeCardSurround(output, "crafting/advanced_capacity_card", ModItems.ADVANCED_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/elite_capacity_card", ModItems.ELITE_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/ultimate_capacity_card", ModItems.ULTIMATE_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/absolute_capacity_card", ModItems.ABSOLUTE_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/supreme_capacity_card", ModItems.SUPREME_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/cosmic_capacity_card", ModItems.COSMIC_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_CAPACITY_CARD.get());
-        upgradeCardSurround(output, "crafting/infinite_capacity_card", ModItems.INFINITE_CAPACITY_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/advanced_capacity_card", ModItems.ADVANCED_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.BASIC_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/elite_capacity_card", ModItems.ELITE_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/ultimate_capacity_card", ModItems.ULTIMATE_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/absolute_capacity_card", ModItems.ABSOLUTE_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/supreme_capacity_card", ModItems.SUPREME_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/cosmic_capacity_card", ModItems.COSMIC_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_CAPACITY_CARD.get());
+        upgradeCardSurround(output, "crafting/infinite_capacity_card", ModItems.INFINITE_CAPACITY_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_CAPACITY_CARD.get());
 
-        net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.PARALLEL_CARD.get())
-                .requires(ModItems.SAKURA_MEMORIAL_CARD.get()).requires(Items.HEART_OF_THE_SEA).requires(Items.NETHER_STAR).requires(Items.END_CRYSTAL)
-                .unlockedBy("has_sakura_memorial_card", has(ModItems.SAKURA_MEMORIAL_CARD.get()))
-                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/parallel_card"));
-        upgradeCardSurround(output, "crafting/advanced_parallel_card", ModItems.ADVANCED_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/elite_parallel_card", ModItems.ELITE_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/ultimate_parallel_card", ModItems.ULTIMATE_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/absolute_parallel_card", ModItems.ABSOLUTE_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/supreme_parallel_card", ModItems.SUPREME_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/cosmic_parallel_card", ModItems.COSMIC_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_PARALLEL_CARD.get());
-        upgradeCardSurround(output, "crafting/infinite_parallel_card", ModItems.INFINITE_PARALLEL_CARD.get(), ModItems.SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_PARALLEL_CARD.get());
+        net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.BASIC_PARALLEL_CARD.get())
+                .requires(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get()).requires(Items.HEART_OF_THE_SEA).requires(Items.NETHER_STAR).requires(Items.END_CRYSTAL)
+                .unlockedBy("has_blank_sakura_memorial_card", has(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/basic_parallel_card"));
+        upgradeCardSurround(output, "crafting/advanced_parallel_card", ModItems.ADVANCED_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.BASIC_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/elite_parallel_card", ModItems.ELITE_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ADVANCED_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/ultimate_parallel_card", ModItems.ULTIMATE_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ELITE_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/absolute_parallel_card", ModItems.ABSOLUTE_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ULTIMATE_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/supreme_parallel_card", ModItems.SUPREME_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.ABSOLUTE_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/cosmic_parallel_card", ModItems.COSMIC_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.SUPREME_PARALLEL_CARD.get());
+        upgradeCardSurround(output, "crafting/infinite_parallel_card", ModItems.INFINITE_PARALLEL_CARD.get(), ModItems.BLANK_SAKURA_MEMORIAL_CARD.get(), ModItems.COSMIC_PARALLEL_CARD.get());
 
         net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.minecraft.data.recipes.RecipeCategory.MISC, ModItems.AE_OUTPUT_CARD.get())
-                .requires(ModItems.SAKURA_MEMORIAL_CARD.get())
+                .requires(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get())
                 .requires(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:wireless_receiver")))
                 .requires(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:wireless_booster")), 4)
                 .requires(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:storage_bus")))
                 .requires(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:interface")))
-                .unlockedBy("has_sakura_memorial_card", has(ModItems.SAKURA_MEMORIAL_CARD.get()))
+                .unlockedBy("has_blank_sakura_memorial_card", has(ModItems.BLANK_SAKURA_MEMORIAL_CARD.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/ae_output_card"));
     }
 

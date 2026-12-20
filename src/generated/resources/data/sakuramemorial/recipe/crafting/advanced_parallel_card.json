@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "B": {
-      "item": "sakuramemorial:sakura_memorial_card"
+      "item": "sakuramemorial:blank_sakura_memorial_card"
     },
     "L": {
-      "item": "sakuramemorial:parallel_card"
+      "item": "sakuramemorial:basic_parallel_card"
     }
   },
   "pattern": [

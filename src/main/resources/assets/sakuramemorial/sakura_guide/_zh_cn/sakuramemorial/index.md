@@ -32,7 +32,7 @@ navigation:
 - **超大跨模组支持**：已支持 Mekanism、Create、Ender IO、Actually Additions、Draconic Evolution、Extended Crafting、Avaritia、Immersive Engineering、Oritech、PneumaticCraft、NuclearCraft、Occultism、Malum、Productive Bees、Ad Astra 等数十个模组的配方，以及大量 AE2 附属（ExtendedAE、AdvancedAE、AE2 Crystal Science、AE2 Lightning Tech……）。
 - **8 阶升级卡**：加速、并行、能量、容量四大系列，从“基础”一路到“悖论无限”，外加直接把产物送进 ME 网络的 **AE 输出卡**。
 - **全面自动化**：六面输入输出设置、自动推入/抽出、16 格配方白名单、红石控制、自动平均分配。
-- **好用的工具**：一键复制机器设置的 **繁樱幻忆卡（记忆卡）**、能无损采集母岩与基岩的 **幻忆手杖**、40 格的 **繁樱幻忆驱动器**、8 阶巨型能源元件。
+- **好用的工具**：一键复制机器设置的 **繁樱幻忆卡**、能无损采集母岩与基岩的 **幻忆手杖**、40 格的 **繁樱幻忆驱动器**、8 阶巨型能源元件。
 - **游戏内说明**：支持 **JEI**（查配方）、**Jade**（看机器状态）与本指南。把鼠标移到机器或模块上按下 **`G`**，就能直接跳到对应页面！
 
 > 💡 **小提示**：每台机器界面左上方的 **`?` 按钮** 也会直接打开那台机器的说明页。

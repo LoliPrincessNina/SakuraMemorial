@@ -31,7 +31,7 @@ item_ids:
 | :--- | :--- |
 | 繁櫻迴流儀（<ModuleLink group="sakuramemorial:dyeing" />） | 繁櫻染料 + 下界石英 **或** AE2 賽特斯石英水晶 |
 | 繁櫻嬗變儀（<ModuleLink group="sakuramemorial:solidification" />） | 250 mB 水 + 1 繁櫻水晶粉 |
-| 採集 **繁櫻水晶簇** | 和紫水晶一樣，可吃時運 |
+| 採集 **繁櫻水晶簇** | 和紫水晶一樣，可吃幸運 |
 | 繁櫻培育儀 | 用繁櫻水晶塊或母岩「種」出來（見下方） |
 
 充能後變成 <ItemLink id="sakuramemorial:galvanized_sakura_crystal" />（合金原料）。

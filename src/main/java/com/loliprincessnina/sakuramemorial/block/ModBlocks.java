@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -39,6 +40,17 @@ public class ModBlocks {
                                         .sound(SoundType.AMETHYST)
                                         .mapColor(MapColor.COLOR_PINK)),
                         SakuraNameStyle.SAKURA, false);
+
+        public static final DeferredBlock<Block> GLACIAL_PRISM_BLOCK = registerBlock("glacial_prism_block",
+                        () -> new Block(BlockBehaviour.Properties.of()
+                                        .strength(3f, 4f)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.GLASS)
+                                        .lightLevel(state -> 15)
+                                        .mapColor(MapColor.ICE)
+                                        .hasPostProcess((state, getter, pos) -> true)
+                                        .emissiveRendering((state, getter, pos) -> true)),
+                        SakuraNameStyle.GLACIAL, false);
 
         public static final DeferredBlock<Block> ASTRAL_BLOCK = registerBlock("astral_block",
                         () -> new Block(BlockBehaviour.Properties.of()
@@ -91,7 +103,7 @@ public class ModBlocks {
                         SakuraNameStyle.SAKURA_MEMORIAL, true);
 
         public static final DeferredBlock<Block> SAKURA_RIURI = registerBlock("sakura_riuri",
-                        () -> new Block(BlockBehaviour.Properties.of()
+                        () -> new TransparentBlock(BlockBehaviour.Properties.of()
                                         .strength(0.3f)
                                         .noOcclusion()
                                         .sound(SoundType.GLASS)
@@ -102,7 +114,7 @@ public class ModBlocks {
                         SakuraNameStyle.SAKURA, false);
 
         public static final DeferredBlock<Block> SAKURA_MEMORIAL_RIURI = registerBlock("sakura_memorial_riuri",
-                        () -> new Block(BlockBehaviour.Properties.of()
+                        () -> new TransparentBlock(BlockBehaviour.Properties.of()
                                         .strength(0.3f)
                                         .noOcclusion()
                                         .sound(SoundType.GLASS)

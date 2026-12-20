@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sakuramemorial:block/advanced_sakura_memorial_energy_cell_2_off"
+  }
+}

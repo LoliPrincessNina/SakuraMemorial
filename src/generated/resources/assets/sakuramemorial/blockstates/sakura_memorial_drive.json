@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=east,online=false": {
-      "model": "sakuramemorial:block/sakura_memorial_drive",
+      "model": "sakuramemorial:block/sakura_memorial_drive_off",
       "y": 90
     },
     "facing=east,online=true": {
-      "model": "sakuramemorial:block/sakura_memorial_drive_on",
+      "model": "sakuramemorial:block/sakura_memorial_drive",
       "y": 90
     },
     "facing=north,online=false": {
-      "model": "sakuramemorial:block/sakura_memorial_drive"
+      "model": "sakuramemorial:block/sakura_memorial_drive_off"
     },
     "facing=north,online=true": {
-      "model": "sakuramemorial:block/sakura_memorial_drive_on"
+      "model": "sakuramemorial:block/sakura_memorial_drive"
     },
     "facing=south,online=false": {
-      "model": "sakuramemorial:block/sakura_memorial_drive",
+      "model": "sakuramemorial:block/sakura_memorial_drive_off",
       "y": 180
     },
     "facing=south,online=true": {
-      "model": "sakuramemorial:block/sakura_memorial_drive_on",
+      "model": "sakuramemorial:block/sakura_memorial_drive",
       "y": 180
     },
     "facing=west,online=false": {
-      "model": "sakuramemorial:block/sakura_memorial_drive",
+      "model": "sakuramemorial:block/sakura_memorial_drive_off",
       "y": 270
     },
     "facing=west,online=true": {
-      "model": "sakuramemorial:block/sakura_memorial_drive_on",
+      "model": "sakuramemorial:block/sakura_memorial_drive",
       "y": 270
     }
   }

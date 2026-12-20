@@ -3,6 +3,16 @@
     "sakuramemorial:astral_block",
     "sakuramemorial:enlightened_astral_block",
     "sakuramemorial:sakura_memorial_block",
-    "sakuramemorial:sakura_memorial_machine_core"
+    "sakuramemorial:sakura_memorial_machine_core",
+    "sakuramemorial:sakura_galvanizer",
+    "sakuramemorial:sakura_calciner",
+    "sakuramemorial:sakura_germinator",
+    "sakuramemorial:sakura_disintegrator",
+    "sakuramemorial:sakura_phasor",
+    "sakuramemorial:sakura_synthesizer",
+    "sakuramemorial:sakura_collapsor",
+    "sakuramemorial:sakura_dreamweaver",
+    "sakuramemorial:sakura_fabricator",
+    "sakuramemorial:sakura_memorial_drive"
   ]
 }

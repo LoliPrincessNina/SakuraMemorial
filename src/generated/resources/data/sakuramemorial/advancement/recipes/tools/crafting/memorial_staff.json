@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_sakura_memorial_processor": {
+    "has_sakura_memorial_alloy": {
       "conditions": {
         "items": [
           {
-            "items": "sakuramemorial:sakura_memorial_processor"
+            "items": "sakuramemorial:sakura_memorial_alloy"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_sakura_memorial_processor"
+      "has_sakura_memorial_alloy"
     ]
   ],
   "rewards": {

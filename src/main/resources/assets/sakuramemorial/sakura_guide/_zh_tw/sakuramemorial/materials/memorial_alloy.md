@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻幻憶合金
   icon: sakuramemorial:sakura_memorial_alloy
   parent: sakuramemorial/materials/index.md
-  position: 4
+  position: 5
 item_ids:
   - sakuramemorial:sakura_memorial_alloy
   - sakuramemorial:sakura_memorial_nugget

@@ -1,0 +1,4 @@
+{
+  "loader": "sakuramemorial:sakura_memorial_drive",
+  "base": "sakuramemorial:block/drive/sakura_drive_base_off"
+}

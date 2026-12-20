@@ -59,7 +59,7 @@ public final class SakuraMemorialKeyRenderHandler implements AEKeyRenderHandler<
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.0F, 0.01F);
 
-        VertexConsumer consumer = buffers.getBuffer(RenderType.cutout());
+        VertexConsumer consumer = buffers.getBuffer(RenderType.translucent());
         Matrix4f matrix = poseStack.last().pose();
         float half = scale * 0.5F;
 

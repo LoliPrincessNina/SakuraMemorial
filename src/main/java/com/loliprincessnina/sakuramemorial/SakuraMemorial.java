@@ -1,6 +1,7 @@
 package com.loliprincessnina.sakuramemorial;
 
 import appeng.api.client.AEKeyRendering;
+import appeng.api.features.GridLinkables;
 import appeng.api.storage.StorageCells;
 import appeng.items.storage.BasicStorageCell;
 import appeng.items.tools.powered.PortableCellItem;
@@ -11,11 +12,21 @@ import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKeyType;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
 import com.loliprincessnina.sakuramemorial.block.entity.ModBlockEntities;
 import com.loliprincessnina.sakuramemorial.client.ae2.SakuraMemorialKeyRenderHandler;
+import com.loliprincessnina.sakuramemorial.client.model.IcyModel;
 import com.loliprincessnina.sakuramemorial.client.render.ClientModuleIconResolver;
+import com.loliprincessnina.sakuramemorial.client.render.CryoSaberItemDecorator;
 import com.loliprincessnina.sakuramemorial.client.render.SakuraModuleBakedModel;
 import com.loliprincessnina.sakuramemorial.client.render.SakuraModuleItemRenderer;
+import com.loliprincessnina.sakuramemorial.client.render.SakuraRiuriConnectedBakedModel;
+import com.loliprincessnina.sakuramemorial.client.render.drive.SakuraDriveCellModels;
+import com.loliprincessnina.sakuramemorial.client.render.drive.SakuraMemorialDriveModel;
+import com.loliprincessnina.sakuramemorial.client.render.drive.SakuraMemorialDriveRenderer;
+import com.loliprincessnina.sakuramemorial.client.render.entity.AuroraArrowRenderer;
+import com.loliprincessnina.sakuramemorial.client.render.entity.IcyBoltRenderer;
+import com.loliprincessnina.sakuramemorial.client.render.entity.IcyRenderer;
 import com.loliprincessnina.sakuramemorial.client.screen.SakuraMachineScreen;
 import com.loliprincessnina.sakuramemorial.client.screen.SakuraMemorialDriveScreen;
+import com.loliprincessnina.sakuramemorial.entity.ModEntities;
 import com.loliprincessnina.sakuramemorial.fluid.ModFluids;
 import com.loliprincessnina.sakuramemorial.item.ModCreativeModeTabs;
 import com.loliprincessnina.sakuramemorial.item.ModDataComponents;
@@ -31,11 +42,14 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -65,15 +79,18 @@ public class SakuraMemorial {
 
         ModCreativeModeTabs.register(modEventBus);
         ModDataComponents.register(modEventBus);
+        com.loliprincessnina.sakuramemorial.item.ModArmorMaterials.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModFluids.register(modEventBus);
+        ModEntities.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModMenus.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModLootModifiers.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(ModEntities::registerAttributes);
         modEventBus.addListener(ModAEKeyTypes::register);
         modEventBus.addListener(ModBlockEntities::registerCapabilities);
         modEventBus.addListener(ModNetwork::register);
@@ -90,7 +107,41 @@ public class SakuraMemorial {
             ModUpgrades.register();
             ModAEKeyTypes.registerSlotCapacities();
             StorageCells.addCellHandler(CreativeSakuraMemorialCellItem.CELL_HANDLER);
+            SakuraDriveCellModels.register();
             com.loliprincessnina.sakuramemorial.ae2.strategy.SakuraMemorialBusStrategies.register();
+            com.loliprincessnina.sakuramemorial.event.CosmiliteOmniToolWrenchCompat.registerCreateGogglesCompat();
+            GridLinkables.register(
+                    ModItems.SAKURA_MEMORIAL_CARD.get(),
+                    com.loliprincessnina.sakuramemorial.item.SakuraMemoryCardItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.CRYO_SABER.get(),
+                    com.loliprincessnina.sakuramemorial.item.CryoSaberItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.AURORA_BOW.get(),
+                    com.loliprincessnina.sakuramemorial.item.AuroraBowItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.COSMILITE_OMNI_TOOL.get(),
+                    com.loliprincessnina.sakuramemorial.item.CosmiliteOmniToolItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.MEMORIAL_RIURI_VEIL.get(),
+                    com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.MEMORIAL_RIURI_PLUME.get(),
+                    com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.MEMORIAL_RIURI_SILKS.get(),
+                    com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem.LINKABLE_HANDLER
+            );
+            GridLinkables.register(
+                    ModItems.MEMORIAL_RIURI_CHIMES.get(),
+                    com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem.LINKABLE_HANDLER
+            );
         });
     }
 
@@ -112,11 +163,85 @@ public class SakuraMemorial {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             com.loliprincessnina.sakuramemorial.compat.guideme.GuideMeBridge.initClient();
-            event.enqueueWork(() -> AEKeyRendering.register(
-                    SakuraMemorialKeyType.INSTANCE,
-                    SakuraMemorialKey.class,
-                    SakuraMemorialKeyRenderHandler.INSTANCE
-            ));
+            event.enqueueWork(() -> {
+                AEKeyRendering.register(
+                        SakuraMemorialKeyType.INSTANCE,
+                        SakuraMemorialKey.class,
+                        SakuraMemorialKeyRenderHandler.INSTANCE
+                );
+                net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                        ModFluids.SLIME.source().get(),
+                        net.minecraft.client.renderer.RenderType.translucent()
+                );
+                net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                        ModFluids.SLIME.flowing().get(),
+                        net.minecraft.client.renderer.RenderType.translucent()
+                );
+                net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                        ModFluids.GLACIAL_AETHER.source().get(),
+                        net.minecraft.client.renderer.RenderType.translucent()
+                );
+                net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                        ModFluids.GLACIAL_AETHER.flowing().get(),
+                        net.minecraft.client.renderer.RenderType.translucent()
+                );
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ModItems.CRYO_SABER.get(),
+                        ResourceLocation.fromNamespaceAndPath(MOD_ID, "blade_state"),
+                        (stack, level, entity, seed) -> {
+                            if (!com.loliprincessnina.sakuramemorial.item.CryoSaberItem.hasPowerForAttack(stack)) {
+                                return 2.0F;
+                            }
+                            if (!com.loliprincessnina.sakuramemorial.item.CryoSaberItem.hasFluid(stack)) {
+                                return 1.0F;
+                            }
+                            return 0.0F;
+                        }
+                );
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ModItems.AURORA_BOW.get(),
+                        ResourceLocation.fromNamespaceAndPath(MOD_ID, "offline"),
+                        (stack, level, entity, seed) -> com.loliprincessnina.sakuramemorial.item.AuroraBowItem.hasPowerForNormalAttack(stack) ? 0.0F : 1.0F
+                );
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ModItems.AURORA_BOW.get(),
+                        ResourceLocation.withDefaultNamespace("pulling"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F
+                );
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ModItems.AURORA_BOW.get(),
+                        ResourceLocation.withDefaultNamespace("pull"),
+                        (stack, level, entity, seed) -> {
+                            if (entity == null || entity.getUseItem() != stack) {
+                                return 0.0F;
+                            }
+                            return (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks())
+                                    / (float) com.loliprincessnina.sakuramemorial.item.AuroraBowItem.SKY_FULL_CHARGE_TICKS;
+                        }
+                );
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ModItems.COSMILITE_OMNI_TOOL.get(),
+                        ResourceLocation.fromNamespaceAndPath(MOD_ID, "offline"),
+                        (stack, level, entity, seed) -> ModItems.COSMILITE_OMNI_TOOL.get().hasPowerForStandardAction(stack) ? 0.0F : 1.0F
+                );
+                for (var armorItem : java.util.List.of(
+                        ModItems.MEMORIAL_RIURI_VEIL.get(),
+                        ModItems.MEMORIAL_RIURI_PLUME.get(),
+                        ModItems.MEMORIAL_RIURI_SILKS.get(),
+                        ModItems.MEMORIAL_RIURI_CHIMES.get()
+                )) {
+                    net.minecraft.client.renderer.item.ItemProperties.register(
+                            armorItem,
+                            ResourceLocation.fromNamespaceAndPath(MOD_ID, "offline"),
+                            (stack, level, entity, seed) -> com.loliprincessnina.sakuramemorial.item.MemorialRiuriArmorItem.isPowered(stack) ? 0.0F : 1.0F
+                    );
+                }
+            });
+        }
+
+        @SubscribeEvent
+        public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+            event.register(ModItems.CRYO_SABER.get(), new CryoSaberItemDecorator());
         }
 
         @SubscribeEvent
@@ -142,9 +267,43 @@ public class SakuraMemorial {
         }
 
         @SubscribeEvent
+        public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+            event.register(
+                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "sakura_memorial_drive"),
+                    SakuraMemorialDriveModel.Loader.INSTANCE
+            );
+        }
+
+        @SubscribeEvent
+        public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(IcyModel.LAYER_LOCATION, IcyModel::createBodyLayer);
+        }
+
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(
+                    ModBlockEntities.SAKURA_MEMORIAL_DRIVE.get(),
+                    SakuraMemorialDriveRenderer::new
+            );
+            event.registerEntityRenderer(ModEntities.ICY.get(), IcyRenderer::new);
+            event.registerEntityRenderer(ModEntities.ICY_BOLT.get(), IcyBoltRenderer::new);
+            event.registerEntityRenderer(ModEntities.CRYSTAL_ARROW.get(),
+                    ctx -> new AuroraArrowRenderer<>(ctx, AuroraArrowRenderer.CRYSTAL_ARROW_TEXTURE));
+            event.registerEntityRenderer(ModEntities.EXPLOSIVE_ARROW.get(),
+                    ctx -> new AuroraArrowRenderer<>(ctx, AuroraArrowRenderer.EXPLOSIVE_ARROW_TEXTURE));
+            event.registerEntityRenderer(ModEntities.REBOUND_ARROW.get(),
+                    ctx -> new AuroraArrowRenderer<>(ctx, AuroraArrowRenderer.REBOUND_ARROW_TEXTURE));
+            event.registerEntityRenderer(ModEntities.SKY_ARROW.get(),
+                    ctx -> new AuroraArrowRenderer<>(ctx, AuroraArrowRenderer.CRYSTAL_ARROW_TEXTURE));
+        }
+
+        @SubscribeEvent
         public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
             for (ModelResourceLocation moldModel : ClientModuleIconResolver.allMoldModelLocations()) {
                 event.register(moldModel);
+            }
+            for (ResourceLocation driveModel : SakuraDriveCellModels.allModels()) {
+                event.register(ModelResourceLocation.standalone(driveModel));
             }
         }
 
@@ -155,6 +314,18 @@ public class SakuraMemorial {
             BakedModel existing = event.getModels().get(filledLoc);
             if (existing != null) {
                 event.getModels().put(filledLoc, new SakuraModuleBakedModel(existing));
+            }
+            wrapConnectedRiuriModel(event, ModBlocks.SAKURA_RIURI.get());
+            wrapConnectedRiuriModel(event, ModBlocks.SAKURA_MEMORIAL_RIURI.get());
+        }
+
+        private static void wrapConnectedRiuriModel(ModelEvent.ModifyBakingResult event, net.minecraft.world.level.block.Block block) {
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                ModelResourceLocation loc = net.minecraft.client.renderer.block.BlockModelShaper.stateToModelLocation(state);
+                BakedModel existing = event.getModels().get(loc);
+                if (existing != null && !(existing instanceof SakuraRiuriConnectedBakedModel)) {
+                    event.getModels().put(loc, new SakuraRiuriConnectedBakedModel(existing));
+                }
             }
         }
 

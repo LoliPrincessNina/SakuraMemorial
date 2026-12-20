@@ -38,6 +38,28 @@ public final class PhasorChemicalBridge {
         return new PhasorChemicalCompat(onChanged);
     }
 
+    @Nullable
+    public static IPhasorChemicalHandler createGeneratorChemicalHandler(Runnable onChanged) {
+        if (!isMekanismLoaded()) {
+            return null;
+        }
+        return new PhasorChemicalCompat(onChanged, true, true);
+    }
+
+    public static double getGeneratorChemicalBurnTicksPerMb(@Nullable IPhasorChemicalHandler handler, int tank) {
+        if (handler == null || !isMekanismLoaded()) {
+            return 0.0;
+        }
+        return PhasorChemicalCompat.getGeneratorChemicalBurnTicksPerMb(handler, tank);
+    }
+
+    public static long drainChemical(@Nullable IPhasorChemicalHandler handler, int tank, long maxDrain) {
+        if (handler == null || maxDrain <= 0L || !isMekanismLoaded()) {
+            return 0L;
+        }
+        return PhasorChemicalCompat.drainChemical(handler, tank, maxDrain);
+    }
+
     public static void registerCapabilities(
             RegisterCapabilitiesEvent event,
             BlockEntityType<SakuraMachineBlockEntity> phasorType

@@ -1,11 +1,11 @@
 ---
 navigation:
   title: Energy Cards
-  icon: sakuramemorial:energy_card
+  icon: sakuramemorial:basic_energy_card
   parent: sakuramemorial/upgrades/index.md
   position: 3
 item_ids:
-  - sakuramemorial:energy_card
+  - sakuramemorial:basic_energy_card
   - sakuramemorial:advanced_energy_card
   - sakuramemorial:elite_energy_card
   - sakuramemorial:ultimate_energy_card
@@ -21,7 +21,7 @@ Expands a machine's **internal battery capacity** and boosts how fast it charges
 | Card | Internal Capacity | Max Transfer per Tick |
 | :--- | :--- | :--- |
 | (No card) | 32,000 AE | 25% of capacity (8,000 AE/t) |
-| <ItemLink id="sakuramemorial:energy_card" /> | 256K AE | 25% of capacity |
+| <ItemLink id="sakuramemorial:basic_energy_card" /> | 256K AE | 25% of capacity |
 | <ItemLink id="sakuramemorial:advanced_energy_card" /> | 2.05M AE | 25% of capacity |
 | <ItemLink id="sakuramemorial:elite_energy_card" /> | 16.4M AE | 25% of capacity |
 | <ItemLink id="sakuramemorial:ultimate_energy_card" /> | 131M AE | 25% of capacity |
@@ -31,7 +31,8 @@ Expands a machine's **internal battery capacity** and boosts how fast it charges
 | <ItemLink id="sakuramemorial:infinite_energy_card" /> | 537G AE | **100% of capacity** |
 
 ## Do I Need Energy Cards?
-- **Connected to a powered ME Network**: the machine pulls power straight from the network when low, so Energy Cards mainly act as a buffer.
+- **Offsetting Acceleration Penalty**: each installed Energy Card **cancels out the energy penalty of 1 [Acceleration Card](acceleration.md) of the exact same tier**, letting you enjoy full overclocked speed without the extra per-craft energy cost!
+- **Connected to a powered ME Network**: the machine pulls power straight from the network when low, so Energy Cards also act as a buffer.
 - **Powered only by FE or batteries**: Energy Cards let the machine hold more power and charge much faster — very helpful!
 - **Sakura Generator**: Energy Cards raise both its storage buffer and its max output rate.
 
@@ -44,7 +45,7 @@ When a [Sakura Fabricator](../machines/sakura_fabricator.md) has a **Draconic Ev
 Basic **2G** → Wyvern **200G** → Draconic **20T** → Chaotic **2E** AE!
 
 ## Crafting
-- Base tier: <ItemLink id="sakuramemorial:sakura_card" /> + AE2 **Energy Card** (shapeless).
-- Advanced and above: surround 1 <ItemLink id="sakuramemorial:sakura_memorial_card" /> with 8 cards of the previous tier.
+- Base tier: <ItemLink id="sakuramemorial:blank_sakura_card" /> + AE2 **Energy Card** (shapeless).
+- Advanced and above: surround 1 <ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> with 8 cards of the previous tier.
 
-<RecipeFor id="sakuramemorial:energy_card" />
+<RecipeFor id="sakuramemorial:basic_energy_card" />

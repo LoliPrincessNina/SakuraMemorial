@@ -32,6 +32,8 @@ public class ModItems {
                         () -> SakuraNameStyle.SAKURA.createItem(new Item.Properties()));
         public static final DeferredItem<Item> GALVANIZED_SAKURA_PEARL = registerItem("galvanized_sakura_pearl",
                         () -> SakuraNameStyle.GALVANIZED_SAKURA.createItem(new Item.Properties()));
+        public static final DeferredItem<Item> GLACIAL_PRISM = registerItem("glacial_prism",
+                        () -> SakuraNameStyle.GLACIAL.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ASTRAL_INGOT = registerItem("astral_ingot",
                         () -> SakuraNameStyle.ASTRAL.createItem(new Item.Properties().fireResistant()));
         public static final DeferredItem<Item> ENLIGHTENED_ASTRAL_INGOT = registerItem("enlightened_astral_ingot",
@@ -47,6 +49,8 @@ public class ModItems {
                         () -> SakuraNameStyle.SAKURA.createItem(new Item.Properties()));
         public static final DeferredItem<Item> SAKURA_PEARL_DUST = registerItem("sakura_pearl_dust",
                         () -> SakuraNameStyle.SAKURA.createItem(new Item.Properties()));
+        public static final DeferredItem<Item> GLACIAL_DUST = registerItem("glacial_dust",
+                        () -> SakuraNameStyle.GLACIAL.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ASTRAL_DUST = registerItem("astral_dust",
                         () -> SakuraNameStyle.ASTRAL.createItem(new Item.Properties().fireResistant()));
         public static final DeferredItem<Item> SAKURA_DUST = registerItem("sakura_dust",
@@ -96,17 +100,33 @@ public class ModItems {
         public static final DeferredItem<Item> SAKURA_PLACEHOLDER = registerItem("sakura_placeholder",
                         () -> SakuraNameStyle.PLACEHOLDER.createItem(new Item.Properties()));
         // 繁櫻幻憶卡（模組專屬高級配置卡，支援選擇性同步與高上限 BFS 連鎖貼上）
-        public static final DeferredItem<SakuraMemoryCardItem> SAKURA_MEMORY_CARD = registerItem("sakura_memory_card",
+        public static final DeferredItem<SakuraMemoryCardItem> SAKURA_MEMORIAL_CARD = registerItem("sakura_memorial_card",
                         SakuraMemoryCardItem::new);
         public static final DeferredItem<MemorialStaffItem> MEMORIAL_STAFF = registerItem("memorial_staff",
                         MemorialStaffItem::new);
+        public static final DeferredItem<CryoSaberItem> CRYO_SABER = registerItem("cryo_saber",
+                        CryoSaberItem::new);
+        public static final DeferredItem<AuroraBowItem> AURORA_BOW = registerItem("aurora_bow",
+                        AuroraBowItem::new);
+        public static final DeferredItem<CosmiliteOmniToolItem> COSMILITE_OMNI_TOOL = registerItem("cosmilite_omni_tool",
+                        CosmiliteOmniToolItem::new);
+
+        // 幻憶琉璃套裝（緊跟在寰宇全能工具之後：頭 -> 胸 -> 腿 -> 腳）
+        public static final DeferredItem<MemorialRiuriArmorItem> MEMORIAL_RIURI_VEIL = registerItem("memorial_riuri_veil",
+                        () -> new MemorialRiuriArmorItem(net.minecraft.world.item.ArmorItem.Type.HELMET));
+        public static final DeferredItem<MemorialRiuriArmorItem> MEMORIAL_RIURI_PLUME = registerItem("memorial_riuri_plume",
+                        () -> new MemorialRiuriArmorItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE));
+        public static final DeferredItem<MemorialRiuriArmorItem> MEMORIAL_RIURI_SILKS = registerItem("memorial_riuri_silks",
+                        () -> new MemorialRiuriArmorItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS));
+        public static final DeferredItem<MemorialRiuriArmorItem> MEMORIAL_RIURI_CHIMES = registerItem("memorial_riuri_chimes",
+                        () -> new MemorialRiuriArmorItem(net.minecraft.world.item.ArmorItem.Type.BOOTS));
 
         // 機器升級卡（名稱顏色對應各自卡框顏色；AE 輸出卡為粉色）
-        public static final DeferredItem<Item> SAKURA_CARD = registerItem("sakura_card",
+        public static final DeferredItem<Item> BLANK_SAKURA_CARD = registerItem("blank_sakura_card",
                         () -> SakuraNameStyle.CARD_SAKURA.createItem(new Item.Properties()));
-        public static final DeferredItem<Item> SAKURA_MEMORIAL_CARD = registerItem("sakura_memorial_card",
+        public static final DeferredItem<Item> BLANK_SAKURA_MEMORIAL_CARD = registerItem("blank_sakura_memorial_card",
                         () -> SakuraNameStyle.CARD_MEMORIAL.createItem(new Item.Properties()));
-        public static final DeferredItem<Item> ACCELERATION_CARD = registerItem("acceleration_card",
+        public static final DeferredItem<Item> BASIC_ACCELERATION_CARD = registerItem("basic_acceleration_card",
                         () -> SakuraNameStyle.TIER_BASIC.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ADVANCED_ACCELERATION_CARD = registerItem("advanced_acceleration_card",
                         () -> SakuraNameStyle.TIER_ADVANCED.createItem(new Item.Properties()));
@@ -123,7 +143,7 @@ public class ModItems {
         public static final DeferredItem<Item> INFINITE_ACCELERATION_CARD = registerItem("infinite_acceleration_card",
                         () -> SakuraNameStyle.TIER_INFINITE.createItem(new Item.Properties()));
 
-        public static final DeferredItem<Item> ENERGY_CARD = registerItem("energy_card",
+        public static final DeferredItem<Item> BASIC_ENERGY_CARD = registerItem("basic_energy_card",
                         () -> SakuraNameStyle.TIER_BASIC.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ADVANCED_ENERGY_CARD = registerItem("advanced_energy_card",
                         () -> SakuraNameStyle.TIER_ADVANCED.createItem(new Item.Properties()));
@@ -140,7 +160,7 @@ public class ModItems {
         public static final DeferredItem<Item> INFINITE_ENERGY_CARD = registerItem("infinite_energy_card",
                         () -> SakuraNameStyle.TIER_INFINITE.createItem(new Item.Properties()));
 
-        public static final DeferredItem<Item> CAPACITY_CARD = registerItem("capacity_card",
+        public static final DeferredItem<Item> BASIC_CAPACITY_CARD = registerItem("basic_capacity_card",
                         () -> SakuraNameStyle.TIER_BASIC.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ADVANCED_CAPACITY_CARD = registerItem("advanced_capacity_card",
                         () -> SakuraNameStyle.TIER_ADVANCED.createItem(new Item.Properties()));
@@ -157,7 +177,7 @@ public class ModItems {
         public static final DeferredItem<Item> INFINITE_CAPACITY_CARD = registerItem("infinite_capacity_card",
                         () -> SakuraNameStyle.TIER_INFINITE.createItem(new Item.Properties()));
 
-        public static final DeferredItem<Item> PARALLEL_CARD = registerItem("parallel_card",
+        public static final DeferredItem<Item> BASIC_PARALLEL_CARD = registerItem("basic_parallel_card",
                         () -> SakuraNameStyle.TIER_BASIC.createItem(new Item.Properties()));
         public static final DeferredItem<Item> ADVANCED_PARALLEL_CARD = registerItem("advanced_parallel_card",
                         () -> SakuraNameStyle.TIER_ADVANCED.createItem(new Item.Properties()));

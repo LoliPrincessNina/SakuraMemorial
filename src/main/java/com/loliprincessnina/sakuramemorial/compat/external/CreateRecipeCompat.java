@@ -96,7 +96,7 @@ public final class CreateRecipeCompat {
         return Optional.empty();
     }
 
-    // ==================== 2. Deploying & Item Application (Polymerizer + Alloying 2X) ====================
+    // ==================== 2. Deploying & Item Application (Polymerizer + Item Application Module) ====================
 
     public static Optional<MachineDynamicMatch> matchDeployingOrItemApplication(
             Level level,
@@ -104,22 +104,8 @@ public final class CreateRecipeCompat {
             int maxParallel,
             MachineDynamicMatch.OutputSink sink
     ) {
-        Optional<MachineDynamicMatch> dep = matchDeployType(level, "create:deploying", inputItems, maxParallel, sink);
-        if (dep.isPresent()) {
-            return dep;
-        }
-        return matchDeployType(level, "create:item_application", inputItems, maxParallel, sink);
-    }
-
-    private static Optional<MachineDynamicMatch> matchDeployType(
-            Level level,
-            String recipeTypeId,
-            ItemStackHandler inputItems,
-            int maxParallel,
-            MachineDynamicMatch.OutputSink sink
-    ) {
         try {
-            for (RecipeHolder<?> holder : getRecipes(level, recipeTypeId)) {
+            for (RecipeHolder<?> holder : getDeduplicatedDeployingAndItemApplicationRecipes(level)) {
                 Recipe<?> recipe = holder.value();
                 List<Ingredient> ings = recipe.getIngredients();
                 if (ings.size() < 2) {
@@ -167,6 +153,84 @@ public final class CreateRecipeCompat {
         } catch (Throwable ignored) {
         }
         return Optional.empty();
+    }
+
+    /**
+     * Merges {@code create:deploying} and {@code create:item_application} recipes and deduplicates
+     * entries that share identical input ingredients, {@code keepHeldItem} flag, and outputs.
+     */
+    private static List<RecipeHolder<?>> getDeduplicatedDeployingAndItemApplicationRecipes(Level level) {
+        Map<String, RecipeHolder<?>> deduped = new LinkedHashMap<>();
+        String[] typeIds = {"create:deploying", "create:item_application"};
+        for (String typeId : typeIds) {
+            for (RecipeHolder<?> holder : getRecipes(level, typeId)) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                if (ings.size() < 2) {
+                    continue;
+                }
+                List<ChanceOutput> outputs = extractRollableOutputs(recipe, level);
+                if (outputs.isEmpty()) {
+                    continue;
+                }
+                boolean keepHeld = Boolean.TRUE.equals(invokeNoArg(recipe, "shouldKeepHeldItem"));
+                String key = buildDeployDedupeKey(ings, keepHeld, outputs);
+                deduped.putIfAbsent(key, holder);
+            }
+        }
+        return new ArrayList<>(deduped.values());
+    }
+
+    private static String buildDeployDedupeKey(List<Ingredient> ings, boolean keepHeld, List<ChanceOutput> outputs) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("KH=").append(keepHeld ? '1' : '0').append("|IN=");
+        for (int i = 0; i < Math.min(2, ings.size()); i++) {
+            if (i > 0) {
+                sb.append('+');
+            }
+            sb.append(ingredientSignature(ings.get(i)));
+        }
+        sb.append("|OUT=");
+        for (int i = 0; i < outputs.size(); i++) {
+            if (i > 0) {
+                sb.append('+');
+            }
+            ChanceOutput co = outputs.get(i);
+            ItemStack st = co.stack();
+            sb.append(BuiltInRegistries.ITEM.getKey(st.getItem()))
+                    .append('x').append(st.getCount());
+            if (!st.isComponentsPatchEmpty()) {
+                sb.append(st.getComponentsPatch());
+            }
+            sb.append('@').append(Math.round(co.chance() * 10000.0f));
+        }
+        return sb.toString();
+    }
+
+    private static String ingredientSignature(Ingredient ing) {
+        if (ing == null || ing.isEmpty()) {
+            return "EMPTY";
+        }
+        ItemStack[] items = ing.getItems();
+        if (items.length == 0) {
+            return ing.toString();
+        }
+        List<String> parts = new ArrayList<>(items.length);
+        for (ItemStack st : items) {
+            StringBuilder p = new StringBuilder();
+            p.append(BuiltInRegistries.ITEM.getKey(st.getItem()));
+            if (!st.isComponentsPatchEmpty()) {
+                p.append(st.getComponentsPatch());
+            }
+            parts.add(p.toString());
+        }
+        parts.sort(String::compareTo);
+        StringBuilder sb = new StringBuilder();
+        if (ing.getCustomIngredient() != null) {
+            sb.append(ing.getCustomIngredient().getClass().getName()).append(':');
+        }
+        sb.append(String.join(",", parts));
+        return sb.toString();
     }
 
     // ==================== 3. Filling (Bottling Station) & Emptying (Vacuum Station) ====================
@@ -625,8 +689,7 @@ public final class CreateRecipeCompat {
         collectCreateSimple(level, "create:crushing", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_CRUSHING, 2000.0, 50, out);
         collectCreateSimple(level, "create:splashing", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_SPLASHING, 1000.0, 40, out);
         collectCreateSimple(level, "create:haunting", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_HAUNTING, 1000.0, 40, out);
-        collectCreateSimple(level, "create:deploying", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE, ModuleRecipeGroups.ALLOYING_2X, 1500.0, 40, out);
-        collectCreateSimple(level, "create:item_application", SakuraMachineType.SAKURA_POLYMERIZER, SakuraMachineMode.POLYMERIZE, ModuleRecipeGroups.ALLOYING_2X, 1500.0, 40, out);
+        collectDeployingAndItemApplicationJeiRecipes(level, out);
         collectCreateSimple(level, "create:mechanical_crafting", SakuraMachineType.SAKURA_DREAMWEAVER, SakuraMachineMode.DREAMWEAVING, ModuleRecipeGroups.CREATE_MECHANICAL_CRAFTING, 4000.0, 60, out);
         collectCreateSimple(level, "create:filling", SakuraMachineType.SAKURA_BOTTLING_STATION, SakuraMachineMode.BOTTLING, null, 1000.0, 30, out);
         collectCreateSimple(level, "create:emptying", SakuraMachineType.SAKURA_VACUUM_STATION, SakuraMachineMode.VACUUM, null, 1000.0, 30, out);
@@ -667,6 +730,43 @@ public final class CreateRecipeCompat {
         } catch (Throwable ignored) {
         }
         return out;
+    }
+
+    private static void collectDeployingAndItemApplicationJeiRecipes(Level level, List<SakuraJeiRecipe> out) {
+        Ingredient fn = ModuleRecipeGroups.ingredientOf(ModuleRecipeGroups.CREATE_ITEM_APPLICATION);
+        try {
+            for (RecipeHolder<?> holder : getDeduplicatedDeployingAndItemApplicationRecipes(level)) {
+                Recipe<?> recipe = holder.value();
+                List<Ingredient> ings = recipe.getIngredients();
+                if (ings.size() < 2) {
+                    continue;
+                }
+                List<SizedIngredient> itemIns = List.of(
+                        new SizedIngredient(ings.get(0), 1),
+                        new SizedIngredient(ings.get(1), 1)
+                );
+                List<ChanceOutput> rollables = extractRollableOutputs(recipe, level);
+                if (rollables.isEmpty()) {
+                    continue;
+                }
+                List<ItemStack> itemOuts = rollables.stream().map(o -> o.stack().copy()).toList();
+                List<Float> chances = rollables.stream().map(ChanceOutput::chance).toList();
+                out.add(new SakuraJeiRecipe(
+                        SakuraMachineType.SAKURA_POLYMERIZER,
+                        SakuraMachineMode.POLYMERIZE,
+                        fn,
+                        Optional.empty(),
+                        itemIns,
+                        Optional.empty(),
+                        itemOuts,
+                        Optional.empty(),
+                        1200.0,
+                        20,
+                        null, null
+                ).withOutputChances(chances).withRecipeId(holder.id()));
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void collectCreateSimple(

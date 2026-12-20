@@ -1,7 +1,9 @@
 package com.loliprincessnina.sakuramemorial.fluid;
 
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
+import com.loliprincessnina.sakuramemorial.block.GlacialAetherLiquidBlock;
 import com.loliprincessnina.sakuramemorial.block.ModBlocks;
+import com.loliprincessnina.sakuramemorial.block.MoltenLiquidBlock;
 import com.loliprincessnina.sakuramemorial.item.ModItems;
 import com.loliprincessnina.sakuramemorial.item.SakuraNameStyle;
 import net.minecraft.core.registries.Registries;
@@ -58,8 +60,10 @@ public final class ModFluids {
             "magma", 1300, 15, 3000, 6000, SakuraNameStyle.FLUID_MAGMA, 0xFFFFFFFF);
     public static final FluidEntry SLIME = registerFluid(
             "slime", 310, 0, 1500, 3500, SakuraNameStyle.FLUID_SLIME, 0xFFFFFFFF);
+    public static final FluidEntry GLACIAL_AETHER = registerFluid(
+            "glacial_aether", 200, 15, 1000, 1000, SakuraNameStyle.GLACIAL, 0xFFFFFFFF, true);
     public static final FluidEntry MOLTEN_SAKURA = registerFluid(
-            "molten_sakura", 1200, 12, 2500, 4500, SakuraNameStyle.SAKURA, 0xFFFFFFFF);
+            "molten_sakura", 1300, 12, 2500, 4500, SakuraNameStyle.SAKURA, 0xFFFFFFFF);
     public static final FluidEntry MOLTEN_ASTRAL = registerFluid(
             "molten_astral", 1400, 15, 2500, 4500, SakuraNameStyle.ASTRAL, 0xFFFFFFFF);
     public static final FluidEntry MOLTEN_SAKURA_MEMORIAL = registerFluid(
@@ -77,18 +81,34 @@ public final class ModFluids {
             SakuraNameStyle nameStyle,
             int tintColor
     ) {
+        return registerFluid(name, temperature, lightLevel, density, viscosity, nameStyle, tintColor, false);
+    }
+
+    private static FluidEntry registerFluid(
+            String name,
+            int temperature,
+            int lightLevel,
+            int density,
+            int viscosity,
+            SakuraNameStyle nameStyle,
+            int tintColor,
+            boolean freezing
+    ) {
         Rarity rarity = nameStyle.rarity();
-        DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(name, () -> new FluidType(
-                FluidType.Properties.create()
-                        .descriptionId("fluid_type." + SakuraMemorial.MOD_ID + "." + name)
-                        .temperature(temperature)
-                        .lightLevel(lightLevel)
-                        .density(density)
-                        .viscosity(viscosity)
-                        .rarity(rarity)
-                        .sound(SoundActions.BUCKET_FILL, temperature >= 1000 ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL)
-                        .sound(SoundActions.BUCKET_EMPTY, temperature >= 1000 ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY)
-        ));
+        boolean hot = temperature >= 1000;
+        FluidType.Properties fluidTypeProps = FluidType.Properties.create()
+                .descriptionId("fluid_type." + SakuraMemorial.MOD_ID + "." + name)
+                .temperature(temperature)
+                .lightLevel(lightLevel)
+                .density(density)
+                .viscosity(viscosity)
+                .rarity(rarity)
+                .sound(SoundActions.BUCKET_FILL, hot ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL)
+                .sound(SoundActions.BUCKET_EMPTY, hot ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY);
+        if (hot) {
+            fluidTypeProps.canExtinguish(false);
+        }
+        DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(name, () -> new FluidType(fluidTypeProps));
 
         // Holder references populated lazily via BaseFlowingFluid.Properties
         @SuppressWarnings("unchecked")
@@ -105,21 +125,28 @@ public final class ModFluids {
                 sourceRef[0],
                 flowingRef[0]
         )
-                .slopeFindDistance(2)
-                .levelDecreasePerBlock(2)
-                .tickRate(temperature >= 1000 ? 20 : 10)
+                .slopeFindDistance(freezing ? 4 : 2)
+                .levelDecreasePerBlock(freezing ? 1 : 2)
+                .tickRate(temperature >= 1000 ? 20 : (freezing ? 5 : 10))
                 .block(blockRef[0])
                 .bucket(bucketRef[0]);
 
         sourceRef[0] = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(props.get()));
         flowingRef[0] = FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(props.get()));
 
-        blockRef[0] = ModBlocks.BLOCKS.register(name + "_fluid_block", () -> new LiquidBlock(
-                sourceRef[0].get(),
-                BlockBehaviour.Properties.ofFullCopy(temperature >= 1000 ? Blocks.LAVA : Blocks.WATER)
-                        .lightLevel(state -> lightLevel)
-                        .noLootTable()
-        ));
+        blockRef[0] = ModBlocks.BLOCKS.register(name + "_fluid_block", () -> {
+            BlockBehaviour.Properties blockProps = BlockBehaviour.Properties
+                    .ofFullCopy(hot ? Blocks.LAVA : Blocks.WATER)
+                    .lightLevel(state -> lightLevel)
+                    .noLootTable();
+            if (freezing) {
+                return new GlacialAetherLiquidBlock(sourceRef[0].get(), blockProps);
+            }
+            if (hot) {
+                return new MoltenLiquidBlock(sourceRef[0].get(), blockProps);
+            }
+            return new LiquidBlock(sourceRef[0].get(), blockProps);
+        });
 
         bucketRef[0] = BUCKET_ITEMS.register(name + "_bucket", () -> nameStyle.createBucketItem(
                 sourceRef[0].get(),

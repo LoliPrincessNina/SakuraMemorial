@@ -1,11 +1,11 @@
 ---
 navigation:
   title: 容量卡
-  icon: sakuramemorial:capacity_card
+  icon: sakuramemorial:basic_capacity_card
   parent: sakuramemorial/upgrades/index.md
   position: 4
 item_ids:
-  - sakuramemorial:capacity_card
+  - sakuramemorial:basic_capacity_card
   - sakuramemorial:advanced_capacity_card
   - sakuramemorial:elite_capacity_card
   - sakuramemorial:ultimate_capacity_card
@@ -21,7 +21,7 @@ item_ids:
 | 卡片 | 每格物品上限 | 催化剂格上限 | 流体／化学品槽 |
 | :--- | :--- | :--- | :--- |
 | （没有卡） | 64 | 1 | 64,000 mB |
-| <ItemLink id="sakuramemorial:capacity_card" /> | 128 | 4 | 128,000 mB |
+| <ItemLink id="sakuramemorial:basic_capacity_card" /> | 128 | 4 | 128,000 mB |
 | <ItemLink id="sakuramemorial:advanced_capacity_card" /> | 256 | 16 | 256,000 mB |
 | <ItemLink id="sakuramemorial:elite_capacity_card" /> | 1,024 | 64 | 512,000 mB |
 | <ItemLink id="sakuramemorial:ultimate_capacity_card" /> | 2,048 | 256 | 1,024,000 mB |
@@ -38,7 +38,7 @@ item_ids:
 - 鼠标移到格子上可以看到精确数量（“数量：N”）。
 
 ## 合成
-- 基础：<ItemLink id="sakuramemorial:sakura_memorial_card" /> + AE2 **容量卡** + 潜影壳（无序）。
-- 高级以上：8 张前一阶容量卡 围绕 1 张繁樱幻忆卡。
+- 基础：<ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> + AE2 **容量卡** + 潜影壳（无序）。
+- 高级以上：8 张前一阶容量卡 围绕 1 张空白繁樱幻忆卡。
 
-<RecipeFor id="sakuramemorial:capacity_card" />
+<RecipeFor id="sakuramemorial:basic_capacity_card" />

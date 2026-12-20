@@ -32,6 +32,6 @@ item_ids:
 > ⚠️ [繁樱聚能仪](../machines/sakura_generator.md) 不能使用 AE 输出卡。
 
 ## 合成
-<ItemLink id="sakuramemorial:sakura_memorial_card" /> + AE2 无线接收器 + 4 无线信号增幅器 + 存储汇流排 + ME 接口（无序）。
+<ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> + AE2 无线接收器 + 4 无线信号增幅器 + 存储汇流排 + ME 接口（无序）。
 
 <RecipeFor id="sakuramemorial:ae_output_card" />

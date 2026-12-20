@@ -13,6 +13,7 @@ Here you'll find every material in the mod — where it comes from and what it's
 | :--- | :--- |
 | [Sakura Series](sakura.md) | Sakura Dye, Sakura Ingot, Galvanized Sakura Ingot, Sakura Riuri, Sakura Machine Core |
 | [Crystals & Pearls](crystals.md) | Sakura Crystal, Sakura Pearl, budding crystals, crystal buds |
+| [Glacial Prism & Glacial Aether](glacial_prism.md) | Glacial Prism, Glacial Dust, Glacial Prism Block, Glacial Aether (16× generator coolant) |
 | [Astral Series](astral.md) | Astral Dust, Astral Ingot, Enlightened Astral Ingot |
 | [Sakura Memorial Alloy](memorial_alloy.md) | Top-tier alloy, Sakura Memorial Riuri, Sakura Memorial Machine Core |
 | [Circuits, Processors & Presses](circuits.md) | Inscriber presses, printed circuits, Sakura Memorial Processor |

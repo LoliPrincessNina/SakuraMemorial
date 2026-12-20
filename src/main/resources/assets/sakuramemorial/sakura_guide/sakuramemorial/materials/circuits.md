@@ -3,7 +3,7 @@ navigation:
   title: "Circuits, Processors & Presses"
   icon: sakuramemorial:sakura_memorial_processor
   parent: sakuramemorial/materials/index.md
-  position: 5
+  position: 6
 item_ids:
   - sakuramemorial:enlightened_astral_press
   - sakuramemorial:sakura_memorial_press
@@ -16,7 +16,7 @@ item_ids:
 
 <ItemImage id="sakuramemorial:sakura_memorial_processor" scale="2" />
 
-The <ItemLink id="sakuramemorial:sakura_memorial_processor" /> is a core part of advanced machines, upgrade cards, energy cells, and the Memorial Staff. It's made just like AE2 processors: **Inscriber Press → Printed Circuit → Assemble Processor**.
+The <ItemLink id="sakuramemorial:sakura_memorial_processor" /> is a core part of advanced machines, upgrade cards, and energy cells. It's made just like AE2 processors: **Inscriber Press → Printed Circuit → Assemble Processor**.
 
 ## 1. Get the Inscriber Presses
 | Press | How to Get It |
@@ -40,4 +40,4 @@ In an **AE2 Inscriber** or [Sakura Synthesizer](../machines/sakura_synthesizer.m
 
 ## 3. Assemble the Processor
 In an **AE2 Inscriber**, or a [Sakura Polymerizer](../machines/sakura_polymerizer.md) with <ModuleLink group="ae2:processor" />:
-- Printed Sakura Memorial Circuit + **End Crystal** + Printed Enlightened Astral Circuit → **Sakura Memorial Processor**
+- Printed Sakura Memorial Circuit + <ItemLink id="sakuramemorial:glacial_prism" /> + Printed Enlightened Astral Circuit → **Sakura Memorial Processor**

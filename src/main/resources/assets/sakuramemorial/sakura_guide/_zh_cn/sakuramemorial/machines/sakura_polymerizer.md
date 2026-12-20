@@ -27,7 +27,8 @@ item_ids:
 | 模块 | 用途 | 需要模组 |
 | :--- | :--- | :--- |
 | <ModuleLink group="ae2:processor" /> | AE2 处理器组装（3 输入压印配方） | — |
-| <ModuleLink group="enderio:alloying_2x" /> | 双材料合金炉配方 | Ender IO（亦可用于 Create 部署／物品应用） |
+| <ModuleLink group="enderio:alloying_2x" /> | 双材料合金炉配方 | Ender IO |
+| <ModuleLink group="create:item_application" /> | 机械手部署与手动物品使用配方（自动去重） | Create |
 | <ModuleLink group="enderio:alloying_3x" /> | 三材料合金炉配方 | Ender IO |
 | <ModuleLink group="mekanism:combining" /> | 融合机 | Mekanism |
 | <ModuleLink group="mekmm:pressing" /> | 压制机 | Mekanism: More Machine |

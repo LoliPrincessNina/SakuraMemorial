@@ -316,16 +316,24 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
     private static volatile Method appMekKeyOfMethod = null;
 
     private final Runnable onChanged;
+    private final boolean singleInputTank;
+    private final boolean generatorFuelOnly;
     private final Object[] tanks;
     private long capacity = 64_000L;
     @Nullable
     private final Object fullProxy;
 
     public PhasorChemicalCompat(Runnable onChanged) {
+        this(onChanged, false, false);
+    }
+
+    public PhasorChemicalCompat(Runnable onChanged, boolean singleInputTank, boolean generatorFuelOnly) {
         this.onChanged = onChanged;
+        this.singleInputTank = singleInputTank;
+        this.generatorFuelOnly = generatorFuelOnly;
         Object empty = MekReflect.EMPTY_STACK;
         this.tanks = new Object[]{empty, empty, empty, empty};
-        this.fullProxy = MekReflect.AVAILABLE ? createHandlerProxy(true, true) : null;
+        this.fullProxy = MekReflect.AVAILABLE ? createHandlerProxy(true, !generatorFuelOnly) : null;
     }
 
     private Object createHandlerProxy(boolean allowInput, boolean allowOutput) {
@@ -697,17 +705,37 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
     }
 
     private boolean isValid(int tank, @Nullable Object stack) {
-        if ((tank != INPUT_TANK && tank != INPUT_TANK_2) || isEmpty(stack)) {
+        if (isEmpty(stack)) {
             return false;
         }
-        return !isOtherInputHoldingSame(tank, stack);
+        if (singleInputTank) {
+            if (tank != INPUT_TANK) {
+                return false;
+            }
+        } else if (tank != INPUT_TANK && tank != INPUT_TANK_2) {
+            return false;
+        }
+        if (generatorFuelOnly && getChemicalFuelBurnTicksPerMb(stack) <= 0.0) {
+            return false;
+        }
+        return !singleInputTank ? !isOtherInputHoldingSame(tank, stack) : true;
     }
 
     private Object insertChemical(int tank, @Nullable Object stack, boolean execute) {
-        if ((tank != INPUT_TANK && tank != INPUT_TANK_2) || isEmpty(stack)) {
+        if (isEmpty(stack)) {
             return stack == null ? emptyStack() : stack;
         }
-        if (isOtherInputHoldingSame(tank, stack)) {
+        if (singleInputTank) {
+            if (tank != INPUT_TANK) {
+                return stack;
+            }
+        } else if (tank != INPUT_TANK && tank != INPUT_TANK_2) {
+            return stack;
+        }
+        if (generatorFuelOnly && getChemicalFuelBurnTicksPerMb(stack) <= 0.0) {
+            return stack;
+        }
+        if (!singleInputTank && isOtherInputHoldingSame(tank, stack)) {
             return stack;
         }
         Object existing = tanks[tank];
@@ -736,6 +764,9 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
         if (isEmpty(stack)) {
             return emptyStack();
         }
+        if (singleInputTank) {
+            return insertChemical(INPUT_TANK, stack, execute);
+        }
         if (!isEmpty(tanks[INPUT_TANK]) && isSameChemical(tanks[INPUT_TANK], stack)) {
             return insertChemical(INPUT_TANK, stack, execute);
         }
@@ -749,6 +780,176 @@ public final class PhasorChemicalCompat implements IPhasorChemicalHandler {
             return insertChemical(INPUT_TANK_2, stack, execute);
         }
         return stack;
+    }
+
+    // ==================== Generator Chemical Fuel Support ====================
+
+    private static volatile boolean chemFuelDataMapLookedUp = false;
+    @Nullable
+    private static volatile Object chemFuelDataMapType = null;
+
+    @Nullable
+    private static Object getChemicalFuelDataMapType() {
+        if (chemFuelDataMapLookedUp) {
+            return chemFuelDataMapType;
+        }
+        chemFuelDataMapLookedUp = true;
+        try {
+            Class<?> dmCls = Class.forName("mekanism.api.datamaps.IMekanismDataMapTypes");
+            Object instance = dmCls.getField("INSTANCE").get(null);
+            Method m = dmCls.getMethod("chemicalFuel");
+            chemFuelDataMapType = m.invoke(instance);
+        } catch (Throwable ignored) {
+        }
+        return chemFuelDataMapType;
+    }
+
+    /**
+     * Resolves Mekanism Gas-Burning Generator fuel value in Sakura Generator burn ticks per 1 mB
+     * (where 1 burn tick = 20 AE = 40 FE = 100 J).
+     * Checks Mekanism 10.7 NeoForge DataMap {@code chemicalFuel()} first, then legacy ChemicalAttributes.Fuel,
+     * and finally falls back to known Mekanism gas fuels (Hydrogen, Ethene).
+     */
+    public static double getChemicalFuelBurnTicksPerMb(@Nullable Object chemStack) {
+        if (!MekReflect.AVAILABLE || isEmpty(chemStack)) {
+            return 0.0;
+        }
+        // 1. Mekanism 10.7+ DataMap lookup on Holder<Chemical>
+        try {
+            Object dmType = getChemicalFuelDataMapType();
+            if (dmType != null) {
+                Method getHolder = chemStack.getClass().getMethod("getChemicalHolder");
+                Object holder = getHolder.invoke(chemStack);
+                if (holder != null) {
+                    Method getData = holder.getClass().getMethod("getData",
+                            Class.forName("net.neoforged.neoforge.registries.datamaps.DataMapType"));
+                    Object fuelData = getData.invoke(holder, dmType);
+                    if (fuelData != null) {
+                        double joulesPerMb = extractJoulesPerMbFromFuelObject(fuelData);
+                        if (joulesPerMb > 0.0) {
+                            return joulesPerMb / 100.0;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
+        // 2. Legacy Mekanism ChemicalAttributes.Fuel attribute lookup
+        try {
+            Object chemical = getChemical(chemStack);
+            if (chemical != null) {
+                Class<?> fuelAttrCls = Class.forName("mekanism.api.chemical.attribute.ChemicalAttributes$Fuel");
+                Method getAttr = chemical.getClass().getMethod("get", Class.class);
+                Object fuelAttr = getAttr.invoke(chemical, fuelAttrCls);
+                if (fuelAttr != null) {
+                    double joulesPerMb = extractJoulesPerMbFromFuelObject(fuelAttr);
+                    if (joulesPerMb > 0.0) {
+                        return joulesPerMb / 100.0;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
+        // 3. Fallback by chemical registry ID (Hydrogen / Ethene)
+        try {
+            Method getTypeRegistryName = chemStack.getClass().getMethod("getTypeRegistryName");
+            Object idObj = getTypeRegistryName.invoke(chemStack);
+            if (idObj instanceof ResourceLocation rl) {
+                return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper
+                        .getKnownChemicalFuelBurnTicksPerMb(rl);
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Method getHolder = chemStack.getClass().getMethod("getChemicalHolder");
+            Object holder = getHolder.invoke(chemStack);
+            if (holder instanceof Holder<?> h) {
+                ResourceLocation rl = h.unwrapKey().map(k -> k.location()).orElse(null);
+                return com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper
+                        .getKnownChemicalFuelBurnTicksPerMb(rl);
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0.0;
+    }
+
+    private static double extractJoulesPerMbFromFuelObject(Object fuelObj) {
+        try {
+            Method mDensity = fuelObj.getClass().getMethod("energyDensity");
+            Object val = mDensity.invoke(fuelObj);
+            if (val instanceof Number n && n.doubleValue() > 0.0) {
+                return n.doubleValue();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Method mDensity = fuelObj.getClass().getMethod("getEnergyDensity");
+            Object val = mDensity.invoke(fuelObj);
+            if (val instanceof Number n && n.doubleValue() > 0.0) {
+                return n.doubleValue();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            long energyPerTick = 0L;
+            int burnTicks = 1;
+            for (String mName : new String[]{"energyPerTick", "getEnergyPerTick"}) {
+                try {
+                    Object v = fuelObj.getClass().getMethod(mName).invoke(fuelObj);
+                    if (v instanceof Number n) {
+                        energyPerTick = n.longValue();
+                        break;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            for (String mName : new String[]{"burnTicks", "getBurnTicks"}) {
+                try {
+                    Object v = fuelObj.getClass().getMethod(mName).invoke(fuelObj);
+                    if (v instanceof Number n) {
+                        burnTicks = Math.max(1, n.intValue());
+                        break;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (energyPerTick > 0L) {
+                return (double) energyPerTick * (double) burnTicks;
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0.0;
+    }
+
+    public static double getGeneratorChemicalBurnTicksPerMb(IPhasorChemicalHandler handler, int tank) {
+        if (!MekReflect.AVAILABLE || !(handler instanceof PhasorChemicalCompat compat) || !isValidIndex(tank)) {
+            return 0.0;
+        }
+        return getChemicalFuelBurnTicksPerMb(compat.tanks[tank]);
+    }
+
+    public static long drainChemical(IPhasorChemicalHandler handler, int tank, long maxDrain) {
+        if (!MekReflect.AVAILABLE || !(handler instanceof PhasorChemicalCompat compat)
+                || !isValidIndex(tank) || maxDrain <= 0L) {
+            return 0L;
+        }
+        Object existing = compat.tanks[tank];
+        if (isEmpty(existing)) {
+            return 0L;
+        }
+        long amt = getAmount(existing);
+        long toDrain = Math.min(amt, maxDrain);
+        if (toDrain <= 0L) {
+            return 0L;
+        }
+        shrink(existing, toDrain);
+        if (isEmpty(existing)) {
+            compat.tanks[tank] = emptyStack();
+        }
+        compat.onChanged.run();
+        return toDrain;
     }
 
     private Object extractChemical(int tank, long amount, boolean execute) {

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_sakura_memorial_card"
+    },
+    {
+      "item": "ae2:capacity_card"
+    },
+    {
+      "item": "minecraft:shulker_shell"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:basic_capacity_card"
+  }
+}

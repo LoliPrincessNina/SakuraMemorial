@@ -1,11 +1,11 @@
 ---
 navigation:
   title: Parallel Cards
-  icon: sakuramemorial:parallel_card
+  icon: sakuramemorial:basic_parallel_card
   parent: sakuramemorial/upgrades/index.md
   position: 2
 item_ids:
-  - sakuramemorial:parallel_card
+  - sakuramemorial:basic_parallel_card
   - sakuramemorial:advanced_parallel_card
   - sakuramemorial:elite_parallel_card
   - sakuramemorial:ultimate_parallel_card
@@ -21,7 +21,7 @@ Lets a machine craft **multiple copies of the same recipe at once**. Same time, 
 | Card | Max Copies per Craft |
 | :--- | :--- |
 | (No card) | 1 |
-| <ItemLink id="sakuramemorial:parallel_card" /> | 4 |
+| <ItemLink id="sakuramemorial:basic_parallel_card" /> | 4 |
 | <ItemLink id="sakuramemorial:advanced_parallel_card" /> | 16 |
 | <ItemLink id="sakuramemorial:elite_parallel_card" /> | 64 |
 | <ItemLink id="sakuramemorial:ultimate_parallel_card" /> | 256 |
@@ -48,7 +48,7 @@ Turn on [Auto-Balance](../automation/whitelist_redstone.md) to spread ingredient
 - **Sakura Bottling Station / Vacuum Station**: for regular containers, transfers 1,000 mB × parallel count per operation.
 
 ## Crafting
-- Base tier: <ItemLink id="sakuramemorial:sakura_memorial_card" /> + Heart of the Sea + Nether Star + End Crystal (shapeless).
-- Advanced and above: surround 1 Sakura Memorial Card with 8 cards of the previous tier.
+- Base tier: <ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> + Heart of the Sea + Nether Star + End Crystal (shapeless).
+- Advanced and above: surround 1 Blank Sakura Memorial Card with 8 cards of the previous tier.
 
-<RecipeFor id="sakuramemorial:parallel_card" />
+<RecipeFor id="sakuramemorial:basic_parallel_card" />

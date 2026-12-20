@@ -3,7 +3,7 @@ navigation:
   title: 特殊材料（AE 键）
   icon: sakuramemorial:creative_sakura_memorial_cell
   parent: sakuramemorial/materials/index.md
-  position: 7
+  position: 8
 ---
 # 特殊材料（AE 键）
 

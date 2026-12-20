@@ -18,6 +18,7 @@ Handles **inscribing, packing, unpacking, and molding** all in one block. Use it
 | :--- | :--- |
 | Input / Output | 16 slots / 16 slots |
 | Function Slot | ✅ (also accepts Inscriber Presses) |
+| Auto-Balance | ✅ Supported |
 
 ## Inscriber Mode: Put a Press Directly in the Function Slot
 - Any AE2 Press (Silicon, Logic, Calculation, Engineering, etc.) → the matching AE2 Inscriber recipe.
@@ -47,6 +48,9 @@ Handles **inscribing, packing, unpacking, and molding** all in one block. Use it
 | <ModuleLink group="immersiveengineering:metal_press" /> | Immersive Engineering |
 | <ModuleLink group="pneumaticcraft:assembly_drill" />, <ModuleLink group="pneumaticcraft:assembly_laser" /> | PneumaticCraft |
 | <ModuleLink group="ad_astra:compressing" /> | Ad Astra |
+
+## Tip
+Enable **Auto-Balance** using the toggle button underneath the progress arrow to automatically spread incoming materials evenly across all 16 input slots (ignoring any slots locked with a [Sakura Placeholder](../tools/placeholder.md)).
 
 ## Crafting
 <RecipeFor id="sakuramemorial:sakura_synthesizer" />

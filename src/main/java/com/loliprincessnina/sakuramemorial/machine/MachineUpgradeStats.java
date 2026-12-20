@@ -99,7 +99,7 @@ public record MachineUpgradeStats(
     }
 
     public static boolean isAccelerationCard(Item item) {
-        return item == ModItems.ACCELERATION_CARD.get()
+        return item == ModItems.BASIC_ACCELERATION_CARD.get()
                 || item == ModItems.ADVANCED_ACCELERATION_CARD.get()
                 || item == ModItems.ELITE_ACCELERATION_CARD.get()
                 || item == ModItems.ULTIMATE_ACCELERATION_CARD.get()
@@ -110,7 +110,7 @@ public record MachineUpgradeStats(
     }
 
     public static boolean isEnergyCard(Item item) {
-        return item == ModItems.ENERGY_CARD.get()
+        return item == ModItems.BASIC_ENERGY_CARD.get()
                 || item == ModItems.ADVANCED_ENERGY_CARD.get()
                 || item == ModItems.ELITE_ENERGY_CARD.get()
                 || item == ModItems.ULTIMATE_ENERGY_CARD.get()
@@ -121,7 +121,7 @@ public record MachineUpgradeStats(
     }
 
     public static boolean isCapacityCard(Item item) {
-        return item == ModItems.CAPACITY_CARD.get()
+        return item == ModItems.BASIC_CAPACITY_CARD.get()
                 || item == ModItems.ADVANCED_CAPACITY_CARD.get()
                 || item == ModItems.ELITE_CAPACITY_CARD.get()
                 || item == ModItems.ULTIMATE_CAPACITY_CARD.get()
@@ -132,7 +132,7 @@ public record MachineUpgradeStats(
     }
 
     public static boolean isParallelCard(Item item) {
-        return item == ModItems.PARALLEL_CARD.get()
+        return item == ModItems.BASIC_PARALLEL_CARD.get()
                 || item == ModItems.ADVANCED_PARALLEL_CARD.get()
                 || item == ModItems.ELITE_PARALLEL_CARD.get()
                 || item == ModItems.ULTIMATE_PARALLEL_CARD.get()
@@ -144,7 +144,7 @@ public record MachineUpgradeStats(
 
     public static Set<ResourceLocation> getAllUpgradeIds() {
         return Set.of(
-                ModItems.ACCELERATION_CARD.getId(),
+                ModItems.BASIC_ACCELERATION_CARD.getId(),
                 ModItems.ADVANCED_ACCELERATION_CARD.getId(),
                 ModItems.ELITE_ACCELERATION_CARD.getId(),
                 ModItems.ULTIMATE_ACCELERATION_CARD.getId(),
@@ -152,7 +152,7 @@ public record MachineUpgradeStats(
                 ModItems.SUPREME_ACCELERATION_CARD.getId(),
                 ModItems.COSMIC_ACCELERATION_CARD.getId(),
                 ModItems.INFINITE_ACCELERATION_CARD.getId(),
-                ModItems.ENERGY_CARD.getId(),
+                ModItems.BASIC_ENERGY_CARD.getId(),
                 ModItems.ADVANCED_ENERGY_CARD.getId(),
                 ModItems.ELITE_ENERGY_CARD.getId(),
                 ModItems.ULTIMATE_ENERGY_CARD.getId(),
@@ -160,7 +160,7 @@ public record MachineUpgradeStats(
                 ModItems.SUPREME_ENERGY_CARD.getId(),
                 ModItems.COSMIC_ENERGY_CARD.getId(),
                 ModItems.INFINITE_ENERGY_CARD.getId(),
-                ModItems.CAPACITY_CARD.getId(),
+                ModItems.BASIC_CAPACITY_CARD.getId(),
                 ModItems.ADVANCED_CAPACITY_CARD.getId(),
                 ModItems.ELITE_CAPACITY_CARD.getId(),
                 ModItems.ULTIMATE_CAPACITY_CARD.getId(),
@@ -168,7 +168,7 @@ public record MachineUpgradeStats(
                 ModItems.SUPREME_CAPACITY_CARD.getId(),
                 ModItems.COSMIC_CAPACITY_CARD.getId(),
                 ModItems.INFINITE_CAPACITY_CARD.getId(),
-                ModItems.PARALLEL_CARD.getId(),
+                ModItems.BASIC_PARALLEL_CARD.getId(),
                 ModItems.ADVANCED_PARALLEL_CARD.getId(),
                 ModItems.ELITE_PARALLEL_CARD.getId(),
                 ModItems.ULTIMATE_PARALLEL_CARD.getId(),
@@ -265,7 +265,7 @@ public record MachineUpgradeStats(
     };
 
     private static int getAccelerationTier(Item item) {
-        if (item == ModItems.ACCELERATION_CARD.get()) return 0;
+        if (item == ModItems.BASIC_ACCELERATION_CARD.get()) return 0;
         if (item == ModItems.ADVANCED_ACCELERATION_CARD.get()) return 1;
         if (item == ModItems.ELITE_ACCELERATION_CARD.get()) return 2;
         if (item == ModItems.ULTIMATE_ACCELERATION_CARD.get()) return 3;
@@ -277,7 +277,7 @@ public record MachineUpgradeStats(
     }
 
     private static int getParallelTier(Item item) {
-        if (item == ModItems.PARALLEL_CARD.get()) return 0;
+        if (item == ModItems.BASIC_PARALLEL_CARD.get()) return 0;
         if (item == ModItems.ADVANCED_PARALLEL_CARD.get()) return 1;
         if (item == ModItems.ELITE_PARALLEL_CARD.get()) return 2;
         if (item == ModItems.ULTIMATE_PARALLEL_CARD.get()) return 3;
@@ -289,7 +289,7 @@ public record MachineUpgradeStats(
     }
 
     private static int getEnergyTier(Item item) {
-        if (item == ModItems.ENERGY_CARD.get()) return 0;
+        if (item == ModItems.BASIC_ENERGY_CARD.get()) return 0;
         if (item == ModItems.ADVANCED_ENERGY_CARD.get()) return 1;
         if (item == ModItems.ELITE_ENERGY_CARD.get()) return 2;
         if (item == ModItems.ULTIMATE_ENERGY_CARD.get()) return 3;
@@ -301,7 +301,7 @@ public record MachineUpgradeStats(
     }
 
     private static int getCapacityTier(Item item) {
-        if (item == ModItems.CAPACITY_CARD.get()) return 0;
+        if (item == ModItems.BASIC_CAPACITY_CARD.get()) return 0;
         if (item == ModItems.ADVANCED_CAPACITY_CARD.get()) return 1;
         if (item == ModItems.ELITE_CAPACITY_CARD.get()) return 2;
         if (item == ModItems.ULTIMATE_CAPACITY_CARD.get()) return 3;
@@ -411,9 +411,16 @@ public record MachineUpgradeStats(
             }
         }
 
+        // Each Energy Card offsets the energy penalty of 1 Acceleration Card of the exact same tier
+        int[] powerAccelCounts = new int[8];
+        for (int t = 0; t < 8; t++) {
+            powerAccelCounts[t] = Math.max(0, accelCounts[t] - energyCounts[t]);
+        }
+
         boolean hasInfiniteSpeed = accelCounts[7] > 0;
+        boolean hasUnmitigatedInfinitePenalty = powerAccelCounts[7] > 0;
         int speedSum = sumAdditiveCappedByNextTier(accelCounts, SPEED_TIER_VALUES);
-        double powerSum = sumAdditiveCappedByNextTierDouble(accelCounts, POWER_TIER_VALUES);
+        double powerSum = sumAdditiveCappedByNextTierDouble(powerAccelCounts, POWER_TIER_VALUES);
         int parallelSum = sumAdditiveCappedByNextTier(parallelCounts, PARALLEL_TIER_VALUES);
         long energyCapSum = sumAdditiveCappedByNextTierLong(energyCounts, ENERGY_TIER_VALUES);
         int itemLimitSum = sumAdditiveCappedByNextTier(capacityCounts, ITEM_LIMIT_TIER_VALUES);
@@ -424,7 +431,7 @@ public record MachineUpgradeStats(
                 ? MAX_SPEED_MULTIPLIER
                 : (speedSum > 0 ? Math.min(MAX_SPEED_MULTIPLIER, speedSum) : 1);
         boolean forceOneTick = hasInfiniteSpeed;
-        double powerMult = hasInfiniteSpeed
+        double powerMult = hasUnmitigatedInfinitePenalty
                 ? MAX_POWER_MULTIPLIER
                 : (powerSum > 0.0 ? Math.min(MAX_POWER_MULTIPLIER, powerSum) : 1.0);
 

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "sakuramemorial:item/aurora_bow_pulling_2"
+  }
+}

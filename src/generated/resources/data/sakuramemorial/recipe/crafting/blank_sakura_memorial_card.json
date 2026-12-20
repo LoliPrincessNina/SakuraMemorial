@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:advanced_card"
+    },
+    {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:blank_sakura_memorial_card"
+  }
+}

@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻幻憶存儲元件
   icon: sakuramemorial:sakura_memorial_storage_cell_1k
   parent: sakuramemorial/tools/index.md
-  position: 4
+  position: 8
 item_ids:
   - sakuramemorial:sakura_memorial_cell_housing
   - sakuramemorial:sakura_memorial_storage_component_1k

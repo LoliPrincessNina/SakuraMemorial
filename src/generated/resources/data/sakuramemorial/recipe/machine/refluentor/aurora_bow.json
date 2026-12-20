@@ -1,0 +1,54 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 128000.0,
+  "fluid_input": {
+    "amount": 256000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:bow"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:crossbow"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 16,
+      "tag": "c:ingots/enlightened_astral"
+    },
+    {
+      "count": 32,
+      "tag": "c:ingots/sakura_memorial"
+    },
+    {
+      "count": 256,
+      "item": "sakuramemorial:glacial_dust"
+    },
+    {
+      "count": 1024,
+      "tag": "c:gems/galvanized_sakura_crystal"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:elite_sakura_memorial_energy_cell"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:aurora_bow"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:blank_module"
+}

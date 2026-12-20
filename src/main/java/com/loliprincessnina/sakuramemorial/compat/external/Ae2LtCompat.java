@@ -212,10 +212,12 @@ public final class Ae2LtCompat {
                 continue;
             }
             List<SizedIngredient> inputs = new ArrayList<>();
+            java.util.Set<Integer> unconsumedIndices = new java.util.HashSet<>();
             for (int i = 0; i < entry.consumedIngredients().size(); i++) {
                 inputs.add(new SizedIngredient(entry.consumedIngredients().get(i), Math.max(1, entry.consumedCounts().get(i))));
             }
             for (int i = 0; i < entry.nonConsumedIngredients().size(); i++) {
+                unconsumedIndices.add(inputs.size());
                 inputs.add(new SizedIngredient(entry.nonConsumedIngredients().get(i), Math.max(1, entry.nonConsumedCounts().get(i))));
             }
             double energy = switch (entry.triggerKind()) {
@@ -224,7 +226,7 @@ public final class Ae2LtCompat {
                 default -> 4000.0;
             };
             List<ItemStack> outs = entry.outputs().stream().map(ItemStack::copy).toList();
-            results.add(new SakuraJeiRecipe(
+            SakuraJeiRecipe jeiRecipe = new SakuraJeiRecipe(
                     SakuraMachineType.SAKURA_REFLUENTOR,
                     SakuraMachineMode.LIGHTNING_TRANSFORM,
                     trigger,
@@ -237,7 +239,11 @@ public final class Ae2LtCompat {
                     entry.duration(),
                     null,
                     null
-            ));
+            );
+            if (!unconsumedIndices.isEmpty()) {
+                jeiRecipe = jeiRecipe.withUnconsumedInputs(unconsumedIndices);
+            }
+            results.add(jeiRecipe);
         }
         return results;
     }
@@ -423,7 +429,8 @@ public final class Ae2LtCompat {
 
     private static void extractInputsWithCounts(Recipe<?> recipe, List<Ingredient> ings, List<Integer> counts) {
         for (String name : List.of(
-                "inputs", "getInputs", "getSizedIngredients", "sizedIngredients",
+                "inputs", "getInputs", "itemInputs", "getItemInputs",
+                "getSizedIngredients", "sizedIngredients",
                 "getInputItems", "inputItems", "getCatalysts", "getInput", "input", "ingredient", "getIngredient")) {
             Object raw = invokeOrReadField(recipe, name);
             if (raw != null && parseInputObject(raw, ings, counts)) {
@@ -502,12 +509,9 @@ public final class Ae2LtCompat {
 
     private static List<ItemStack> extractOutputs(Recipe<?> recipe, Level level) {
         List<ItemStack> list = new ArrayList<>();
-        for (String name : List.of("getResultStacks", "getResultStack", "getOutputs", "outputs", "getResults", "results", "getOutput", "output", "getResult", "result")) {
+        // 1. Check multi-output accessors first so recipes with both getResultStacks() and getResultStack() retain all outputs
+        for (String name : List.of("getResultStacks", "itemResults", "getItemResults", "getItemOutputs", "getOutputs", "outputs", "getResults", "results")) {
             Object raw = invokeOrReadField(recipe, name);
-            if (raw instanceof ItemStack st && !st.isEmpty()) {
-                list.add(st.copy());
-                return list;
-            }
             if (raw instanceof Collection<?> coll) {
                 for (Object elem : coll) {
                     if (elem instanceof ItemStack st && !st.isEmpty()) {
@@ -525,6 +529,14 @@ public final class Ae2LtCompat {
                 if (!list.isEmpty()) {
                     return list;
                 }
+            }
+        }
+        // 2. Single-output accessors
+        for (String name : List.of("getResultStack", "getOutput", "output", "getResult", "result")) {
+            Object raw = invokeOrReadField(recipe, name);
+            if (raw instanceof ItemStack st && !st.isEmpty()) {
+                list.add(st.copy());
+                return list;
             }
         }
         ItemStack fallback = recipe.getResultItem(level.registryAccess()).copy();
@@ -565,11 +577,16 @@ public final class Ae2LtCompat {
             return m.invoke(target);
         } catch (Throwable ignored) {
         }
-        try {
-            Field f = cls.getDeclaredField(name);
-            f.setAccessible(true);
-            return f.get(target);
-        } catch (Throwable ignored) {
+        while (cls != null && cls != Object.class) {
+            try {
+                Field f = cls.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(target);
+            } catch (NoSuchFieldException ignored) {
+                cls = cls.getSuperclass();
+            } catch (Throwable ignored) {
+                return null;
+            }
         }
         return null;
     }

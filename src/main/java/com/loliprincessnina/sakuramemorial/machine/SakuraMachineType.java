@@ -48,11 +48,11 @@ public enum SakuraMachineType implements StringRepresentable {
             0, 1,
             true, false,
             List.of(SakuraMachineMode.SMELTING),
-            198, 196,
+            226, 196,
             -1000, -1000,
             12, 19, 50,
-            30, 18,
-            46, 18,
+            43, 18,
+            74, 18,
             -1, -1,
             -1000, -1000,
             -1, -1,
@@ -441,7 +441,7 @@ public enum SakuraMachineType implements StringRepresentable {
         for (SakuraMachineType type : values()) {
             if (type == SAKURA_GALVANIZER) {
                 ALLOWED_UPGRADES.put(type, new HashSet<>(Set.of(
-                        ModItems.ACCELERATION_CARD.getId(),
+                        ModItems.BASIC_ACCELERATION_CARD.getId(),
                         ModItems.ADVANCED_ACCELERATION_CARD.getId(),
                         ModItems.ELITE_ACCELERATION_CARD.getId(),
                         ModItems.ULTIMATE_ACCELERATION_CARD.getId(),
@@ -449,7 +449,7 @@ public enum SakuraMachineType implements StringRepresentable {
                         ModItems.SUPREME_ACCELERATION_CARD.getId(),
                         ModItems.COSMIC_ACCELERATION_CARD.getId(),
                         ModItems.INFINITE_ACCELERATION_CARD.getId(),
-                        ModItems.ENERGY_CARD.getId(),
+                        ModItems.BASIC_ENERGY_CARD.getId(),
                         ModItems.ADVANCED_ENERGY_CARD.getId(),
                         ModItems.ELITE_ENERGY_CARD.getId(),
                         ModItems.ULTIMATE_ENERGY_CARD.getId(),
@@ -658,7 +658,14 @@ public enum SakuraMachineType implements StringRepresentable {
     public boolean supportsAutoBalance() {
         return this == SAKURA_CALCINER || this == SAKURA_MIXER
                 || this == SAKURA_DISINTEGRATOR || this == SAKURA_GERMINATOR
-                || this == SAKURA_HARMONIZER || this == SAKURA_STARBREAKER;
+                || this == SAKURA_HARMONIZER || this == SAKURA_STARBREAKER
+                || this == SAKURA_SYNTHESIZER;
+    }
+
+    public boolean supportsInputGridAutoBalance() {
+        return this == SAKURA_CALCINER || this == SAKURA_DISINTEGRATOR
+                || this == SAKURA_HARMONIZER || this == SAKURA_STARBREAKER
+                || this == SAKURA_SYNTHESIZER;
     }
 
     public int getBatterySlotX() {
@@ -737,8 +744,16 @@ public enum SakuraMachineType implements StringRepresentable {
         return false;
     }
 
+    public boolean hasCoolantTank() {
+        return this == SAKURA_GENERATOR;
+    }
+
+    public boolean hasSecondaryInputFluidTank() {
+        return hasDualFluidTanks() || hasCoolantTank();
+    }
+
     public int getFluidIn2X() {
-        return -1;
+        return this == SAKURA_GENERATOR ? 29 : -1;
     }
 
     public int getFluidOut2X() {
@@ -766,7 +781,10 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public boolean hasChemicalSlots() {
-        return this == SAKURA_PHASOR || this == SAKURA_BOTTLING_STATION || this == SAKURA_VACUUM_STATION;
+        return this == SAKURA_PHASOR
+                || this == SAKURA_BOTTLING_STATION
+                || this == SAKURA_VACUUM_STATION
+                || this == SAKURA_GENERATOR;
     }
 
     public boolean hasDualChemicalTanks() {
@@ -780,6 +798,9 @@ public enum SakuraMachineType implements StringRepresentable {
         if (this == SAKURA_BOTTLING_STATION) {
             return 61;
         }
+        if (this == SAKURA_GENERATOR) {
+            return 57;
+        }
         return -1;
     }
 
@@ -788,7 +809,7 @@ public enum SakuraMachineType implements StringRepresentable {
     }
 
     public int getChemicalInY() {
-        return (this == SAKURA_PHASOR || this == SAKURA_BOTTLING_STATION) ? 18 : -1;
+        return (this == SAKURA_PHASOR || this == SAKURA_BOTTLING_STATION || this == SAKURA_GENERATOR) ? 18 : -1;
     }
 
     public int getChemicalOutX() {
@@ -883,9 +904,10 @@ public enum SakuraMachineType implements StringRepresentable {
         if (stack.isEmpty() || this.functionSlotX < 0) {
             return false;
         }
-        // Starbreaker's top-left slot is a dedicated tool slot (accepts any vanilla/modded tool)
+        // Starbreaker's top-left slot is a dedicated tool slot (accepts any vanilla/modded tool or Sakura Placeholder)
         if (this == SAKURA_STARBREAKER) {
-            return com.loliprincessnina.sakuramemorial.recipe.SakuraStarbreakerHelper.isValidTool(stack);
+            return ModItems.isPlaceholder(stack)
+                    || com.loliprincessnina.sakuramemorial.recipe.SakuraStarbreakerHelper.isValidTool(stack);
         }
         // 1. Filled module: strictly validate recipe_group ownership and reject unconfigured filled
         if (ModuleRecipeGroups.isFilled(stack)) {
@@ -925,7 +947,7 @@ public enum SakuraMachineType implements StringRepresentable {
      * always see which machine a configured module belongs to in tooltips).
      */
     public boolean isFunctionItemForDisplay(ItemStack stack) {
-        if (stack.isEmpty() || this.functionSlotX < 0) {
+        if (stack.isEmpty() || this.functionSlotX < 0 || ModItems.isPlaceholder(stack)) {
             return false;
         }
         if (ModuleRecipeGroups.isFilled(stack)) {

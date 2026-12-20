@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jetbrains.annotations.Nullable;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -218,42 +219,58 @@ public final class GlobalRecipeSortCache {
         }
         try {
             Object rollables = invokeNoArgQuiet(recipe, "getRollableResults");
-            if (rollables instanceof List<?> list) {
+            if (rollables instanceof Collection<?> list) {
                 for (Object elem : list) {
-                    if (elem == null) {
-                        continue;
-                    }
-                    Object st = invokeNoArgQuiet(elem, "getStack");
-                    if (st == null) {
-                        st = invokeNoArgQuiet(elem, "stack");
-                    }
-                    if (st instanceof ItemStack stack && !stack.isEmpty()) {
-                        result.add(stack.getItem());
-                    }
+                    addIndexedOutputElem(elem, result);
                 }
             }
         } catch (Throwable ignored) {
         }
-        try {
-            Object outputs = invokeNoArgQuiet(recipe, "getOutputs");
-            if (outputs == null) {
-                outputs = invokeNoArgQuiet(recipe, "outputs");
-            }
-            if (outputs instanceof List<?> list) {
-                for (Object elem : list) {
-                    if (elem instanceof ItemStack stack && !stack.isEmpty()) {
-                        result.add(stack.getItem());
-                    } else if (elem != null) {
-                        Object st = invokeNoArgQuiet(elem, "getItemStack");
-                        if (st instanceof ItemStack stack && !stack.isEmpty()) {
-                            result.add(stack.getItem());
-                        }
+        for (String name : List.of(
+                "getResultStacks", "itemResults", "getItemResults",
+                "results", "getResults", "getItemOutputs",
+                "getOutputs", "outputs", "products", "getProducts")) {
+            try {
+                Object outputs = invokeOrReadQuiet(recipe, name);
+                if (outputs instanceof Collection<?> list) {
+                    for (Object elem : list) {
+                        addIndexedOutputElem(elem, result);
                     }
                 }
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
+        }
+        for (String singleName : List.of("getResultStack", "result", "output", "getOutput")) {
+            try {
+                Object single = invokeOrReadQuiet(recipe, singleName);
+                addIndexedOutputElem(single, result);
+            } catch (Throwable ignored) {
+            }
         }
         return result;
+    }
+
+    private static void addIndexedOutputElem(@Nullable Object elem, Set<Item> result) {
+        if (elem == null) {
+            return;
+        }
+        if (elem instanceof ItemStack stack && !stack.isEmpty()) {
+            result.add(stack.getItem());
+            return;
+        }
+        if (elem instanceof GenericStack gs && gs.amount() > 0L && gs.what() instanceof AEItemKey ik) {
+            result.add(ik.getItem());
+            return;
+        }
+        Object st = invokeNoArgQuiet(elem, "getStack");
+        if (st == null) st = invokeNoArgQuiet(elem, "getItemStack");
+        if (st == null) st = invokeOrReadQuiet(elem, "stack");
+        if (st == null) st = invokeOrReadQuiet(elem, "item");
+        if (st instanceof ItemStack stack && !stack.isEmpty()) {
+            result.add(stack.getItem());
+        } else if (st instanceof Item item && item != net.minecraft.world.item.Items.AIR) {
+            result.add(item);
+        }
     }
 
     /**
@@ -329,7 +346,7 @@ public final class GlobalRecipeSortCache {
         builtSakuraGeneration = targetGen;
     }
 
-    private record RecipeScore(int distinctTypes, long totalItemQty, long totalFluidQty, String recipeId) {
+    private record RecipeScore(int priority, int distinctTypes, long totalItemQty, long totalFluidQty, String recipeId) {
     }
 
     private record ScoredHolder<T>(T holder, RecipeScore score) {
@@ -338,7 +355,11 @@ public final class GlobalRecipeSortCache {
     private static final Comparator<ScoredHolder<?>> SCORED_COMPARATOR = (a, b) -> {
         RecipeScore sa = a.score();
         RecipeScore sb = b.score();
-        int cmp = Integer.compare(sb.distinctTypes(), sa.distinctTypes());
+        int cmp = Integer.compare(sb.priority(), sa.priority());
+        if (cmp != 0) {
+            return cmp;
+        }
+        cmp = Integer.compare(sb.distinctTypes(), sa.distinctTypes());
         if (cmp != 0) {
             return cmp;
         }
@@ -371,7 +392,7 @@ public final class GlobalRecipeSortCache {
             distinctKeys.add("fluid:" + r.fluidInput().get().ingredient());
             totalFluid = r.fluidInput().get().amount();
         }
-        return new RecipeScore(distinctKeys.size(), totalItems, totalFluid, holder.id().toString());
+        return new RecipeScore(0, distinctKeys.size(), totalItems, totalFluid, holder.id().toString());
     }
 
     private static RecipeScore scoreExternalRecipe(RecipeHolder<?> holder) {
@@ -379,14 +400,96 @@ public final class GlobalRecipeSortCache {
         Set<String> distinctKeys = new HashSet<>();
         long totalItems = 0L;
         long totalFluid = 0L;
+        int priority = 0;
 
         try {
-            // Standard recipe ingredients
-            for (Ingredient ing : recipe.getIngredients()) {
-                if (ing != null && !ing.isEmpty()) {
-                    distinctKeys.add(canonicalIngredientKey(ing));
-                    totalItems += 1L;
+            Object prioObj = invokeOrReadQuiet(recipe, "priority");
+            if (prioObj instanceof Number n) {
+                priority = n.intValue();
+            }
+        } catch (Throwable ignored) {
+        }
+
+        // 1. Prefer counted input collections first (e.g. AE2LT inputs / itemInputs, EnderIO getInputs, AE2 addon wrappers)
+        //    because Recipe#getIngredients() strips stack counts down to 1!
+        for (String name : List.of(
+                "itemInputs", "getItemInputs", "inputs", "getInputs",
+                "getInputItems", "inputItems", "getSizedIngredients", "sizedIngredients")) {
+            try {
+                Object inputsObj = invokeOrReadQuiet(recipe, name);
+                if (inputsObj instanceof Collection<?> list && !list.isEmpty()) {
+                    long addedItems = 0L;
+                    long addedFluids = 0L;
+                    for (Object elem : list) {
+                        if (elem == null) {
+                            continue;
+                        }
+                        if (elem instanceof SizedIngredient si && si.count() > 0 && !si.ingredient().isEmpty()) {
+                            distinctKeys.add(canonicalIngredientKey(si.ingredient()));
+                            addedItems += si.count();
+                        } else if (elem instanceof Ingredient ing && !ing.isEmpty()) {
+                            distinctKeys.add(canonicalIngredientKey(ing));
+                            addedItems += 1L;
+                        } else if (elem instanceof ItemStack st && !st.isEmpty()) {
+                            distinctKeys.add("item:" + BuiltInRegistries.ITEM.getKey(st.getItem()));
+                            addedItems += st.getCount();
+                        } else if (elem instanceof GenericStack gs && gs.amount() > 0L) {
+                            if (gs.what() instanceof AEItemKey ik) {
+                                distinctKeys.add("aeitem:" + ik.getId());
+                                addedItems += gs.amount();
+                            } else if (gs.what() instanceof AEFluidKey fk) {
+                                distinctKeys.add("aefluid:" + fk.getId());
+                                addedFluids += gs.amount();
+                            }
+                        } else {
+                            Object innerIng = invokeOrReadQuiet(elem, "ingredient");
+                            if (innerIng == null) innerIng = invokeNoArgQuiet(elem, "getIngredient");
+                            Object amtObj = invokeOrReadQuiet(elem, "count");
+                            if (amtObj == null) amtObj = invokeNoArgQuiet(elem, "getCount");
+                            if (amtObj == null) amtObj = invokeOrReadQuiet(elem, "amount");
+                            if (amtObj == null) amtObj = invokeNoArgQuiet(elem, "getAmount");
+                            long count = (amtObj instanceof Number n && n.longValue() > 0L) ? n.longValue() : 1L;
+                            if (innerIng instanceof Ingredient ing && !ing.isEmpty()) {
+                                distinctKeys.add(canonicalIngredientKey(ing));
+                                addedItems += count;
+                            } else {
+                                Object innerStack = invokeOrReadQuiet(elem, "stack");
+                                if (innerStack == null) innerStack = invokeNoArgQuiet(elem, "getStack");
+                                if (innerStack == null) innerStack = invokeOrReadQuiet(elem, "item");
+                                if (innerStack instanceof ItemStack st && !st.isEmpty()) {
+                                    distinctKeys.add("item:" + BuiltInRegistries.ITEM.getKey(st.getItem()));
+                                    addedItems += (amtObj instanceof Number) ? count : Math.max(1, st.getCount());
+                                }
+                            }
+                        }
+                    }
+                    if (addedItems > 0L || addedFluids > 0L) {
+                        totalItems += addedItems;
+                        totalFluid += addedFluids;
+                        break;
+                    }
                 }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // 2. Standard Recipe#getIngredients() fallback when no counted inputs collection matched
+        if (totalItems == 0L) {
+            try {
+                for (Ingredient ing : recipe.getIngredients()) {
+                    if (ing != null && !ing.isEmpty()) {
+                        distinctKeys.add(canonicalIngredientKey(ing));
+                        totalItems += 1L;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        try {
+            Object totalCnt = invokeNoArgQuiet(recipe, "totalInputCount");
+            if (totalCnt instanceof Number n && n.longValue() > totalItems) {
+                totalItems = n.longValue();
             }
         } catch (Throwable ignored) {
         }
@@ -435,26 +538,29 @@ public final class GlobalRecipeSortCache {
         } catch (Throwable ignored) {
         }
 
-        try {
-            // SizedIngredient-based inputs (e.g. EnderIO Alloy Smelter getInputs)
-            if (totalItems == 0L) {
-                Object inputsObj = invokeNoArgQuiet(recipe, "getInputs");
-                if (inputsObj instanceof List<?> list && !list.isEmpty()) {
-                    for (Object elem : list) {
-                        if (elem instanceof SizedIngredient si && si.count() > 0 && !si.ingredient().isEmpty()) {
-                            distinctKeys.add(canonicalIngredientKey(si.ingredient()));
-                            totalItems += si.count();
-                        } else if (elem instanceof Ingredient ing && !ing.isEmpty()) {
-                            distinctKeys.add(canonicalIngredientKey(ing));
-                            totalItems += 1L;
-                        }
+        if (totalFluid == 0L) {
+            try {
+                Object singleFl = invokeOrReadQuiet(recipe, "fluidInput");
+                if (singleFl == null) singleFl = invokeNoArgQuiet(recipe, "getFluidInput");
+                if (singleFl == null) singleFl = invokeNoArgQuiet(recipe, "getFluid");
+                if (singleFl instanceof net.neoforged.neoforge.fluids.FluidStack fs && !fs.isEmpty()) {
+                    distinctKeys.add("fluid:" + BuiltInRegistries.FLUID.getKey(fs.getFluid()));
+                    totalFluid += fs.getAmount();
+                } else if (singleFl instanceof net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient sfi && sfi.amount() > 0) {
+                    distinctKeys.add("fluid:" + sfi.ingredient());
+                    totalFluid += sfi.amount();
+                } else {
+                    Object flAmt = invokeNoArgQuiet(recipe, "inputFluidAmount");
+                    if (flAmt instanceof Number n && n.longValue() > 0L) {
+                        distinctKeys.add("fluid:amount");
+                        totalFluid += n.longValue();
                     }
                 }
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
         }
 
-        return new RecipeScore(distinctKeys.size(), totalItems, totalFluid, holder.id().toString());
+        return new RecipeScore(priority, distinctKeys.size(), totalItems, totalFluid, holder.id().toString());
     }
 
     private static String canonicalIngredientKey(Ingredient ing) {
@@ -479,11 +585,35 @@ public final class GlobalRecipeSortCache {
 
     @Nullable
     private static Object invokeNoArgQuiet(Object target, String methodName) {
+        if (target == null) {
+            return null;
+        }
         try {
             Method m = target.getClass().getMethod(methodName);
             return m.invoke(target);
         } catch (Throwable ignored) {
             return null;
         }
+    }
+
+    @Nullable
+    private static Object invokeOrReadQuiet(Object target, String name) {
+        Object res = invokeNoArgQuiet(target, name);
+        if (res != null || target == null) {
+            return res;
+        }
+        Class<?> cls = target.getClass();
+        while (cls != null && cls != Object.class) {
+            try {
+                Field f = cls.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(target);
+            } catch (NoSuchFieldException ignored) {
+                cls = cls.getSuperclass();
+            } catch (Throwable ignored) {
+                return null;
+            }
+        }
+        return null;
     }
 }

@@ -1,0 +1,46 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 256000.0,
+  "fluid_input": {
+    "amount": 64000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:netherite_leggings"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:supreme_sakura_memorial_energy_cell"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:memorial_riuri_silks"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:blank_module"
+}

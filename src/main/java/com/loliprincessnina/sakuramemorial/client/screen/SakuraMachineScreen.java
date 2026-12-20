@@ -373,7 +373,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     fluidCapacity
             );
             drawClearButton(guiGraphics, getFluidInClearX(), getFluidInClearY(), mouseX, mouseY);
-            if (machineType.hasDualFluidTanks()) {
+            if (machineType.hasSecondaryInputFluidTank()) {
                 renderFluidTank(
                         guiGraphics,
                         leftPos + machineType.getFluidIn2X() + 1,
@@ -522,13 +522,55 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             "................"
     };
 
+    private static final String[] MODULE_OUTLINE_MASK = {
+            "................",
+            "..############..",
+            ".#............#.",
+            ".#.##########.#.",
+            ".##+........+##.",
+            "..#+........+#..",
+            ".##+........+##.",
+            "..#+........+#..",
+            ".##+........+##.",
+            ".#.+........+.#.",
+            ".#.##########.#.",
+            ".#............#.",
+            ".#.#.#.##.#.#.#.",
+            ".#.#.#.##.#.#.#.",
+            "..############..",
+            "................"
+    };
+
+    private static final String[] UPGRADE_CARD_OUTLINE_MASK = {
+            "..##########....",
+            ".#..........#...",
+            ".#.+++++++..##..",
+            ".#.+.......#++#.",
+            ".#.+.......#..#.",
+            ".#.+.......#++#.",
+            ".#.+.......#..#.",
+            ".#.+.......#++#.",
+            ".#.+.......#..#.",
+            ".#.+++++++.##.#.",
+            ".#..........##..",
+            ".#..+..+....#...",
+            ".#..#..#....#...",
+            ".#..#..#....#...",
+            "..##########....",
+            "................"
+    };
+
     /**
-     * Renders a semi-transparent outline ghost inside the dedicated yellow top-left slot
-     * for Sakura Starbreaker (pickaxe) and Sakura Tideveil (fishing rod) when empty.
-     * Automatically hides as soon as an item is placed in the slot.
+     * Renders placeholder outline contours inside empty special slots (Module Slot, 5 Upgrade Card Slots,
+     * Sakura Starbreaker Tool Slot, and Sakura Tideveil Fishing Rod Slot), and hides each contour as soon
+     * as an item is placed in that slot.
      */
     private void renderDedicatedEmptySlotOutline(GuiGraphics guiGraphics) {
-        final int outlineColor = 0x787A5C18;
+        final int yellowOutlineColor = 0x787A5C18;
+        final int blueOutlinePrimary = 0xFF7098AA;
+        final int blueOutlineSecondary = 0xFF90BCD0;
+
+        // 1. Top-left dedicated slot (Starbreaker tool / Tideveil rod / standard Module cartridge)
         if (machineType == SakuraMachineType.SAKURA_STARBREAKER) {
             if (menu.getBlockEntity().getFunctionSlot().getStackInSlot(0).isEmpty()) {
                 drawPixelOutlineMask(
@@ -536,7 +578,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                         leftPos + machineType.getFunctionSlotX() + 1,
                         topPos + machineType.getFunctionSlotY() + 1,
                         PICKAXE_OUTLINE_MASK,
-                        outlineColor
+                        yellowOutlineColor,
+                        yellowOutlineColor
                 );
             }
         } else if (machineType == SakuraMachineType.SAKURA_TIDEVEIL) {
@@ -546,18 +589,56 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                         leftPos + machineType.getCatalystX() + 1,
                         topPos + machineType.getCatalystY() + 1,
                         FISHING_ROD_OUTLINE_MASK,
-                        outlineColor
+                        yellowOutlineColor,
+                        yellowOutlineColor
+                );
+            }
+        } else if (machineType.hasFunctionSlot()) {
+            if (menu.getBlockEntity().getFunctionSlot().getStackInSlot(0).isEmpty()) {
+                drawPixelOutlineMask(
+                        guiGraphics,
+                        leftPos + machineType.getFunctionSlotX() + 1,
+                        topPos + machineType.getFunctionSlotY() + 1,
+                        MODULE_OUTLINE_MASK,
+                        blueOutlinePrimary,
+                        blueOutlineSecondary
+                );
+            }
+        }
+
+        // 2. Right-side 5 Upgrade Card slots
+        int upgX = leftPos + machineType.getUpgradeSlotX() + 1;
+        var upgradeHandler = menu.getBlockEntity().getUpgradeItems();
+        for (int i = 0; i < SakuraMachineType.UPGRADE_SLOTS && i < upgradeHandler.getSlots(); i++) {
+            if (upgradeHandler.getStackInSlot(i).isEmpty()) {
+                drawPixelOutlineMask(
+                        guiGraphics,
+                        upgX,
+                        topPos + machineType.getUpgradeSlotY(i) + 1,
+                        UPGRADE_CARD_OUTLINE_MASK,
+                        blueOutlinePrimary,
+                        blueOutlineSecondary
                 );
             }
         }
     }
 
-    private static void drawPixelOutlineMask(GuiGraphics guiGraphics, int originX, int originY, String[] mask, int color) {
+    private static void drawPixelOutlineMask(
+            GuiGraphics guiGraphics,
+            int originX,
+            int originY,
+            String[] mask,
+            int primaryColor,
+            int secondaryColor
+    ) {
         for (int row = 0; row < mask.length; row++) {
             String line = mask[row];
             for (int col = 0; col < line.length(); col++) {
-                if (line.charAt(col) == '#') {
-                    guiGraphics.fill(originX + col, originY + row, originX + col + 1, originY + row + 1, color);
+                char ch = line.charAt(col);
+                if (ch == '#') {
+                    guiGraphics.fill(originX + col, originY + row, originX + col + 1, originY + row + 1, primaryColor);
+                } else if (ch == '+') {
+                    guiGraphics.fill(originX + col, originY + row, originX + col + 1, originY + row + 1, secondaryColor);
                 }
             }
         }
@@ -565,17 +646,27 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
 
     private void renderGeneratorStatus(GuiGraphics guiGraphics) {
         long totalAe = menu.getGeneratorAePerTick();
+        int multTenths = menu.getGeneratorCoolantMultiplierTenths();
+        double mult = Math.max(1.0, multTenths / 10.0);
+        long passiveAe = Math.round(com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.PASSIVE_AE_PER_TICK * mult);
+        String multSuffix = multTenths > 10
+                ? (multTenths % 10 == 0
+                        ? " (x" + (multTenths / 10) + ")"
+                        : String.format(java.util.Locale.ROOT, " (x%.1f)", mult))
+                : "";
         String powerStr;
         int color;
         if (totalAe <= 0L) {
             powerStr = "0 AE/t";
             color = 0xFF777788;
-        } else if (totalAe > 100L) {
-            powerStr = "100 + " + MachineUpgradeStats.formatCompactNumber(totalAe - 100L) + " AE/t";
-            color = 0xFF9C27B0;
+        } else if (totalAe > passiveAe) {
+            powerStr = MachineUpgradeStats.formatCompactNumber(passiveAe)
+                    + " + " + MachineUpgradeStats.formatCompactNumber(totalAe - passiveAe)
+                    + " AE/t" + multSuffix;
+            color = multTenths > 10 ? 0xFF0097A7 : 0xFF9C27B0;
         } else {
-            powerStr = "100 AE/t";
-            color = AE_TEXT_COLOR;
+            powerStr = MachineUpgradeStats.formatCompactNumber(totalAe) + " AE/t" + multSuffix;
+            color = multTenths > 10 ? 0xFF0097A7 : AE_TEXT_COLOR;
         }
         int rightPad = menu.hasAeOutputCard() ? 56 : 8;
         int tx = leftPos + machineType.getGuiWidth() - font.width(powerStr) - rightPad;
@@ -1238,6 +1329,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                 int fillH = Math.max(2, Math.min(h, (int) Math.round((fluid.getAmount() / (double) capacity) * h)));
                 int startY = y + h - fillH;
 
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
                 RenderSystem.setShaderColor(r, g, b, a);
                 int drawn = 0;
                 while (drawn < fillH) {
@@ -1246,6 +1339,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     drawn += segH;
                 }
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                RenderSystem.disableBlend();
             }
         }
 
@@ -1442,7 +1536,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         if (machineType.hasFluidInput() && isInside(mouseX, mouseY, getFluidInClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
             return 0;
         }
-        if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY, getFluidIn2ClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
+        if (machineType.hasSecondaryInputFluidTank() && isInside(mouseX, mouseY, getFluidIn2ClearX(), getFluidInClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
             return 4;
         }
         if (machineType.hasFluidOutput() && isInside(mouseX, mouseY, getFluidOutClearX(), getFluidOutClearY(), CLEAR_BTN_SIZE, CLEAR_BTN_SIZE)) {
@@ -1479,7 +1573,7 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             if (isInside(mouseX, mouseY, leftPos + machineType.getFluidInX(), topPos + machineType.getFluidInY(), tankOuterW, tankOuterH)) {
                 return 0;
             }
-            if (machineType.hasDualFluidTanks()
+            if (machineType.hasSecondaryInputFluidTank()
                     && isInside(mouseX, mouseY, leftPos + machineType.getFluidIn2X(), topPos + machineType.getFluidInY(), tankOuterW, tankOuterH)) {
                 return 4;
             }
@@ -1957,16 +2051,24 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                 leftPos + machineType.getFluidInX(),
                 topPos + machineType.getFluidInY(),
                 tankOuterW, tankOuterH)) {
+            String header = machineType == SakuraMachineType.SAKURA_GENERATOR
+                    ? "gui.sakuramemorial.fluid_fuel"
+                    : "gui.sakuramemorial.fluid_input";
             renderFluidTooltip(guiGraphics, menu.getBlockEntity().getInputFluidTank().getFluid(),
-                    fluidCapacity, "gui.sakuramemorial.fluid_input", mouseX, mouseY);
+                    fluidCapacity, header, mouseX, mouseY);
             return;
         }
-        if (machineType.hasDualFluidTanks() && isInside(mouseX, mouseY,
+        if (machineType.hasSecondaryInputFluidTank() && isInside(mouseX, mouseY,
                 leftPos + machineType.getFluidIn2X(),
                 topPos + machineType.getFluidInY(),
                 tankOuterW, tankOuterH)) {
-            renderFluidTooltip(guiGraphics, menu.getBlockEntity().getInputFluidTank2().getFluid(),
-                    fluidCapacity, "gui.sakuramemorial.fluid_input", mouseX, mouseY);
+            if (machineType.hasCoolantTank()) {
+                renderCoolantTooltip(guiGraphics, menu.getBlockEntity().getInputFluidTank2().getFluid(),
+                        fluidCapacity, mouseX, mouseY);
+            } else {
+                renderFluidTooltip(guiGraphics, menu.getBlockEntity().getInputFluidTank2().getFluid(),
+                        fluidCapacity, "gui.sakuramemorial.fluid_input", mouseX, mouseY);
+            }
             return;
         }
         if (machineType.hasFluidOutput() && isInside(mouseX, mouseY,
@@ -2008,7 +2110,10 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                     topPos + machineType.getChemicalInY(),
                     tankOuterW, tankOuterH)) {
                 renderChemicalTooltip(guiGraphics, chem, IPhasorChemicalHandler.INPUT_TANK,
-                        "gui.sakuramemorial.chemical_input", mouseX, mouseY);
+                        machineType == SakuraMachineType.SAKURA_GENERATOR
+                                ? "gui.sakuramemorial.chemical_fuel_tank"
+                                : "gui.sakuramemorial.chemical_input",
+                        mouseX, mouseY);
                 return;
             }
             if (machineType.getChemicalOutX() >= 0 && isInside(mouseX, mouseY,
@@ -2133,28 +2238,28 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             lines.add(Component.translatable("gui.sakuramemorial.slot.upgrade.title").withStyle(ChatFormatting.GOLD));
             lines.add(Component.translatable("gui.sakuramemorial.slot.upgrade.accepts").withStyle(ChatFormatting.GRAY));
 
-            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.ACCELERATION_CARD.get()))) {
+            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.BASIC_ACCELERATION_CARD.get()))) {
                 lines.add(Component.translatable(
                         "gui.sakuramemorial.slot.upgrade.entry",
                         Component.translatable("gui.sakuramemorial.slot.upgrade.cat.acceleration").withStyle(ChatFormatting.AQUA),
                         maxGeneral
                 ).withStyle(ChatFormatting.GRAY));
             }
-            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.PARALLEL_CARD.get()))) {
+            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.BASIC_PARALLEL_CARD.get()))) {
                 lines.add(Component.translatable(
                         "gui.sakuramemorial.slot.upgrade.entry",
                         Component.translatable("gui.sakuramemorial.slot.upgrade.cat.parallel").withStyle(ChatFormatting.AQUA),
                         maxGeneral
                 ).withStyle(ChatFormatting.GRAY));
             }
-            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.ENERGY_CARD.get()))) {
+            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.BASIC_ENERGY_CARD.get()))) {
                 lines.add(Component.translatable(
                         "gui.sakuramemorial.slot.upgrade.entry",
                         Component.translatable("gui.sakuramemorial.slot.upgrade.cat.energy").withStyle(ChatFormatting.AQUA),
                         maxGeneral
                 ).withStyle(ChatFormatting.GRAY));
             }
-            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.CAPACITY_CARD.get()))) {
+            if (machineType.isUpgradeAllowedForSlot(relSlot, new ItemStack(ModItems.BASIC_CAPACITY_CARD.get()))) {
                 lines.add(Component.translatable(
                         "gui.sakuramemorial.slot.upgrade.entry",
                         Component.translatable("gui.sakuramemorial.slot.upgrade.cat.capacity").withStyle(ChatFormatting.AQUA),
@@ -2176,6 +2281,31 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
             lines.add(Component.literal(MachineUpgradeStats.formatCompactNumber(fluid.getAmount())
                     + " / " + MachineUpgradeStats.formatCompactNumber(capacity) + " mB")
                     .withStyle(ChatFormatting.AQUA));
+        }
+        guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+    }
+
+    private void renderCoolantTooltip(GuiGraphics guiGraphics, FluidStack fluid, int capacity, int mouseX, int mouseY) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("gui.sakuramemorial.fluid_coolant").withStyle(ChatFormatting.AQUA));
+        if (fluid.isEmpty()) {
+            lines.add(Component.translatable("gui.sakuramemorial.fluid_empty",
+                    MachineUpgradeStats.formatCompactNumber(capacity)));
+            lines.add(Component.translatable("gui.sakuramemorial.fluid_coolant_hint")
+                    .withStyle(ChatFormatting.GRAY));
+        } else {
+            lines.add(fluid.getHoverName());
+            lines.add(Component.literal(MachineUpgradeStats.formatCompactNumber(fluid.getAmount())
+                    + " / " + MachineUpgradeStats.formatCompactNumber(capacity) + " mB")
+                    .withStyle(ChatFormatting.AQUA));
+            double mult = com.loliprincessnina.sakuramemorial.machine.GeneratorFuelHelper.getCoolantMultiplier(fluid);
+            if (mult > 1.0) {
+                String multStr = (mult == Math.floor(mult))
+                        ? Integer.toString((int) mult)
+                        : String.format(java.util.Locale.ROOT, "%.1f", mult);
+                lines.add(Component.translatable("gui.sakuramemorial.fluid_coolant_mult", multStr)
+                        .withStyle(ChatFormatting.GREEN));
+            }
         }
         guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY);
     }

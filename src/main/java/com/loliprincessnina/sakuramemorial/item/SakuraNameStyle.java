@@ -29,6 +29,7 @@ public enum SakuraNameStyle {
     SAKURA_BUD(Rarity.COMMON, 0xFFC2DF, false),
     SAKURA(Rarity.UNCOMMON, 0xFF96C8, false),
     GALVANIZED_SAKURA(Rarity.RARE, 0xFF66C4, false),
+    GLACIAL(Rarity.RARE, 0x8CEBFF, false),
 
     // Budding Sakura Crystal degradation tiers
     BUDDING_DAMAGED(Rarity.COMMON, 0xB898A8, false),
@@ -71,6 +72,8 @@ public enum SakuraNameStyle {
     CARD_AE_OUTPUT(Rarity.RARE, 0xFF8EC7, false),     // Pink (explicitly specified)
     MEMORY_CARD(Rarity.RARE, 0xFF82BE, false),        // Rose Pink card frame
     MEMORIAL_STAFF(Rarity.EPIC, 0xE580FF, false),
+    CRYO_SABER(Rarity.EPIC, 0x5CEBFF, false),
+    COSMILITE_OMNI_TOOL(Rarity.EPIC, 0xFFD452, false),
 
     // Storage Cell / Component Tiers (1k ~ 256M + Creative)
     STORAGE_1K(Rarity.COMMON, 0xD8DEE8, false),
@@ -128,12 +131,16 @@ public enum SakuraNameStyle {
         return properties.rarity(rarity);
     }
 
+    /**
+     * Applies this name style statically (time-independent) so {@code Item#getName(ItemStack)}
+     * produces an equal {@link Component} across ticks and allows vanilla hotbar titles to fade out.
+     */
     public Component apply(Component base) {
         if (base == null) {
             return Component.empty();
         }
         if (rainbow && FMLEnvironment.dist == Dist.CLIENT) {
-            Component rainbowComp = tryBuildClientRainbow(base);
+            Component rainbowComp = tryBuildClientRainbow(base, 0.0, false);
             if (rainbowComp != null) {
                 return rainbowComp;
             }
@@ -141,28 +148,50 @@ public enum SakuraNameStyle {
         return base.copy().withStyle(style -> style.withColor(TextColor.fromRgb(rgb)));
     }
 
-    private static Component tryBuildClientRainbow(Component base) {
+    /**
+     * Applies a live time-animated flowing rainbow gradient for client tooltips.
+     */
+    public Component applyDynamic(Component base, boolean italic) {
+        if (base == null) {
+            return Component.empty();
+        }
+        if (rainbow && FMLEnvironment.dist == Dist.CLIENT) {
+            double phase = (Util.getMillis() % 4200L) / 4200.0;
+            Component rainbowComp = tryBuildClientRainbow(base, phase, italic);
+            if (rainbowComp != null) {
+                return rainbowComp;
+            }
+        }
+        return base.copy().withStyle(style -> {
+            var updated = style.withColor(TextColor.fromRgb(rgb));
+            return italic ? updated.withItalic(true) : updated;
+        });
+    }
+
+    private static Component tryBuildClientRainbow(Component base, double phase, boolean italic) {
         try {
             String text = base.getString();
             if (text.isEmpty() || text.startsWith("item.") || text.startsWith("block.")) {
                 return null;
             }
             MutableComponent out = Component.empty();
-            double phase = (Util.getMillis() % 4200L) / 4200.0;
             int len = text.length();
             for (int i = 0; i < len; ) {
                 int cp = text.codePointAt(i);
                 int charCount = Character.charCount(cp);
                 String ch = text.substring(i, i + charCount);
                 if (Character.isWhitespace(cp)) {
-                    out.append(Component.literal(ch));
+                    out.append(italic ? Component.literal(ch).withStyle(s -> s.withItalic(true)) : Component.literal(ch));
                 } else {
                     double t = ((double) i / Math.max(1, len) - phase) % 1.0;
                     if (t < 0.0) {
                         t += 1.0;
                     }
                     int color = sampleRainbow(t);
-                    out.append(Component.literal(ch).withStyle(s -> s.withColor(TextColor.fromRgb(color))));
+                    out.append(Component.literal(ch).withStyle(s -> {
+                        var styled = s.withColor(TextColor.fromRgb(color));
+                        return italic ? styled.withItalic(true) : styled;
+                    }));
                 }
                 i += charCount;
             }
@@ -237,7 +266,7 @@ public enum SakuraNameStyle {
         return new StyledBucketItem(fluid, applyTo(properties), this);
     }
 
-    public static final class StyledItem extends Item {
+    public static final class StyledItem extends Item implements IDynamicNameItem {
         private final SakuraNameStyle nameStyle;
 
         public StyledItem(Properties properties, SakuraNameStyle nameStyle) {
@@ -246,12 +275,27 @@ public enum SakuraNameStyle {
         }
 
         @Override
-        public Component getName(ItemStack stack) {
+        public boolean hasDynamicName(ItemStack stack) {
+            return nameStyle.isRainbow();
+        }
+
+        @Override
+        public Component getStaticGradientName(ItemStack stack) {
             return nameStyle.apply(super.getName(stack));
+        }
+
+        @Override
+        public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+            return nameStyle.applyDynamic(base, italic);
+        }
+
+        @Override
+        public Component getName(ItemStack stack) {
+            return getStaticGradientName(stack);
         }
     }
 
-    public static final class StyledBlockItem extends BlockItem {
+    public static final class StyledBlockItem extends BlockItem implements IDynamicNameItem {
         private final SakuraNameStyle nameStyle;
 
         public StyledBlockItem(Block block, Properties properties, SakuraNameStyle nameStyle) {
@@ -260,12 +304,27 @@ public enum SakuraNameStyle {
         }
 
         @Override
-        public Component getName(ItemStack stack) {
+        public boolean hasDynamicName(ItemStack stack) {
+            return nameStyle.isRainbow();
+        }
+
+        @Override
+        public Component getStaticGradientName(ItemStack stack) {
             return nameStyle.apply(super.getName(stack));
+        }
+
+        @Override
+        public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+            return nameStyle.applyDynamic(base, italic);
+        }
+
+        @Override
+        public Component getName(ItemStack stack) {
+            return getStaticGradientName(stack);
         }
     }
 
-    public static final class StyledBucketItem extends BucketItem {
+    public static final class StyledBucketItem extends BucketItem implements IDynamicNameItem {
         private final SakuraNameStyle nameStyle;
 
         public StyledBucketItem(Fluid fluid, Properties properties, SakuraNameStyle nameStyle) {
@@ -274,8 +333,23 @@ public enum SakuraNameStyle {
         }
 
         @Override
-        public Component getName(ItemStack stack) {
+        public boolean hasDynamicName(ItemStack stack) {
+            return nameStyle.isRainbow();
+        }
+
+        @Override
+        public Component getStaticGradientName(ItemStack stack) {
             return nameStyle.apply(super.getName(stack));
+        }
+
+        @Override
+        public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+            return nameStyle.applyDynamic(base, italic);
+        }
+
+        @Override
+        public Component getName(ItemStack stack) {
+            return getStaticGradientName(stack);
         }
     }
 }

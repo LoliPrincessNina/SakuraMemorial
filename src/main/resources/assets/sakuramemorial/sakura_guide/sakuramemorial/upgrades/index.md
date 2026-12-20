@@ -5,8 +5,8 @@ navigation:
   max_depth: 2
   position: 40
 item_ids:
-  - sakuramemorial:sakura_card
-  - sakuramemorial:sakura_memorial_card
+  - sakuramemorial:blank_sakura_card
+  - sakuramemorial:blank_sakura_memorial_card
 ---
 # Upgrades & Modules
 
@@ -50,14 +50,14 @@ For example, 4 base Acceleration Cards (2× each) cap out at 4× — equal to 1 
 ## Base Upgrade Ingredients
 | Item | Recipe | Use |
 | :--- | :--- | :--- |
-| <ItemLink id="sakuramemorial:sakura_card" /> | AE2 Basic Card + 4 Sakura Ingots | Makes the base Acceleration and Energy cards |
-| <ItemLink id="sakuramemorial:sakura_memorial_card" /> | AE2 Advanced Card + 4 Sakura Memorial Processors | Makes every other card |
+| <ItemLink id="sakuramemorial:blank_sakura_card" /> | AE2 Basic Card + 4 Sakura Ingots | Makes the base Acceleration and Energy cards |
+| <ItemLink id="sakuramemorial:blank_sakura_memorial_card" /> | AE2 Advanced Card + 4 Sakura Memorial Processors | Makes every other card |
 
-**Tier-up formula**: surround 1 Sakura Memorial Card with 8 cards of the previous tier → 1 card of the next tier.
+**Tier-up formula**: surround 1 Blank Sakura Memorial Card with 8 cards of the previous tier → 1 card of the next tier.
 
-<RecipeFor id="sakuramemorial:sakura_card" />
+<RecipeFor id="sakuramemorial:blank_sakura_card" />
 
-<RecipeFor id="sakuramemorial:sakura_memorial_card" />
+<RecipeFor id="sakuramemorial:blank_sakura_memorial_card" />
 
 ## Modules & Molds
 For the items that decide *what* a machine does, see [Modules & Molds](modules_and_molds.md).

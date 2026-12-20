@@ -15,6 +15,8 @@ import appeng.core.localization.Tooltips;
 import appeng.items.storage.StorageCellTooltipComponent;
 import com.loliprincessnina.sakuramemorial.SakuraMemorial;
 import com.loliprincessnina.sakuramemorial.ae2.key.SakuraMemorialKey;
+import com.loliprincessnina.sakuramemorial.item.IDynamicNameItem;
+import com.loliprincessnina.sakuramemorial.item.SakuraNameStyle;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -34,7 +36,7 @@ import java.util.Optional;
  * Dynamically provides infinite quantities of all AEKeys belonging to Sakura Memorial
  * (automatically including any AEKeys added in future updates) and voids inserted mod AEKeys.
  */
-public class CreativeSakuraMemorialCellItem extends Item {
+public class CreativeSakuraMemorialCellItem extends Item implements IDynamicNameItem {
 
     public static final ICellHandler CELL_HANDLER = new ICellHandler() {
         @Override
@@ -55,8 +57,18 @@ public class CreativeSakuraMemorialCellItem extends Item {
     }
 
     @Override
+    public Component getStaticGradientName(ItemStack stack) {
+        return SakuraNameStyle.STORAGE_CREATIVE.apply(super.getName(stack));
+    }
+
+    @Override
+    public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+        return SakuraNameStyle.STORAGE_CREATIVE.applyDynamic(base, italic);
+    }
+
+    @Override
     public Component getName(ItemStack stack) {
-        return com.loliprincessnina.sakuramemorial.item.SakuraNameStyle.STORAGE_CREATIVE.apply(super.getName(stack));
+        return getStaticGradientName(stack);
     }
 
     public static int getColor(ItemStack stack, int tintIndex) {

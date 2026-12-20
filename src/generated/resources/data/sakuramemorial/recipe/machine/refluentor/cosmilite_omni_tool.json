@@ -1,0 +1,62 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 128000.0,
+  "fluid_input": {
+    "amount": 32000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 4,
+      "tag": "c:ingots/sakura_memorial"
+    },
+    {
+      "count": 8,
+      "tag": "c:ingots/enlightened_astral"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:glacial_dust"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:diamond_pickaxe"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:diamond_axe"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:diamond_shovel"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:diamond_hoe"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:shears"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:flint_and_steel"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:brush"
+    },
+    {
+      "count": 1,
+      "item": "ae2:certus_quartz_wrench"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:cosmilite_omni_tool"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:blank_module"
+}

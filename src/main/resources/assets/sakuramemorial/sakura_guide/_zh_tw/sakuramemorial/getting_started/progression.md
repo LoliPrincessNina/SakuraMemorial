@@ -51,7 +51,7 @@ navigation:
 1. **壓印模板**：挖掘 AE2 隕石中的 **神秘方塊** 時會額外掉落 <ItemLink id="sakuramemorial:sakura_memorial_press" /> 與 <ItemLink id="sakuramemorial:enlightened_astral_press" />（也可以合成）。
 2. **輝光星宇錠**：繁櫻迴流儀裝 <ModuleLink group="sakuramemorial:enlightening" />，把星宇錠變成 <ItemLink id="sakuramemorial:enlightened_astral_ingot" />。
 3. **印刷電路**：在 AE2 壓印器中，用壓印模板壓印繁櫻幻憶合金與輝光星宇錠。
-4. **處理器**：在 AE2 壓印器（或繁櫻匯鑄儀 + <ModuleLink group="ae2:processor" />）把兩種印刷電路 + 終界水晶組成 <ItemLink id="sakuramemorial:sakura_memorial_processor" />。
+4. **處理器**：在 AE2 壓印器（或繁櫻匯鑄儀 + <ModuleLink group="ae2:processor" />）把兩種印刷電路 + <ItemLink id="sakuramemorial:glacial_prism" /> 組成 <ItemLink id="sakuramemorial:sakura_memorial_processor" />。
 5. **幻憶琉璃**：繁櫻迴流儀染色：繁櫻染料 + 繁櫻琉璃 + 4 繁櫻幻憶合金 → <ItemLink id="sakuramemorial:sakura_memorial_riuri" />。
 6. 合成 **繁櫻幻憶機器核心**。
 

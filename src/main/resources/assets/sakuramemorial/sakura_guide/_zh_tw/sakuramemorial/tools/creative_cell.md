@@ -3,7 +3,7 @@ navigation:
   title: 創造繁櫻幻憶磁盤
   icon: sakuramemorial:creative_sakura_memorial_cell
   parent: sakuramemorial/tools/index.md
-  position: 5
+  position: 9
 item_ids:
   - sakuramemorial:creative_sakura_memorial_cell
 ---

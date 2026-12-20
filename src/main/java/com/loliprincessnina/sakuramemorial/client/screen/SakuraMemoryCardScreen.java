@@ -18,14 +18,14 @@ import org.lwjgl.glfw.GLFW;
 /**
  * Configuration GUI for {@link SakuraMemoryCardItem}, opened via {@code Shift + Right-Click} air.
  * Features:
- * - 4 selectable sync checkboxes (IO Config, Whitelist, Redstone Mode, Auto-Balance)
+ * - 6 selectable sync checkboxes (IO Config, Whitelist, Redstone Mode, Auto-Balance, Upgrade Slots, Module Slot)
  * - Chain paste toggle switch
  * - Real-time synchronized Slider + Numeric EditBox for BFS chain limit (1..1024)
  */
 public class SakuraMemoryCardScreen extends Screen {
 
     private static final int PANEL_WIDTH = 280;
-    private static final int PANEL_HEIGHT = 218;
+    private static final int PANEL_HEIGHT = 272;
 
     private final InteractionHand hand;
     private final SakuraMemoryCardData initialData;
@@ -34,12 +34,16 @@ public class SakuraMemoryCardScreen extends Screen {
     private boolean syncWhitelist;
     private boolean syncRedstone;
     private boolean syncAutoBalance;
+    private boolean syncUpgrades;
+    private boolean syncModule;
+    private boolean fuzzyMode;
     private boolean chainEnabled;
     private int chainLimit;
 
     private int panelLeft;
     private int panelTop;
 
+    private Button pasteModeButton;
     private ChainLimitSlider limitSlider;
     private EditBox limitInput;
     private boolean syncingControls = false;
@@ -52,6 +56,9 @@ public class SakuraMemoryCardScreen extends Screen {
         this.syncWhitelist = this.initialData.syncWhitelist();
         this.syncRedstone = this.initialData.syncRedstone();
         this.syncAutoBalance = this.initialData.syncAutoBalance();
+        this.syncUpgrades = this.initialData.syncUpgrades();
+        this.syncModule = this.initialData.syncModule();
+        this.fuzzyMode = this.initialData.fuzzyMode();
         this.chainEnabled = this.initialData.chainEnabled();
         this.chainLimit = this.initialData.chainLimit();
     }
@@ -65,7 +72,7 @@ public class SakuraMemoryCardScreen extends Screen {
         int col1X = panelLeft + 14;
         int col2X = panelLeft + 148;
 
-        // 4 Sync Checkboxes (2x2 grid)
+        // 6 Sync Checkboxes (3x2 grid)
         this.addRenderableWidget(Checkbox.builder(
                         Component.translatable("gui.sakuramemorial.memory_card.sync_io"),
                         this.font
@@ -98,11 +105,37 @@ public class SakuraMemoryCardScreen extends Screen {
                 .onValueChange((box, selected) -> this.syncAutoBalance = selected)
                 .build());
 
+        this.addRenderableWidget(Checkbox.builder(
+                        Component.translatable("gui.sakuramemorial.memory_card.sync_upgrades"),
+                        this.font
+                ).pos(col1X, panelTop + 102)
+                .selected(syncUpgrades)
+                .onValueChange((box, selected) -> this.syncUpgrades = selected)
+                .build());
+
+        this.addRenderableWidget(Checkbox.builder(
+                        Component.translatable("gui.sakuramemorial.memory_card.sync_module"),
+                        this.font
+                ).pos(col2X, panelTop + 102)
+                .selected(syncModule)
+                .onValueChange((box, selected) -> this.syncModule = selected)
+                .build());
+
+        // Paste Mode toggle button (Exact / Fuzzy)
+        this.pasteModeButton = Button.builder(
+                buildPasteModeLabel(),
+                b -> {
+                    this.fuzzyMode = !this.fuzzyMode;
+                    b.setMessage(buildPasteModeLabel());
+                }
+        ).bounds(col1X, panelTop + 138, PANEL_WIDTH - 28, 20).build();
+        this.addRenderableWidget(this.pasteModeButton);
+
         // Chain Paste Toggle Checkbox
         this.addRenderableWidget(Checkbox.builder(
                         Component.translatable("gui.sakuramemorial.memory_card.chain_toggle"),
                         this.font
-                ).pos(col1X, panelTop + 112)
+                ).pos(col1X, panelTop + 166)
                 .selected(chainEnabled)
                 .onValueChange((box, selected) -> this.chainEnabled = selected)
                 .build());
@@ -110,7 +143,7 @@ public class SakuraMemoryCardScreen extends Screen {
         // Chain Limit Slider (1..1024) + Numeric EditBox (real-time bidirectional sync)
         this.limitSlider = new ChainLimitSlider(
                 col1X,
-                panelTop + 160,
+                panelTop + 214,
                 186,
                 20,
                 chainLimit
@@ -120,7 +153,7 @@ public class SakuraMemoryCardScreen extends Screen {
         this.limitInput = new EditBox(
                 this.font,
                 panelLeft + 206,
-                panelTop + 160,
+                panelTop + 214,
                 60,
                 20,
                 Component.translatable("gui.sakuramemorial.memory_card.chain_limit")
@@ -191,6 +224,12 @@ public class SakuraMemoryCardScreen extends Screen {
         }
     }
 
+    private Component buildPasteModeLabel() {
+        return Component.translatable(this.fuzzyMode
+                ? "gui.sakuramemorial.memory_card.paste_mode_fuzzy"
+                : "gui.sakuramemorial.memory_card.paste_mode_exact");
+    }
+
     private void confirmAndClose() {
         int finalLimit = Mth.clamp(this.chainLimit, SakuraMemoryCardData.MIN_CHAIN_LIMIT, SakuraMemoryCardData.MAX_CHAIN_LIMIT);
         PacketDistributor.sendToServer(new UpdateMemoryCardConfigPayload(
@@ -199,6 +238,9 @@ public class SakuraMemoryCardScreen extends Screen {
                 this.syncWhitelist,
                 this.syncRedstone,
                 this.syncAutoBalance,
+                this.syncUpgrades,
+                this.syncModule,
+                this.fuzzyMode,
                 this.chainEnabled,
                 finalLimit
         ));
@@ -255,14 +297,14 @@ public class SakuraMemoryCardScreen extends Screen {
         );
 
         // Divider
-        graphics.fill(panelLeft + 12, panelTop + 104, panelLeft + PANEL_WIDTH - 12, panelTop + 105, 0x80D68BB5);
+        graphics.fill(panelLeft + 12, panelTop + 130, panelLeft + PANEL_WIDTH - 12, panelTop + 131, 0x80D68BB5);
 
         // Ctrl+Right-Click hint
         graphics.drawString(
                 this.font,
                 Component.translatable("gui.sakuramemorial.memory_card.chain_hint"),
                 panelLeft + 14,
-                panelTop + 135,
+                panelTop + 189,
                 0xFFA89EB0,
                 false
         );
@@ -276,7 +318,7 @@ public class SakuraMemoryCardScreen extends Screen {
                         SakuraMemoryCardData.MAX_CHAIN_LIMIT
                 ),
                 panelLeft + 14,
-                panelTop + 148,
+                panelTop + 202,
                 0xFFFFD6EC,
                 false
         );

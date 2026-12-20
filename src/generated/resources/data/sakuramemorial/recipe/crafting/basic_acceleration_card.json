@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:blank_sakura_card"
+    },
+    {
+      "item": "ae2:speed_card"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:basic_acceleration_card"
+  }
+}

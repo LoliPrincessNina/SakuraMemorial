@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:gems/glacial_prism"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_dust"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "recipe_group": "ae2:crushing",
+  "time": 150
+}

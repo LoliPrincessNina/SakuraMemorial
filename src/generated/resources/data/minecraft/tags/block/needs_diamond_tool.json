@@ -2,6 +2,17 @@
   "values": [
     "sakuramemorial:sakura_block",
     "sakuramemorial:galvanized_sakura_block",
-    "sakuramemorial:sakura_machine_core"
+    "sakuramemorial:sakura_machine_core",
+    "sakuramemorial:sakura_generator",
+    "sakuramemorial:sakura_forger",
+    "sakuramemorial:sakura_vacuum_station",
+    "sakuramemorial:sakura_bottling_station",
+    "sakuramemorial:sakura_mixer",
+    "sakuramemorial:sakura_tideveil",
+    "sakuramemorial:sakura_harmonizer",
+    "sakuramemorial:sakura_emporium",
+    "sakuramemorial:sakura_starbreaker",
+    "sakuramemorial:sakura_polymerizer",
+    "sakuramemorial:sakura_refluentor"
   ]
 }

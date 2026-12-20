@@ -71,6 +71,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 models().cubeAll(ModBlocks.SAKURA_PEARL_BLOCK.getId().getPath(), modLoc("block/sakura_pearl_block"))
         );
         simpleBlockWithItem(
+                ModBlocks.GLACIAL_PRISM_BLOCK.get(),
+                models().cubeAll(ModBlocks.GLACIAL_PRISM_BLOCK.getId().getPath(), modLoc("block/glacial_prism_block"))
+        );
+        simpleBlockWithItem(
                 ModBlocks.SAKURA_MEMORIAL_BLOCK.get(),
                 models().cubeAll(ModBlocks.SAKURA_MEMORIAL_BLOCK.getId().getPath(), modLoc("block/sakura_memorial_block"))
         );
@@ -114,61 +118,66 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void registerDriveBlock() {
         String id = "sakura_memorial_drive";
-        ModelFile offModel = models().orientableWithBottom(
-                id,
-                modLoc("block/" + id + "_side"),
-                modLoc("block/" + id + "_front"),
-                modLoc("block/" + id + "_bottom"),
-                modLoc("block/" + id + "_top")
-        );
-        ModelFile onModel = models().orientableWithBottom(
-                id + "_on",
-                modLoc("block/" + id + "_side"),
-                modLoc("block/" + id + "_front_on"),
-                modLoc("block/" + id + "_bottom"),
-                modLoc("block/" + id + "_top")
-        );
+        ModelFile onlineModel = models().getExistingFile(modLoc("block/" + id));
+        ModelFile offlineModel = models().getExistingFile(modLoc("block/" + id + "_off"));
+        ModelFile baseItemModel = models().getExistingFile(modLoc("block/drive/sakura_drive_base_off"));
 
         getVariantBuilder(ModBlocks.SAKURA_MEMORIAL_DRIVE.get()).forAllStates(state -> {
             Direction facing = state.getValue(SakuraMemorialDriveBlock.FACING);
             boolean online = state.getValue(SakuraMemorialDriveBlock.ONLINE);
             int rotY = ((int) facing.toYRot() + 180) % 360;
             return ConfiguredModel.builder()
-                    .modelFile(online ? onModel : offModel)
+                    .modelFile(online ? onlineModel : offlineModel)
                     .rotationY(rotY)
                     .build();
         });
 
-        simpleBlockItem(ModBlocks.SAKURA_MEMORIAL_DRIVE.get(), offModel);
+        simpleBlockItem(ModBlocks.SAKURA_MEMORIAL_DRIVE.get(), baseItemModel);
     }
 
     private void registerEnergyCellBlock(SakuraEnergyCellTier tier) {
         Block block = tier.getBlock();
         String id = tier.getId();
-        ModelFile[] models = new ModelFile[SakuraEnergyCellBlock.MAX_FULLNESS + 1];
+        ModelFile[] onlineModels = new ModelFile[SakuraEnergyCellBlock.MAX_FULLNESS + 1];
+        ModelFile[] offlineModels = new ModelFile[SakuraEnergyCellBlock.MAX_FULLNESS + 1];
         for (int f = 0; f <= SakuraEnergyCellBlock.MAX_FULLNESS; f++) {
-            models[f] = models().cubeAll(id + "_" + f, modLoc("block/" + id + "_" + f));
+            onlineModels[f] = models().cubeAll(id + "_" + f, modLoc("block/" + id + "_" + f));
+            offlineModels[f] = models().cubeAll(id + "_" + f + "_off", modLoc("block/" + id + "_" + f + "_off"));
         }
         getVariantBuilder(block).forAllStates(state -> {
             int f = state.getValue(SakuraEnergyCellBlock.FULLNESS);
-            return ConfiguredModel.builder().modelFile(models[f]).build();
+            boolean online = state.getValue(SakuraEnergyCellBlock.ONLINE);
+            return ConfiguredModel.builder()
+                    .modelFile(online ? onlineModels[f] : offlineModels[f])
+                    .build();
         });
-        simpleBlockItem(block, models[0]);
+        simpleBlockItem(block, offlineModels[0]);
     }
 
     private void registerMachineBlock(SakuraMachineType machineType) {
         String id = machineType.getId();
-        if (!models().existingFileHelper.exists(modLoc("textures/block/" + id + "_side.png"), net.minecraft.server.packs.PackType.CLIENT_RESOURCES)) {
+        if (models().existingFileHelper.exists(modLoc("blockstates/" + id + ".json"), net.minecraft.server.packs.PackType.CLIENT_RESOURCES)) {
             return;
         }
-        ResourceLocation side = modLoc("block/" + id + "_side");
-        ResourceLocation top = modLoc("block/" + id + "_top");
-        ResourceLocation bottom = modLoc("block/" + id + "_bottom");
+        if (!models().existingFileHelper.exists(modLoc("textures/block/" + id + "_front.png"), net.minecraft.server.packs.PackType.CLIENT_RESOURCES)) {
+            return;
+        }
+        ResourceLocation parentBase = modLoc("block/sakura_machine_base");
+        ResourceLocation topOff = modLoc("block/" + id + "_top");
+        ResourceLocation topOn = models().existingFileHelper.exists(
+                modLoc("textures/block/" + id + "_top_on.png"),
+                net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
+                ? modLoc("block/" + id + "_top_on")
+                : topOff;
         ResourceLocation frontOff = modLoc("block/" + id + "_front");
         ResourceLocation frontOn = modLoc("block/" + id + "_front_on");
 
-        ModelFile offModel = models().orientableWithBottom(id, side, frontOff, bottom, top);
-        ModelFile onModel = models().orientableWithBottom(id + "_on", side, frontOn, bottom, top);
+        ModelFile offModel = models().withExistingParent(id, parentBase)
+                .texture("front", frontOff)
+                .texture("top", topOff);
+        ModelFile onModel = models().withExistingParent(id + "_on", parentBase)
+                .texture("front", frontOn)
+                .texture("top", topOn);
 
         getVariantBuilder(machineType.getBlock()).forAllStates(state -> {
             Direction facing = state.getValue(SakuraMachineBlock.FACING);

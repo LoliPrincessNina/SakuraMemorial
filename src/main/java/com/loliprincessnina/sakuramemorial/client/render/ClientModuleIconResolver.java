@@ -150,6 +150,7 @@ public final class ClientModuleIconResolver {
         icon(ModuleRecipeGroups.MEKMM_PRESSING, "mekmm:cnc_stamper", "mekmm:ultimate_pressing_factory");
         icon(ModuleRecipeGroups.CIRCUIT_ETCHER, "ae2cs:circuit_etcher");
         icon(ModuleRecipeGroups.CRYSTAL_AGGREGATOR, "ae2cs:crystal_aggregator");
+        icon(ModuleRecipeGroups.CREATE_ITEM_APPLICATION, "create:brass_hand", "create:deployer");
 
         // ==================== Sakura Refluentor ====================
         icon(ModuleRecipeGroups.DYEING, "sakuramemorial:sakura_dye");

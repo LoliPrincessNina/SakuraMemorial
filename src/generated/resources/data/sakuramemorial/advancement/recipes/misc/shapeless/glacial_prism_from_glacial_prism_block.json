@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glacial_prism_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:glacial_prism_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:shapeless/glacial_prism_from_glacial_prism_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glacial_prism_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:shapeless/glacial_prism_from_glacial_prism_block"
+    ]
+  }
+}
