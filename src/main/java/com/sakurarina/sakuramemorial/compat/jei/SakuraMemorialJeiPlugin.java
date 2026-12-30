@@ -185,6 +185,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(new PermafrostPantheonJeiCategory(guiHelper));
         registration.addRecipeCategories(new MultiblocksJeiCategory(guiHelper, () -> jeiRuntimeRef));
         registration.addRecipeCategories(new AnnihilationHarvestJeiCategory(guiHelper));
+        registration.addRecipeCategories(new VanillaToolRightClickJeiCategory(guiHelper));
         registration.addRecipeCategories(new InfiniteResourceJeiCategory(guiHelper));
     }
 
@@ -548,6 +549,8 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addRecipes(PermafrostPantheonJeiCategory.RECIPE_TYPE, pantheonRecipes);
         registration.addRecipes(MultiblocksJeiCategory.RECIPE_TYPE, MultiblocksJeiCategory.collectEntries());
         registration.addRecipes(AnnihilationHarvestJeiCategory.RECIPE_TYPE, AnnihilationHarvestJeiCategory.collectEntries());
+        registration.addRecipes(VanillaToolRightClickJeiCategory.RECIPE_TYPE,
+                com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.buildAllJeiEntries());
         registration.addRecipes(InfiniteResourceJeiCategory.RECIPE_TYPE, InfiniteResourceJeiCategory.collectEntries(level));
         registration.addIngredientInfo(
                 List.of(
@@ -771,6 +774,15 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModItems.DREAMWAND.get()), MultiblocksJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(appeng.core.definitions.AEParts.ANNIHILATION_PLANE), AnnihilationHarvestJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.SAKURA_STARBREAKER.get()), AnnihilationHarvestJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.SAKURA_STARBREAKER.get()), VanillaToolRightClickJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(
+                com.sakurarina.sakuramemorial.module.ModuleRecipeGroups.createFilled(
+                        com.sakurarina.sakuramemorial.module.ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK),
+                VanillaToolRightClickJeiCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(
+                com.sakurarina.sakuramemorial.module.ModuleRecipeGroups.createFilled(
+                        com.sakurarina.sakuramemorial.module.ModuleRecipeGroups.WAXING),
+                VanillaToolRightClickJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.ASTRAL_CONVERGENCE_SPIRE_CONTROLLER.get()), AnnihilationHarvestJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PERMAFROST_PANTHEON_CONTROLLER.get()), AnnihilationHarvestJeiCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.SOMNIUM_PLANISPHERE_CONTROLLER.get()), AnnihilationHarvestJeiCategory.RECIPE_TYPE);
@@ -1330,6 +1342,54 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addGuiContainerHandler(com.sakurarina.sakuramemorial.client.screen.SakuraWonderlandPatternUnitScreen.class, new IGuiContainerHandler<>() {
             @Override
             public List<Rect2i> getGuiExtraAreas(com.sakurarina.sakuramemorial.client.screen.SakuraWonderlandPatternUnitScreen screen) {
+                int wh = screen.getWingHeight();
+                if (wh <= 0) return List.of();
+                return List.of(new Rect2i(
+                        screen.getGuiLeft() - SakuraMachineScreen.LEFT_WING_W,
+                        screen.getGuiTop(),
+                        SakuraMachineScreen.LEFT_WING_W,
+                        wh
+                ));
+            }
+        });
+
+        registration.addGuiContainerHandler(com.sakurarina.sakuramemorial.client.screen.LookingGlassPatternProviderScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(com.sakurarina.sakuramemorial.client.screen.LookingGlassPatternProviderScreen screen) {
+                List<Rect2i> areas = new ArrayList<>();
+                int wh = screen.getWingHeight();
+                if (wh > 0) {
+                    areas.add(new Rect2i(
+                            screen.getGuiLeft() - SakuraMachineScreen.LEFT_WING_W,
+                            screen.getGuiTop(),
+                            SakuraMachineScreen.LEFT_WING_W,
+                            wh
+                    ));
+                }
+                if (screen.isPriorityPanelOpen()) {
+                    areas.add(screen.getPriorityPanelRect());
+                }
+                return areas;
+            }
+        });
+
+        registration.addGuiContainerHandler(com.sakurarina.sakuramemorial.client.screen.ChronoWatchAcceleratorScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(com.sakurarina.sakuramemorial.client.screen.ChronoWatchAcceleratorScreen screen) {
+                int wh = screen.getWingHeight();
+                if (wh <= 0) return List.of();
+                return List.of(new Rect2i(
+                        screen.getGuiLeft() - SakuraMachineScreen.LEFT_WING_W,
+                        screen.getGuiTop(),
+                        SakuraMachineScreen.LEFT_WING_W,
+                        wh
+                ));
+            }
+        });
+
+        registration.addGuiContainerHandler(com.sakurarina.sakuramemorial.client.screen.FourSuitCelestialAnchorScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(com.sakurarina.sakuramemorial.client.screen.FourSuitCelestialAnchorScreen screen) {
                 int wh = screen.getWingHeight();
                 if (wh <= 0) return List.of();
                 return List.of(new Rect2i(

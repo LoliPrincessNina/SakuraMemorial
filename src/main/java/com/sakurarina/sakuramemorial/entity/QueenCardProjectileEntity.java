@@ -35,13 +35,13 @@ public class QueenCardProjectileEntity extends Projectile {
     private static final DustParticleOptions TRAIL_GOLD =
             new DustParticleOptions(new Vector3f(0.98F, 0.80F, 0.28F), 0.7F);
 
-    private static final int MAX_LIFETIME_TICKS = 110;
-    private static final double HOMING_TURN_RATE = 0.14D;
+    private static final int MAX_LIFETIME_TICKS = 85;
+    private static final double HOMING_TURN_RATE = 0.075D;
 
     @Nullable
     private UUID targetUuid;
     private float damage = 5.5F;
-    private double armorPowerDrainPct = 0.015D;
+    private double armorPowerDrainPct = 0.008D;
 
     public QueenCardProjectileEntity(EntityType<? extends QueenCardProjectileEntity> type, Level level) {
         super(type, level);

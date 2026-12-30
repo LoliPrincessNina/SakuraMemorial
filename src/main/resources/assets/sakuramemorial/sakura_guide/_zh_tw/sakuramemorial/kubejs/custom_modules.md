@@ -16,87 +16,83 @@ navigation:
 
 ## 步驟 1：寫使用這個配方組的機器配方
 
-```js
-ServerEvents.recipes(event => {
-  const sm = event.recipes.sakuramemorial
-  // 「超級熔煉」：圓石直接燒成石磚
-  sm.sakura_calciner(
-    ['minecraft:stone_bricks'],
-    ['minecraft:cobblestone']
-  )
-    .recipeGroup('kubejs:super_smelting')
-    .energy(3000)
-    .time(60)
-  // 同一個配方組可以有很多配方
-  sm.sakura_calciner(
-    ['minecraft:deepslate_tiles'],
-    ['minecraft:cobbled_deepslate']
-  )
-    .recipeGroup('kubejs:super_smelting')
-    .energy(3000)
-    .time(60)
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  const sm = event.recipes.sakuramemorial`  
+> `  // 「超級熔煉」：圓石直接燒成石磚`  
+> `  sm.sakura_calciner(`  
+> `    ['minecraft:stone_bricks'],`  
+> `    ['minecraft:cobblestone']`  
+> `  )`  
+> `    .recipeGroup('kubejs:super_smelting')`  
+> `    .energy(3000)`  
+> `    .time(60)`  
+> `  // 同一個配方組可以有很多配方`  
+> `  sm.sakura_calciner(`  
+> `    ['minecraft:deepslate_tiles'],`  
+> `    ['minecraft:cobbled_deepslate']`  
+> `  )`  
+> `    .recipeGroup('kubejs:super_smelting')`  
+> `    .energy(3000)`  
+> `    .time(60)`  
+> `})`  
+
 
 ## 步驟 2：讓玩家能做出這個模塊
 模塊是 `sakuramemorial:filled_module`，配方組寫在它的資料元件 `sakuramemorial:recipe_group` 裡：
 
-```js
-ServerEvents.recipes(event => {
-  event.recipes.sakuramemorial.sakura_forger(
-    // 產物：寫著 kubejs:super_smelting 的已填充模塊
-    [Item.of(
-      'sakuramemorial:filled_module'
-      + '[sakuramemorial:recipe_group=' + '"kubejs:super_smelting"]'
-    )],
-    // 原料：1 空白模塊 + 你想要的材料
-    [
-      'sakuramemorial:blank_module',
-      '16x minecraft:blast_furnace',
-      '64x minecraft:coal_block'
-    ]
-  )
-    .energy(16000)
-    .time(200)
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  event.recipes.sakuramemorial.sakura_forger(`  
+> `    // 產物：寫著 kubejs:super_smelting 的已填充模塊`  
+> `    [Item.of(`  
+> `      'sakuramemorial:filled_module'`  
+> `      + '[sakuramemorial:recipe_group=' + '"kubejs:super_smelting"]'`  
+> `    )],`  
+> `    // 原料：1 空白模塊 + 你想要的材料`  
+> `    [`  
+> `      'sakuramemorial:blank_module',`  
+> `      '16x minecraft:blast_furnace',`  
+> `      '64x minecraft:coal_block'`  
+> `    ]`  
+> `  )`  
+> `    .energy(16000)`  
+> `    .time(200)`  
+> `})`  
+
 
 如果上面的 `Item.of(...)` 寫法在你的環境出錯，可以改用一定能運作的 `event.custom()`：
 
-```js
-ServerEvents.recipes(event => {
-  event.custom({
-    type: 'sakuramemorial:sakura_forger',
-    item_inputs: [
-      { item: 'sakuramemorial:blank_module', count: 1 },
-      { item: 'minecraft:blast_furnace', count: 16 },
-      { item: 'minecraft:coal_block', count: 64 }
-    ],
-    item_outputs: [
-      {
-        id: 'sakuramemorial:filled_module',
-        count: 1,
-        components: { 'sakuramemorial:recipe_group': 'kubejs:super_smelting' }
-      }
-    ],
-    energy: 16000,
-    time: 200
-  })
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  event.custom({`  
+> `    type: 'sakuramemorial:sakura_forger',`  
+> `    item_inputs: [`  
+> `      { item: 'sakuramemorial:blank_module', count: 1 },`  
+> `      { item: 'minecraft:blast_furnace', count: 16 },`  
+> `      { item: 'minecraft:coal_block', count: 64 }`  
+> `    ],`  
+> `    item_outputs: [`  
+> `      {`  
+> `        id: 'sakuramemorial:filled_module',`  
+> `        count: 1,`  
+> `        components: { 'sakuramemorial:recipe_group': 'kubejs:super_smelting' }`  
+> `      }`  
+> `    ],`  
+> `    energy: 16000,`  
+> `    time: 200`  
+> `  })`  
+> `})`  
+
 
 ## 步驟 3（建議）：幫模塊取個好聽的名字
 沒有設定名稱時，模塊會顯示成「模塊：KubeJS - super_smelting」。在 **`kubejs/client_scripts/`** 建立一個檔案：
 
-```js
-// kubejs/client_scripts/sakura_lang.js
-ClientEvents.lang('zh_tw', event => {
-  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', '超級熔煉')
-})
-ClientEvents.lang('en_us', event => {
-  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', 'Super Smelting')
-})
-```
+> `// kubejs/client_scripts/sakura_lang.js`  
+> `ClientEvents.lang('zh_tw', event => {`  
+> `  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', '超級熔煉')`  
+> `})`  
+> `ClientEvents.lang('en_us', event => {`  
+> `  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', 'Super Smelting')`  
+> `})`  
+
 
 翻譯鍵的格式是：`recipe_group.sakuramemorial.<命名空間>.<路徑>`。
 修改 client_scripts 後，按 **F3 + T** 重新載入資源即可看到。

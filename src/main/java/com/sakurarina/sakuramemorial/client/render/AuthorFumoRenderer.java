@@ -138,9 +138,9 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
                 ? be.getBlockState().getValue(AuthorFumoBlock.FACING)
                 : Direction.NORTH;
         float baseYaw = switch (facing) {
+            case EAST -> 90.0F;
             case SOUTH -> 180.0F;
-            case WEST -> 90.0F;
-            case EAST -> -90.0F;
+            case WEST -> 270.0F;
             default -> 0.0F;
         };
         float spinDeg = be.isSpinning() ? be.getRenderYRot(partialTick) : 0.0F;
@@ -178,7 +178,7 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.08D + bounceSin * 0.06D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yRotDeg));
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yRotDeg));
         poseStack.scale(0.55F * scaleXZ, -0.55F * scaleY, -0.55F * scaleXZ);
 
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucent(skinTex));

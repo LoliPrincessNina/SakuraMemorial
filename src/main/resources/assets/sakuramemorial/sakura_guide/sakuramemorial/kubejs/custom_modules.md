@@ -16,87 +16,83 @@ Want to give players a **brand-new Module**, like a "Super Smelting Module"? It 
 
 ## Step 1: Write Machine Recipes Using That Recipe Group
 
-```js
-ServerEvents.recipes(event => {
-  const sm = event.recipes.sakuramemorial
-  // "Super Smelting": smelt Cobblestone directly into Stone Bricks
-  sm.sakura_calciner(
-    ['minecraft:stone_bricks'],
-    ['minecraft:cobblestone']
-  )
-    .recipeGroup('kubejs:super_smelting')
-    .energy(3000)
-    .time(60)
-  // A single recipe group can hold as many recipes as you like
-  sm.sakura_calciner(
-    ['minecraft:deepslate_tiles'],
-    ['minecraft:cobbled_deepslate']
-  )
-    .recipeGroup('kubejs:super_smelting')
-    .energy(3000)
-    .time(60)
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  const sm = event.recipes.sakuramemorial`  
+> `  // "Super Smelting": smelt Cobblestone directly into Stone Bricks`  
+> `  sm.sakura_calciner(`  
+> `    ['minecraft:stone_bricks'],`  
+> `    ['minecraft:cobblestone']`  
+> `  )`  
+> `    .recipeGroup('kubejs:super_smelting')`  
+> `    .energy(3000)`  
+> `    .time(60)`  
+> `  // A single recipe group can hold as many recipes as you like`  
+> `  sm.sakura_calciner(`  
+> `    ['minecraft:deepslate_tiles'],`  
+> `    ['minecraft:cobbled_deepslate']`  
+> `  )`  
+> `    .recipeGroup('kubejs:super_smelting')`  
+> `    .energy(3000)`  
+> `    .time(60)`  
+> `})`  
+
 
 ## Step 2: Let Players Craft the Module
 A Module is `sakuramemorial:filled_module`, with its recipe group stored in the `sakuramemorial:recipe_group` data component:
 
-```js
-ServerEvents.recipes(event => {
-  event.recipes.sakuramemorial.sakura_forger(
-    // Output: a Filled Module set to kubejs:super_smelting
-    [Item.of(
-      'sakuramemorial:filled_module'
-      + '[sakuramemorial:recipe_group=' + '"kubejs:super_smelting"]'
-    )],
-    // Inputs: 1 Blank Module + whatever materials you want
-    [
-      'sakuramemorial:blank_module',
-      '16x minecraft:blast_furnace',
-      '64x minecraft:coal_block'
-    ]
-  )
-    .energy(16000)
-    .time(200)
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  event.recipes.sakuramemorial.sakura_forger(`  
+> `    // Output: a Filled Module set to kubejs:super_smelting`  
+> `    [Item.of(`  
+> `      'sakuramemorial:filled_module'`  
+> `      + '[sakuramemorial:recipe_group=' + '"kubejs:super_smelting"]'`  
+> `    )],`  
+> `    // Inputs: 1 Blank Module + whatever materials you want`  
+> `    [`  
+> `      'sakuramemorial:blank_module',`  
+> `      '16x minecraft:blast_furnace',`  
+> `      '64x minecraft:coal_block'`  
+> `    ]`  
+> `  )`  
+> `    .energy(16000)`  
+> `    .time(200)`  
+> `})`  
+
 
 If the `Item.of(...)` syntax above causes an error in your setup, use `event.custom()` instead, which always works:
 
-```js
-ServerEvents.recipes(event => {
-  event.custom({
-    type: 'sakuramemorial:sakura_forger',
-    item_inputs: [
-      { item: 'sakuramemorial:blank_module', count: 1 },
-      { item: 'minecraft:blast_furnace', count: 16 },
-      { item: 'minecraft:coal_block', count: 64 }
-    ],
-    item_outputs: [
-      {
-        id: 'sakuramemorial:filled_module',
-        count: 1,
-        components: { 'sakuramemorial:recipe_group': 'kubejs:super_smelting' }
-      }
-    ],
-    energy: 16000,
-    time: 200
-  })
-})
-```
+> `ServerEvents.recipes(event => {`  
+> `  event.custom({`  
+> `    type: 'sakuramemorial:sakura_forger',`  
+> `    item_inputs: [`  
+> `      { item: 'sakuramemorial:blank_module', count: 1 },`  
+> `      { item: 'minecraft:blast_furnace', count: 16 },`  
+> `      { item: 'minecraft:coal_block', count: 64 }`  
+> `    ],`  
+> `    item_outputs: [`  
+> `      {`  
+> `        id: 'sakuramemorial:filled_module',`  
+> `        count: 1,`  
+> `        components: { 'sakuramemorial:recipe_group': 'kubejs:super_smelting' }`  
+> `      }`  
+> `    ],`  
+> `    energy: 16000,`  
+> `    time: 200`  
+> `  })`  
+> `})`  
+
 
 ## Step 3 (Recommended): Give the Module a Nice Name
 If you don't set a name, the Module will display as "Module: KubeJS - super_smelting". Create a file inside **`kubejs/client_scripts/`**:
 
-```js
-// kubejs/client_scripts/sakura_lang.js
-ClientEvents.lang('zh_tw', event => {
-  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', '超級熔煉')
-})
-ClientEvents.lang('en_us', event => {
-  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', 'Super Smelting')
-})
-```
+> `// kubejs/client_scripts/sakura_lang.js`  
+> `ClientEvents.lang('zh_tw', event => {`  
+> `  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', '超級熔煉')`  
+> `})`  
+> `ClientEvents.lang('en_us', event => {`  
+> `  event.add('recipe_group.sakuramemorial.kubejs.super_smelting', 'Super Smelting')`  
+> `})`  
+
 
 The translation key format is `recipe_group.sakuramemorial.<namespace>.<path>`.
 After editing `client_scripts`, press **F3 + T** in-game to reload resources and see the new name.

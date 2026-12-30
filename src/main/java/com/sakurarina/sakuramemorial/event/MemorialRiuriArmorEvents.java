@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
@@ -47,12 +46,18 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Handles all runtime mechanics of the Memorial Riuri Armor Set:
  * <ul>
- *   <li>Cherry blossom particle showers every 60 ticks, scaling with powered worn pieces (1–4)</li>
- *   <li>Full-set creative flight via {@link NeoForgeMod#CREATIVE_FLIGHT} (0 AE)</li>
- *   <li>Full-set immunities: freezing, fire, burning, knockback, suffocation, drowning, fall (0 AE)</li>
- *   <li>Full-set AE damage absorption: 16,000 AE/pt direct, 256,000 AE/pt magic &amp; sonic boom</li>
- *   <li>Full-set Phantom of the Past fatal damage totem fallback (5s invulnerability, 45s cooldown, half max AE)</li>
- *   <li>Strict exclusion of {@link DamageTypeTags#BYPASSES_INVULNERABILITY} (Void, /kill, etc.)</li>
+ * <li>Cherry blossom particle showers every 60 ticks, scaling with powered worn
+ * pieces (1–4)</li>
+ * <li>Full-set creative flight via {@link NeoForgeMod#CREATIVE_FLIGHT} (0
+ * AE)</li>
+ * <li>Full-set immunities: freezing, fire, burning, knockback, suffocation,
+ * drowning, fall (0 AE)</li>
+ * <li>Full-set AE damage absorption: 16,000 AE/pt direct, 256,000 AE/pt magic
+ * &amp; sonic boom</li>
+ * <li>Full-set Phantom of the Past fatal damage totem fallback (5s
+ * invulnerability, 45s cooldown, half max AE)</li>
+ * <li>Strict exclusion of {@link DamageTypeTags#BYPASSES_INVULNERABILITY}
+ * (Void, /kill, etc.)</li>
  * </ul>
  */
 @EventBusSubscriber(modid = SakuraMemorial.MOD_ID)
@@ -61,16 +66,16 @@ public final class MemorialRiuriArmorEvents {
     public static final double DIRECT_DAMAGE_AE_PER_POINT = 16_000.0;
     public static final double MAGIC_SONIC_AE_PER_POINT = 256_000.0;
     public static final double TOTEM_ENERGY_COST = MemorialRiuriArmorItem.MAX_POWER * 0.5;
-    public static final int TOTEM_INVULN_TICKS = 100;     // 5 seconds
-    public static final int TOTEM_COOLDOWN_TICKS = 900;   // 45 seconds
+    public static final int TOTEM_INVULN_TICKS = 100; // 5 seconds
+    public static final int TOTEM_COOLDOWN_TICKS = 900; // 45 seconds
     private static final int PARTICLE_INTERVAL_TICKS = 60; // 3 seconds
 
-    private static final int[] CHERRY_PARTICLE_COUNTS = {0, 3, 6, 10, 16};
+    private static final int[] CHERRY_PARTICLE_COUNTS = { 0, 3, 6, 10, 16 };
 
-    private static final ResourceLocation FLIGHT_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "memorial_riuri_flight");
-    private static final AttributeModifier FLIGHT_MODIFIER =
-            new AttributeModifier(FLIGHT_MODIFIER_ID, 1.0, AttributeModifier.Operation.ADD_VALUE);
+    private static final ResourceLocation FLIGHT_MODIFIER_ID = ResourceLocation
+            .fromNamespaceAndPath(SakuraMemorial.MOD_ID, "memorial_riuri_flight");
+    private static final AttributeModifier FLIGHT_MODIFIER = new AttributeModifier(FLIGHT_MODIFIER_ID, 1.0,
+            AttributeModifier.Operation.ADD_VALUE);
 
     private static final String NBT_TOTEM_READY_TICK = "sakuramemorial_riuri_totem_ready_tick";
 
@@ -120,6 +125,10 @@ public final class MemorialRiuriArmorEvents {
         long ready = getTotemReadyTick(player);
         int remaining = (int) Math.max(0L, Math.min(Integer.MAX_VALUE, ready - now));
         PacketDistributor.sendToPlayer(player, new SyncMemorialRiuriCooldownPayload(remaining));
+    }
+
+    public static boolean isPlayerInTotemInvulnerability(Player player) {
+        return isInTotemInvulnerability(player);
     }
 
     private static boolean isInTotemInvulnerability(Player player) {
@@ -183,7 +192,8 @@ public final class MemorialRiuriArmorEvents {
         }
     }
 
-    // ==================== Tick: Flight, Passive Protections & Cherry Particles ====================
+    // ==================== Tick: Flight, Passive Protections & Cherry Particles
+    // ====================
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -195,7 +205,8 @@ public final class MemorialRiuriArmorEvents {
         int poweredPieces = MemorialRiuriArmorItem.countPoweredWornPieces(player);
         boolean fullSet = poweredPieces == 4;
 
-        // 1. Creative flight via NeoForgeMod.CREATIVE_FLIGHT attribute (compatible with other flight mods)
+        // 1. Creative flight via NeoForgeMod.CREATIVE_FLIGHT attribute (compatible with
+        // other flight mods)
         AttributeInstance flightAttr = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (flightAttr != null) {
             boolean hasModifier = flightAttr.hasModifier(FLIGHT_MODIFIER_ID);
@@ -219,7 +230,8 @@ public final class MemorialRiuriArmorEvents {
             }
         }
 
-        // 3. Cherry blossom particles every 60 ticks (3 seconds), scaling with powered pieces (1..4)
+        // 3. Cherry blossom particles every 60 ticks (3 seconds), scaling with powered
+        // pieces (1..4)
         if (poweredPieces > 0
                 && player.isAlive()
                 && !player.isSpectator()
@@ -235,8 +247,7 @@ public final class MemorialRiuriArmorEvents {
                     1.0,
                     0.5,
                     1.0,
-                    0.015
-            );
+                    0.015);
         }
     }
 
@@ -322,6 +333,13 @@ public final class MemorialRiuriArmorEvents {
         if (isBypassDamage(source)) {
             return;
         }
+        // Do not attempt to AE-shield Queen of Hearts' Float.MAX_VALUE Guillotine
+        // Execution,
+        // otherwise it drains all armor AE and blocks Phantom of the Past totem
+        // activation!
+        if (source.is(com.sakurarina.sakuramemorial.entity.QueenOfHeartsEntity.ROYAL_EXECUTION)) {
+            return;
+        }
         if (!MemorialRiuriArmorItem.isFullSetActive(player)) {
             return;
         }
@@ -331,7 +349,8 @@ public final class MemorialRiuriArmorEvents {
             return;
         }
 
-        // Mirror vanilla invulnerability-frame rule to avoid draining AE every tick on continuous damage sources
+        // Mirror vanilla invulnerability-frame rule to avoid draining AE every tick on
+        // continuous damage sources
         boolean respectsCooldown = !source.is(DamageTypeTags.BYPASSES_COOLDOWN);
         float effectiveDamage = damage;
         if (respectsCooldown) {
@@ -370,41 +389,47 @@ public final class MemorialRiuriArmorEvents {
         }
 
         if (overflowDamage <= 0.0F) {
-            // Full absorption: cancel event to eliminate camera shake, red flash, and vanilla hurt sound
+            // Full absorption: cancel event to eliminate camera shake, red flash, and
+            // vanilla hurt sound
             event.setCanceled(true);
             if (respectsCooldown) {
                 player.invulnerableTime = 20;
                 LAST_SHIELDED_DAMAGE.put(player.getUUID(), damage);
             }
 
-            // ActionBar notification with absorbed damage & AE cost
-            NumberFormat intFmt = NumberFormat.getIntegerInstance(Locale.ROOT);
-            String dmgStr = String.format(Locale.ROOT, "%.1f", effectiveDamage);
-            String aeStr = intFmt.format(Math.round(extracted));
-            player.displayClientMessage(
-                    Component.translatable(
-                            "message.sakuramemorial.memorial_riuri_armor.shield_absorbed",
-                            dmgStr, aeStr
-                    ).withStyle(isMagic ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA),
-                    true
-            );
+            // ActionBar notification with absorbed damage & AE cost (silenced intentionally
+            // during active Queen combat)
+            boolean suppressHudInQueenTrial = com.sakurarina.sakuramemorial.worlddata.WonderlandCastleSavedData
+                    .isPlayerInActiveQueenCombat(serverLevel, player.getUUID(), player.blockPosition());
+            if (!suppressHudInQueenTrial) {
+                NumberFormat intFmt = NumberFormat.getIntegerInstance(Locale.ROOT);
+                String dmgStr = String.format(Locale.ROOT, "%.1f", effectiveDamage);
+                String aeStr = intFmt.format(Math.round(extracted));
+                player.displayClientMessage(
+                        Component.translatable(
+                                "message.sakuramemorial.memorial_riuri_armor.shield_absorbed",
+                                dmgStr, aeStr).withStyle(isMagic ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA),
+                        true);
+            }
 
             // Instant cherry blossom + frost crystal particle feedback
             serverLevel.sendParticles(
                     ParticleTypes.CHERRY_LEAVES,
                     player.getX(), player.getY() + 1.0, player.getZ(),
-                    8, 0.45, 0.55, 0.45, 0.04
-            );
+                    8, 0.45, 0.55, 0.45, 0.04);
             serverLevel.sendParticles(
                     ParticleTypes.SNOWFLAKE,
                     player.getX(), player.getY() + 1.0, player.getZ(),
-                    6, 0.40, 0.50, 0.40, 0.03
-            );
+                    6, 0.40, 0.50, 0.40, 0.03);
 
-            // Custom Riuri shield sound mix
-            playRiuriShieldSound(serverLevel, player, isMagic);
+            // Custom Riuri shield sound (also silenced during active Queen of Hearts
+            // combat)
+            if (!suppressHudInQueenTrial) {
+                playRiuriShieldSound(serverLevel, player, isMagic);
+            }
         } else {
-            // Partial absorption: let remaining overflow damage proceed with normal vanilla hit feedback
+            // Partial absorption: let remaining overflow damage proceed with normal vanilla
+            // hit feedback
             event.setAmount(overflowDamage);
         }
     }
@@ -415,26 +440,15 @@ public final class MemorialRiuriArmorEvents {
         double y = player.getY() + 1.0;
         double z = player.getZ();
 
-        // 1. 琉璃清鸣（主音色）
-        level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
-                0.65F, 1.35F + rand.nextFloat() * 0.20F);
-
-        // 2. 能量轻盈弹反
-        level.playSound(null, x, y, z, SoundEvents.BREEZE_DEFLECT, SoundSource.PLAYERS,
-                0.35F, 1.45F + rand.nextFloat() * 0.15F);
-
-        // 3. 极轻玻璃受击瞬态
-        level.playSound(null, x, y, z, SoundEvents.GLASS_HIT, SoundSource.PLAYERS,
-                0.25F, 1.70F);
-
-        // 4. 魔法/音波高耗电抵伤额外低沉共鸣
-        if (isMagicDamage) {
-            level.playSound(null, x, y, z, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS,
-                    0.40F, 1.50F);
-        }
+        level.playSound(null, x, y, z,
+                com.sakurarina.sakuramemorial.sound.ModSounds.ARMOR_SHIELD_ABSORB.get(),
+                SoundSource.PLAYERS,
+                isMagicDamage ? 0.85F : 0.72F,
+                (isMagicDamage ? 0.90F : 1.02F) + rand.nextFloat() * 0.12F);
     }
 
-    // ==================== Phantom of the Past: Fatal Damage Totem Fallback ====================
+    // ==================== Phantom of the Past: Fatal Damage Totem Fallback
+    // ====================
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDeath(LivingDeathEvent event) {
@@ -457,7 +471,8 @@ public final class MemorialRiuriArmorEvents {
         // Cancel death and trigger Totem of Undying fallback
         event.setCanceled(true);
 
-        // Deduct half of a single piece's max power across all 4 pieces (if insufficient, drain all & still trigger)
+        // Deduct half of a single piece's max power across all 4 pieces (if
+        // insufficient, drain all & still trigger)
         MemorialRiuriArmorItem.extractDistributedPower(player, TOTEM_ENERGY_COST);
 
         // Restore base health & clear negative effects
@@ -475,15 +490,21 @@ public final class MemorialRiuriArmorEvents {
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
 
-        // Play vanilla Totem of Undying animation, particles, and sound
+        // Play Totem animation/particles + custom Memorial Totem sound
         player.level().broadcastEntityEvent(player, EntityEvent.TALISMAN_ACTIVATE);
+        if (player.level() instanceof ServerLevel sl) {
+            sl.playSound(null, player.getX(), player.getY() + 1.0, player.getZ(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MEMORIAL_TOTEM_TRIGGER.get(),
+                    SoundSource.PLAYERS, 1.05F, 1.0F);
+        }
 
         // Grant 5 seconds (100 ticks) of invulnerability
         player.invulnerableTime = Math.max(player.invulnerableTime, TOTEM_INVULN_TICKS);
         TOTEM_INVULN_UNTIL_TICK.put(player.getUUID(), now + TOTEM_INVULN_TICKS);
 
         // Enter configured cooldown and sync to client (0 = no cooldown)
-        int totemCooldown = com.sakurarina.sakuramemorial.config.SakuraServerConfig.getMemorialRiuriTotemCooldownTicks();
+        int totemCooldown = com.sakurarina.sakuramemorial.config.SakuraServerConfig
+                .getMemorialRiuriTotemCooldownTicks();
         setTotemReadyTick(player, totemCooldown > 0 ? now + totemCooldown : 0L);
         PacketDistributor.sendToPlayer(player, new SyncMemorialRiuriCooldownPayload(totemCooldown));
     }

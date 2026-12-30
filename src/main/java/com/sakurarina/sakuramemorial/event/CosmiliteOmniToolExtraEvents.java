@@ -40,6 +40,43 @@ public final class CosmiliteOmniToolExtraEvents {
         player.noPhysics = false;
     }
 
+    public static void disableAllOmniToolPhase(net.minecraft.server.level.ServerPlayer player, long suppressUntilTick) {
+        suppressPhase(player, suppressUntilTick);
+        ACTIVE_PHASE_PLAYERS.remove(player.getUUID());
+        boolean changed = false;
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            changed |= disablePhaseOnStack(inv.getItem(i));
+        }
+        changed |= disablePhaseOnStack(player.containerMenu.getCarried());
+        changed |= com.sakurarina.sakuramemorial.compat.curios.CuriosBridge.disableOmniToolPhaseInCurios(player);
+        if (changed) {
+            player.inventoryMenu.broadcastChanges();
+            if (player.containerMenu != player.inventoryMenu) {
+                player.containerMenu.broadcastChanges();
+            }
+        }
+    }
+
+    public static boolean disablePhaseOnStack(ItemStack stack) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof CosmiliteOmniToolItem)) {
+            return false;
+        }
+        CosmiliteOmniToolData data = CosmiliteOmniToolItem.getData(stack);
+        if (!data.phaseMode()) {
+            return false;
+        }
+        CosmiliteOmniToolItem.setData(stack, new CosmiliteOmniToolData(
+                data.pickaxe(), data.axe(), data.shovel(), data.hoe(),
+                data.shears(), data.brush(), data.wrench(), data.flintAndSteel(),
+                data.miningSpeed(), data.silkTouch(), data.fortuneLevel(), data.autoSmelt(),
+                data.chainEnabled(), data.chainLimit(), data.chainShape(),
+                data.builderMode(), data.angelCore(), data.cancelFlightInertia(), false,
+                data.lockFlight(), data.lightningMode()
+        ));
+        return true;
+    }
+
     public static boolean isPhaseSuppressed(Player player) {
         Long until = PHASE_SUPPRESSED_UNTIL.get(player.getUUID());
         if (until == null) {

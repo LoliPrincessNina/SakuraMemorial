@@ -9,7 +9,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -29,10 +28,13 @@ import java.util.List;
 /**
  * White Rabbit's Golden Pocket Watch Curio/Offhand charm.
  * <ul>
- *   <li>Passive (equipped in Curios or Offhand): gentle Speed I &amp; Haste I, plus
- *       400 AE/sec trickle-charge into carried AE2 items outside active Queen's Castles.</li>
- *   <li>Active (right-click, 25s cooldown, blocked inside active Queen's Castles):
- *       "Late-for-Tea Dash" burst with Speed III, Haste II &amp; Slow Falling.</li>
+ * <li>Passive (equipped in Curios or Offhand): gentle Speed I &amp; Haste I,
+ * plus
+ * 400 AE/sec trickle-charge into carried AE2 items outside active Queen's
+ * Castles.</li>
+ * <li>Active (right-click, 25s cooldown, blocked inside active Queen's
+ * Castles):
+ * "Late-for-Tea Dash" burst with Speed III, Haste II &amp; Slow Falling.</li>
  * </ul>
  */
 public class WhiteRabbitPocketWatchItem extends Item {
@@ -68,16 +70,18 @@ public class WhiteRabbitPocketWatchItem extends Item {
         }
 
         double budget = TRICKLE_AE_PER_SEC;
-        for (EquipmentSlot slot : new EquipmentSlot[]{
+        for (EquipmentSlot slot : new EquipmentSlot[] {
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
                 EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND
         }) {
-            if (budget <= 1.0D) break;
+            if (budget <= 1.0D)
+                break;
             budget -= chargeStack(player.getItemBySlot(slot), budget);
         }
         if (budget > 1.0D) {
             for (int i = 0; i < Math.min(9, player.getInventory().items.size()); i++) {
-                if (budget <= 1.0D) break;
+                if (budget <= 1.0D)
+                    break;
                 budget -= chargeStack(player.getInventory().items.get(i), budget);
             }
         }
@@ -120,8 +124,9 @@ public class WhiteRabbitPocketWatchItem extends Item {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 2));
             sp.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 160, 1));
             sp.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 160, 0));
-            sl.playSound(null, sp.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.7F, 1.6F);
-            sl.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.35F);
+            sl.playSound(null, sp.blockPosition(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.POCKET_WATCH_TICK.get(), SoundSource.PLAYERS, 0.9F,
+                    1.0F);
             sl.sendParticles(ParticleTypes.END_ROD, sp.getX(), sp.getY() + 0.9, sp.getZ(), 18, 0.45, 0.5, 0.45, 0.08);
             sl.sendParticles(ParticleTypes.WAX_ON, sp.getX(), sp.getY() + 0.9, sp.getZ(), 12, 0.4, 0.4, 0.4, 0.05);
             sp.getCooldowns().addCooldown(this, DASH_COOLDOWN_TICKS);
@@ -131,7 +136,9 @@ public class WhiteRabbitPocketWatchItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_rabbit_pocket_watch").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_rabbit_pocket_watch.active").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_rabbit_pocket_watch")
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_rabbit_pocket_watch.active")
+                .withStyle(ChatFormatting.GRAY));
     }
 }

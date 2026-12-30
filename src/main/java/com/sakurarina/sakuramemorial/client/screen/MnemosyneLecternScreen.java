@@ -2903,6 +2903,11 @@ public class MnemosyneLecternScreen extends MEStorageScreen<MnemosyneLecternMenu
         if (hitTab >= 0) {
             menu.setActiveTabLocal(hitTab);
             sendAct(MnemosynePayloads.LecternAction.ACT_SWITCH_TAB, hitTab, "");
+            if (this.minecraft != null) {
+                this.minecraft.getSoundManager().play(
+                        net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                                com.sakurarina.sakuramemorial.sound.ModSounds.LECTERN_PAGE_TURN.get(), 1.0F, 0.9F));
+            }
             repositionAllCustomSlots();
             positionSettingsTabSlots();
             updateAuxiliaryWidgetsVisibility();

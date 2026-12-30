@@ -189,8 +189,8 @@ dependencies {
     compileOnly "curse.maven:ae2-jei-integration-1074338:7727898"
     localRuntime "curse.maven:ae2-jei-integration-1074338:7727898"
 
-    compileOnly "org.appliedenergistics:guideme:21.1.22"
-    localRuntime "org.appliedenergistics:guideme:21.1.22"
+    compileOnly "org.appliedenergistics:guideme:${guideme_version}"
+    localRuntime "org.appliedenergistics:guideme:${guideme_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -203,7 +203,7 @@ dependencies {
     implementation "io.github.llamalad7:mixinextras-neoforge:0.5.5"
 
     // Optional mod compat (compile-only; not loaded at dev runtime unless placed in run/mods)
-    compileOnly "de.mari_023:ae2wtlib_api:19.6.1"
+    compileOnly "de.mari_023:ae2wtlib_api:${ae2wtlib_version}"
     compileOnly("dev.latvian.mods:kubejs-neoforge:2101.7.2-build.381") {
         transitive = false
     }
@@ -213,9 +213,9 @@ dependencies {
     compileOnly "curse.maven:mystical-agriculture-246640:10120346"
 }
 
-// This block of code expands all declared replace properties in the specified resource targets.
+// This block of code expands all declared replace properties in META-INF/neoforge.mods.toml.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
@@ -225,19 +225,19 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
-            mod_version            : mod_version,
-            ae2_version            : ae2_version,
+            mod_version              : mod_version,
+            ae2_version              : ae2_version,
+            guideme_version          : guideme_version,
+            jei_version              : jei_version,
+            ae2jeiintegration_version: ae2jeiintegration_version,
+            curios_version_range     : curios_version_range,
+            ae2wtlib_version         : ae2wtlib_version,
     ]
     inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand replaceProperties
+    }
 }
-// Include the output of "generateModMetadata" as an input directory for the build
-// this works with both building through Gradle and the IDE.
-sourceSets.main.resources.srcDir generateModMetadata
-// To avoid having to run "generateModMetadata" manually, make it run on every project reload
-neoForge.ideSyncTask generateModMetadata
 
 // Example configuration to allow publishing using the maven-publish plugin
 publishing {

@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,7 +21,8 @@ import java.util.List;
 
 /**
  * Relic charm awarded upon winning the 8th-Rank Chess Promotion trial.
- * Right-click (60s cooldown) to cleanse negative effects, heal 12 HP, and gain Absorption III + Speed II.
+ * Right-click (60s cooldown) to cleanse negative effects, heal 12 HP, and gain
+ * Absorption III + Speed II.
  */
 public class WhiteQueenCrownCharmItem extends Item {
 
@@ -52,11 +52,11 @@ public class WhiteQueenCrownCharmItem extends Item {
             player.heal(12.0F);
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 900, 2));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 900, 1));
-            sl.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7F, 1.35F);
-            sl.playSound(null, player.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.0F, 1.2F);
-            sl.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1.2F, 1.35F);
-            sl.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.1F);
-            sl.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 20, 0.5, 0.7, 0.5, 0.05);
+            sl.playSound(null, player.blockPosition(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.WHITE_QUEEN_CROWN.get(), SoundSource.PLAYERS, 1.0F,
+                    1.0F);
+            sl.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 20, 0.5, 0.7,
+                    0.5, 0.05);
             player.getCooldowns().addCooldown(this, 1200);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -64,6 +64,7 @@ public class WhiteQueenCrownCharmItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_queen_crown_charm").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(Component.translatable("tooltip.sakuramemorial.white_queen_crown_charm")
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 }

@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +29,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * White Rabbit Pocket-Watch Plush souvenir found exclusively in the White Rabbit House
+ * White Rabbit Pocket-Watch Plush souvenir found exclusively in the White
+ * Rabbit House
  * 0.5x shrinking keyhole conservatory vault.
  */
 public class WhiteRabbitPlushBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
@@ -79,7 +79,7 @@ public class WhiteRabbitPlushBlock extends HorizontalDirectionalBlock implements
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor,
-                                     LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -93,10 +93,11 @@ public class WhiteRabbitPlushBlock extends HorizontalDirectionalBlock implements
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                               Player player, BlockHitResult hitResult) {
+            Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && level instanceof ServerLevel sl) {
-            sl.playSound(null, pos, SoundEvents.RABBIT_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.25F);
-            sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.85F, 1.5F);
+            sl.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.PLUSH_SQUEAK_CHIME.get(), SoundSource.BLOCKS, 0.95F,
+                    1.0F);
             sl.sendParticles(ParticleTypes.HEART,
                     pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
             sl.sendParticles(ParticleTypes.NOTE,

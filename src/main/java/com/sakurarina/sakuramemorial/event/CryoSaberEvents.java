@@ -18,7 +18,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
@@ -56,7 +55,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class CryoSaberEvents {
 
     private static final String DEFLECTED_TICK_KEY = "sakuramemorial_cryo_deflected_tick";
-    private static final DustParticleOptions DEFLECT_SPARK = new DustParticleOptions(new Vector3f(0.36F, 0.92F, 1.00F), 1.1F);
+    private static final DustParticleOptions DEFLECT_SPARK = new DustParticleOptions(new Vector3f(0.36F, 0.92F, 1.00F),
+            1.1F);
 
     public static final ThreadLocal<Boolean> IN_SKILL_DAMAGE = ThreadLocal.withInitial(() -> false);
 
@@ -120,7 +120,8 @@ public final class CryoSaberEvents {
     }
 
     /**
-     * Grants complete fall damage immunity while holding Cryo-Saber or Cosmilite Omni-Tool in either hand.
+     * Grants complete fall damage immunity while holding Cryo-Saber or Cosmilite
+     * Omni-Tool in either hand.
      */
     @SubscribeEvent
     public static void onLivingFall(LivingFallEvent event) {
@@ -132,9 +133,12 @@ public final class CryoSaberEvents {
     }
 
     /**
-     * 1. Cancels any incoming {@link DamageTypes#FALL} damage while holding Cryo-Saber or Cosmilite Omni-Tool.
-     * 2. When unpowered (AE < 1,000), force melee hits with Cryo-Saber to act strictly like bare hands
-     * (max 1.0 base damage, preventing enchantments like Sharpness from bypassing the unpowered penalty).
+     * 1. Cancels any incoming {@link DamageTypes#FALL} damage while holding
+     * Cryo-Saber or Cosmilite Omni-Tool.
+     * 2. When unpowered (AE < 1,000), force melee hits with Cryo-Saber to act
+     * strictly like bare hands
+     * (max 1.0 base damage, preventing enchantments like Sharpness from bypassing
+     * the unpowered penalty).
      */
     @SubscribeEvent
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
@@ -160,7 +164,8 @@ public final class CryoSaberEvents {
     }
 
     /**
-     * Consumes 1,000 AE per damaged living entity on melee/sweep hits and applies Powder Snow freezing
+     * Consumes 1,000 AE per damaged living entity on melee/sweep hits and applies
+     * Powder Snow freezing
      * (consuming 50 mB Glacial Aether per successfully frozen target).
      */
     @SubscribeEvent
@@ -194,7 +199,8 @@ public final class CryoSaberEvents {
                 && (creative || player.isSpectator())) {
             return;
         }
-        if (target.isAlive() && target.canFreeze() && (creative || CryoSaberItem.getStoredFluid(held) >= CryoSaberItem.FREEZE_FLUID_COST)) {
+        if (target.isAlive() && target.canFreeze()
+                && (creative || CryoSaberItem.getStoredFluid(held) >= CryoSaberItem.FREEZE_FLUID_COST)) {
             if (!creative) {
                 CryoSaberItem.drainFluid(held, CryoSaberItem.FREEZE_FLUID_COST, false);
             }
@@ -202,7 +208,8 @@ public final class CryoSaberEvents {
         }
     }
 
-    private static boolean isKilledByCryoOrAurora(ServerPlayer player, net.minecraft.world.damagesource.DamageSource source) {
+    private static boolean isKilledByCryoOrAurora(ServerPlayer player,
+            net.minecraft.world.damagesource.DamageSource source) {
         if (source.getDirectEntity() instanceof AuroraArrowEntity) {
             return true;
         }
@@ -262,10 +269,13 @@ public final class CryoSaberEvents {
     }
 
     /**
-     * 1. Soft-dependency Mystical Agriculture Mystical Enlightenment support for Cryo-Saber
-     *    (Wither / Ender Dragon drops Cognizant Dust).
-     * 2. Auto-collect kill drops for Cryo-Saber &amp; Aurora Bow: routes straight into ME network
-     *    when carrying a Wireless Mnemosyne Terminal with ME pickup enabled, or into player inventory otherwise.
+     * 1. Soft-dependency Mystical Agriculture Mystical Enlightenment support for
+     * Cryo-Saber
+     * (Wither / Ender Dragon drops Cognizant Dust).
+     * 2. Auto-collect kill drops for Cryo-Saber &amp; Aurora Bow: routes straight
+     * into ME network
+     * when carrying a Wireless Mnemosyne Terminal with ME pickup enabled, or into
+     * player inventory otherwise.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onLivingDrops(LivingDropsEvent event) {
@@ -325,8 +335,10 @@ public final class CryoSaberEvents {
 
     /**
      * Auto-collect XP for Cryo-Saber and Aurora Bow kills:
-     * when carrying a Wireless Mnemosyne Terminal with ME pickup enabled, converts XP 1:1 into
-     * {@link SakuraMemorialKey#CHRONO_ECHO} inside the ME network; otherwise awards directly to the player.
+     * when carrying a Wireless Mnemosyne Terminal with ME pickup enabled, converts
+     * XP 1:1 into
+     * {@link SakuraMemorialKey#CHRONO_ECHO} inside the ME network; otherwise awards
+     * directly to the player.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onLivingExperienceDrop(LivingExperienceDropEvent event) {
@@ -344,7 +356,8 @@ public final class CryoSaberEvents {
         MEStorage me = MnemosyneWirelessEvents.resolveLootMeStorage(player);
         int remaining = xp;
         if (me != null) {
-            long inserted = me.insert(SakuraMemorialKey.CHRONO_ECHO, xp, Actionable.MODULATE, IActionSource.ofPlayer(player));
+            long inserted = me.insert(SakuraMemorialKey.CHRONO_ECHO, xp, Actionable.MODULATE,
+                    IActionSource.ofPlayer(player));
             remaining -= (int) Math.min(remaining, inserted);
         }
         if (remaining > 0) {
@@ -366,8 +379,10 @@ public final class CryoSaberEvents {
 
     /**
      * Idle Projectile Deflection (光暈原版待機格擋):
-     * While holding Cryo-Saber, not swinging, attack cooldown bar full, Glacial Aether > 0 mB, and AE >= 1,000,
-     * automatically reflects incoming hostile projectiles back along their original trajectory.
+     * While holding Cryo-Saber, not swinging, attack cooldown bar full, Glacial
+     * Aether > 0 mB, and AE >= 1,000,
+     * automatically reflects incoming hostile projectiles back along their original
+     * trajectory.
      * Costs 1,000 AE per deflected projectile and 0 mB Glacial Aether.
      */
     @SubscribeEvent
@@ -460,11 +475,11 @@ public final class CryoSaberEvents {
             }
 
             serverLevel.playSound(null, proj.getX(), proj.getY(), proj.getZ(),
-                    SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.85F, 1.35F);
-            serverLevel.playSound(null, proj.getX(), proj.getY(), proj.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.6F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_PARRY.get(), SoundSource.PLAYERS, 0.9F,
+                    1.0F);
             serverLevel.sendParticles(DEFLECT_SPARK, proj.getX(), proj.getY(), proj.getZ(), 8, 0.15, 0.15, 0.15, 0.0);
-            serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, proj.getX(), proj.getY(), proj.getZ(), 5, 0.12, 0.12, 0.12, 0.04);
+            serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, proj.getX(), proj.getY(), proj.getZ(), 5, 0.12, 0.12,
+                    0.12, 0.04);
         }
     }
 

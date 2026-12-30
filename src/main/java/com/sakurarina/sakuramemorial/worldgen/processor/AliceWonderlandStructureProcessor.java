@@ -62,12 +62,18 @@ public final class AliceWonderlandStructureProcessor extends StructureProcessor 
         List<StructureTemplate.StructureBlockInfo> result = new ArrayList<>(processedBlockInfos);
         List<BlockPos> keyholeDoors = new ArrayList<>();
         for (StructureTemplate.StructureBlockInfo info : result) {
+            if (info.state().isAir()) {
+                continue;
+            }
             if (info.state().is(com.sakurarina.sakuramemorial.block.ModBlocks.WONDERLAND_KEYHOLE_DOOR.get())) {
                 keyholeDoors.add(info.pos());
             }
         }
         for (int i = 0; i < result.size(); i++) {
             StructureTemplate.StructureBlockInfo info = result.get(i);
+            if (info.state().isAir()) {
+                continue;
+            }
             BlockState state = StructureProtectedBlock.markFromStructure(info.state());
             if (state.is(com.sakurarina.sakuramemorial.block.ModBlocks.CHESS_PROMOTION_PEDESTAL.get())) {
                 state = state.setValue(com.sakurarina.sakuramemorial.block.ChessPromotionPedestalBlock.TRIAL_ACTIVE, true);

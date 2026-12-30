@@ -179,6 +179,6 @@ public class ChessPieceEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.STONE_BREAK;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.CHESS_PIECE_DEATH.get();
     }
 }

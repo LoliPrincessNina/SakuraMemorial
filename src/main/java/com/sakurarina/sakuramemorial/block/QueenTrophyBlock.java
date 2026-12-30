@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +24,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Commemorative glowing crown trophy dropped upon legitimately defeating the Queen of Hearts.
+ * Commemorative glowing crown trophy dropped upon legitimately defeating the
+ * Queen of Hearts.
  */
 public class QueenTrophyBlock extends HorizontalDirectionalBlock {
 
@@ -34,8 +34,7 @@ public class QueenTrophyBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(3, 0, 3, 13, 2, 13),
             Block.box(4, 2, 4, 12, 5, 12),
-            Block.box(5, 5, 5, 11, 9, 11)
-    );
+            Block.box(5, 5, 5, 11, 9, 11));
 
     public QueenTrophyBlock() {
         this(BlockBehaviour.Properties.of()
@@ -73,7 +72,7 @@ public class QueenTrophyBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                               Player player, BlockHitResult hitResult) {
+            Player player, BlockHitResult hitResult) {
         playCrownChime(level, pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -81,8 +80,7 @@ public class QueenTrophyBlock extends HorizontalDirectionalBlock {
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(
             net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
-            Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hitResult
-    ) {
+            Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hitResult) {
         if (stack.getItem() instanceof net.minecraft.world.item.BlockItem) {
             return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -92,9 +90,8 @@ public class QueenTrophyBlock extends HorizontalDirectionalBlock {
 
     private static void playCrownChime(Level level, BlockPos pos) {
         if (!level.isClientSide && level instanceof ServerLevel sl) {
-            sl.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 1.0F, 1.2F);
-            sl.playSound(null, pos, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.2F, 1.35F);
-            sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.1F);
+            sl.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.TEASET_CHIME.get(), SoundSource.BLOCKS, 1.0F, 0.92F);
             sl.sendParticles(ParticleTypes.HEART,
                     pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
             sl.sendParticles(ParticleTypes.CHERRY_LEAVES,

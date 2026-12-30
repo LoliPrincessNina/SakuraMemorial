@@ -39,11 +39,17 @@ public final class PatternProviderPriorityPayloads {
 
         public static void handle(SetPriorityPayload msg, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
-                if (ctx.player() instanceof ServerPlayer player
-                        && player.containerMenu instanceof SakuraMemorialPatternProviderMenu menu
+                if (!(ctx.player() instanceof ServerPlayer player)) {
+                    return;
+                }
+                if (player.containerMenu instanceof SakuraMemorialPatternProviderMenu menu
                         && menu.containerId == msg.containerId
                         && menu.getBlockEntity() != null) {
                     menu.getBlockEntity().setPriority(msg.priority);
+                } else if (player.containerMenu instanceof com.sakurarina.sakuramemorial.menu.LookingGlassPatternProviderMenu lgMenu
+                        && lgMenu.containerId == msg.containerId
+                        && lgMenu.getBlockEntity() != null) {
+                    lgMenu.getBlockEntity().setPriority(msg.priority);
                 }
             });
         }
@@ -71,13 +77,19 @@ public final class PatternProviderPriorityPayloads {
 
         public static void handle(AdjustPriorityPayload msg, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
-                if (ctx.player() instanceof ServerPlayer player
-                        && player.containerMenu instanceof SakuraMemorialPatternProviderMenu menu
+                if (!(ctx.player() instanceof ServerPlayer player)) {
+                    return;
+                }
+                if (player.containerMenu instanceof SakuraMemorialPatternProviderMenu menu
                         && menu.containerId == msg.containerId
                         && menu.getBlockEntity() != null) {
                     long next = (long) menu.getBlockEntity().getPriority() + (long) msg.delta;
                     int clamped = (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, next));
                     menu.getBlockEntity().setPriority(clamped);
+                } else if (player.containerMenu instanceof com.sakurarina.sakuramemorial.menu.LookingGlassPatternProviderMenu lgMenu
+                        && lgMenu.containerId == msg.containerId
+                        && lgMenu.getBlockEntity() != null) {
+                    lgMenu.getBlockEntity().adjustPriority(msg.delta);
                 }
             });
         }

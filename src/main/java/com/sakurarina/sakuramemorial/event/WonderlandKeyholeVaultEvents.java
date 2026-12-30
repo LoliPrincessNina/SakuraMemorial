@@ -99,7 +99,8 @@ public final class WonderlandKeyholeVaultEvents {
         }
         vault.unlocked = true;
         sd.setDirty();
-        sl.playSound(null, event.getPos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.35F);
+        sl.playSound(null, event.getPos(),
+                com.sakurarina.sakuramemorial.sound.ModSounds.KEYHOLE_UNLOCK.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         sp.displayClientMessage(
                 Component.translatable("message.sakuramemorial.wonderland.vault_unlocked")
                         .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
@@ -132,7 +133,7 @@ public final class WonderlandKeyholeVaultEvents {
     private static void ejectFromLockedVault(
             ServerLevel sl, ServerPlayer sp, WonderlandKeyholeVaultSavedData.VaultRecord vault
     ) {
-        CosmiliteOmniToolExtraEvents.suppressPhase(sp, sl.getGameTime() + 80L);
+        CosmiliteOmniToolExtraEvents.disableAllOmniToolPhase(sp, sl.getGameTime() + 80L);
         BlockPos out = vault.exitPos;
         sp.teleportTo(sl, out.getX() + 0.5D, out.getY(), out.getZ() + 0.5D, sp.getYRot(), sp.getXRot());
         sp.setDeltaMovement(Vec3.ZERO);

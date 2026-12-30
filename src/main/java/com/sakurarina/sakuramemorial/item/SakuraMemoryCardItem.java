@@ -23,7 +23,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
@@ -188,7 +187,8 @@ public class SakuraMemoryCardItem extends Item {
                         ).withStyle(ChatFormatting.LIGHT_PURPLE),
                         true
                 );
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.2F);
+                level.playSound(null, pos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -303,21 +303,24 @@ public class SakuraMemoryCardItem extends Item {
                         true
                 );
             }
-            level.playSound(null, originPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.05F);
+            level.playSound(null, originPos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 0.96F);
         } else if (!doChain) {
             player.displayClientMessage(
                     Component.translatable("message.sakuramemorial.memory_card.applied_single")
                             .withStyle(ChatFormatting.GREEN),
                     true
             );
-            level.playSound(null, originPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.7F, 1.25F);
+            level.playSound(null, originPos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.8F, 1.04F);
         } else {
             player.displayClientMessage(
                     Component.translatable("message.sakuramemorial.memory_card.applied_chain", targets.size())
                             .withStyle(ChatFormatting.AQUA),
                     true
             );
-            level.playSound(null, originPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.85F, 1.35F);
+            level.playSound(null, originPos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.9F, 1.10F);
         }
     }
 

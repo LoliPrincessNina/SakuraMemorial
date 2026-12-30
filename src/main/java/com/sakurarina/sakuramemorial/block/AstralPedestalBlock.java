@@ -133,7 +133,8 @@ public class AstralPedestalBlock extends Block implements EntityBlock {
                             .withStyle(nowRotating ? ChatFormatting.AQUA : ChatFormatting.YELLOW),
                     true
             );
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.75F, nowRotating ? 1.25F : 0.85F);
+            level.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MACHINE_INTERACT.get(), SoundSource.BLOCKS, 0.85F, nowRotating ? 1.08F : 0.92F);
         }
     }
 

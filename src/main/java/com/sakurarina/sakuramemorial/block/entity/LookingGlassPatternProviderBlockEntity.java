@@ -234,8 +234,15 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         setChanged();
     }
 
+    public void setPriority(int priority) {
+        this.priority = priority;
+        ICraftingProvider.requestUpdate(mainNode);
+        setChanged();
+    }
+
     public void adjustPriority(int delta) {
-        this.priority = Math.max(-10000, Math.min(10000, this.priority + delta));
+        long next = (long) this.priority + (long) delta;
+        this.priority = (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, next));
         ICraftingProvider.requestUpdate(mainNode);
         setChanged();
     }

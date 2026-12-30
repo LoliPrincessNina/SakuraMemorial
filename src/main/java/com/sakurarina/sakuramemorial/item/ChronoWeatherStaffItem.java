@@ -20,7 +20,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -166,7 +165,8 @@ public class ChronoWeatherStaffItem extends Item implements IAEItemPowerStorage 
                         Component.translatable("message.sakuramemorial.wonderland.staff_linked",
                                 pos.getX(), pos.getY(), pos.getZ()).withStyle(ChatFormatting.GREEN),
                         true);
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.3F);
+                level.playSound(null, pos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -222,7 +222,8 @@ public class ChronoWeatherStaffItem extends Item implements IAEItemPowerStorage 
         }
         staff.extractAEPower(stack, action.switchAe, Actionable.MODULATE);
         action.applyToLevel(sl, true);
-        sl.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.85F, 1.3F);
+        sl.playSound(null, player.blockPosition(),
+                com.sakurarina.sakuramemorial.sound.ModSounds.CHRONO_WEATHER_CAST.get(), SoundSource.PLAYERS, 0.95F, 1.0F);
         sl.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.5, player.getZ(), 24, 0.8, 0.8, 0.8, 0.08);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.wonderland.celestial_applied",

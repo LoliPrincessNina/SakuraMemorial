@@ -1,6 +1,8 @@
 package com.sakurarina.sakuramemorial.client.screen;
 
+import com.sakurarina.sakuramemorial.SakuraMemorial;
 import com.sakurarina.sakuramemorial.block.ModBlocks;
+import com.sakurarina.sakuramemorial.compat.guideme.GuideMeBridge;
 import com.sakurarina.sakuramemorial.menu.FourSuitCelestialAnchorMenu;
 import com.sakurarina.sakuramemorial.util.WonderlandCelestialAction;
 import net.minecraft.ChatFormatting;
@@ -8,10 +10,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +21,18 @@ import java.util.Optional;
 
 public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourSuitCelestialAnchorMenu> {
 
+    public static final ResourceLocation CELESTIAL_ICONS = ResourceLocation.fromNamespaceAndPath(
+            SakuraMemorial.MOD_ID, "textures/gui/wonderland_celestial_icons.png");
+    public static final int ICON_ATLAS_W = 128;
+    public static final int ICON_ATLAS_H = 32;
+
     private static final MultiblockGuiDraw.Theme THEME = MultiblockGuiDraw.Theme.WONDERLAND;
+    private static final int BTN_SIZE = 18;
+    private static final int LED_X_OFFSET = 18;
+    private static final int LED_Y_OFFSET = 5;
+    private static final int LED_W = 10;
+    private static final int LED_H = 6;
+
     private static final WonderlandCelestialAction[] TIMES = {
             WonderlandCelestialAction.TIME_DAWN,
             WonderlandCelestialAction.TIME_NOON,
@@ -38,23 +51,24 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
             new ItemStack(ModBlocks.CARD_SUIT_DIAMOND_BLOCK.get()),
             new ItemStack(ModBlocks.CARD_SUIT_CLUB_BLOCK.get())
     };
-    private static final ItemStack[] TIME_ICONS = {
-            new ItemStack(Items.SUNFLOWER),
-            new ItemStack(Items.CLOCK),
-            new ItemStack(Items.GLOWSTONE_DUST),
-            new ItemStack(Items.ENDER_PEARL)
-    };
-    private static final ItemStack[] WEATHER_ICONS = {
-            new ItemStack(Items.GOLD_INGOT),
-            new ItemStack(Items.WATER_BUCKET),
-            new ItemStack(Items.LIGHTNING_ROD)
-    };
 
     public FourSuitCelestialAnchorScreen(FourSuitCelestialAnchorMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        this.imageWidth = 176;
-        this.imageHeight = 208;
-        this.inventoryLabelY = 114;
+        this.imageWidth = 184;
+        this.imageHeight = 222;
+        this.titleLabelX = 8;
+        this.titleLabelY = 5;
+        this.inventoryLabelX = 12;
+        this.inventoryLabelY = 128;
+    }
+
+    public static void drawCelestialIcon(GuiGraphics g, int x, int y, int col, int row) {
+        g.blit(CELESTIAL_ICONS, x, y, col * 16, row * 16, 16, 16, ICON_ATLAS_W, ICON_ATLAS_H);
+    }
+
+    public int getWingHeight() {
+        int buttonCount = GuideMeBridge.isLoaded() ? 3 : 2;
+        return 6 + buttonCount * 22;
     }
 
     private void sendBtn(int id) {
@@ -64,12 +78,13 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
         }
     }
 
-    private int wingX() {
-        return this.leftPos - SakuraMachineScreen.LEFT_WING_W + 3;
+    private int tabX() {
+        return this.leftPos - SakuraMachineScreen.LEFT_WING_W + 4;
     }
 
-    private int wingBtnY(int index) {
-        return this.topPos + 10 + index * 22;
+    private int tabY(int logicalIdx) {
+        int visualIdx = GuideMeBridge.isLoaded() ? logicalIdx : (logicalIdx - 1);
+        return this.topPos + 4 + Math.max(0, visualIdx) * 22;
     }
 
     private boolean isFixedTime() {
@@ -81,106 +96,122 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos;
         int y = this.topPos;
-        MultiblockGuiDraw.drawLeftWing(g, x, y, 56, THEME);
+        MultiblockGuiDraw.drawLeftWing(g, x, y, getWingHeight(), THEME);
         MultiblockGuiDraw.drawThemedPanel(g, x, y, this.imageWidth, this.imageHeight, THEME);
-        MultiblockGuiDraw.drawHeaderDivider(g, x, y + 14, this.imageWidth, THEME);
+        MultiblockGuiDraw.drawHeaderDivider(g, x, y + 15, this.imageWidth, THEME);
 
-        // Online/Offline LED
-        int ledCol = menu.isOnline() ? 0xFF60F0C0 : 0xFFFF6878;
-        g.fill(x + 160, y + 5, x + 167, y + 12, 0xFF281822);
-        g.fill(x + 161, y + 6, x + 166, y + 11, ledCol);
+        // Framed 10x6 status LED
+        int ledCol = menu.isOnline() ? 0xFF39D98A : 0xFFE6506B;
+        int lx = x + imageWidth - LED_X_OFFSET;
+        int ly = y + LED_Y_OFFSET;
+        g.fill(lx, ly, lx + LED_W, ly + LED_H, THEME.borderDark());
+        g.fill(lx + 1, ly + 1, lx + LED_W - 1, ly + LED_H - 1, ledCol);
 
-        // Suit recessed slots (matching menu at 52 + i * 18, 18) with tiny suit badges beside/above
+        // Suit recessed slots (matching menu at 56 + i * 18, 19) with suit glyphs beneath
         String[] syms = {"♥", "♠", "♦", "♣"};
         int[] cols = {0xFFFF5878, 0xFFC0C8F0, 0xFFFFC048, 0xFF5CE098};
         for (int i = 0; i < 4; i++) {
-            MultiblockGuiDraw.drawSlotRecess(g, x + 51 + i * 18, y + 17, THEME);
-            g.drawCenteredString(font, syms[i], x + 60 + i * 18, y + 36, cols[i]);
+            MultiblockGuiDraw.drawSlotRecess(g, x + 55 + i * 18, y + 18, THEME);
+            g.drawCenteredString(font, syms[i], x + 64 + i * 18, y + 37, cols[i]);
             if (menu.slots.get(i).getItem().isEmpty()) {
-                g.renderFakeItem(SUIT_ICONS[i], x + 52 + i * 18, y + 18);
-                g.fill(x + 52 + i * 18, y + 18, x + 68 + i * 18, y + 34, 0x90C29EAE);
+                g.renderFakeItem(SUIT_ICONS[i], x + 56 + i * 18, y + 19);
+                g.fill(x + 56 + i * 18, y + 19, x + 72 + i * 18, y + 35, 0x90C29EAE);
             }
         }
 
-        // Time buttons (4 sculpted icon+label buttons across Y=48..68)
+        // Time buttons (4 custom pixel-art icon buttons across Y=50..70)
         boolean fixedTime = isFixedTime();
         for (int i = 0; i < TIMES.length; i++) {
-            int bx = x + 8 + i * 40;
-            int by = y + 48;
-            boolean hov = inside(mouseX, mouseY, bx, by, 38, 20);
+            int bx = x + 11 + i * 41;
+            int by = y + 50;
+            boolean hov = inside(mouseX, mouseY, bx, by, 39, 20);
             boolean sel = menu.getSelectedTimeIdx() == i;
-            MultiblockGuiDraw.drawDarkButton(g, font, bx, by, 38, 20, "", hov, sel,
+            MultiblockGuiDraw.drawDarkButton(g, font, bx, by, 39, 20, "", hov, sel,
                     fixedTime ? 0xFF705864 : THEME.accent(), 0xFFFFF0F4);
-            g.renderFakeItem(TIME_ICONS[i], bx + 11, by + 2);
+            drawCelestialIcon(g, bx + 11, by + 2, i, 0);
             if (fixedTime) {
-                g.fill(bx + 1, by + 1, bx + 37, by + 19, 0x60201018);
+                g.fill(bx + 1, by + 1, bx + 38, by + 19, 0x60201018);
             }
         }
 
-        // Weather buttons (3 sculpted icon+label buttons across Y=72..92)
+        // Weather buttons (3 custom pixel-art icon buttons across Y=73..93)
         for (int i = 0; i < WEATHERS.length; i++) {
-            int bx = x + 8 + i * 54;
-            int by = y + 72;
+            int bx = x + 11 + i * 55;
+            int by = y + 73;
             boolean hov = inside(mouseX, mouseY, bx, by, 52, 20);
             boolean sel = menu.getSelectedWeatherIdx() == i;
             MultiblockGuiDraw.drawDarkButton(g, font, bx, by, 52, 20, "", hov, sel, THEME.accent(), 0xFFFFF0F4);
-            g.renderFakeItem(WEATHER_ICONS[i], bx + 18, by + 2);
+            drawCelestialIcon(g, bx + 18, by + 2, 4 + i, 0);
         }
 
-        // Telemetry status bar
-        MultiblockGuiDraw.drawScreenWell(g, x + 8, y + 96, 160, 14, THEME);
+        // Spacious 2-line telemetry status well
+        MultiblockGuiDraw.drawScreenWell(g, x + 11, y + 97, 162, 26, THEME);
 
         // Player inventory recessed slots
-        MultiblockGuiDraw.drawPlayerInventorySlots(g, x + 7, y + 125, THEME);
+        MultiblockGuiDraw.drawPlayerInventorySlots(g, x + 11, y + 139, THEME);
 
-        // Left wing 18x18 lock icon buttons
-        int wx = wingX();
-        boolean hTL = inside(mouseX, mouseY, wx, wingBtnY(0), 18, 18);
-        boolean hWL = inside(mouseX, mouseY, wx, wingBtnY(1), 18, 18);
-        MultiblockGuiDraw.drawThemedSquareButton(g, wx, wingBtnY(0), 18, hTL, menu.isTimeLocked(), THEME);
-        MultiblockGuiDraw.drawSidebarIcon(g, wx, wingBtnY(0),
-                menu.isTimeLocked() ? MultiblockGuiDraw.IC_LOCK_RETURN_C : MultiblockGuiDraw.IC_UNLOCK_C,
-                menu.isTimeLocked() ? MultiblockGuiDraw.IC_LOCK_RETURN_R : MultiblockGuiDraw.IC_UNLOCK_R);
-        MultiblockGuiDraw.drawThemedSquareButton(g, wx, wingBtnY(1), 18, hWL, menu.isWeatherLocked(), THEME);
-        MultiblockGuiDraw.drawSidebarIcon(g, wx, wingBtnY(1),
-                menu.isWeatherLocked() ? MultiblockGuiDraw.IC_LOCK_RS_HIGH_C : MultiblockGuiDraw.IC_UNLOCK_C,
-                menu.isWeatherLocked() ? MultiblockGuiDraw.IC_LOCK_RS_HIGH_R : MultiblockGuiDraw.IC_UNLOCK_R);
+        // Left wing 18x18 buttons: [optional Help ?], Time Lock, Weather Lock (distinct custom icons!)
+        int wx = tabX();
+        if (GuideMeBridge.isLoaded()) {
+            int hy = tabY(0);
+            MultiblockGuiDraw.drawThemedSquareButton(g, wx, hy, BTN_SIZE, inside(mouseX, mouseY, wx, hy, BTN_SIZE, BTN_SIZE), false, THEME);
+            SakuraMachineScreen.drawHelpIcon(g, wx, hy);
+        }
+        MultiblockGuiDraw.drawThemedSquareButton(g, wx, tabY(1), BTN_SIZE, inside(mouseX, mouseY, wx, tabY(1), BTN_SIZE, BTN_SIZE), menu.isTimeLocked(), THEME);
+        drawCelestialIcon(g, wx + 1, tabY(1) + 1, menu.isTimeLocked() ? 0 : 1, 1);
+
+        MultiblockGuiDraw.drawThemedSquareButton(g, wx, tabY(2), BTN_SIZE, inside(mouseX, mouseY, wx, tabY(2), BTN_SIZE, BTN_SIZE), menu.isWeatherLocked(), THEME);
+        drawCelestialIcon(g, wx + 1, tabY(2) + 1, menu.isWeatherLocked() ? 2 : 3, 1);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, 8, 4, THEME.textDark(), false);
+        int maxTitleW = imageWidth - titleLabelX - 24;
+        String truncated = MultiblockGuiDraw.truncPx(font, title.getString(), maxTitleW);
+        g.drawString(font, truncated, titleLabelX, titleLabelY, THEME.textDark(), false);
+
         Component status = Component.translatable(menu.isOnline()
                 ? "gui.sakuramemorial.wonderland.status_online"
                 : "gui.sakuramemorial.wonderland.status_offline");
-        g.drawString(font, status, 12, 99, menu.isOnline() ? 0xFF7AF0DC : 0xFFFF7A8A, false);
-        Component lockInfo = Component.translatable("gui.sakuramemorial.celestial.lock_status",
+        g.drawString(font, status, 16, 101, menu.isOnline() ? 0xFF7AF0DC : 0xFFFF7A8A, false);
+
+        String lockInfo = Component.translatable("gui.sakuramemorial.celestial.lock_status",
                 menu.isTimeLocked() ? "ON" : "OFF",
-                menu.isWeatherLocked() ? "ON" : "OFF");
-        g.drawString(font, lockInfo, 62, 99, 0xFFFFE09A, false);
-        g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, THEME.textDark(), false);
+                menu.isWeatherLocked() ? "ON" : "OFF").getString();
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, lockInfo, 152), 16, 112, 0xFFFFE09A, false);
+
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, THEME.textDark(), false);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0) {
-            int wx = wingX();
-            if (inside(mouseX, mouseY, wx, wingBtnY(0), 18, 18)) {
+            int wx = tabX();
+            if (GuideMeBridge.isLoaded() && inside(mouseX, mouseY, wx, tabY(0), BTN_SIZE, BTN_SIZE)) {
+                if (this.minecraft != null) {
+                    this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    if (this.minecraft.player != null) {
+                        GuideMeBridge.openPage(this.minecraft.player, "sakuramemorial/alice_in_wonderland/ae2_devices.md");
+                    }
+                }
+                return true;
+            }
+            if (inside(mouseX, mouseY, wx, tabY(1), BTN_SIZE, BTN_SIZE)) {
                 sendBtn(FourSuitCelestialAnchorMenu.BTN_LOCK_TIME);
                 return true;
             }
-            if (inside(mouseX, mouseY, wx, wingBtnY(1), 18, 18)) {
+            if (inside(mouseX, mouseY, wx, tabY(2), BTN_SIZE, BTN_SIZE)) {
                 sendBtn(FourSuitCelestialAnchorMenu.BTN_LOCK_WEATHER);
                 return true;
             }
             for (int i = 0; i < TIMES.length; i++) {
-                if (inside(mouseX, mouseY, leftPos + 8 + i * 40, topPos + 48, 38, 20)) {
+                if (inside(mouseX, mouseY, leftPos + 11 + i * 41, topPos + 50, 39, 20)) {
                     sendBtn(TIMES[i].ordinal());
                     return true;
                 }
             }
             for (int i = 0; i < WEATHERS.length; i++) {
-                if (inside(mouseX, mouseY, leftPos + 8 + i * 54, topPos + 72, 52, 20)) {
+                if (inside(mouseX, mouseY, leftPos + 11 + i * 55, topPos + 73, 52, 20)) {
                     sendBtn(WEATHERS[i].ordinal());
                     return true;
                 }
@@ -192,8 +223,24 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        int wx = wingX();
-        if (inside(mouseX, mouseY, wx, wingBtnY(0), 18, 18)) {
+        int maxTitleW = imageWidth - titleLabelX - 24;
+        if (font.width(title.getString()) > maxTitleW
+                && inside(mouseX, mouseY, leftPos + titleLabelX, topPos + titleLabelY, maxTitleW, font.lineHeight)) {
+            g.renderTooltip(font, title, mouseX, mouseY);
+            return;
+        }
+        if (inside(mouseX, mouseY, leftPos + imageWidth - LED_X_OFFSET, topPos + LED_Y_OFFSET, LED_W, LED_H)) {
+            g.renderTooltip(font, Component.translatable(menu.isOnline()
+                    ? "gui.sakuramemorial.grid_online"
+                    : "gui.sakuramemorial.grid_offline"), mouseX, mouseY);
+            return;
+        }
+        int wx = tabX();
+        if (GuideMeBridge.isLoaded() && inside(mouseX, mouseY, wx, tabY(0), BTN_SIZE, BTN_SIZE)) {
+            g.renderTooltip(font, Component.translatable("gui.sakuramemorial.open_guide"), mouseX, mouseY);
+            return;
+        }
+        if (inside(mouseX, mouseY, wx, tabY(1), BTN_SIZE, BTN_SIZE)) {
             WonderlandCelestialAction act = WonderlandCelestialAction.byTimeIndex(menu.getSelectedTimeIdx());
             List<Component> lines = new ArrayList<>();
             lines.add(Component.translatable("gui.sakuramemorial.celestial.lock_time").withStyle(ChatFormatting.GOLD));
@@ -205,7 +252,7 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
             g.renderTooltip(font, lines, Optional.empty(), mouseX, mouseY);
             return;
         }
-        if (inside(mouseX, mouseY, wx, wingBtnY(1), 18, 18)) {
+        if (inside(mouseX, mouseY, wx, tabY(2), BTN_SIZE, BTN_SIZE)) {
             WonderlandCelestialAction act = WonderlandCelestialAction.byWeatherIndex(menu.getSelectedWeatherIdx());
             g.renderTooltip(font, List.of(
                     Component.translatable("gui.sakuramemorial.celestial.lock_weather").withStyle(ChatFormatting.GOLD),
@@ -214,7 +261,7 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
             return;
         }
         for (int i = 0; i < TIMES.length; i++) {
-            if (inside(mouseX, mouseY, leftPos + 8 + i * 40, topPos + 48, 38, 20)) {
+            if (inside(mouseX, mouseY, leftPos + 11 + i * 41, topPos + 50, 39, 20)) {
                 List<Component> lines = new ArrayList<>();
                 lines.add(Component.translatable(TIMES[i].translationKey).withStyle(ChatFormatting.LIGHT_PURPLE));
                 lines.add(Component.literal(TIMES[i].formatCost(false)).withStyle(ChatFormatting.GRAY));
@@ -227,7 +274,7 @@ public class FourSuitCelestialAnchorScreen extends AbstractContainerScreen<FourS
             }
         }
         for (int i = 0; i < WEATHERS.length; i++) {
-            if (inside(mouseX, mouseY, leftPos + 8 + i * 54, topPos + 72, 52, 20)) {
+            if (inside(mouseX, mouseY, leftPos + 11 + i * 55, topPos + 73, 52, 20)) {
                 g.renderTooltip(font, List.of(
                         Component.translatable(WEATHERS[i].translationKey).withStyle(ChatFormatting.AQUA),
                         Component.literal(WEATHERS[i].formatCost(false)).withStyle(ChatFormatting.GRAY)

@@ -113,6 +113,7 @@ public final class SakuraTemplateStructurePiece extends TemplateStructurePiece i
                 .setRotation(rotation)
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(true)
+                .setKnownShape(true)
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
         if (processorList != null) {
             for (StructureProcessor proc : processorList.list()) {
@@ -168,7 +169,7 @@ public final class SakuraTemplateStructurePiece extends TemplateStructurePiece i
     private java.util.List<ResidentSlot> getWonderlandResidents() {
         if (this.templateName.endsWith("white_rabbit_house")) {
             return java.util.List.of(
-                    new ResidentSlot(new BlockPos(10, 2, 19), 0, 0)
+                    new ResidentSlot(new BlockPos(12, 2, 23), 0, 0)
             );
         }
         if (this.templateName.endsWith("mad_tea_party_pavilion")) {
@@ -231,13 +232,13 @@ public final class SakuraTemplateStructurePiece extends TemplateStructurePiece i
         net.minecraft.server.level.ServerLevel serverLevel = level.getLevel();
         var vaultData = com.sakurarina.sakuramemorial.worlddata.WonderlandKeyholeVaultSavedData.get(serverLevel);
         if (this.templateName.endsWith("white_rabbit_house")) {
-            BlockPos min = transformLocal(new BlockPos(16, 1, 6));
-            BlockPos max = transformLocal(new BlockPos(22, 6, 11));
+            BlockPos min = transformLocal(new BlockPos(18, 1, 9));
+            BlockPos max = transformLocal(new BlockPos(25, 6, 14));
             vaultData.registerVaultIfAbsent(
                     BoundingBox.fromCorners(min, max),
-                    transformLocal(new BlockPos(16, 2, 10)),
-                    transformLocal(new BlockPos(20, 2, 9)),
-                    transformLocal(new BlockPos(15, 2, 10))
+                    transformLocal(new BlockPos(18, 2, 13)),
+                    transformLocal(new BlockPos(23, 2, 12)),
+                    transformLocal(new BlockPos(17, 2, 13))
             );
         } else if (this.templateName.endsWith("queen_croquet_palace")) {
             BlockPos min = transformLocal(new BlockPos(32, 5, 131));
@@ -330,8 +331,14 @@ public final class SakuraTemplateStructurePiece extends TemplateStructurePiece i
             if (mob != null) {
                 mob.moveTo(worldPos.getX() + 0.5, worldPos.getY(), worldPos.getZ() + 0.5, 0.0F, 0.0F);
                 mob.setPersistenceRequired();
+                BlockPos homePos = (slot.kind() == 0 && this.templateName.endsWith("white_rabbit_house"))
+                        ? transformLocal(new BlockPos(12, 2, 13))
+                        : worldPos;
+                int homeRadius = (slot.kind() == 0 && this.templateName.endsWith("white_rabbit_house"))
+                        ? 12
+                        : getResidentHomeRadius(slot.kind());
                 com.sakurarina.sakuramemorial.entity.ai.WonderlandHomeHelper.bindHome(
-                        mob, worldPos, getResidentHomeRadius(slot.kind()));
+                        mob, homePos, homeRadius);
                 level.addFreshEntityWithPassengers(mob);
             }
         }

@@ -902,9 +902,11 @@ public enum SakuraMachineType implements StringRepresentable {
         if (stack.isEmpty() || this.functionSlotX < 0) {
             return false;
         }
-        // Starbreaker's top-left slot is a dedicated tool / special collector slot
+        // Starbreaker's top-left slot is a dedicated tool / special collector / right-click module slot
         if (this == SAKURA_STARBREAKER) {
             return ModItems.isPlaceholder(stack)
+                    || ModuleRecipeGroups.hasRecipeGroup(stack, ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK)
+                    || ModuleRecipeGroups.hasRecipeGroup(stack, ModuleRecipeGroups.WAXING)
                     || com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerHelper.isValidTool(stack)
                     || com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.isAllowedSpecialFunctionItem(stack);
         }

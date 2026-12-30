@@ -151,6 +151,10 @@ public final class ModuleRecipeGroups {
     public static final ResourceLocation CRYSTAL_AGGREGATOR = rl("ae2cs:crystal_aggregator");
     public static final ResourceLocation CREATE_ITEM_APPLICATION = rl("create:item_application");
 
+    // ==================== Sakura Starbreaker ====================
+    public static final ResourceLocation VANILLA_TOOL_RIGHT_CLICK = sm("vanilla_tool_right_click");
+    public static final ResourceLocation WAXING = sm("waxing");
+
     // ==================== Sakura Refluentor ====================
     public static final ResourceLocation DYEING = sm("dyeing");
     public static final ResourceLocation AE_CHARGER = rl("ae2:charger");
@@ -674,6 +678,8 @@ public final class ModuleRecipeGroups {
         reg(MALUM_SPIRIT_INFUSION, "malum", SakuraMachineType.SAKURA_FABRICATOR, SakuraMachineMode.FUSION_CRAFTING);
         reg(AD_ASTRA_NASA_WORKBENCH, "ad_astra", SakuraMachineType.SAKURA_FABRICATOR, SakuraMachineMode.FUSION_CRAFTING);
         reg(PNC_PRESSURE_CHAMBER, "pneumaticcraft", SakuraMachineType.SAKURA_FABRICATOR, SakuraMachineMode.FUSION_CRAFTING);
+        reg(VANILLA_TOOL_RIGHT_CLICK, null, SakuraMachineType.SAKURA_STARBREAKER, SakuraMachineMode.STARBREAKING);
+        reg(WAXING, null, SakuraMachineType.SAKURA_STARBREAKER, SakuraMachineMode.STARBREAKING);
     }
 
     private static void reg(ResourceLocation id, @Nullable String requiredModId, SakuraMachineType machine, SakuraMachineMode mode) {

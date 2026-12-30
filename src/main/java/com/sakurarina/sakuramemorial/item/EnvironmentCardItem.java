@@ -12,7 +12,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
@@ -98,7 +97,7 @@ public class EnvironmentCardItem extends Item implements IDynamicNameItem {
                 if (existing != null) {
                     stack.remove(ModDataComponents.ENVIRONMENT_CARD_DATA.get());
                     serverLevel.playSound(null, player.blockPosition(),
-                            SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 0.7F);
+                            com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.75F, 0.85F);
                     player.displayClientMessage(
                             Component.translatable("tooltip.sakuramemorial.env_card.msg.cleared")
                                     .withStyle(ChatFormatting.YELLOW),
@@ -130,7 +129,7 @@ public class EnvironmentCardItem extends Item implements IDynamicNameItem {
                 stack.set(ModDataComponents.ENVIRONMENT_CARD_DATA.get(),
                         new EnvironmentCardData(biomeId.toString(), 0, false, rgb, true));
                 serverLevel.playSound(null, pos,
-                        SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.2F);
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
                 player.displayClientMessage(
                         Component.translatable("tooltip.sakuramemorial.env_card.msg.sampled_biome",
                                 formatBiomeDisplay(biomeId, rgb)),
@@ -143,7 +142,7 @@ public class EnvironmentCardItem extends Item implements IDynamicNameItem {
                 stack.set(ModDataComponents.ENVIRONMENT_CARD_DATA.get(),
                         new EnvironmentCardData(dimId.toString(), 0, false, rgb, true));
                 serverLevel.playSound(null, player.blockPosition(),
-                        SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.2F);
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
                 player.displayClientMessage(
                         Component.translatable("tooltip.sakuramemorial.env_card.msg.sampled_dimension",
                                 formatDimensionDisplay(dimId, rgb)),
@@ -159,7 +158,7 @@ public class EnvironmentCardItem extends Item implements IDynamicNameItem {
                 stack.set(ModDataComponents.ENVIRONMENT_CARD_DATA.get(),
                         new EnvironmentCardData("", sampledY, isTop, rgb, true));
                 serverLevel.playSound(null, player.blockPosition(),
-                        SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.2F);
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
                 player.displayClientMessage(
                         Component.translatable("tooltip.sakuramemorial.env_card.msg.sampled_height",
                                 formatHeightDisplay(sampledY, isTop)),

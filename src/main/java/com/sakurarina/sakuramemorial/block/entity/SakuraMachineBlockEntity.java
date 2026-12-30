@@ -391,8 +391,15 @@ public class SakuraMachineBlockEntity extends BlockEntity
                     return com.sakurarina.sakuramemorial.machine.GeneratorFuelHelper.isAllowedSolidFuel(stack);
                 }
                 if (machineType == SakuraMachineType.SAKURA_STARBREAKER) {
+                    ItemStack fn = functionSlot.getStackInSlot(0);
+                    if (ModuleRecipeGroups.hasRecipeGroup(fn, ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK)) {
+                        return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.isAllowedInput(stack);
+                    }
+                    if (ModuleRecipeGroups.hasRecipeGroup(fn, ModuleRecipeGroups.WAXING)) {
+                        return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.isAllowedWaxingInput(stack);
+                    }
                     var specialMode = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper
-                            .detectMode(functionSlot.getStackInSlot(0));
+                            .detectMode(fn);
                     if (specialMode != com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.SpecialMode.NONE) {
                         return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper
                                 .isAllowedSpecialInput(specialMode, stack);
@@ -2720,8 +2727,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (!player.getAbilities().instabuild) {
             coinStack.shrink(1);
         }
-        level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.25F);
+        level.playSound(null, worldPosition,
+                com.sakurarina.sakuramemorial.sound.ModSounds.MACHINE_INTERACT.get(),
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.fathomless_coin.success", task.batchCount()), true);
         setChanged();
@@ -2734,6 +2742,12 @@ public class SakuraMachineBlockEntity extends BlockEntity
             return false;
         }
         ItemStack rawTool = functionSlot.getStackInSlot(0);
+        if (ModuleRecipeGroups.hasRecipeGroup(rawTool, ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK)) {
+            return tickStarbreakerRightClick(serverLevel, 10000);
+        }
+        if (ModuleRecipeGroups.hasRecipeGroup(rawTool, ModuleRecipeGroups.WAXING)) {
+            return tickStarbreakerWaxing(10000);
+        }
         var specialMode = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.detectMode(rawTool);
         if (specialMode != com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.SpecialMode.NONE) {
             return tryInstantCompleteStarbreakerSpecial(player, coinStack, serverLevel, specialMode, rawTool);
@@ -2881,8 +2895,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (!player.getAbilities().instabuild) {
             coinStack.shrink(1);
         }
-        level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.25F);
+        level.playSound(null, worldPosition,
+                com.sakurarina.sakuramemorial.sound.ModSounds.MACHINE_INTERACT.get(),
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.fathomless_coin.success", totalBatches), true);
         setChanged();
@@ -3331,8 +3346,9 @@ public class SakuraMachineBlockEntity extends BlockEntity
         if (!player.getAbilities().instabuild) {
             coinStack.shrink(1);
         }
-        level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.25F);
+        level.playSound(null, worldPosition,
+                com.sakurarina.sakuramemorial.sound.ModSounds.MACHINE_INTERACT.get(),
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.fathomless_coin.success", totalBatches), true);
         setChanged();
@@ -3363,6 +3379,12 @@ public class SakuraMachineBlockEntity extends BlockEntity
             return false;
         }
         ItemStack rawTool = functionSlot.getStackInSlot(0);
+        if (ModuleRecipeGroups.hasRecipeGroup(rawTool, ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK)) {
+            return tickStarbreakerRightClick(serverLevel, ticks);
+        }
+        if (ModuleRecipeGroups.hasRecipeGroup(rawTool, ModuleRecipeGroups.WAXING)) {
+            return tickStarbreakerWaxing(ticks);
+        }
         var specialMode = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.detectMode(rawTool);
         if (specialMode != com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerSpecialHelper.SpecialMode.NONE) {
             return tickStarbreakerSpecial(serverLevel, ticks, specialMode, rawTool);
@@ -3501,6 +3523,246 @@ public class SakuraMachineBlockEntity extends BlockEntity
             setChanged();
         }
         return anyWorked || anyCompleted;
+    }
+
+    private boolean tickStarbreakerRightClick(net.minecraft.server.level.ServerLevel serverLevel, int ticks) {
+        setStarbreakerStatusKey("");
+        int slotCount = Math.min(16, inputItems.getSlots());
+        boolean anyWorked = false;
+        boolean anyCompleted = false;
+        int bestProg = 0;
+        int bestMax = 0;
+        double bestRatio = -1.0;
+
+        int effDuration = Math.max(1, upgradeStats.effectiveDuration(
+                com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.BASE_TICKS));
+        double rawPerBlock = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerHelper.BASE_ENERGY_PER_TICK_PER_SLOT
+                * upgradeStats.powerMultiplier() * (double) effDuration;
+        double minPerBlock = (double) com.sakurarina.sakuramemorial.config.SakuraServerConfig
+                .getStarbreakerMinEnergyPerBlock();
+        double perBlockEnergy = (!Double.isFinite(rawPerBlock) || rawPerBlock < 0.0)
+                ? (Double.MAX_VALUE / 4.0)
+                : Math.min(Double.MAX_VALUE / 4.0, Math.max(minPerBlock, rawPerBlock));
+
+        for (int s = 0; s < slotCount; s++) {
+            ItemStack inStack = inputItems.getStackInSlot(s);
+            if (inStack.isEmpty() || ModItems.isPlaceholder(inStack)) {
+                starbreakerProgress[s] = 0;
+                starbreakerMaxProgress[s] = 0;
+                starbreakerLastItem[s] = null;
+                continue;
+            }
+            var outcomes = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.resolveOutcomes(inStack);
+            if (outcomes.isEmpty()) {
+                starbreakerProgress[s] = 0;
+                starbreakerMaxProgress[s] = 0;
+                starbreakerLastItem[s] = null;
+                continue;
+            }
+            // Respect machine whitelist when a block has multiple right-click tool outputs (e.g. dirt -> farmland vs dirt_path)
+            var chosen = outcomes.get(0);
+            if (hasActiveWhitelist()) {
+                var matched = outcomes.stream()
+                        .filter(o -> {
+                            for (int w = 0; w < whitelistItems.getSlots(); w++) {
+                                ItemStack wt = whitelistItems.getStackInSlot(w);
+                                if (!wt.isEmpty() && matchesAnyWhitelistOutput(o.outputs(), Optional.empty(), wt)) {
+                                    return true;
+                                }
+                            }
+                            return false;
+                        })
+                        .findFirst();
+                if (matched.isEmpty()) {
+                    starbreakerProgress[s] = 0;
+                    starbreakerMaxProgress[s] = 0;
+                    continue;
+                }
+                chosen = matched.get();
+            }
+
+            if (starbreakerLastItem[s] != inStack.getItem()) {
+                starbreakerProgress[s] = 0;
+                starbreakerLastItem[s] = inStack.getItem();
+            }
+            starbreakerMaxProgress[s] = effDuration;
+
+            if (starbreakerProgress[s] < effDuration) {
+                int step = Math.min(Math.max(1, ticks), effDuration - starbreakerProgress[s]);
+                double neededPower = (perBlockEnergy / (double) effDuration) * (double) step;
+                if (!consumeEnergy(neededPower)) {
+                    break;
+                }
+                starbreakerProgress[s] += step;
+                anyWorked = true;
+            }
+
+            if (starbreakerProgress[s] >= effDuration) {
+                int maxBatch = Math.max(1, Math.min(upgradeStats.parallelCount(), inStack.getCount()));
+                int doneCount = 0;
+                for (int b = 0; b < maxBatch; b++) {
+                    List<ItemStack> outs = chosen.copyOutputs();
+                    if (!canFitOutputs(outs, Optional.empty())) {
+                        break;
+                    }
+                    if (b > 0 && !consumeEnergy(perBlockEnergy)) {
+                        break;
+                    }
+                    inputItems.extractItem(s, 1, false);
+                    deliverOutputs(outs, Optional.empty());
+                    doneCount++;
+                }
+                if (doneCount > 0) {
+                    starbreakerProgress[s] = 0;
+                    anyCompleted = true;
+                    anyWorked = true;
+                    if (redstoneMode == RedstoneControlMode.PULSE && pulsePending) {
+                        pulsePending = false;
+                    }
+                } else {
+                    starbreakerProgress[s] = effDuration;
+                }
+            }
+
+            double ratio = (double) starbreakerProgress[s] / (double) effDuration;
+            if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestProg = starbreakerProgress[s];
+                bestMax = effDuration;
+            }
+        }
+
+        this.progress = bestProg;
+        this.maxProgress = bestMax;
+        if (anyCompleted) {
+            pushOutputsToAeOnRecipeComplete();
+        }
+        if (anyWorked) {
+            setChanged();
+        }
+        return anyWorked;
+    }
+
+    private boolean tickStarbreakerWaxing(int ticks) {
+        setStarbreakerStatusKey("");
+        int slotCount = Math.min(16, inputItems.getSlots());
+        boolean anyWorked = false;
+        boolean anyCompleted = false;
+        int bestProg = 0;
+        int bestMax = 0;
+        double bestRatio = -1.0;
+
+        int effDuration = Math.max(1, upgradeStats.effectiveDuration(
+                com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.BASE_TICKS));
+        double rawPerBlock = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerHelper.BASE_ENERGY_PER_TICK_PER_SLOT
+                * upgradeStats.powerMultiplier() * (double) effDuration;
+        double minPerBlock = (double) com.sakurarina.sakuramemorial.config.SakuraServerConfig
+                .getStarbreakerMinEnergyPerBlock();
+        double perBlockEnergy = (!Double.isFinite(rawPerBlock) || rawPerBlock < 0.0)
+                ? (Double.MAX_VALUE / 4.0)
+                : Math.min(Double.MAX_VALUE / 4.0, Math.max(minPerBlock, rawPerBlock));
+
+        for (int s = 0; s < slotCount; s++) {
+            ItemStack inStack = inputItems.getStackInSlot(s);
+            if (inStack.isEmpty() || ModItems.isPlaceholder(inStack) || inStack.is(net.minecraft.world.item.Items.HONEYCOMB)) {
+                starbreakerProgress[s] = 0;
+                starbreakerMaxProgress[s] = 0;
+                starbreakerLastItem[s] = null;
+                continue;
+            }
+            ItemStack waxed = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.resolveWaxedOutput(inStack);
+            if (waxed == null) {
+                starbreakerProgress[s] = 0;
+                starbreakerMaxProgress[s] = 0;
+                starbreakerLastItem[s] = null;
+                continue;
+            }
+            int honeycombTotal = 0;
+            for (int h = 0; h < slotCount; h++) {
+                ItemStack hs = inputItems.getStackInSlot(h);
+                if (hs.is(net.minecraft.world.item.Items.HONEYCOMB)) {
+                    honeycombTotal += hs.getCount();
+                }
+            }
+            if (honeycombTotal <= 0) {
+                starbreakerProgress[s] = 0;
+                starbreakerMaxProgress[s] = 0;
+                continue;
+            }
+
+            if (starbreakerLastItem[s] != inStack.getItem()) {
+                starbreakerProgress[s] = 0;
+                starbreakerLastItem[s] = inStack.getItem();
+            }
+            starbreakerMaxProgress[s] = effDuration;
+
+            if (starbreakerProgress[s] < effDuration) {
+                int step = Math.min(Math.max(1, ticks), effDuration - starbreakerProgress[s]);
+                double neededPower = (perBlockEnergy / (double) effDuration) * (double) step;
+                if (!consumeEnergy(neededPower)) {
+                    break;
+                }
+                starbreakerProgress[s] += step;
+                anyWorked = true;
+            }
+
+            if (starbreakerProgress[s] >= effDuration) {
+                int maxBatch = Math.max(1, Math.min(upgradeStats.parallelCount(), Math.min(inStack.getCount(), honeycombTotal)));
+                int doneCount = 0;
+                for (int b = 0; b < maxBatch; b++) {
+                    List<ItemStack> outs = List.of(waxed.copy());
+                    if (!canFitOutputs(outs, Optional.empty())) {
+                        break;
+                    }
+                    if (b > 0 && !consumeEnergy(perBlockEnergy)) {
+                        break;
+                    }
+                    // Consume 1 honeycomb from input slots
+                    boolean consumedHoney = false;
+                    for (int h = 0; h < slotCount; h++) {
+                        if (inputItems.getStackInSlot(h).is(net.minecraft.world.item.Items.HONEYCOMB)) {
+                            if (!inputItems.extractItem(h, 1, false).isEmpty()) {
+                                consumedHoney = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!consumedHoney) {
+                        break;
+                    }
+                    inputItems.extractItem(s, 1, false);
+                    deliverOutputs(outs, Optional.empty());
+                    doneCount++;
+                }
+                if (doneCount > 0) {
+                    starbreakerProgress[s] = 0;
+                    anyCompleted = true;
+                    anyWorked = true;
+                    if (redstoneMode == RedstoneControlMode.PULSE && pulsePending) {
+                        pulsePending = false;
+                    }
+                } else {
+                    starbreakerProgress[s] = effDuration;
+                }
+            }
+
+            double ratio = (double) starbreakerProgress[s] / (double) effDuration;
+            if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestProg = starbreakerProgress[s];
+                bestMax = effDuration;
+            }
+        }
+
+        this.progress = bestProg;
+        this.maxProgress = bestMax;
+        if (anyCompleted) {
+            pushOutputsToAeOnRecipeComplete();
+        }
+        if (anyWorked) {
+            setChanged();
+        }
+        return anyWorked;
     }
 
     private boolean tickStarbreakerSpecial(

@@ -131,7 +131,8 @@ public class DreamwandItem extends Item {
                                     .withStyle(ChatFormatting.GREEN),
                             true
                     );
-                    level.playSound(null, clickedPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.3F);
+                    level.playSound(null, clickedPos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_CAST.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -180,7 +181,8 @@ public class DreamwandItem extends Item {
                                     .withStyle(ChatFormatting.LIGHT_PURPLE),
                             true
                     );
-                    level.playSound(null, clickedPos, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 0.85F, 1.35F);
+                    level.playSound(null, clickedPos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_CAST.get(), SoundSource.PLAYERS, 0.85F, 1.08F);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -197,7 +199,8 @@ public class DreamwandItem extends Item {
                                     .withStyle(ChatFormatting.LIGHT_PURPLE),
                             true
                     );
-                    level.playSound(null, anchor, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 0.85F, 1.25F);
+                    level.playSound(null, anchor,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_CAST.get(), SoundSource.PLAYERS, 0.85F, 0.95F);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }

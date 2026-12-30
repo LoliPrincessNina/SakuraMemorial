@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -42,11 +41,14 @@ import java.util.UUID;
 /**
  * Global NeoForge event handlers for {@link IcyEntity}:
  * <ul>
- *     <li>Projectile reflection for all non-ice projectiles hitting Icy (preserving Master as Owner if shot by Master,
- *     otherwise reassigning Owner to Icy). Ice projectiles ({@code #sakuramemorial:ice_projectiles}) are never reflected
- *     and pass through to heal Icy.</li>
- *     <li>Owner death handling: removes loaded Icy with her 12-bolt exit barrage and clears {@link IcySavedData}.</li>
- *     <li>Immediate Cryo-Saber tooltip state sync on dimension change.</li>
+ * <li>Projectile reflection for all non-ice projectiles hitting Icy (preserving
+ * Master as Owner if shot by Master,
+ * otherwise reassigning Owner to Icy). Ice projectiles
+ * ({@code #sakuramemorial:ice_projectiles}) are never reflected
+ * and pass through to heal Icy.</li>
+ * <li>Owner death handling: removes loaded Icy with her 12-bolt exit barrage
+ * and clears {@link IcySavedData}.</li>
+ * <li>Immediate Cryo-Saber tooltip state sync on dimension change.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = SakuraMemorial.MOD_ID)
@@ -54,8 +56,8 @@ public final class IcyEvents {
 
     private static final String ICY_DEFLECTED_TICK_KEY = "sakuramemorial_icy_deflected_tick";
     private static final String ICY_DEFLECTED_BY_KEY = "sakuramemorial_icy_deflected_by";
-    private static final DustParticleOptions ICY_DEFLECT_SPARK =
-            new DustParticleOptions(new Vector3f(0.42F, 0.90F, 1.00F), 1.05F);
+    private static final DustParticleOptions ICY_DEFLECT_SPARK = new DustParticleOptions(
+            new Vector3f(0.42F, 0.90F, 1.00F), 1.05F);
 
     private IcyEvents() {
     }
@@ -73,7 +75,8 @@ public final class IcyEvents {
     }
 
     /**
-     * Prevents Icy's owner from left-click attacking her while holding any item from this mod
+     * Prevents Icy's owner from left-click attacking her while holding any item
+     * from this mod
      * or while wearing a powered Cryo-Soul in the active cryo_soul slot.
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -88,9 +91,11 @@ public final class IcyEvents {
     /**
      * Blocks:
      * <ul>
-     *   <li>All non-ice damage during Icy's 3s post-totem invulnerability window</li>
-     *   <li>All non-ice damage from Icy's owner when wearing a powered Cryo-Soul (0 AE)</li>
-     *   <li>Direct player-attack damage (e.g. sword sweep) when owner is holding any item from this mod</li>
+     * <li>All non-ice damage during Icy's 3s post-totem invulnerability window</li>
+     * <li>All non-ice damage from Icy's owner when wearing a powered Cryo-Soul (0
+     * AE)</li>
+     * <li>Direct player-attack damage (e.g. sword sweep) when owner is holding any
+     * item from this mod</li>
      * </ul>
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -98,21 +103,24 @@ public final class IcyEvents {
         if (!(event.getEntity() instanceof IcyEntity icy)) {
             return;
         }
-        // Always let freezing damage / ice projectiles reach IcyEntity#hurt so she absorbs & heals
+        // Always let freezing damage / ice projectiles reach IcyEntity#hurt so she
+        // absorbs & heals
         boolean isIceHeal = event.getSource().is(DamageTypeTags.IS_FREEZING)
                 || (event.getSource().getDirectEntity() != null
-                && event.getSource().getDirectEntity().getType().is(ModTags.EntityTypes.ICE_PROJECTILES));
+                        && event.getSource().getDirectEntity().getType().is(ModTags.EntityTypes.ICE_PROJECTILES));
         if (isIceHeal) {
             return;
         }
 
-        // 1. Post-totem 3-second (60 ticks) true invulnerability window (immune to everything except /kill)
+        // 1. Post-totem 3-second (60 ticks) true invulnerability window (immune to
+        // everything except /kill)
         if (icy.getTotemInvulnTicks() > 0 && !event.getSource().is(DamageTypes.GENERIC_KILL)) {
             event.setCanceled(true);
             return;
         }
 
-        // 2. Cryo-Soul: complete immunity to all owner friendly fire (melee, projectiles, AoE, etc.)
+        // 2. Cryo-Soul: complete immunity to all owner friendly fire (melee,
+        // projectiles, AoE, etc.)
         Entity attacker = event.getSource().getEntity();
         Entity direct = event.getSource().getDirectEntity();
         Player ownerAttacker = null;
@@ -150,7 +158,8 @@ public final class IcyEvents {
             return;
         }
 
-        // Ice projectiles (snowball, icy_bolt, etc.) are NOT reflected — let them impact & heal Icy
+        // Ice projectiles (snowball, icy_bolt, etc.) are NOT reflected — let them
+        // impact & heal Icy
         if (projectile.getType().is(ModTags.EntityTypes.ICE_PROJECTILES)) {
             return;
         }
@@ -203,7 +212,8 @@ public final class IcyEvents {
             projectile.xRotO = projectile.getXRot();
         }
 
-        // Push slightly outside Icy's bounding box along the reversed path so it leaves cleanly
+        // Push slightly outside Icy's bounding box along the reversed path so it leaves
+        // cleanly
         Vec3 nudge = reversed.normalize().scale(0.25);
         projectile.setPos(projectile.getX() + nudge.x, projectile.getY() + nudge.y, projectile.getZ() + nudge.z);
 
@@ -223,9 +233,7 @@ public final class IcyEvents {
         persistent.putUUID(ICY_DEFLECTED_BY_KEY, icy.getUUID());
 
         serverLevel.playSound(null, projectile.getX(), projectile.getY(), projectile.getZ(),
-                SoundEvents.SHIELD_BLOCK, SoundSource.NEUTRAL, 0.65F, 1.45F);
-        serverLevel.playSound(null, projectile.getX(), projectile.getY(), projectile.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.70F, 1.7F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_PARRY.get(), SoundSource.NEUTRAL, 0.8F, 1.08F);
         serverLevel.sendParticles(ICY_DEFLECT_SPARK,
                 projectile.getX(), projectile.getY(), projectile.getZ(), 8, 0.15, 0.15, 0.15, 0.0);
         serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
@@ -233,8 +241,10 @@ public final class IcyEvents {
     }
 
     /**
-     * Secondary highest-priority guard for Cryo-Soul's one-time Totem of Undying on {@link LivingDeathEvent}
-     * (primary interception already runs at the very top of {@link IcyEntity#die(net.minecraft.world.damagesource.DamageSource)}
+     * Secondary highest-priority guard for Cryo-Soul's one-time Totem of Undying on
+     * {@link LivingDeathEvent}
+     * (primary interception already runs at the very top of
+     * {@link IcyEntity#die(net.minecraft.world.damagesource.DamageSource)}
      * before {@code super.die()} or the 12-bolt exit barrage can execute).
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)

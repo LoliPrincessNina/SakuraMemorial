@@ -117,7 +117,8 @@ public class JabberwockEntity extends Monster {
             this.breathCooldown = 90;
             Vec3 eye = this.getEyePosition();
             Vec3 dir = target.getEyePosition().subtract(eye).normalize();
-            sl.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.HOSTILE, 1.0F, 0.7F);
+            sl.playSound(null, this.blockPosition(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.JABBERWOCK_BREATH.get(), SoundSource.HOSTILE, 1.05F, 1.0F);
             for (int step = 1; step <= 8; step++) {
                 Vec3 p = eye.add(dir.scale(step * 1.15));
                 sl.sendParticles(ParticleTypes.DRAGON_BREATH, p.x, p.y, p.z, 5, 0.45, 0.35, 0.45, 0.02);
@@ -178,6 +179,6 @@ public class JabberwockEntity extends Monster {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WITHER_DEATH;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.JABBERWOCK_DEATH.get();
     }
 }

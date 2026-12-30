@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -92,13 +91,13 @@ public class WhiteRabbitEggItem extends Item {
     }
 
     public static boolean spawnRabbit(
-            ServerLevel level, ItemStack stack, Player player, BlockPos pos, boolean alignAbove
-    ) {
+            ServerLevel level, ItemStack stack, Player player, BlockPos pos, boolean alignAbove) {
         WhiteRabbitEntity rabbit = ModEntities.WHITE_RABBIT.get().spawn(
                 level, stack, player, pos, MobSpawnType.SPAWN_EGG, true, alignAbove);
         if (rabbit != null) {
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, 1.35F);
-            level.playSound(null, pos, SoundEvents.RABBIT_AMBIENT, SoundSource.NEUTRAL, 0.8F, 1.15F);
+            level.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.PLUSH_SQUEAK_CHIME.get(), SoundSource.NEUTRAL, 0.9F,
+                    1.05F);
             return true;
         }
         return false;

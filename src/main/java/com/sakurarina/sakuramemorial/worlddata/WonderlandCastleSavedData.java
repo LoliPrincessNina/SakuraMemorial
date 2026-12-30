@@ -271,6 +271,16 @@ public class WonderlandCastleSavedData extends SavedData {
         return get(level).findActiveCastleContaining(pos) != null;
     }
 
+    public static boolean isPlayerInActiveQueenCombat(ServerLevel level, UUID playerId, BlockPos pos) {
+        for (CastleRecord rec : get(level).castles.values()) {
+            if (rec.state == CastleState.ACTIVE_COMBAT
+                    && (rec.lockedCombatants.contains(playerId) || rec.castleBox.isInside(pos))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Handles the 2-step confirmation, Castle structure repair (preserving empty chests),
      * guard replenishment, combat lock, and Queen of Hearts summoning at the Trial Altar.
@@ -338,15 +348,9 @@ public class WonderlandCastleSavedData extends SavedData {
 
         repairCastleStructure(level, castle);
 
-        castle.state = CastleState.ACTIVE_COMBAT;
+        // Stay dormant on throne until the player right-clicks the Queen to start the trial
+        castle.state = CastleState.PROHIBITED_DORMANT;
         castle.lockedCombatants.clear();
-        for (ServerPlayer sp : level.players()) {
-            if (!sp.isCreative() && !sp.isSpectator() && !sp.isFakePlayer()
-                    && castle.castleBox.isInside(sp.blockPosition())) {
-                castle.lockedCombatants.add(sp.getUUID());
-            }
-        }
-        castle.lockedCombatants.add(player.getUUID());
 
         // Replenish 8 Card Soldiers across the Grand Royal Citadel
         BlockPos[] guardLocals = {
@@ -359,14 +363,20 @@ public class WonderlandCastleSavedData extends SavedData {
                 new BlockPos(56, 5, 112),
                 new BlockPos(80, 5, 112)
         };
-        for (int s = 0; s < guardLocals.length; s++) {
+        // Replenish resident Card Soldiers across the Grand Royal Citadel up to 8 total (no duplicate stacking!)
+        int existingGuards = level.getEntitiesOfClass(
+                CardSoldierEntity.class,
+                net.minecraft.world.phys.AABB.of(castle.castleBox),
+                cs -> cs.isAlive() && !cs.isSummonedMinion()).size();
+        int toSpawn = Math.max(0, guardLocals.length - existingGuards);
+        for (int s = 0; s < toSpawn; s++) {
             BlockPos wp = castle.localToWorld(guardLocals[s]);
             CardSoldierEntity cs = ModEntities.CARD_SOLDIER.get().create(level);
             if (cs != null) {
                 cs.setSuit(s % 4);
-                cs.markAsSummonedMinion(null);
                 cs.moveTo(wp.getX() + 0.5, wp.getY(), wp.getZ() + 0.5, 0.0F, 0.0F);
                 cs.setPersistenceRequired();
+                com.sakurarina.sakuramemorial.entity.ai.WonderlandHomeHelper.bindHome(cs, wp, 14);
                 level.addFreshEntity(cs);
             }
         }
@@ -383,7 +393,8 @@ public class WonderlandCastleSavedData extends SavedData {
         }
         sd.setDirty();
 
-        level.playSound(null, qPos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.9F, 1.0F);
+        level.playSound(null, qPos,
+                com.sakurarina.sakuramemorial.sound.ModSounds.QUEEN_SUMMON.get(), SoundSource.HOSTILE, 1.05F, 1.0F);
         level.sendParticles(ParticleTypes.CHERRY_LEAVES,
                 qPos.getX() + 0.5, qPos.getY() + 1.5, qPos.getZ() + 0.5, 48, 2.0, 2.0, 2.0, 0.08);
         player.sendSystemMessage(
@@ -409,12 +420,22 @@ public class WonderlandCastleSavedData extends SavedData {
             chestWorlds.add(castle.localToWorld(lc));
         }
 
+        // Preserve any unlooted Queen victory chest contents before castle repair wipes blocks
+        BlockPos rewardChestPos = castle.localToWorld(new BlockPos(68, 6, 120));
+        if (level.getBlockEntity(rewardChestPos) instanceof net.minecraft.world.Container rewardCont) {
+            net.minecraft.world.Containers.dropContents(level, rewardChestPos, rewardCont);
+            rewardCont.clearContent();
+        }
+
         // Wipe any player-placed blocks/fluids above the floor plinth before restoring template
+        // Use UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE (18) so carpets/torches don't pop off as drops!
+        int silentFlags = net.minecraft.world.level.block.Block.UPDATE_CLIENTS
+                | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
         for (BlockPos p : BlockPos.betweenClosed(
                 castle.castleBox.minX(), castle.castleBox.minY() + 3, castle.castleBox.minZ(),
                 castle.castleBox.maxX(), castle.castleBox.maxY(), castle.castleBox.maxZ())) {
             if (!level.getBlockState(p).isAir() || !level.getFluidState(p).isEmpty()) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), silentFlags);
             }
         }
 
@@ -426,7 +447,7 @@ public class WonderlandCastleSavedData extends SavedData {
             settings.addProcessor(new com.sakurarina.sakuramemorial.worldgen.processor.AliceWonderlandStructureProcessor(
                     com.sakurarina.sakuramemorial.worldgen.ModLootTables.QUEEN_CROQUET_PALACE_CHEST));
         }
-        template.placeInWorld(level, castle.templateOrigin, castle.templateOrigin, settings, level.random, 2);
+        template.placeInWorld(level, castle.templateOrigin, castle.templateOrigin, settings, level.random, silentFlags);
 
         if (castle.chestsLootedOnce) {
             for (BlockPos cw : chestWorlds) {

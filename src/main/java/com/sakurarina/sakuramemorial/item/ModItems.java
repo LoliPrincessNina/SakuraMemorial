@@ -521,7 +521,7 @@ public class ModItems {
 
         public static final DeferredItem<WonderlandDishItem> QUEEN_STOLEN_BERRY_TART = registerItem(
                         "queen_stolen_berry_tart",
-                        () -> new WonderlandDishItem(SakuraNameStyle.TIER_SUPREME, 16, false,
+                        () -> new WonderlandDishItem(SakuraNameStyle.TIER_SUPREME, 64, false,
                                         new net.minecraft.world.food.FoodProperties.Builder()
                                                         .nutrition(9).saturationModifier(0.9F).alwaysEdible()
                                                         .effect(() -> new net.minecraft.world.effect.MobEffectInstance(
@@ -533,7 +533,7 @@ public class ModItems {
 
         public static final DeferredItem<WonderlandDishItem> MAD_TEA_GLAZED_HARE = registerItem(
                         "mad_tea_glazed_hare",
-                        () -> new WonderlandDishItem(SakuraNameStyle.WONDERLAND_CORE, 16, false,
+                        () -> new WonderlandDishItem(SakuraNameStyle.WONDERLAND_CORE, 64, false,
                                         new net.minecraft.world.food.FoodProperties.Builder()
                                                         .nutrition(12).saturationModifier(0.95F).alwaysEdible()
                                                         .usingConvertsTo(net.minecraft.world.item.Items.BOWL)
@@ -548,7 +548,7 @@ public class ModItems {
 
         public static final DeferredItem<WonderlandDishItem> CAUCUS_HERB_ROAST_DODO = registerItem(
                         "caucus_herb_roast_dodo",
-                        () -> new WonderlandDishItem(SakuraNameStyle.WONDERLAND_BARRIER, 16, false,
+                        () -> new WonderlandDishItem(SakuraNameStyle.WONDERLAND_BARRIER, 64, false,
                                         new net.minecraft.world.food.FoodProperties.Builder()
                                                         .nutrition(13).saturationModifier(0.95F)
                                                         .usingConvertsTo(net.minecraft.world.item.Items.BOWL)
@@ -563,7 +563,7 @@ public class ModItems {
 
         public static final DeferredItem<WonderlandDishItem> TULGEY_MUSHROOM_GRYPHON_STEW = registerItem(
                         "tulgey_mushroom_gryphon_stew",
-                        () -> new WonderlandDishItem(SakuraNameStyle.GLACIAL, 16, false,
+                        () -> new WonderlandDishItem(SakuraNameStyle.GLACIAL, 64, false,
                                         new net.minecraft.world.food.FoodProperties.Builder()
                                                         .nutrition(14).saturationModifier(1.0F).alwaysEdible()
                                                         .usingConvertsTo(net.minecraft.world.item.Items.BOWL)
@@ -578,7 +578,7 @@ public class ModItems {
 
         public static final DeferredItem<WonderlandDishItem> ROYAL_JABBERWOCK_BANQUET = registerItem(
                         "royal_jabberwock_banquet",
-                        () -> new WonderlandDishItem(SakuraNameStyle.TIER_SUPREME, 16, true,
+                        () -> new WonderlandDishItem(SakuraNameStyle.TIER_SUPREME, 64, true,
                                         new net.minecraft.world.food.FoodProperties.Builder()
                                                         .nutrition(18).saturationModifier(1.1F).alwaysEdible()
                                                         .usingConvertsTo(net.minecraft.world.item.Items.BOWL)

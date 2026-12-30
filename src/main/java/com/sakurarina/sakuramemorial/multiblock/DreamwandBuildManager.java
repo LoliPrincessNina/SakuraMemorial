@@ -262,7 +262,8 @@ public final class DreamwandBuildManager {
                         .withStyle(ChatFormatting.AQUA),
                 true
         );
-        level.playSound(null, controllerPos, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7F, 1.35F);
+        level.playSound(null, controllerPos,
+                com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_BUILD_START.get(), SoundSource.PLAYERS, 0.85F, 1.0F);
     }
 
     private static int initConflictOrUnloaded(int v) {
@@ -640,7 +641,8 @@ public final class DreamwandBuildManager {
                         .withStyle(ChatFormatting.GOLD),
                 true
         );
-        level.playSound(null, controllerPos, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.7F, 1.15F);
+        level.playSound(null, controllerPos,
+                com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_BUILD_START.get(), SoundSource.PLAYERS, 0.8F, 0.88F);
     }
 
     @SubscribeEvent
@@ -1062,7 +1064,8 @@ public final class DreamwandBuildManager {
                 }
             }
 
-            level.playSound(null, controllerPos, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 1.25F);
+            level.playSound(null, controllerPos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_BUILD_COMPLETE.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
         }
 
         // ==================== Smart Unit Slot Filling (Highest Tier First + Blank Fallback) ====================
@@ -1798,7 +1801,8 @@ public final class DreamwandBuildManager {
                         blueprintType.displayName(),
                         removedCount
                 ).withStyle(ChatFormatting.RED));
-                level.playSound(null, controllerPos, SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.85F, 1.0F);
+                level.playSound(null, controllerPos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_BUILD_ERROR.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
             } else {
                 player.sendSystemMessage(Component.translatable(
                         "message.sakuramemorial.dreamwand.dismantle_done",
@@ -1806,7 +1810,8 @@ public final class DreamwandBuildManager {
                         removedCount,
                         skippedCount
                 ).withStyle(ChatFormatting.GREEN));
-                level.playSound(null, controllerPos, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.65F, 0.95F);
+                level.playSound(null, controllerPos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_BUILD_COMPLETE.get(), SoundSource.PLAYERS, 0.85F, 0.92F);
             }
         }
     }

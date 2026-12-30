@@ -35,7 +35,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
@@ -81,12 +80,16 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 /**
- * Standard zero-cost generic Wrench integration for {@link CosmiliteOmniToolItem}.
+ * Standard zero-cost generic Wrench integration for
+ * {@link CosmiliteOmniToolItem}.
  * <ul>
- * <li>Supports AE2, Ender IO, Powah, Ad Astra, Oritech, AE2LT, Sakura Memorial machines,
- * and generic rotatable blocks via standard wrench tags and rotation/dismantle hooks.</li>
+ * <li>Supports AE2, Ender IO, Powah, Ad Astra, Oritech, AE2LT, Sakura Memorial
+ * machines,
+ * and generic rotatable blocks via standard wrench tags and rotation/dismantle
+ * hooks.</li>
  * <li>Works even when the Omni-Tool has 0 AE energy (always 0 AE cost).</li>
- * <li>When the Wrench toggle is disabled in the GUI, guards against external tag-based wrench event hooks
+ * <li>When the Wrench toggle is disabled in the GUI, guards against external
+ * tag-based wrench event hooks
  * so no rotation or dismantling can occur.</li>
  * </ul>
  */
@@ -96,31 +99,41 @@ public final class CosmiliteOmniToolWrenchCompat {
     private record ActiveOmniBreakCapture(BlockPos pos, UUID playerId, long gameTime) {
     }
 
-    private static final Map<net.minecraft.resources.ResourceKey<Level>, Map<BlockPos, ActiveOmniBreakCapture>> ACTIVE_BREAK_CAPTURES =
-            new ConcurrentHashMap<>();
+    private static final Map<net.minecraft.resources.ResourceKey<Level>, Map<BlockPos, ActiveOmniBreakCapture>> ACTIVE_BREAK_CAPTURES = new ConcurrentHashMap<>();
 
     private static final ThreadLocal<Boolean> IS_CHAIN_MINING = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
-    // Cached optional mod classes & methods (soft reflection, zero hard dependencies)
+    // Cached optional mod classes & methods (soft reflection, zero hard
+    // dependencies)
     private static volatile boolean reflectionInitialized = false;
     private static volatile boolean createGogglesRegistered = false;
-    @Nullable private static Class<?> enderIoWrenchableClass;
-    @Nullable private static Class<?> powahEnergyBlockClass;
-    @Nullable private static Class<?> powahEnergizingOrbClass;
-    @Nullable private static Class<?> ae2ltDisassemblableClass;
+    @Nullable
+    private static Class<?> enderIoWrenchableClass;
+    @Nullable
+    private static Class<?> powahEnergyBlockClass;
+    @Nullable
+    private static Class<?> powahEnergizingOrbClass;
+    @Nullable
+    private static Class<?> ae2ltDisassemblableClass;
 
-    @Nullable private static Class<?> adAstraWrenchableClass;
-    @Nullable private static Method adAstraOnWrenchMethod;
+    @Nullable
+    private static Class<?> adAstraWrenchableClass;
+    @Nullable
+    private static Method adAstraOnWrenchMethod;
 
-    @Nullable private static Class<?> oritechWrenchableClass;
-    @Nullable private static Method oritechOnWrenchUseMethod;
+    @Nullable
+    private static Class<?> oritechWrenchableClass;
+    @Nullable
+    private static Method oritechOnWrenchUseMethod;
 
     private CosmiliteOmniToolWrenchCompat() {
     }
 
     /**
-     * Registers {@link CosmiliteOmniToolItem} with Create's {@code GogglesItem.addIsWearingPredicate}
-     * when Create is loaded, so holding the Omni-Tool in mainhand or offhand grants Engineer's Goggles HUD info.
+     * Registers {@link CosmiliteOmniToolItem} with Create's
+     * {@code GogglesItem.addIsWearingPredicate}
+     * when Create is loaded, so holding the Omni-Tool in mainhand or offhand grants
+     * Engineer's Goggles HUD info.
      */
     public static void registerCreateGogglesCompat() {
         if (createGogglesRegistered || !ModList.get().isLoaded("create")) {
@@ -132,10 +145,11 @@ public final class CosmiliteOmniToolWrenchCompat {
             Method addPredicate = gogglesClass.getMethod("addIsWearingPredicate", Predicate.class);
             Predicate<Player> heldOmniTool = player -> player != null
                     && (player.getMainHandItem().getItem() instanceof CosmiliteOmniToolItem
-                    || player.getOffhandItem().getItem() instanceof CosmiliteOmniToolItem);
+                            || player.getOffhandItem().getItem() instanceof CosmiliteOmniToolItem);
             addPredicate.invoke(null, heldOmniTool);
         } catch (Throwable t) {
-            SakuraMemorial.LOGGER.warn("[Sakura Memorial] Failed to register Create Engineer's Goggles compat for Cosmilite Omni-Tool", t);
+            SakuraMemorial.LOGGER.warn(
+                    "[Sakura Memorial] Failed to register Create Engineer's Goggles compat for Cosmilite Omni-Tool", t);
         }
     }
 
@@ -186,7 +200,8 @@ public final class CosmiliteOmniToolWrenchCompat {
         }
     }
 
-    // ==================== Toggle-Off Guards for External Tag-Based Wrench Hooks ====================
+    // ==================== Toggle-Off Guards for External Tag-Based Wrench Hooks
+    // ====================
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlockGuard(PlayerInteractEvent.RightClickBlock event) {
@@ -196,17 +211,19 @@ public final class CosmiliteOmniToolWrenchCompat {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
 
-        // Global anti-cheese: forbid Cosmilite Omni-Tool or any universal wrench from losslessly dismantling structure blocks
+        // Global anti-cheese: forbid Cosmilite Omni-Tool or any universal wrench from
+        // losslessly dismantling structure blocks
         if (StructureProtectedBlock.isFromStructure(state)
                 && player.isShiftKeyDown()
                 && (stack.getItem() instanceof CosmiliteOmniToolItem
-                || stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH))) {
+                        || stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH))) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.FAIL);
             return;
         }
 
-        // Universal wrench dismantle for all 5 Sakura Memorial multiblocks (excludes vanilla blocks)
+        // Universal wrench dismantle for all 5 Sakura Memorial multiblocks (excludes
+        // vanilla blocks)
         boolean isOmniTool = stack.getItem() instanceof CosmiliteOmniToolItem;
         boolean isActiveWrench = isOmniTool
                 ? CosmiliteOmniToolItem.getData(stack).wrench()
@@ -228,7 +245,8 @@ public final class CosmiliteOmniToolWrenchCompat {
         }
 
         if (CosmiliteOmniToolItem.getData(stack).wrench()) {
-            // Wrench enabled: do NOT cancel RightClickBlock here so standard tag-based wrench hooks
+            // Wrench enabled: do NOT cancel RightClickBlock here so standard tag-based
+            // wrench hooks
             // (e.g. AE2 WrenchHook) run normally before Item#useOn.
             return;
         }
@@ -240,11 +258,13 @@ public final class CosmiliteOmniToolWrenchCompat {
 
         event.setCanceled(true);
         if (!player.isShiftKeyDown()) {
-            // Preserve normal GUI opening / block interaction without triggering external wrench rotation
+            // Preserve normal GUI opening / block interaction without triggering external
+            // wrench rotation
             InteractionResult blockRes = state.useWithoutItem(level, player, event.getHitVec());
             event.setCancellationResult(blockRes);
         } else {
-            // Sneaking with Wrench OFF: prevent dismantling; still allow other active Omni-Tool actions (e.g. Flint & Steel)
+            // Sneaking with Wrench OFF: prevent dismantling; still allow other active
+            // Omni-Tool actions (e.g. Flint & Steel)
             UseOnContext ctx = new UseOnContext(player, event.getHand(), event.getHitVec());
             InteractionResult itemRes = omniTool.useOn(ctx);
             event.setCancellationResult(itemRes);
@@ -264,7 +284,8 @@ public final class CosmiliteOmniToolWrenchCompat {
         if (enderIoWrenchableClass != null) {
             BlockEntity be = event.getLevel().getBlockEntity(event.getPos());
             if (be != null && enderIoWrenchableClass.isInstance(be)) {
-                // Bypass Ender IO WrenchableBlockHandler so machine opens normally without wrenching
+                // Bypass Ender IO WrenchableBlockHandler so machine opens normally without
+                // wrenching
                 event.cancelWithResult(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
             }
         }
@@ -297,7 +318,8 @@ public final class CosmiliteOmniToolWrenchCompat {
         return false;
     }
 
-    // ==================== Active Wrench Execution (Priority #6, 0 AE Cost) ====================
+    // ==================== Active Wrench Execution (Priority #6, 0 AE Cost)
+    // ====================
 
     public static InteractionResult tryWrenchBlock(
             UseOnContext context,
@@ -305,8 +327,7 @@ public final class CosmiliteOmniToolWrenchCompat {
             BlockPos pos,
             BlockState state,
             Player player,
-            ItemStack stack
-    ) {
+            ItemStack stack) {
         ensureReflectionInitialized();
         Block block = state.getBlock();
         boolean sneaking = player.isShiftKeyDown();
@@ -316,12 +337,14 @@ public final class CosmiliteOmniToolWrenchCompat {
             return sneaking ? InteractionResult.FAIL : InteractionResult.PASS;
         }
 
-        // 0b. All 5 Sakura Memorial multiblocks (cores, units, casings, glass, bookshelves, chandeliers, borders, barriers, nodes; no vanilla blocks)
+        // 0b. All 5 Sakura Memorial multiblocks (cores, units, casings, glass,
+        // bookshelves, chandeliers, borders, barriers, nodes; no vanilla blocks)
         if (sneaking && isSakuraMultiblockBlock(block)) {
             return dismantleMultiblockBlock(level, pos, state, player);
         }
 
-        // 1. Sakura Memorial Machines, Drive, Pattern Provider & Interface: sneak-dismantle (lossless) / right-click rotate
+        // 1. Sakura Memorial Machines, Drive, Pattern Provider & Interface:
+        // sneak-dismantle (lossless) / right-click rotate
         if (block instanceof SakuraMachineBlock || block instanceof SakuraMemorialDriveBlock
                 || block instanceof com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock
                 || block instanceof com.sakurarina.sakuramemorial.block.SakuraMemorialInterfaceBlock) {
@@ -330,10 +353,13 @@ public final class CosmiliteOmniToolWrenchCompat {
             }
             if (block instanceof com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock) {
                 if (!level.isClientSide) {
-                    var current = state.getValue(com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PUSH_DIRECTION);
+                    var current = state.getValue(
+                            com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PUSH_DIRECTION);
                     Direction clickedDir = context.getClickedFace();
-                    var clicked = com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PushDir.fromDirection(clickedDir);
-                    var opposite = com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PushDir.fromDirection(clickedDir.getOpposite());
+                    var clicked = com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PushDir
+                            .fromDirection(clickedDir);
+                    var opposite = com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PushDir
+                            .fromDirection(clickedDir.getOpposite());
                     com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PushDir next;
                     if (current == clicked) {
                         next = opposite;
@@ -342,7 +368,9 @@ public final class CosmiliteOmniToolWrenchCompat {
                     } else {
                         next = clicked;
                     }
-                    level.setBlock(pos, state.setValue(com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PUSH_DIRECTION, next), 3);
+                    level.setBlock(pos, state.setValue(
+                            com.sakurarina.sakuramemorial.block.SakuraMemorialPatternProviderBlock.PUSH_DIRECTION,
+                            next), 3);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -350,10 +378,12 @@ public final class CosmiliteOmniToolWrenchCompat {
         }
 
         // 2. Ad Astra Wrenchable
-        if (adAstraWrenchableClass != null && adAstraOnWrenchMethod != null && adAstraWrenchableClass.isInstance(block)) {
+        if (adAstraWrenchableClass != null && adAstraOnWrenchMethod != null
+                && adAstraWrenchableClass.isInstance(block)) {
             try {
                 if (!level.isClientSide) {
-                    adAstraOnWrenchMethod.invoke(block, level, pos, state, context.getClickedFace(), player, context.getClickLocation());
+                    adAstraOnWrenchMethod.invoke(block, level, pos, state, context.getClickedFace(), player,
+                            context.getClickLocation());
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             } catch (Throwable ignored) {
@@ -361,7 +391,8 @@ public final class CosmiliteOmniToolWrenchCompat {
         }
 
         // 3. Oritech Wrenchable
-        if (oritechWrenchableClass != null && oritechOnWrenchUseMethod != null && oritechWrenchableClass.isInstance(block)) {
+        if (oritechWrenchableClass != null && oritechOnWrenchUseMethod != null
+                && oritechWrenchableClass.isInstance(block)) {
             try {
                 Object result = oritechOnWrenchUseMethod.invoke(block, state, level, pos, player, context.getHand());
                 if (result instanceof InteractionResult ir && ir.consumesAction()) {
@@ -371,7 +402,8 @@ public final class CosmiliteOmniToolWrenchCompat {
             }
         }
 
-        // 4. Generic fallback rotation on non-sneak right-click (skip logs/pillars to avoid interfering with building)
+        // 4. Generic fallback rotation on non-sneak right-click (skip logs/pillars to
+        // avoid interfering with building)
         if (!sneaking && !state.is(BlockTags.LOGS)) {
             return tryRotateBlockState(level, pos, state, player);
         }
@@ -380,9 +412,12 @@ public final class CosmiliteOmniToolWrenchCompat {
     }
 
     /**
-     * Auto-Smelt handler for {@link CosmiliteOmniToolItem}: when Auto-Smelt is enabled and the tool
-     * has enough energy for the configured mining cost, replaces any smeltable block drops with their
-     * vanilla furnace smelting output while preserving Fortune-multiplied stack counts.
+     * Auto-Smelt handler for {@link CosmiliteOmniToolItem}: when Auto-Smelt is
+     * enabled and the tool
+     * has enough energy for the configured mining cost, replaces any smeltable
+     * block drops with their
+     * vanilla furnace smelting output while preserving Fortune-multiplied stack
+     * counts.
      */
     @SubscribeEvent
     public static void onBlockDrops(BlockDropsEvent event) {
@@ -421,8 +456,10 @@ public final class CosmiliteOmniToolWrenchCompat {
     }
 
     /**
-     * Records a powered Cosmilite Omni-Tool block break so container contents dropped during
-     * {@code Block.onRemove} / {@code Containers.dropContents} are also captured directly into the player's inventory,
+     * Records a powered Cosmilite Omni-Tool block break so container contents
+     * dropped during
+     * {@code Block.onRemove} / {@code Containers.dropContents} are also captured
+     * directly into the player's inventory,
      * and triggers chain mining when chain mode is enabled or Ctrl is held.
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -469,8 +506,7 @@ public final class CosmiliteOmniToolWrenchCompat {
         }
 
         List<BlockPos> targets = ChainMiningHelper.collectOmniToolTargets(
-                serverLevel, player, originPos, event.getState(), tool, data, ctrlDown, maxAffordable
-        );
+                serverLevel, player, originPos, event.getState(), tool, data, ctrlDown, maxAffordable);
         if (targets.size() <= 1) {
             return;
         }
@@ -490,8 +526,10 @@ public final class CosmiliteOmniToolWrenchCompat {
                 }
                 BlockState targetState = serverLevel.getBlockState(targetPos);
                 if (targetState.isAir() || targetState.getBlock() instanceof LiquidBlock
-                        || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper.isUnbreakableForOmniTool(serverLevel, targetPos, targetState)
-                        || (data.chainShape() != com.sakurarina.sakuramemorial.item.OmniToolChainShape.SHAPELESS && targetState.hasBlockEntity())
+                        || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper
+                                .isUnbreakableForOmniTool(serverLevel, targetPos, targetState)
+                        || (data.chainShape() != com.sakurarina.sakuramemorial.item.OmniToolChainShape.SHAPELESS
+                                && targetState.hasBlockEntity())
                         || !omniTool.canMineBlockForPlayer(tool, targetState, player)) {
                     continue;
                 }
@@ -507,16 +545,16 @@ public final class CosmiliteOmniToolWrenchCompat {
             player.displayClientMessage(
                     Component.translatable(
                             "message.sakuramemorial.cosmilite_omni_tool.mined_chain",
-                            extraBroken + 1
-                    ).withStyle(ChatFormatting.AQUA),
-                    true
-            );
+                            extraBroken + 1).withStyle(ChatFormatting.AQUA),
+                    true);
         }
     }
 
     /**
-     * Intercepts {@link ItemEntity} spawns created by {@code Block.onRemove} / {@code Containers.dropContents}
-     * (e.g., chests, furnaces, barrels) during a powered Cosmilite Omni-Tool break and routes them into the player's inventory.
+     * Intercepts {@link ItemEntity} spawns created by {@code Block.onRemove} /
+     * {@code Containers.dropContents}
+     * (e.g., chests, furnaces, barrels) during a powered Cosmilite Omni-Tool break
+     * and routes them into the player's inventory.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onContainerDropEntityJoin(EntityJoinLevelEvent event) {
@@ -570,9 +608,12 @@ public final class CosmiliteOmniToolWrenchCompat {
     }
 
     /**
-     * Direct-to-inventory collection for {@link CosmiliteOmniToolItem}: when the tool has power (&gt; 0 AE),
-     * all block drops (after Auto-Smelt and other loot modifiers) are inserted into the player's inventory first;
-     * any overflow remains in {@code event.getDrops()} and drops on the ground normally.
+     * Direct-to-inventory collection for {@link CosmiliteOmniToolItem}: when the
+     * tool has power (&gt; 0 AE),
+     * all block drops (after Auto-Smelt and other loot modifiers) are inserted into
+     * the player's inventory first;
+     * any overflow remains in {@code event.getDrops()} and drops on the ground
+     * normally.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBlockDropsDirectToInventory(BlockDropsEvent event) {
@@ -634,15 +675,20 @@ public final class CosmiliteOmniToolWrenchCompat {
 
         if (!level.isClientSide) {
             level.setBlock(pos, rotated, Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.SPYGLASS_USE, SoundSource.BLOCKS, 0.85F, 1.35F);
+            level.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.OMNITOOL_MODE_SWITCH.get(), SoundSource.BLOCKS, 0.85F,
+                    1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /**
-     * Matches every non-vanilla block belonging to the 5 Sakura Memorial multiblocks
-     * (Astral Convergence Spire, Permafrost Pantheon, Somnium Planisphere, Sakura Wonderland,
-     * and Mnemosyne Athenaeum), including cores, units, energy cells, casings, glass, bookshelves,
+     * Matches every non-vanilla block belonging to the 5 Sakura Memorial
+     * multiblocks
+     * (Astral Convergence Spire, Permafrost Pantheon, Somnium Planisphere, Sakura
+     * Wonderland,
+     * and Mnemosyne Athenaeum), including cores, units, energy cells, casings,
+     * glass, bookshelves,
      * chandeliers, border blocks, border barriers, and Mnemosyne nodes.
      */
     public static boolean isSakuraMultiblockBlock(Block block) {
@@ -673,11 +719,15 @@ public final class CosmiliteOmniToolWrenchCompat {
     }
 
     /**
-     * Losslessly dismantles a Sakura Memorial multiblock block while allowing normal
-     * {@code Block#onRemove} cleanup to run (disconnecting quantum links, releasing forced
-     * chunks, notifying controllers, and dropping internal inventories without duplication).
+     * Losslessly dismantles a Sakura Memorial multiblock block while allowing
+     * normal
+     * {@code Block#onRemove} cleanup to run (disconnecting quantum links, releasing
+     * forced
+     * chunks, notifying controllers, and dropping internal inventories without
+     * duplication).
      */
-    private static InteractionResult dismantleMultiblockBlock(Level level, BlockPos pos, BlockState state, Player player) {
+    private static InteractionResult dismantleMultiblockBlock(Level level, BlockPos pos, BlockState state,
+            Player player) {
         if (StructureProtectedBlock.isFromStructure(state)) {
             return InteractionResult.FAIL;
         }
@@ -706,14 +756,16 @@ public final class CosmiliteOmniToolWrenchCompat {
                     BlockItem.setBlockEntityData(dropStack, be.getType(), beTag);
                 }
             }
-            // Do NOT removeBlockEntity before setBlock so onRemove handles link/chunk/inventory cleanup cleanly.
+            // Do NOT removeBlockEntity before setBlock so onRemove handles
+            // link/chunk/inventory cleanup cleanly.
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             if (!player.getAbilities().instabuild) {
                 if (!player.getInventory().add(dropStack)) {
                     player.drop(dropStack, false);
                 }
             }
-            level.playSound(null, pos, state.getSoundType(level, pos, player).getBreakSound(), SoundSource.BLOCKS, 0.9F, 1.1F);
+            level.playSound(null, pos, state.getSoundType(level, pos, player).getBreakSound(), SoundSource.BLOCKS, 0.9F,
+                    1.1F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -742,7 +794,8 @@ public final class CosmiliteOmniToolWrenchCompat {
                     player.drop(dropStack, false);
                 }
             }
-            level.playSound(null, pos, state.getSoundType(level, pos, player).getBreakSound(), SoundSource.BLOCKS, 0.9F, 1.1F);
+            level.playSound(null, pos, state.getSoundType(level, pos, player).getBreakSound(), SoundSource.BLOCKS, 0.9F,
+                    1.1F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

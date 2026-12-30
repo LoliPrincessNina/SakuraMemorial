@@ -23,6 +23,7 @@ public class WonderlandSmartReturnHomeGoal extends Goal {
     private final PathfinderMob mob;
     private final double speedModifier;
     private int nextCheckTick = 0;
+    private int failStreak = 0;
     @Nullable
     private Path activePath = null;
 
@@ -85,14 +86,16 @@ public class WonderlandSmartReturnHomeGoal extends Goal {
         }
 
         if (canWalkBack) {
+            this.failStreak = 0;
             this.mob.restrictTo(home, radius);
             this.activePath = path;
             return true;
         }
 
-        // Cannot path back home right now: temporarily lift restriction so normal stroll works.
+        // Cannot path back home right now: temporarily lift restriction and exponentially back off A* retries.
         this.mob.clearRestriction();
-        this.nextCheckTick = this.mob.tickCount + 50;
+        this.failStreak = Math.min(4, this.failStreak + 1);
+        this.nextCheckTick = this.mob.tickCount + (50 << this.failStreak);
         this.activePath = null;
         return false;
     }

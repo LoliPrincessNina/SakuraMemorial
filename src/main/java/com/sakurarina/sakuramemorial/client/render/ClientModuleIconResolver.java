@@ -95,6 +95,8 @@ public final class ClientModuleIconResolver {
         icon(ModuleRecipeGroups.AA_FERMENTING, "actuallyadditions:fermenting_barrel");
 
         // ==================== Sakura Calciner ====================
+        icon(ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK, "minecraft:diamond_axe");
+        icon(ModuleRecipeGroups.WAXING, "minecraft:honeycomb");
         icon(ModuleRecipeGroups.FURNACE, "minecraft:furnace");
         icon(ModuleRecipeGroups.BLAST_FURNACE, "minecraft:blast_furnace");
         icon(ModuleRecipeGroups.SMOKER, "minecraft:smoker");

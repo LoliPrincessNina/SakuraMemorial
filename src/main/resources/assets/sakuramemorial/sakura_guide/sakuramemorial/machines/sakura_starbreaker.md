@@ -66,3 +66,11 @@ For readers who check the guide first — the top-left slot of the Sakura Starbr
 
 ## Crafting
 <RecipeFor id="sakuramemorial:sakura_starbreaker" />
+
+## Module: Vanilla Tool Right-Click
+Craft the **Vanilla Tool Right-Click** module in the **Sakura Forger** using a Blank Module + Diamond Axe, Diamond Shovel, Diamond Hoe, Shears, and Brush, then place it into the Starbreaker's function slot.
+- Automatically performs vanilla right-click tool block actions: stripping logs, waxing off / scraping copper, tilling soil into farmland, flattening into dirt paths, carving pumpkins (with seeds), and brushing suspicious sand/gravel.
+- If a block has multiple possible results (such as Dirt -> Farmland or Dirt Path), place your desired output into the machine's **Whitelist** to choose which one to make.
+
+## Module: Waxing
+Craft the **Waxing** module in the **Sakura Forger** using a Blank Module + 16 Honeycomb + 4 Honeycomb Blocks, then place it into the Starbreaker's function slot. Put any waxable copper block together with Honeycomb in the input grid to automatically wax copper in batches.

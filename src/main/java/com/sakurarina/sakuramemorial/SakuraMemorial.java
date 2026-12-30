@@ -388,6 +388,7 @@ public class SakuraMemorial {
                     );
                 }
                 com.sakurarina.sakuramemorial.compat.curios.CuriosBridge.registerClientItemProperties();
+                com.sakurarina.sakuramemorial.compat.curios.CuriosBridge.registerClientRenderers();
             });
         }
 

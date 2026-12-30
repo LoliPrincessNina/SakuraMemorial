@@ -61,6 +61,7 @@ import java.util.UUID;
 public final class QueenCastleDomainEvents {
 
     private static final Set<String> ALLOWED_NAMESPACES = Set.of("minecraft", "ae2", "sakuramemorial");
+    private static final Set<UUID> VERIFIED_INSIDE_CASTLE = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private QueenCastleDomainEvents() {
     }
@@ -81,9 +82,8 @@ public final class QueenCastleDomainEvents {
         String ns = id.getNamespace();
         String path = id.getPath();
 
-        // Special exemption: Explorer's Compass & Nature's Compass
-        if ((ns.equals("explorerscompass") && path.equals("explorerscompass"))
-                || (ns.equals("naturescompass") && path.equals("naturescompass"))) {
+        // Special exemption: ServerConfig-whitelisted external items (defaults to Explorer's & Nature's Compass)
+        if (com.sakurarina.sakuramemorial.config.SakuraServerConfig.isQueenCastleWhitelistedItem(stack)) {
             return true;
         }
         // Special exemption: our Wireless Mnemosyne Terminal & ae2wtlib WUT containing it
@@ -197,7 +197,10 @@ public final class QueenCastleDomainEvents {
 
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel sl) || sl.getGameTime() % 5 != 0) {
+        if (!(event.getLevel() instanceof ServerLevel sl) || sl.getGameTime() % 10 != 0) {
+            return;
+        }
+        if (sl.players().isEmpty()) {
             return;
         }
         WonderlandCastleSavedData sd = WonderlandCastleSavedData.get(sl);
@@ -206,6 +209,20 @@ public final class QueenCastleDomainEvents {
 
         for (WonderlandCastleSavedData.CastleRecord castle : sd.getAllCastles()) {
             if (!castle.isProhibitionActive()) {
+                continue;
+            }
+            double centerX = (castle.castleBox.minX() + castle.castleBox.maxX()) * 0.5;
+            double centerZ = (castle.castleBox.minZ() + castle.castleBox.maxZ()) * 0.5;
+            boolean anyPlayerNear = false;
+            for (ServerPlayer sp : sl.players()) {
+                double dx = sp.getX() - centerX;
+                double dz = sp.getZ() - centerZ;
+                if (dx * dx + dz * dz <= 288.0D * 288.0D) {
+                    anyPlayerNear = true;
+                    break;
+                }
+            }
+            if (!anyPlayerNear) {
                 continue;
             }
             AABB bufferAabb = new AABB(
@@ -268,13 +285,15 @@ public final class QueenCastleDomainEvents {
     private static void resetQueenAsUnsummoned(
             ServerLevel sl, WonderlandCastleSavedData sd, WonderlandCastleSavedData.CastleRecord castle
     ) {
-        if (castle.activeQueenId != null) {
-            Entity q = sl.getEntity(castle.activeQueenId);
+        UUID oldQueenId = castle.activeQueenId;
+        if (oldQueenId != null) {
+            Entity q = sl.getEntity(oldQueenId);
             if (q instanceof QueenOfHeartsEntity queen && queen.isAlive()) {
                 queen.discard();
             }
             castle.activeQueenId = null;
         }
+        QueenOfHeartsEntity.cleanupQueenBattleEntities(sl, castle, oldQueenId, AABB.of(castle.castleBox).inflate(24.0D));
         castle.state = WonderlandCastleSavedData.CastleState.PROHIBITED_DORMANT;
         castle.lockedCombatants.clear();
         sd.setDirty();
@@ -313,6 +332,13 @@ public final class QueenCastleDomainEvents {
 
         WonderlandCastleSavedData.CastleRecord castle = sd.findActiveCastleContaining(player.blockPosition());
         if (castle == null) {
+            VERIFIED_INSIDE_CASTLE.remove(player.getUUID());
+            return;
+        }
+
+        // Audit immediately on entry, then every 10 ticks while inside to eliminate steady-state tick overhead
+        boolean firstEntry = VERIFIED_INSIDE_CASTLE.add(player.getUUID());
+        if (!firstEntry && player.tickCount % 10 != 0) {
             return;
         }
 
@@ -377,6 +403,7 @@ public final class QueenCastleDomainEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        VERIFIED_INSIDE_CASTLE.remove(player.getUUID());
         ServerLevel sl = player.serverLevel();
         for (WonderlandCastleSavedData.CastleRecord castle : WonderlandCastleSavedData.get(sl).getAllCastles()) {
             if (castle.state == WonderlandCastleSavedData.CastleState.ACTIVE_COMBAT
@@ -399,6 +426,7 @@ public final class QueenCastleDomainEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        VERIFIED_INSIDE_CASTLE.remove(player.getUUID());
         ServerLevel sl = player.serverLevel();
         WonderlandCastleSavedData sd = WonderlandCastleSavedData.get(sl);
         for (WonderlandCastleSavedData.CastleRecord castle : sd.getAllCastles()) {
@@ -443,7 +471,8 @@ public final class QueenCastleDomainEvents {
         if (state.is(Blocks.CHEST) || state.getBlock() instanceof ChestBlock) {
             WonderlandCastleSavedData sd = WonderlandCastleSavedData.get(sl);
             var castle = sd.findCastleContaining(event.getPos());
-            if (castle != null && !castle.chestsLootedOnce) {
+            if (castle != null && !castle.chestsLootedOnce
+                    && !event.getPos().equals(castle.localToWorld(new BlockPos(68, 6, 120)))) {
                 castle.chestsLootedOnce = true;
                 sd.setDirty();
             }
@@ -521,8 +550,8 @@ public final class QueenCastleDomainEvents {
             return;
         }
         for (ServerLevel lvl : sp.getServer().getAllLevels()) {
-            for (Entity entity : lvl.getAllEntities()) {
-                if (entity instanceof QueenOfHeartsEntity queen) {
+            for (WonderlandCastleSavedData.CastleRecord rec : WonderlandCastleSavedData.get(lvl).getAllCastles()) {
+                if (rec.activeQueenId != null && lvl.getEntity(rec.activeQueenId) instanceof QueenOfHeartsEntity queen) {
                     queen.removeBossBarPlayer(sp);
                 }
             }

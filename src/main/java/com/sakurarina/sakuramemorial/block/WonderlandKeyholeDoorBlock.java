@@ -101,7 +101,8 @@ public class WonderlandKeyholeDoorBlock extends HorizontalDirectionalBlock {
         if (hitResult.getDirection() == front.getOpposite()) {
             BlockPos out = pos.relative(front);
             sp.teleportTo(sl, out.getX() + 0.5D, out.getY(), out.getZ() + 0.5D, sp.getYRot(), sp.getXRot());
-            sl.playSound(null, out, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.35F);
+            sl.playSound(null, out,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.KEYHOLE_UNLOCK.get(), SoundSource.BLOCKS, 0.9F, 1.05F);
             return InteractionResult.SUCCESS;
         }
         if (sp.getScale() <= 0.65F) {
@@ -109,7 +110,8 @@ public class WonderlandKeyholeDoorBlock extends HorizontalDirectionalBlock {
                     Component.translatable("message.sakuramemorial.wonderland.keyhole_fit")
                             .withStyle(ChatFormatting.AQUA),
                     true);
-            sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.55F);
+            sl.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.KEYHOLE_UNLOCK.get(), SoundSource.BLOCKS, 0.9F, 1.0F);
         } else {
             sp.displayClientMessage(
                     Component.translatable("message.sakuramemorial.wonderland.keyhole_too_big")

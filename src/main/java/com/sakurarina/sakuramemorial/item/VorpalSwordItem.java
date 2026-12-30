@@ -5,7 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -38,8 +37,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The Vorpal Sword — legendary blade forged from Jabberwock relics.
- * Every 3rd strike triggers <i>Snicker-Snack!</i> (+12 bonus damage &amp; guaranteed skull drops);
- * deals {@code 2.5×} damage against the Jabberwock; right-click performs a 6-block slash dash.
+ * Every 3rd strike triggers <i>Snicker-Snack!</i> (+12 bonus damage &amp;
+ * guaranteed skull drops);
+ * deals {@code 2.5×} damage against the Jabberwock; right-click performs a
+ * 6-block slash dash.
  */
 public class VorpalSwordItem extends Item {
 
@@ -52,10 +53,12 @@ public class VorpalSwordItem extends Item {
                 .rarity(Rarity.EPIC)
                 .attributes(ItemAttributeModifiers.builder()
                         .add(Attributes.ATTACK_DAMAGE,
-                                new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 12.0D, AttributeModifier.Operation.ADD_VALUE),
+                                new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 12.0D,
+                                        AttributeModifier.Operation.ADD_VALUE),
                                 EquipmentSlotGroup.MAINHAND)
                         .add(Attributes.ATTACK_SPEED,
-                                new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.4D, AttributeModifier.Operation.ADD_VALUE),
+                                new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.4D,
+                                        AttributeModifier.Operation.ADD_VALUE),
                                 EquipmentSlotGroup.MAINHAND)
                         .build()));
     }
@@ -73,8 +76,11 @@ public class VorpalSwordItem extends Item {
                 float bonus = (target instanceof JabberwockEntity) ? 30.0F : 12.0F;
                 target.hurt(sl.damageSources().playerAttack(player), bonus);
                 sl.sendParticles(ParticleTypes.SWEEP_ATTACK,
-                        target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 2, 0.25, 0.25, 0.25, 0.0);
-                sl.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 1.3F);
+                        target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 2, 0.25, 0.25, 0.25,
+                        0.0);
+                sl.playSound(null, target.blockPosition(),
+                        com.sakurarina.sakuramemorial.sound.ModSounds.VORPAL_SWORD_CRIT.get(), SoundSource.PLAYERS,
+                        1.0F, 1.0F);
             }
             if (!target.isAlive()) {
                 dropVanillaSkullIfApplicable(sl, target);
@@ -85,11 +91,16 @@ public class VorpalSwordItem extends Item {
 
     private static void dropVanillaSkullIfApplicable(ServerLevel sl, LivingEntity target) {
         ItemStack skull = ItemStack.EMPTY;
-        if (target instanceof WitherSkeleton) skull = new ItemStack(Items.WITHER_SKELETON_SKULL);
-        else if (target instanceof Skeleton) skull = new ItemStack(Items.SKELETON_SKULL);
-        else if (target instanceof Zombie) skull = new ItemStack(Items.ZOMBIE_HEAD);
-        else if (target instanceof Creeper) skull = new ItemStack(Items.CREEPER_HEAD);
-        else if (target instanceof Piglin) skull = new ItemStack(Items.PIGLIN_HEAD);
+        if (target instanceof WitherSkeleton)
+            skull = new ItemStack(Items.WITHER_SKELETON_SKULL);
+        else if (target instanceof Skeleton)
+            skull = new ItemStack(Items.SKELETON_SKULL);
+        else if (target instanceof Zombie)
+            skull = new ItemStack(Items.ZOMBIE_HEAD);
+        else if (target instanceof Creeper)
+            skull = new ItemStack(Items.CREEPER_HEAD);
+        else if (target instanceof Piglin)
+            skull = new ItemStack(Items.PIGLIN_HEAD);
         if (!skull.isEmpty()) {
             sl.addFreshEntity(new ItemEntity(sl, target.getX(), target.getY() + 0.4, target.getZ(), skull));
         }
@@ -113,7 +124,9 @@ public class VorpalSwordItem extends Item {
                 hit.hurt(sl.damageSources().playerAttack(player), 16.0F);
                 sl.sendParticles(ParticleTypes.SWEEP_ATTACK, hit.getX(), hit.getY() + 1.0, hit.getZ(), 1, 0, 0, 0, 0);
             }
-            sl.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.PLAYERS, 0.85F, 1.4F);
+            sl.playSound(null, player.blockPosition(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.VORPAL_SWORD_CRIT.get(), SoundSource.PLAYERS, 0.9F,
+                    1.15F);
             player.getCooldowns().addCooldown(this, 60);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

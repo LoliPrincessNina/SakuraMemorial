@@ -162,9 +162,6 @@ final class CuriosCompat {
                     }
                     // Unremovable cursed curio (e.g., Ring of the Seven Curses): allow entry, strip positive bonuses
                     suppressPositiveModifiersForCurio(player, stack, slotCtx);
-                } else {
-                    // Pure curio (e.g. Cryo-Soul): still strip any Apotheosis affix/gem attribute modifiers
-                    stripApotheosisPlayerModifiers(player);
                 }
             }
             IDynamicStackHandler cosmeticStacks = slotHandler.getCosmeticStacks();
@@ -282,5 +279,26 @@ final class CuriosCompat {
             }
         }
         return used;
+    }
+
+    static boolean disableOmniToolPhaseInCurios(ServerPlayer player) {
+        Optional<ICuriosItemHandler> optHandler = CuriosApi.getCuriosInventory(player);
+        if (optHandler.isEmpty()) {
+            return false;
+        }
+        boolean changed = false;
+        for (ICurioStacksHandler slotHandler : optHandler.get().getCurios().values()) {
+            IDynamicStackHandler stacks = slotHandler.getStacks();
+            for (int i = 0; i < stacks.getSlots(); i++) {
+                changed |= com.sakurarina.sakuramemorial.event.CosmiliteOmniToolExtraEvents
+                        .disablePhaseOnStack(stacks.getStackInSlot(i));
+            }
+            IDynamicStackHandler cosmetics = slotHandler.getCosmeticStacks();
+            for (int i = 0; i < cosmetics.getSlots(); i++) {
+                changed |= com.sakurarina.sakuramemorial.event.CosmiliteOmniToolExtraEvents
+                        .disablePhaseOnStack(cosmetics.getStackInSlot(i));
+            }
+        }
+        return changed;
     }
 }

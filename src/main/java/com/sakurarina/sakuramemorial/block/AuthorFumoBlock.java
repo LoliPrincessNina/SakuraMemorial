@@ -6,8 +6,9 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +41,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Interactive sitting 3D Author Fumo plushie inspired by AE2LT/ECOP Fumos.
- * Right-click toggles smooth spinning + bounce; sneak + right-click bounces only.
+ * Right-click toggles smooth spinning + bounce; sneak + right-click bounces
+ * only.
  */
 public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
@@ -69,6 +71,23 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
         return CODEC;
     }
 
+    public static Component resolveRawFumoName() {
+        if (AuthorFumoProfile.isConfigured()) {
+            return Component.translatable(
+                    "block.sakuramemorial.author_fumo.named",
+                    AuthorFumoProfile.AUTHOR_MINECRAFT_ID.trim());
+        }
+        return Component.translatable("block.sakuramemorial.author_fumo");
+    }
+
+    @Override
+    public MutableComponent getName() {
+        if (AuthorFumoProfile.isConfigured()) {
+            return Component.literal(AuthorFumoProfile.AUTHOR_MINECRAFT_ID.trim() + " Fumo");
+        }
+        return super.getName();
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, WATERLOGGED);
@@ -89,7 +108,7 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor,
-                                     LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -108,7 +127,7 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                               Player player, BlockHitResult hitResult) {
+            Player player, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof AuthorFumoBlockEntity be) {
             if (level.isClientSide) {
                 be.triggerBounce();
@@ -116,8 +135,9 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
                 if (!player.isShiftKeyDown()) {
                     be.toggleSpinning();
                 }
-                sl.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.9F, 1.55F);
-                sl.playSound(null, pos, SoundEvents.CAT_PURREOW, SoundSource.BLOCKS, 0.75F, 1.35F);
+                sl.playSound(null, pos,
+                        com.sakurarina.sakuramemorial.sound.ModSounds.AUTHOR_FUMO_PAT.get(), SoundSource.BLOCKS, 0.95F,
+                        1.0F);
                 sl.sendParticles(ParticleTypes.HEART,
                         pos.getX() + 0.5, pos.getY() + 0.95, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
                 sl.sendParticles(ParticleTypes.CHERRY_LEAVES,
@@ -146,8 +166,7 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
-            Level level, BlockState state, BlockEntityType<T> type
-    ) {
+            Level level, BlockState state, BlockEntityType<T> type) {
         if (!level.isClientSide) {
             return null;
         }

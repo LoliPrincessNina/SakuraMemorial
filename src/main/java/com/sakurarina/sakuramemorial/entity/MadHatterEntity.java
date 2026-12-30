@@ -124,10 +124,9 @@ public class MadHatterEntity extends PathfinderMob {
                         true);
             }
             if (this.level() instanceof ServerLevel sl) {
-                sl.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                        SoundSource.NEUTRAL, 0.85F, 1.25F);
-                sl.playSound(null, this.blockPosition(), SoundEvents.VILLAGER_CELEBRATE,
-                        SoundSource.NEUTRAL, 0.65F, 1.1F);
+                sl.playSound(null, this.blockPosition(),
+                        com.sakurarina.sakuramemorial.sound.ModSounds.MAD_HATTER_TEA_GIFT.get(),
+                        SoundSource.NEUTRAL, 0.95F, 1.0F);
                 sl.sendParticles(ParticleTypes.CHERRY_LEAVES,
                         this.getX(), this.getY() + 1.6, this.getZ(), 16, 0.45, 0.4, 0.45, 0.04);
             }
@@ -167,6 +166,6 @@ public class MadHatterEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.VILLAGER_DEATH;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.MAD_HATTER_DEATH.get();
     }
 }

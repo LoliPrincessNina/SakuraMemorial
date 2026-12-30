@@ -63,14 +63,20 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Programmatically generates all 13 refined {@code .nbt} structure templates into
+ * Programmatically generates all 13 refined {@code .nbt} structure templates
+ * into
  * {@code data/sakuramemorial/structure/<id>.nbt} during {@code runData}:
  * <ol>
- *   <li>{@code sakura_memorial_hall.nbt} (43 x 31 x 43) — Grand double-eave Sakura Palace</li>
- *   <li>{@code polar_observatory.nbt} (37 x 28 x 37) — Giant sci-fi geodesic igloo dome base</li>
- *   <li>{@code lost_astral_ship.nbt} (41 x 17 x 19) — Sleek battle-damaged star-cruiser wreck</li>
- *   <li>{@code tree_of_miracles_lower.nbt} (45 x 38 x 45) + {@code tree_of_miracles_upper.nbt} (45 x 37 x 45)
- *       + 8 modular canopy extension wings ({@code canopy_{n,s,e,w,ne,nw,se,sw}}) = ~85 x 75 x 85 Umbrella World Tree</li>
+ * <li>{@code sakura_memorial_hall.nbt} (43 x 31 x 43) — Grand double-eave
+ * Sakura Palace</li>
+ * <li>{@code polar_observatory.nbt} (37 x 28 x 37) — Giant sci-fi geodesic
+ * igloo dome base</li>
+ * <li>{@code lost_astral_ship.nbt} (41 x 17 x 19) — Sleek battle-damaged
+ * star-cruiser wreck</li>
+ * <li>{@code tree_of_miracles_lower.nbt} (45 x 38 x 45) +
+ * {@code tree_of_miracles_upper.nbt} (45 x 37 x 45)
+ * + 8 modular canopy extension wings ({@code canopy_{n,s,e,w,ne,nw,se,sw}}) =
+ * ~85 x 75 x 85 Umbrella World Tree</li>
  * </ol>
  */
 @SuppressWarnings("deprecation")
@@ -109,8 +115,13 @@ public final class ModStructureNbtProvider implements DataProvider {
                 saveTemplate(cache, structureRoot.resolve("tree_of_miracles_canopy_ne.nbt"), buildTreeCanopyWing("ne")),
                 saveTemplate(cache, structureRoot.resolve("tree_of_miracles_canopy_sw.nbt"), buildTreeCanopyWing("sw")),
                 saveTemplate(cache, structureRoot.resolve("tree_of_miracles_canopy_se.nbt"), buildTreeCanopyWing("se")),
-                saveTemplate(cache, structureRoot.resolve("astral_convergence_spire_lower.nbt"), buildAstralConvergenceSpireSlice(0, com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.LOWER_NBT_HEIGHT)),
-                saveTemplate(cache, structureRoot.resolve("astral_convergence_spire_upper.nbt"), buildAstralConvergenceSpireSlice(com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.LOWER_NBT_HEIGHT, com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.HEIGHT)),
+                saveTemplate(cache, structureRoot.resolve("astral_convergence_spire_lower.nbt"),
+                        buildAstralConvergenceSpireSlice(0,
+                                com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.LOWER_NBT_HEIGHT)),
+                saveTemplate(cache, structureRoot.resolve("astral_convergence_spire_upper.nbt"),
+                        buildAstralConvergenceSpireSlice(
+                                com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.LOWER_NBT_HEIGHT,
+                                com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.HEIGHT)),
                 saveAstralLayoutJson(cache, structureRoot.resolve("astral_convergence_spire_layout.json")),
                 saveTemplate(cache, structureRoot.resolve("permafrost_pantheon.nbt"), buildPermafrostPantheon()),
                 savePermafrostLayoutJson(cache, structureRoot.resolve("permafrost_pantheon_layout.json")),
@@ -118,19 +129,25 @@ public final class ModStructureNbtProvider implements DataProvider {
                 saveSomniumLayoutJson(cache, structureRoot.resolve("somnium_planisphere_layout.json")),
                 saveTemplate(cache, structureRoot.resolve("sakura_wonderland.nbt"), buildSakuraWonderland()),
                 saveWonderlandLayoutJson(cache, structureRoot.resolve("sakura_wonderland_layout.json")),
-                saveTemplate(cache, structureRoot.resolve("mnemosyne_athenaeum_lower.nbt"), buildMnemosyneAthenaeumSlice(0, com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.LOWER_NBT_HEIGHT)),
-                saveTemplate(cache, structureRoot.resolve("mnemosyne_athenaeum_upper.nbt"), buildMnemosyneAthenaeumSlice(com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.LOWER_NBT_HEIGHT, com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.HEIGHT)),
+                saveTemplate(cache, structureRoot.resolve("mnemosyne_athenaeum_lower.nbt"),
+                        buildMnemosyneAthenaeumSlice(0,
+                                com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.LOWER_NBT_HEIGHT)),
+                saveTemplate(cache, structureRoot.resolve("mnemosyne_athenaeum_upper.nbt"),
+                        buildMnemosyneAthenaeumSlice(
+                                com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.LOWER_NBT_HEIGHT,
+                                com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.HEIGHT)),
                 saveMnemosyneLayoutJson(cache, structureRoot.resolve("mnemosyne_athenaeum_layout.json")),
                 saveTemplate(cache, structureRoot.resolve("white_rabbit_house.nbt"), buildWhiteRabbitHouse()),
                 saveTemplate(cache, structureRoot.resolve("mad_tea_party_pavilion.nbt"), buildMadTeaPartyPavilion()),
-                saveTemplate(cache, structureRoot.resolve("caterpillar_mushroom_sanctuary.nbt"), buildCaterpillarMushroomSanctuary()),
+                saveTemplate(cache, structureRoot.resolve("caterpillar_mushroom_sanctuary.nbt"),
+                        buildCaterpillarMushroomSanctuary()),
                 saveTemplate(cache, structureRoot.resolve("queen_croquet_palace.nbt"), buildQueenCroquetPalace()),
                 saveTemplate(cache, structureRoot.resolve("jabberwock_tumtum_lair.nbt"), buildJabberwockTumtumLair()),
-                saveTemplate(cache, structureRoot.resolve("looking_glass_chess_board.nbt"), buildLookingGlassChessBoard()),
+                saveTemplate(cache, structureRoot.resolve("looking_glass_chess_board.nbt"),
+                        buildLookingGlassChessBoard()),
                 saveTemplate(cache, structureRoot.resolve("humpty_high_wall.nbt"), buildHumptyHighWall()),
                 saveTemplate(cache, structureRoot.resolve("pool_of_tears.nbt"), buildPoolOfTears()),
-                saveTemplate(cache, structureRoot.resolve("lobster_quadrille_cove.nbt"), buildLobsterQuadrilleCove())
-        );
+                saveTemplate(cache, structureRoot.resolve("lobster_quadrille_cove.nbt"), buildLobsterQuadrilleCove()));
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
@@ -160,14 +177,15 @@ public final class ModStructureNbtProvider implements DataProvider {
         return StructureProtectedBlock.markFromStructure(block.defaultBlockState());
     }
 
-    // ==================== 5. Astral Convergence Spire (47 x 80 x 47, stacked lower 48 + upper 32) ====================
+    // ==================== 5. Astral Convergence Spire (47 x 80 x 47, stacked lower
+    // 48 + upper 32) ====================
 
     private static NbtBuilder buildAstralConvergenceSpireSlice(int yStart, int yEndExclusive) {
         int s = com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.SIZE;
         int h = yEndExclusive - yStart;
         NbtBuilder b = new NbtBuilder(s, h, s);
-        for (Map.Entry<BlockPos, BlockState> entry :
-                com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.buildDefaultTemplateBlocks().entrySet()) {
+        for (Map.Entry<BlockPos, BlockState> entry : com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint
+                .buildDefaultTemplateBlocks().entrySet()) {
             BlockPos p = entry.getKey();
             if (p.getY() >= yStart && p.getY() < yEndExclusive) {
                 b.set(p.getX(), p.getY() - yStart, p.getZ(), entry.getValue());
@@ -185,7 +203,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             int height = com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.HEIGHT;
             StringBuilder sb = new StringBuilder(1 << 19);
             sb.append("{\n");
-            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size).append("],\n");
+            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size)
+                    .append("],\n");
             sb.append("  \"controller_ty\": ").append(ctrlTy).append(",\n");
             sb.append("  \"controller_cz\": ").append(ctrlCz).append(",\n");
             sb.append("  \"blocks\": [\n");
@@ -193,7 +212,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (var entry : bp.getEntries()) {
                 BlockState st = entry.matcher().canonicalState();
                 String role = entry.role();
-                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.ROLE_CORE_AIR.equals(role)) {
+                if (st.isAir()
+                        || com.sakurarina.sakuramemorial.multiblock.AstralSpireBlueprint.ROLE_CORE_AIR.equals(role)) {
                     continue;
                 }
                 BlockPos off = entry.localOffset();
@@ -223,13 +243,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         });
     }
 
-    // ==================== 6. Permafrost Pantheon (47 x 46 x 47) ====================
+    // ==================== 6. Permafrost Pantheon (47 x 46 x 47)
+    // ====================
 
     private static NbtBuilder buildPermafrostPantheon() {
         var size = com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint.get().getTemplateSize();
         NbtBuilder b = new NbtBuilder(size.getX(), size.getY(), size.getZ());
-        for (Map.Entry<BlockPos, BlockState> entry :
-                com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint.buildDefaultTemplateBlocks().entrySet()) {
+        for (Map.Entry<BlockPos, BlockState> entry : com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint
+                .buildDefaultTemplateBlocks().entrySet()) {
             BlockPos p = entry.getKey();
             b.set(p.getX(), p.getY(), p.getZ(), entry.getValue());
         }
@@ -245,7 +266,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             int height = com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint.HEIGHT;
             StringBuilder sb = new StringBuilder(1 << 19);
             sb.append("{\n");
-            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size).append("],\n");
+            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size)
+                    .append("],\n");
             sb.append("  \"controller_ty\": ").append(ctrlTy).append(",\n");
             sb.append("  \"controller_cz\": ").append(ctrlCz).append(",\n");
             sb.append("  \"blocks\": [\n");
@@ -253,7 +275,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (var entry : bp.getEntries()) {
                 BlockState st = entry.matcher().canonicalState();
                 String role = entry.role();
-                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint.ROLE_VFX_AIR.equals(role)) {
+                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonBlueprint.ROLE_VFX_AIR
+                        .equals(role)) {
                     continue;
                 }
                 BlockPos off = entry.localOffset();
@@ -283,13 +306,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         });
     }
 
-    // ==================== 7. Somnium Planisphere (47 x 44 x 47) ====================
+    // ==================== 7. Somnium Planisphere (47 x 44 x 47)
+    // ====================
 
     private static NbtBuilder buildSomniumPlanisphere() {
         var size = com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.get().getTemplateSize();
         NbtBuilder b = new NbtBuilder(size.getX(), size.getY(), size.getZ());
-        for (Map.Entry<BlockPos, BlockState> entry :
-                com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.buildDefaultTemplateBlocks().entrySet()) {
+        for (Map.Entry<BlockPos, BlockState> entry : com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint
+                .buildDefaultTemplateBlocks().entrySet()) {
             BlockPos p = entry.getKey();
             b.set(p.getX(), p.getY(), p.getZ(), entry.getValue());
         }
@@ -305,7 +329,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             int height = com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.HEIGHT;
             StringBuilder sb = new StringBuilder(1 << 19);
             sb.append("{\n");
-            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size).append("],\n");
+            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size)
+                    .append("],\n");
             sb.append("  \"controller_ty\": ").append(ctrlTy).append(",\n");
             sb.append("  \"controller_cz\": ").append(ctrlCz).append(",\n");
             sb.append("  \"blocks\": [\n");
@@ -313,17 +338,21 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (var entry : bp.getEntries()) {
                 BlockState st = entry.matcher().canonicalState();
                 String role = entry.role();
-                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.ROLE_VFX_AIR.equals(role)) {
+                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.ROLE_VFX_AIR
+                        .equals(role)) {
                     continue;
                 }
                 BlockPos off = entry.localOffset();
                 int cx = off.getX();
                 int ty = off.getY() + ctrlTy;
                 int cz = off.getZ() + ctrlCz;
-                String zone = com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.ROLE_STORAGE_SLOT.equals(role)
-                        ? (com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.isInnerPedestalSlot(cx, ty, cz)
-                                ? "inner_pedestal" : "outer_niche")
-                        : role;
+                String zone = com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint.ROLE_STORAGE_SLOT
+                        .equals(role)
+                                ? (com.sakurarina.sakuramemorial.multiblock.SomniumPlanisphereBlueprint
+                                        .isInnerPedestalSlot(cx, ty, cz)
+                                                ? "inner_pedestal"
+                                                : "outer_niche")
+                                : role;
                 ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(st.getBlock());
                 if (!first) {
                     sb.append(",\n");
@@ -353,8 +382,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         int s = com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.SIZE;
         int h = com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.HEIGHT;
         NbtBuilder b = new NbtBuilder(s, h, s);
-        for (Map.Entry<BlockPos, BlockState> entry :
-                com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.buildDefaultTemplateBlocks().entrySet()) {
+        for (Map.Entry<BlockPos, BlockState> entry : com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint
+                .buildDefaultTemplateBlocks().entrySet()) {
             BlockPos p = entry.getKey();
             b.set(p.getX(), p.getY(), p.getZ(), entry.getValue());
         }
@@ -369,13 +398,15 @@ public final class ModStructureNbtProvider implements DataProvider {
             int height = com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.HEIGHT;
             StringBuilder sb = new StringBuilder(1 << 19);
             sb.append("{\n");
-            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size).append("],\n");
+            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size)
+                    .append("],\n");
             sb.append("  \"core_ty\": ").append(coreTy).append(",\n");
             sb.append("  \"blocks\": [\n");
             boolean first = true;
             for (var entry : bp.getEntries()) {
                 BlockState st = entry.matcher().canonicalState();
-                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.ROLE_VFX_AIR.equals(entry.role())) {
+                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandBlueprint.ROLE_VFX_AIR
+                        .equals(entry.role())) {
                     continue;
                 }
                 BlockPos off = entry.localOffset();
@@ -404,14 +435,15 @@ public final class ModStructureNbtProvider implements DataProvider {
         });
     }
 
-    // ==================== 9. Mnemosyne Athenaeum (47 x 64 x 47, stacked lower 48 + upper 16) ====================
+    // ==================== 9. Mnemosyne Athenaeum (47 x 64 x 47, stacked lower 48 +
+    // upper 16) ====================
 
     private static NbtBuilder buildMnemosyneAthenaeumSlice(int yStart, int yEndExclusive) {
         int s = com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.SIZE;
         int h = yEndExclusive - yStart;
         NbtBuilder b = new NbtBuilder(s, h, s);
-        for (Map.Entry<BlockPos, BlockState> entry :
-                com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.buildDefaultTemplateBlocks().entrySet()) {
+        for (Map.Entry<BlockPos, BlockState> entry : com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint
+                .buildDefaultTemplateBlocks().entrySet()) {
             BlockPos p = entry.getKey();
             if (p.getY() >= yStart && p.getY() < yEndExclusive) {
                 b.set(p.getX(), p.getY() - yStart, p.getZ(), entry.getValue());
@@ -428,13 +460,15 @@ public final class ModStructureNbtProvider implements DataProvider {
             int height = com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.HEIGHT;
             StringBuilder sb = new StringBuilder(1 << 19);
             sb.append("{\n");
-            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size).append("],\n");
+            sb.append("  \"size\": [").append(size).append(", ").append(height).append(", ").append(size)
+                    .append("],\n");
             sb.append("  \"core_ty\": ").append(coreTy).append(",\n");
             sb.append("  \"blocks\": [\n");
             boolean first = true;
             for (var entry : bp.getEntries()) {
                 BlockState st = entry.matcher().canonicalState();
-                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.ROLE_VFX_AIR.equals(entry.role())) {
+                if (st.isAir() || com.sakurarina.sakuramemorial.multiblock.MnemosyneAthenaeumBlueprint.ROLE_VFX_AIR
+                        .equals(entry.role())) {
                     continue;
                 }
                 BlockPos off = entry.localOffset();
@@ -463,7 +497,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         });
     }
 
-    // ==================== 1. Sakura Memorial Hall (43 x 31 x 43) ====================
+    // ==================== 1. Sakura Memorial Hall (43 x 31 x 43)
+    // ====================
 
     private static NbtBuilder buildSakuraMemorialHall() {
         NbtBuilder b = new NbtBuilder(43, 31, 43);
@@ -477,13 +512,18 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState sakuraTiles = ModBlocks.SAKURA_TILES.get().defaultBlockState();
         BlockState pearlBlock = ModBlocks.SAKURA_PEARL_BLOCK.get().defaultBlockState();
         BlockState chiseledPearl = ModBlocks.CHISELED_SAKURA_PEARL_BLOCK.get().defaultBlockState();
-        BlockState pearlPillar = ModBlocks.SAKURA_PEARL_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        BlockState pearlPillar = ModBlocks.SAKURA_PEARL_PILLAR.get().defaultBlockState()
+                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         BlockState crystalBlock = ModBlocks.SAKURA_CRYSTAL_BLOCK.get().defaultBlockState();
         BlockState crystalFence = ModBlocks.SAKURA_CRYSTAL_FENCE.get().defaultBlockState();
-        BlockState crystalSlabBot = ModBlocks.SAKURA_CRYSTAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
-        BlockState crystalSlabTop = ModBlocks.SAKURA_CRYSTAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP);
-        BlockState crystalClusterUp = ModBlocks.SAKURA_CRYSTAL_CLUSTER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP);
-        BlockState sakuraSlabBot = ModBlocks.SAKURA_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState crystalSlabBot = ModBlocks.SAKURA_CRYSTAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
+        BlockState crystalSlabTop = ModBlocks.SAKURA_CRYSTAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.TOP);
+        BlockState crystalClusterUp = ModBlocks.SAKURA_CRYSTAL_CLUSTER.get().defaultBlockState()
+                .setValue(AmethystClusterBlock.FACING, Direction.UP);
+        BlockState sakuraSlabBot = ModBlocks.SAKURA_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
         BlockState chiseledGlacial = ModBlocks.CHISELED_GLACIAL_PRISM_BLOCK.get().defaultBlockState();
         BlockState riuri = ModBlocks.SAKURA_RIURI.get().defaultBlockState();
         BlockState riuriPaneEW = ModBlocks.SAKURA_RIURI_PANE.get().defaultBlockState()
@@ -559,20 +599,21 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(x, 5, z, tile);
             }
         }
-        // Bright recessed Chiseled Glacial floor light inlays throughout the interior & veranda (Item V.3!)
+        // Bright recessed Chiseled Glacial floor light inlays throughout the interior &
+        // veranda (Item V.3!)
         int[][] floorLights = {
-                {13, 15}, {13, 21}, {13, 27},
-                {29, 15}, {29, 27},
-                {18, 17}, {24, 17}, {18, 25}, {24, 25},
-                {18, 30}, {24, 30}, {21, 29},
-                {8, 14}, {8, 28}, {34, 14}, {34, 28}, {14, 8}, {28, 8}
+                { 13, 15 }, { 13, 21 }, { 13, 27 },
+                { 29, 15 }, { 29, 27 },
+                { 18, 17 }, { 24, 17 }, { 18, 25 }, { 24, 25 },
+                { 18, 30 }, { 24, 30 }, { 21, 29 },
+                { 8, 14 }, { 8, 28 }, { 34, 14 }, { 34, 28 }, { 14, 8 }, { 28, 8 }
         };
         for (int[] fl : floorLights) {
             b.set(fl[0], 5, fl[1], chiseledGlacial);
         }
 
         // 3. Four Symmetric Corner Courtyard Gardens
-        int[][] gardenCenters = {{5, 5}, {37, 5}, {5, 37}, {37, 37}};
+        int[][] gardenCenters = { { 5, 5 }, { 37, 5 }, { 5, 37 }, { 37, 37 } };
         for (int[] gc : gardenCenters) {
             int gx = gc[0], gz = gc[1];
             for (int dx = -2; dx <= 2; dx++) {
@@ -604,7 +645,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(gx, 9, gz, cherryLeaves);
         }
 
-        // 4. Wide Ceremonial South Staircase + Balustrades + Chiseled Glacial Pillar Lamps
+        // 4. Wide Ceremonial South Staircase + Balustrades + Chiseled Glacial Pillar
+        // Lamps
         for (int x = 17; x <= 25; x++) {
             b.set(x, 3, 41, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
             b.set(x, 3, 40, pearlBlock);
@@ -612,7 +654,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 4, 38, pearlBlock);
             b.set(x, 5, 37, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
         }
-        for (int bx : new int[]{16, 26}) {
+        for (int bx : new int[] { 16, 26 }) {
             b.set(bx, 3, 41, sakuraTiles);
             b.set(bx, 4, 41, pearlPillar);
             b.set(bx, 5, 41, chiseledGlacial);
@@ -645,7 +687,7 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(i, 6, 36, crystalFence);
             }
         }
-        int[] verandaStops = {6, 11, 16, 21, 26, 31, 36};
+        int[] verandaStops = { 6, 11, 16, 21, 26, 31, 36 };
         for (int pos : verandaStops) {
             for (int y = 6; y <= 12; y++) {
                 b.set(pos, y, 6, (y == 6 || y == 12) ? chiseledPearl : pearlPillar);
@@ -662,13 +704,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(6, 12, i, sakuraTiles);
             b.set(36, 12, i, sakuraTiles);
         }
-        for (int[] lamp : new int[][]{{8, 8}, {34, 8}, {8, 34}, {34, 34}, {21, 8}, {8, 21}, {34, 21}, {14, 34}, {28, 34}}) {
+        for (int[] lamp : new int[][] { { 8, 8 }, { 34, 8 }, { 8, 34 }, { 34, 34 }, { 21, 8 }, { 8, 21 }, { 34, 21 },
+                { 14, 34 }, { 28, 34 } }) {
             b.set(lamp[0], 12, lamp[1], chiseledGlacial);
             b.set(lamp[0], 11, lamp[1], lanternHang);
         }
 
         // 6. Grand Hall Main Walls (X=10..32, Z=10..32, Y=6..13)
-        int[] wallPillars = {10, 14, 18, 24, 28, 32};
+        int[] wallPillars = { 10, 14, 18, 24, 28, 32 };
         for (int p : wallPillars) {
             for (int y = 6; y <= 13; y++) {
                 b.set(p, y, 10, pearlPillar);
@@ -688,7 +731,7 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(i, 12, 10, sakuraTiles);
                 b.set(i, 13, 10, sakuraTiles);
 
-                for (int wx : new int[]{10, 32}) {
+                for (int wx : new int[] { 10, 32 }) {
                     b.set(wx, 6, i, sakuraBlock);
                     b.set(wx, 7, i, sakuraBlock);
                     for (int y = 8; y <= 11; y++) {
@@ -716,7 +759,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(23, 11, 32, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.EAST, Half.TOP));
         b.set(21, 12, 32, chiseledGlacial);
 
-        // 7. Lower Flying-Eave Roof (Y=12..14) — Item V.1: Lower outer tips 1 Y-level (Y=12) + full Crystal Stairs hip corners (NO half-block dip!)
+        // 7. Lower Flying-Eave Roof (Y=12..14) — Item V.1: Lower outer tips 1 Y-level
+        // (Y=12) + full Crystal Stairs hip corners (NO half-block dip!)
         b.set(4, 12, 4, crystalSlabTop);
         b.set(38, 12, 4, crystalSlabTop);
         b.set(4, 12, 38, crystalSlabTop);
@@ -730,16 +774,21 @@ public final class ModStructureNbtProvider implements DataProvider {
                 int rMin = min + ring;
                 int rMax = max - ring;
                 for (int i = rMin + 1; i <= rMax - 1; i++) {
-                    BlockState nSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.SOUTH, Half.BOTTOM) : sakuraTiles;
-                    BlockState sSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM) : sakuraTiles;
-                    BlockState wSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.EAST, Half.BOTTOM) : sakuraTiles;
-                    BlockState eSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.WEST, Half.BOTTOM) : sakuraTiles;
+                    BlockState nSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.SOUTH, Half.BOTTOM)
+                            : sakuraTiles;
+                    BlockState sSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM)
+                            : sakuraTiles;
+                    BlockState wSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.EAST, Half.BOTTOM)
+                            : sakuraTiles;
+                    BlockState eSt = (ring == 0) ? stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.WEST, Half.BOTTOM)
+                            : sakuraTiles;
                     b.set(i, y, rMin, nSt);
                     b.set(i, y, rMax, sSt);
                     b.set(rMin, y, i, wSt);
                     b.set(rMax, y, i, eSt);
                 }
-                // Full-height mitered Crystal Stairs on outer hip corners + solid Sakura Tiles on inner backing ring!
+                // Full-height mitered Crystal Stairs on outer hip corners + solid Sakura Tiles
+                // on inner backing ring!
                 if (ring == 0) {
                     b.set(rMin, y, rMin, stairs(ModBlocks.SAKURA_CRYSTAL_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
                     b.set(rMax, y, rMin, stairs(ModBlocks.SAKURA_CRYSTAL_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
@@ -753,7 +802,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Seal transition deck between lower roof (X/Z=10..32) and clerestory walls (X/Z=12..30) at Y=14
+        // Seal transition deck between lower roof (X/Z=10..32) and clerestory walls
+        // (X/Z=12..30) at Y=14
         for (int x = 10; x <= 32; x++) {
             for (int z = 10; z <= 32; z++) {
                 if (x <= 11 || x >= 31 || z <= 11 || z >= 31) {
@@ -761,7 +811,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Item 6: Solid backing at X/Z=11, Y=13..14 + smooth inverted Sakura Stairs directly at Y=14 beneath the Y=15 2nd-story overhang (X/Z=12..30)!
+        // Item 6: Solid backing at X/Z=11, Y=13..14 + smooth inverted Sakura Stairs
+        // directly at Y=14 beneath the Y=15 2nd-story overhang (X/Z=12..30)!
         for (int i = 11; i <= 31; i++) {
             b.set(i, 13, 11, sakuraTiles);
             b.set(i, 13, 31, sakuraTiles);
@@ -780,7 +831,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         for (int i = 12; i <= 30; i++) {
             boolean col = (i == 12 || i == 16 || i == 21 || i == 26 || i == 30);
             for (int y = 15; y <= 18; y++) {
-                BlockState st = col ? pearlPillar : ((y == 16 || y == 17) ? riuri : (y == 18 ? sakuraTiles : sakuraBlock));
+                BlockState st = col ? pearlPillar
+                        : ((y == 16 || y == 17) ? riuri : (y == 18 ? sakuraTiles : sakuraBlock));
                 b.set(i, y, 12, st);
                 b.set(i, y, 30, st);
                 b.set(12, y, i, st);
@@ -803,7 +855,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             int y = 18 + step;
             int min = 10 + step;
             int max = 32 - step;
-            // Only clear vault interior inside the clerestory walls (step >= 2 -> X/Z >= 13) so Y=18..19 clerestory connection stays 100% intact!
+            // Only clear vault interior inside the clerestory walls (step >= 2 -> X/Z >=
+            // 13) so Y=18..19 clerestory connection stays 100% intact!
             if (step >= 2 && min + 1 <= max - 1) {
                 b.fill(min + 1, y, min + 1, max - 1, y, max - 1, air);
             }
@@ -831,19 +884,22 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(max, y - 1, max, sakuraTiles);
             }
         }
-        // Seal solid cornice backing at X/Z=11, Y=18 directly linking the upper eave (X/Z=10) to the 2nd-story clerestory top beam (X/Z=12)!
+        // Seal solid cornice backing at X/Z=11, Y=18 directly linking the upper eave
+        // (X/Z=10) to the 2nd-story clerestory top beam (X/Z=12)!
         for (int i = 11; i <= 31; i++) {
             b.set(i, 18, 11, sakuraTiles);
             b.set(i, 18, 31, sakuraTiles);
             b.set(11, 18, i, sakuraTiles);
             b.set(31, 18, i, sakuraTiles);
         }
-        // Item V.2: Bright ceiling-zone recessed glow lights inside upper vaulted dome (Y=22, Y=25, Y=27)
-        for (int[] cl : new int[][]{{15, 22, 21}, {27, 22, 21}, {21, 22, 15}, {21, 22, 27},
-                {18, 25, 21}, {24, 25, 21}, {21, 25, 18}, {21, 25, 24}}) {
+        // Item V.2: Bright ceiling-zone recessed glow lights inside upper vaulted dome
+        // (Y=22, Y=25, Y=27)
+        for (int[] cl : new int[][] { { 15, 22, 21 }, { 27, 22, 21 }, { 21, 22, 15 }, { 21, 22, 27 },
+                { 18, 25, 21 }, { 24, 25, 21 }, { 21, 25, 18 }, { 21, 25, 24 } }) {
             b.set(cl[0], cl[1], cl[2], chiseledGlacial);
         }
-        // Roof apex cap (Y=28) with glowing Chiseled Glacial ceiling heart at (21, 27, 21) + Sakura Memorial Block Jewel Finial (Y=29)
+        // Roof apex cap (Y=28) with glowing Chiseled Glacial ceiling heart at (21, 27,
+        // 21) + Sakura Memorial Block Jewel Finial (Y=29)
         for (int x = 20; x <= 22; x++) {
             for (int z = 20; z <= 22; z++) {
                 boolean corner = (x != 21 && z != 21);
@@ -855,8 +911,9 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(21, 29, 21, memorialBlock);
         b.set(21, 30, 21, crystalClusterUp);
 
-        // 10. Interior Tall Sakura Pearl Pillar Colonnade & Well-Lit Overhead Beams (Y=6..18)
-        int[][] innerCols = {{16, 15}, {26, 15}, {16, 21}, {26, 21}, {16, 27}, {26, 27}};
+        // 10. Interior Tall Sakura Pearl Pillar Colonnade & Well-Lit Overhead Beams
+        // (Y=6..18)
+        int[][] innerCols = { { 16, 15 }, { 26, 15 }, { 16, 21 }, { 26, 21 }, { 16, 27 }, { 26, 27 } };
         for (int[] p : innerCols) {
             for (int y = 6; y <= 18; y++) {
                 b.set(p[0], y, p[1], (y == 6 || y == 18) ? chiseledPearl : (y == 12 ? chiseledGlacial : pearlPillar));
@@ -870,8 +927,9 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 18, 15, sakuraTiles);
             b.set(x, 18, 27, sakuraTiles);
         }
-        // 4 window-side lamps ({13,18},{29,18},{13,24},{29,24}) removed so crystal fences never connect to clerestory Riuri windows
-        for (int[] chand : new int[][]{{21, 15}, {21, 27}, {16, 18}, {26, 18}, {16, 24}, {26, 24}}) {
+        // 4 window-side lamps ({13,18},{29,18},{13,24},{29,24}) removed so crystal
+        // fences never connect to clerestory Riuri windows
+        for (int[] chand : new int[][] { { 21, 15 }, { 21, 27 }, { 16, 18 }, { 26, 18 }, { 16, 24 }, { 26, 24 } }) {
             b.set(chand[0], 17, chand[1], crystalFence);
             b.set(chand[0], 16, chand[1], chiseledGlacial);
             b.set(chand[0], 15, chand[1], lanternHang);
@@ -882,12 +940,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(21, 23, 21, chiseledGlacial);
         b.set(21, 22, 21, lanternHang);
 
-        // 11. Central Raised Ceremonial Altar (X=19..23, Z=19..23, Y=6) + Astral Pedestal (Memorial Staff)
+        // 11. Central Raised Ceremonial Altar (X=19..23, Z=19..23, Y=6) + Astral
+        // Pedestal (Memorial Staff)
         for (int x = 19; x <= 23; x++) {
             for (int z = 19; z <= 23; z++) {
                 boolean rim = (x == 19 || x == 23 || z == 19 || z == 23);
                 if (rim) {
-                    Direction d = (z == 19) ? Direction.SOUTH : (z == 23 ? Direction.NORTH : (x == 19 ? Direction.EAST : Direction.WEST));
+                    Direction d = (z == 19) ? Direction.SOUTH
+                            : (z == 23 ? Direction.NORTH : (x == 19 ? Direction.EAST : Direction.WEST));
                     boolean isCorner = (x == 19 || x == 23) && (z == 19 || z == 23);
                     b.set(x, 6, z, isCorner ? chiseledGlacial : stairs(ModBlocks.SAKURA_STAIRS.get(), d, Half.BOTTOM));
                 } else {
@@ -896,16 +956,18 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
         b.set(21, 7, 21, ModBlocks.ASTRAL_PEDESTAL.get().defaultBlockState());
-        for (int[] br : new int[][]{{19, 19}, {23, 19}, {19, 23}, {23, 23}}) {
+        for (int[] br : new int[][] { { 19, 19 }, { 23, 19 }, { 19, 23 }, { 23, 23 } }) {
             b.set(br[0], 7, br[1], crystalClusterUp);
         }
 
-        // 12. Rear North High Sanctuary (X=17..25, Z=11..15, Y=6..7) + Active Sakura Monolith (radius 16)
+        // 12. Rear North High Sanctuary (X=17..25, Z=11..15, Y=6..7) + Active Sakura
+        // Monolith (radius 16)
         for (int x = 17; x <= 25; x++) {
             for (int z = 11; z <= 15; z++) {
                 b.set(x, 6, z, sakuraBlock);
                 if (z <= 14) {
-                    b.set(x, 7, z, (x == 21 && z == 13) ? pearlBlock : ((x == 17 || x == 25 || z == 14) ? sakuraTiles : chiseledPearl));
+                    b.set(x, 7, z, (x == 21 && z == 13) ? pearlBlock
+                            : ((x == 17 || x == 25 || z == 14) ? sakuraTiles : chiseledPearl));
                 }
             }
         }
@@ -913,7 +975,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 6, 16, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
             b.set(x, 7, 15, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
         }
-        // Ornate reredos screen behind Monolith (Z=11, Y=8..10) + Item V.6: Sculpted Stairs & Slabs crown cap at Y=11!
+        // Ornate reredos screen behind Monolith (Z=11, Y=8..10) + Item V.6: Sculpted
+        // Stairs & Slabs crown cap at Y=11!
         for (int x = 18; x <= 24; x++) {
             b.set(x, 8, 11, (x == 21) ? galvanizedSakura : sakuraTiles);
             b.set(x, 9, 11, (x == 21) ? chiseledGlacial : ((x == 18 || x == 24) ? pearlPillar : sakuraBlock));
@@ -927,12 +990,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(23, 11, 11, sakuraSlabBot);
         b.set(24, 11, 11, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.WEST, Half.BOTTOM));
 
-        // Deeply buried Redstone Block at (21, 6, 13) directly under solid pearlBlock (21, 7, 13)
+        // Deeply buried Redstone Block at (21, 6, 13) directly under solid pearlBlock
+        // (21, 7, 13)
         b.set(21, 6, 13, Blocks.REDSTONE_BLOCK.defaultBlockState());
         placeMonolith(b, 21, 8, 13, ModBlocks.SAKURA_MONOLITH.get(), 1);
 
         // 13. West Wing — Memorial Archive Library Hall (Item V.3 & V.5!)
-        // Bookshelves lowered to 2 blocks tall (Y=6..7) + clean slab cap (Y=8); dividers lowered cleanly to match!
+        // Bookshelves lowered to 2 blocks tall (Y=6..7) + clean slab cap (Y=8);
+        // dividers lowered cleanly to match!
         for (int z = 15; z <= 27; z++) {
             if (z == 21) {
                 continue;
@@ -947,14 +1012,16 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(11, 8, z, sakuraSlabBot);
             }
         }
-        // Item V.3: Library Loot Chest placed directly ON TOP of Chiseled Glacial Prism Block (stronghold library style!)
+        // Item V.3: Library Loot Chest placed directly ON TOP of Chiseled Glacial Prism
+        // Block (stronghold library style!)
         b.set(11, 6, 21, chiseledPearl);
         b.set(11, 7, 21, chiseledGlacial);
         b.set(11, 8, 21, sakuraSlabBot);
         b.set(12, 6, 21, chiseledGlacial);
         b.set(12, 7, 21, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST));
 
-        // Item V.5: Move both small reading tables to the NW and SW corners of the West Library Wing, NO slab chairs!
+        // Item V.5: Move both small reading tables to the NW and SW corners of the West
+        // Library Wing, NO slab chairs!
         // NW corner table (X=11..12, Z=11..12)
         b.set(11, 6, 11, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.TOP));
         b.set(12, 6, 11, stairs(ModBlocks.SAKURA_STAIRS.get(), Direction.NORTH, Half.TOP));
@@ -966,14 +1033,15 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(11, 7, 31, Blocks.POTTED_CHERRY_SAPLING.defaultBlockState());
         b.set(12, 7, 31, lanternStand);
 
-        // 14. East Wing — Pink Crystal Budding Exhibition Gallery (Item V.4: ZERO floating budding crystals!)
+        // 14. East Wing — Pink Crystal Budding Exhibition Gallery (Item V.4: ZERO
+        // floating budding crystals!)
         for (int z = 14; z <= 28; z++) {
             b.set(28, 6, z, crystalSlabBot);
             b.set(29, 6, z, (z % 2 == 0) ? pearlBlock : chiseledPearl);
             b.set(30, 6, z, sakuraTiles);
             b.set(31, 6, z, sakuraBlock);
         }
-        for (int ez : new int[]{14, 28}) {
+        for (int ez : new int[] { 14, 28 }) {
             b.set(31, 7, ez, pearlPillar);
             b.set(31, 8, ez, chiseledGlacial);
             b.set(31, 9, ez, crystalClusterUp);
@@ -983,7 +1051,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(29, 7, 21, ModBlocks.FLAWLESS_BUDDING_SAKURA_CRYSTAL.get().defaultBlockState());
         b.set(29, 7, 17, ModBlocks.FLAWED_BUDDING_SAKURA_CRYSTAL.get().defaultBlockState());
         b.set(29, 7, 25, ModBlocks.FLAWED_BUDDING_SAKURA_CRYSTAL.get().defaultBlockState());
-        // Solid Sakura Crystal Block plinth at (30, 7, 21) firmly supporting the elevated budding crystal at (30, 8, 21)!
+        // Solid Sakura Crystal Block plinth at (30, 7, 21) firmly supporting the
+        // elevated budding crystal at (30, 8, 21)!
         b.set(30, 7, 21, crystalBlock);
         b.set(30, 8, 21, ModBlocks.FLAWED_BUDDING_SAKURA_CRYSTAL.get().defaultBlockState());
 
@@ -1005,14 +1074,19 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockState smoothQuartz = Blocks.SMOOTH_QUARTZ.defaultBlockState();
         BlockState quartzBricks = Blocks.QUARTZ_BRICKS.defaultBlockState();
-        BlockState quartzSlabBot = Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
-        BlockState glacialPillarY = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
-        BlockState glacialPillarX = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-        BlockState glacialPillarZ = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+        BlockState quartzSlabBot = Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
+        BlockState glacialPillarY = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState()
+                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        BlockState glacialPillarX = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState()
+                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        BlockState glacialPillarZ = ModBlocks.GLACIAL_PRISM_PILLAR.get().defaultBlockState()
+                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
         BlockState glacialWall = ModBlocks.GLACIAL_PRISM_WALL.get().defaultBlockState();
         BlockState chiseledGlacial = ModBlocks.CHISELED_GLACIAL_PRISM_BLOCK.get().defaultBlockState();
         BlockState glacialBlock = ModBlocks.GLACIAL_PRISM_BLOCK.get().defaultBlockState();
-        BlockState glacialLampLit = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState().setValue(RedstoneLampBlock.LIT, true);
+        BlockState glacialLampLit = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState()
+                .setValue(RedstoneLampBlock.LIT, true);
         BlockState riuri = ModBlocks.SAKURA_RIURI.get().defaultBlockState();
         BlockState riuriPaneNS = ModBlocks.SAKURA_RIURI_PANE.get().defaultBlockState()
                 .setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
@@ -1020,9 +1094,11 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState packedIce = Blocks.PACKED_ICE.defaultBlockState();
         BlockState blueIce = Blocks.BLUE_ICE.defaultBlockState();
         BlockState ironBars = Blocks.IRON_BARS.defaultBlockState();
-        BlockState lightningRodUp = Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING, Direction.UP);
+        BlockState lightningRodUp = Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING,
+                Direction.UP);
 
-        // 1. Subterranean foundation (Y=0..2) + Circular Deck Floor (Y=3) including sealed Z=36 entrance stairs!
+        // 1. Subterranean foundation (Y=0..2) + Circular Deck Floor (Y=3) including
+        // sealed Z=36 entrance stairs!
         for (int x = 1; x <= 35; x++) {
             for (int z = 1; z <= 36; z++) {
                 double dist = Math.hypot(x - cx, z - cz);
@@ -1048,8 +1124,10 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 2. Giant Hemispherical Sci-Fi Igloo Shell + Geodesic Sakura Riuri Dome (Y=4..20)
-        // Item IV.4: Glacial Prism Pillar meridian arches use AXIS=X along E-W ribs and AXIS=Z along N-S ribs on upper dome (Y >= 13)!
+        // 2. Giant Hemispherical Sci-Fi Igloo Shell + Geodesic Sakura Riuri Dome
+        // (Y=4..20)
+        // Item IV.4: Glacial Prism Pillar meridian arches use AXIS=X along E-W ribs and
+        // AXIS=Z along N-S ribs on upper dome (Y >= 13)!
         for (int y = 4; y <= 20; y++) {
             double dy = y - 5.5;
             for (int x = 2; x <= 34; x++) {
@@ -1123,22 +1201,25 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 3. Extended Front Airlock Decontamination Chamber (Item IV.5: keep airlock chamber, remove excess Riuri glass!)
+        // 3. Extended Front Airlock Decontamination Chamber (Item IV.5: keep airlock
+        // chamber, remove excess Riuri glass!)
         b.fill(16, 4, 28, 20, 6, 35, air);
         b.fill(16, 4, 36, 20, 6, 36, air);
         for (int z = 30; z <= 35; z++) {
             boolean rib = (z == 30 || z == 33 || z == 35);
-            for (int wx : new int[]{15, 21}) {
+            for (int wx : new int[] { 15, 21 }) {
                 b.set(wx, 4, z, rib ? glacialPillarY : quartzBricks);
                 b.set(wx, 5, z, rib ? glacialPillarY : smoothQuartz);
                 b.set(wx, 6, z, rib ? glacialPillarY : smoothQuartz);
                 b.set(wx, 7, z, quartzBricks);
                 int bx = (wx == 15) ? 14 : 22;
                 b.set(bx, 4, z, quartzBricks);
-                // Full solid quartz bricks on airlock tunnel sides (eliminates stair-notch gaps against dome glass!)
+                // Full solid quartz bricks on airlock tunnel sides (eliminates stair-notch gaps
+                // against dome glass!)
                 b.set(bx, 5, z, quartzBricks);
             }
-            // Clean solid quartz vaulted ceiling with full-block cap & quartz-brick edges (zero half-slab edge leaks!)
+            // Clean solid quartz vaulted ceiling with full-block cap & quartz-brick edges
+            // (zero half-slab edge leaks!)
             for (int x = 16; x <= 20; x++) {
                 boolean edge = (x == 16 || x == 20);
                 b.set(x, 7, z, (x == cx && z == 32) ? chiseledGlacial : ((rib || edge) ? quartzBricks : smoothQuartz));
@@ -1148,9 +1229,10 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
             b.set(cx, 3, z, chiseledGlacial);
         }
-        // Dual Pressurized Airlock Bulkhead Partitions (outer Z=35, inner Z=30) with clean solid quartz framing around Sakura Riuri Doors (NO extra glass!)
-        for (int dz : new int[]{30, 35}) {
-            for (int x : new int[]{16, 17, 19, 20}) {
+        // Dual Pressurized Airlock Bulkhead Partitions (outer Z=35, inner Z=30) with
+        // clean solid quartz framing around Sakura Riuri Doors (NO extra glass!)
+        for (int dz : new int[] { 30, 35 }) {
+            for (int x : new int[] { 16, 17, 19, 20 }) {
                 b.set(x, 4, dz, quartzBricks);
                 b.set(x, 5, dz, smoothQuartz);
                 b.set(x, 6, dz, quartzBricks);
@@ -1159,13 +1241,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             placeDoor(b, 18, 4, dz, ModBlocks.SAKURA_RIURI_DOOR.get(), Direction.NORTH);
         }
 
-        // 4. Roof-Only Communications Antenna Array (Item IV.1: ZERO ground antennas! Roof bases extend down seamlessly into Y=10 quartz!)
+        // 4. Roof-Only Communications Antenna Array (Item IV.1: ZERO ground antennas!
+        // Roof bases extend down seamlessly into Y=10 quartz!)
         // Central Spire at (18, 20..27, 18)
         b.set(cx, 20, cz, quartzBricks);
         for (int y = 21; y <= 25; y++) {
             b.set(cx, y, cz, ironBars);
         }
-        for (int y : new int[]{23, 25}) {
+        for (int y : new int[] { 23, 25 }) {
             b.set(cx - 1, y, cz, ironBars);
             b.set(cx + 1, y, cz, ironBars);
             b.set(cx, y, cz - 1, ironBars);
@@ -1174,12 +1257,13 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(cx, 26, cz, lightningRodUp);
         b.set(cx, 27, cz, lightningRodUp);
 
-        // Flush Ground Polar Perimeter Beacons (NO ground antennas! Only flush lit lamps with 100% hermetically buried redstone!)
+        // Flush Ground Polar Perimeter Beacons (NO ground antennas! Only flush lit
+        // lamps with 100% hermetically buried redstone!)
         int[][] groundBeacons = {
-                {13, 35}, {23, 35},
-                {3, 18}, {33, 18},
-                {18, 3},
-                {8, 8}, {28, 8}
+                { 13, 35 }, { 23, 35 },
+                { 3, 18 }, { 33, 18 },
+                { 18, 3 },
+                { 8, 8 }, { 28, 8 }
         };
         for (int[] gb : groundBeacons) {
             int bx = gb[0], bz = gb[1];
@@ -1194,30 +1278,35 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(bx, 2, bz, redstoneBlock); // 100% sealed: UP=glacialLampLit, all 5 other sides=quartzBricks!
         }
 
-        // 4 Tall Roof Telemetry Antenna Masts — bases extend cleanly downward to Y=10 meeting mid-level quartz with ZERO sandwiched glass!
+        // 4 Tall Roof Telemetry Antenna Masts — bases extend cleanly downward to Y=10
+        // meeting mid-level quartz with ZERO sandwiched glass!
         int[][] roofAntennas = {
-                {8, 12, 11}, {28, 12, 11},
-                {8, 12, 25}, {28, 12, 25}
+                { 8, 12, 11 }, { 28, 12, 11 },
+                { 8, 12, 25 }, { 28, 12, 25 }
         };
         for (int[] ra : roofAntennas) {
             int ax = ra[0], baseY = ra[1], az = ra[2];
-            // Seamless solid quartz structural pier extending downward from baseY down to Y=10 (joins mid-level quartz ring seamlessly!)
+            // Seamless solid quartz structural pier extending downward from baseY down to
+            // Y=10 (joins mid-level quartz ring seamlessly!)
             for (int y = 10; y < baseY; y++) {
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
                         double r2d = Math.hypot((ax + dx) - cx, (az + dz) - cz);
-                        // Fill shell & exterior pier solidly without protruding awkwardly into interior air
+                        // Fill shell & exterior pier solidly without protruding awkwardly into interior
+                        // air
                         if (r2d >= 11.2) {
                             b.set(ax + dx, y, az + dz, (dx == 0 && dz == 0) ? smoothQuartz : quartzBricks);
                         }
                     }
                 }
             }
-            // Solid 3x3x3 quartz turret base with 100% hermetically sealed Redstone Block powering top Polar Beacon Lamp
+            // Solid 3x3x3 quartz turret base with 100% hermetically sealed Redstone Block
+            // powering top Polar Beacon Lamp
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     for (int dy = 0; dy <= 2; dy++) {
-                        b.set(ax + dx, baseY + dy, az + dz, (dy == 1 && dx == 0 && dz == 0) ? redstoneBlock : quartzBricks);
+                        b.set(ax + dx, baseY + dy, az + dz,
+                                (dy == 1 && dx == 0 && dz == 0) ? redstoneBlock : quartzBricks);
                     }
                 }
             }
@@ -1235,7 +1324,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int dz = -4; dz <= 4; dz++) {
                 double d = Math.hypot(dx, dz);
                 if (d <= 4.3 && d >= 2.3) {
-                    b.set(cx + dx, 3, cz + dz, (Math.abs(dx) == Math.abs(dz) || dx == 0 || dz == 0) ? chiseledGlacial : blueIce);
+                    b.set(cx + dx, 3, cz + dz,
+                            (Math.abs(dx) == Math.abs(dz) || dx == 0 || dz == 0) ? chiseledGlacial : blueIce);
                 } else if (d < 2.3) {
                     b.set(cx + dx, 3, cz + dz, quartzBricks);
                     b.set(cx + dx, 4, cz + dz, (dx == 0 && dz == 0) ? smoothQuartz : packedIce);
@@ -1244,13 +1334,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(cx, 3, cz, redstoneBlock); // 100% sealed inside solid quartz core!
         placeMonolith(b, cx, 5, cz, ModBlocks.FROST_MONOLITH.get(), 1);
-        for (int[] mp : new int[][]{{15, 15}, {21, 15}, {15, 21}, {21, 21}}) {
+        for (int[] mp : new int[][] { { 15, 15 }, { 21, 15 }, { 15, 21 }, { 21, 21 } }) {
             b.set(mp[0], 4, mp[1], glacialPillarY);
             b.set(mp[0], 5, mp[1], chiseledGlacial);
             b.set(mp[0], 6, mp[1], quartzSlabBot);
         }
 
-        // 6. Interior Zone 2: West Cryo-Fluid Research Lab (Item 5: divider panes start at Z=17 so ZERO panes ever overlap the Z=12..16 mezzanine stairs!)
+        // 6. Interior Zone 2: West Cryo-Fluid Research Lab (Item 5: divider panes start
+        // at Z=17 so ZERO panes ever overlap the Z=12..16 mezzanine stairs!)
         for (int z = 17; z <= 22; z++) {
             b.set(13, 4, z, (z >= 17 && z <= 19) ? air : riuriPaneNS);
             b.set(13, 5, z, (z >= 17 && z <= 19) ? air : riuriPaneNS);
@@ -1274,7 +1365,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(9, 4, 14, packedIce);
         b.set(9, 5, 14, packedIce);
 
-        // 7. Interior Zone 3: East Polar Monitoring Deck & Supply Bay (Item 5: divider panes start at Z=17 so ZERO panes overlap mezzanine stairs!)
+        // 7. Interior Zone 3: East Polar Monitoring Deck & Supply Bay (Item 5: divider
+        // panes start at Z=17 so ZERO panes overlap mezzanine stairs!)
         for (int z = 17; z <= 22; z++) {
             b.set(23, 4, z, (z >= 17 && z <= 19) ? air : riuriPaneNS);
             b.set(23, 5, z, (z >= 17 && z <= 19) ? air : riuriPaneNS);
@@ -1285,7 +1377,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(28, 5, z, computerScreen(Direction.WEST));
             } else if (z == 17) {
                 b.set(28, 5, z, Blocks.LEVER.defaultBlockState()
-                        .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.WEST).setValue(LeverBlock.POWERED, true));
+                        .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.WEST)
+                        .setValue(LeverBlock.POWERED, true));
             } else if (z == 18) {
                 b.set(28, 5, z, Blocks.STONE_BUTTON.defaultBlockState()
                         .setValue(ButtonBlock.FACE, AttachFace.FLOOR).setValue(ButtonBlock.FACING, Direction.WEST));
@@ -1300,7 +1393,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(27, 5, 23, packedIce);
         b.set(28, 4, 22, blueIce);
 
-        // 8. North Panoramic Observation Mezzanine Balcony (2-wide staircases + full Glacial Prism Wall enclosure & stair handrails!)
+        // 8. North Panoramic Observation Mezzanine Balcony (2-wide staircases + full
+        // Glacial Prism Wall enclosure & stair handrails!)
         for (int x = 12; x <= 24; x++) {
             for (int z = 6; z <= 11; z++) {
                 double d = Math.hypot(x - cx, z - cz);
@@ -1309,10 +1403,11 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        for (int x : new int[]{13, 14, 22, 23}) {
+        for (int x : new int[] { 13, 14, 22, 23 }) {
             b.set(x, 8, 11, quartzBricks);
         }
-        // Complete enclosed Glacial Prism Wall railing along center front (X=15..21, Z=11) AND full side edges (Z=7..11, X=12 & 24) closing all corner gaps!
+        // Complete enclosed Glacial Prism Wall railing along center front (X=15..21,
+        // Z=11) AND full side edges (Z=7..11, X=12 & 24) closing all corner gaps!
         for (int x = 15; x <= 21; x++) {
             b.set(x, 9, 11, glacialWall);
         }
@@ -1325,18 +1420,19 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
         // Support glacial pillars under mezzanine front corners
-        for (int px : new int[]{15, 21}) {
+        for (int px : new int[] { 15, 21 }) {
             for (int y = 4; y <= 7; y++) {
                 b.set(px, y, 11, glacialPillarY);
             }
         }
-        // Widened 2-block-wide symmetric staircases (X=13..14 West, X=22..23 East) with full stepped Glacial Prism Wall handrails on both sides!
+        // Widened 2-block-wide symmetric staircases (X=13..14 West, X=22..23 East) with
+        // full stepped Glacial Prism Wall handrails on both sides!
         for (int step = 0; step < 5; step++) {
             int sy = 4 + step;
             int sz = 16 - step;
             BlockState st = stairs(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.NORTH, Half.BOTTOM);
             BlockState stUnder = stairs(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.SOUTH, Half.TOP);
-            for (int sx : new int[]{13, 14, 22, 23}) {
+            for (int sx : new int[] { 13, 14, 22, 23 }) {
                 b.set(sx, sy, sz, st);
                 b.set(sx, sy + 1, sz, air);
                 b.set(sx, sy + 2, sz, air);
@@ -1344,8 +1440,9 @@ public final class ModStructureNbtProvider implements DataProvider {
                     b.set(sx, sy - 1, sz, stUnder);
                 }
             }
-            // Stepped quartz stringer + Glacial Prism Wall handrails flanking outer (X=12, 24) & inner (X=15, 21) sides of both stairs!
-            for (int rx : new int[]{12, 15, 21, 24}) {
+            // Stepped quartz stringer + Glacial Prism Wall handrails flanking outer (X=12,
+            // 24) & inner (X=15, 21) sides of both stairs!
+            for (int rx : new int[] { 12, 15, 21, 24 }) {
                 b.set(rx, sy, sz, quartzBricks);
                 if (step > 0) {
                     b.set(rx, sy - 1, sz, stUnder);
@@ -1369,40 +1466,63 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState astralTiles = ModBlocks.ASTRAL_TILES.get().defaultBlockState();
         BlockState crackedTiles = ModBlocks.CRACKED_ASTRAL_TILES.get().defaultBlockState();
         BlockState chiseled = ModBlocks.CHISELED_ASTRAL_BLOCK.get().defaultBlockState();
-        BlockState astralPillarX = ModBlocks.ASTRAL_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-        BlockState astralPillarY = ModBlocks.ASTRAL_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
-        BlockState astralSlabBot = ModBlocks.ASTRAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState astralPillarX = ModBlocks.ASTRAL_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,
+                Direction.Axis.X);
+        BlockState astralPillarY = ModBlocks.ASTRAL_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,
+                Direction.Axis.Y);
+        BlockState astralSlabBot = ModBlocks.ASTRAL_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
         BlockState memorialRiuri = ModBlocks.SAKURA_MEMORIAL_RIURI.get().defaultBlockState();
-        BlockState lampOn = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState().setValue(RedstoneLampBlock.LIT, true);
-        BlockState lampOff = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState().setValue(RedstoneLampBlock.LIT, false);
+        BlockState lampOn = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState().setValue(RedstoneLampBlock.LIT,
+                true);
+        BlockState lampOff = ModBlocks.GLACIAL_PRISM_LAMP.get().defaultBlockState().setValue(RedstoneLampBlock.LIT,
+                false);
         BlockState redstoneBlock = Blocks.REDSTONE_BLOCK.defaultBlockState();
 
         int[] halfW = new int[41];
         for (int x = 0; x <= 40; x++) {
-            if (x == 0) halfW[x] = 0;
-            else if (x == 1) halfW[x] = 1;
-            else if (x <= 3) halfW[x] = 2;
-            else if (x <= 5) halfW[x] = 3;
-            else if (x <= 7) halfW[x] = 4;
-            else if (x <= 10) halfW[x] = 5;
-            else if (x <= 13) halfW[x] = 6;
-            else if (x <= 33) halfW[x] = 7;
-            else if (x == 34) halfW[x] = 6;
-            else halfW[x] = 0;
+            if (x == 0)
+                halfW[x] = 0;
+            else if (x == 1)
+                halfW[x] = 1;
+            else if (x <= 3)
+                halfW[x] = 2;
+            else if (x <= 5)
+                halfW[x] = 3;
+            else if (x <= 7)
+                halfW[x] = 4;
+            else if (x <= 10)
+                halfW[x] = 5;
+            else if (x <= 13)
+                halfW[x] = 6;
+            else if (x <= 33)
+                halfW[x] = 7;
+            else if (x == 34)
+                halfW[x] = 6;
+            else
+                halfW[x] = 0;
         }
 
         int[] roofY = new int[41];
         for (int x = 0; x <= 40; x++) {
-            if (x <= 1) roofY[x] = 5;
-            else if (x <= 3) roofY[x] = 6;
-            else if (x <= 5) roofY[x] = 7;
-            else if (x <= 7) roofY[x] = 8;
-            else if (x <= 10) roofY[x] = 9;
-            else if (x <= 34) roofY[x] = 10;
-            else roofY[x] = 9;
+            if (x <= 1)
+                roofY[x] = 5;
+            else if (x <= 3)
+                roofY[x] = 6;
+            else if (x <= 5)
+                roofY[x] = 7;
+            else if (x <= 7)
+                roofY[x] = 8;
+            else if (x <= 10)
+                roofY[x] = 9;
+            else if (x <= 34)
+                roofY[x] = 10;
+            else
+                roofY[x] = 9;
         }
 
-        // 1. Sleek Keel & Lower Hull Belly (Y=0..2) + Main Continuous Walkable Deck (Y=3)
+        // 1. Sleek Keel & Lower Hull Belly (Y=0..2) + Main Continuous Walkable Deck
+        // (Y=3)
         for (int x = 0; x <= 34; x++) {
             int hw = halfW[x];
             if (x >= 8 && x <= 32) {
@@ -1427,11 +1547,13 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
             for (int z = cz - hw; z <= cz + hw; z++) {
                 boolean rim = (z == cz - hw || z == cz + hw || x == 1 || x == 34);
-                BlockState deckTile = rim ? astralBlock : ((Math.abs(z - cz) <= 1) ? astralTiles : ((x % 2 == 0) ? astralTiles : astralBlock));
+                BlockState deckTile = rim ? astralBlock
+                        : ((Math.abs(z - cz) <= 1) ? astralTiles : ((x % 2 == 0) ? astralTiles : astralBlock));
                 b.set(x, 3, z, deckTile);
             }
         }
-        // Smooth, completely sealed tapered prow nose at X=0..2 (ZERO missing gap blocks between nose & X=3 windshield!)
+        // Smooth, completely sealed tapered prow nose at X=0..2 (ZERO missing gap
+        // blocks between nose & X=3 windshield!)
         b.set(0, 3, cz, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.TOP));
         b.set(0, 4, cz, astralSlabBot);
         b.set(1, 4, cz, memorialRiuri);
@@ -1447,7 +1569,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(2, 6, cz, astralSlabBot);
 
-        // 2. Hollow Cruiser Interior & Armored Hull + Full Panoramic Bridge Windshield (Y=4..10)
+        // 2. Hollow Cruiser Interior & Armored Hull + Full Panoramic Bridge Windshield
+        // (Y=4..10)
         for (int x = 3; x <= 34; x++) {
             int hw = halfW[x];
             int ry = roofY[x];
@@ -1471,12 +1594,14 @@ public final class ModStructureNbtProvider implements DataProvider {
                     if (isRoof) {
                         boolean roofEdge = (z == cz - layerW || z == cz + layerW);
                         if (x <= 6 && y <= 8) {
-                            // Item III.2: Completely panoramic forward bow canopy glass — ZERO view-blocking Astral Tiles!
+                            // Item III.2: Completely panoramic forward bow canopy glass — ZERO
+                            // view-blocking Astral Tiles!
                             b.set(x, y, z, memorialRiuri);
                         } else if (x <= 10 && y <= 9) {
                             b.set(x, y, z, roofEdge ? astralTiles : memorialRiuri);
                         } else if (roofEdge) {
-                            b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(), z < cz ? Direction.SOUTH : Direction.NORTH, Half.BOTTOM));
+                            b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(),
+                                    z < cz ? Direction.SOUTH : Direction.NORTH, Half.BOTTOM));
                         } else {
                             b.set(x, y, z, ((x + z) % 2 == 0) ? astralTiles : astralBlock);
                         }
@@ -1487,7 +1612,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                             }
                         }
                     } else if (isBowSlope && x <= 10) {
-                        // Item III.2: Replace blocking forward Astral Tiles with Memorial Riuri glass for clear forward sightline!
+                        // Item III.2: Replace blocking forward Astral Tiles with Memorial Riuri glass
+                        // for clear forward sightline!
                         b.set(x, y, z, memorialRiuri);
                     } else if (x == 3) {
                         // Item III.2: Forward bridge nose wall X=3 uses panoramic Memorial Riuri glass!
@@ -1535,19 +1661,22 @@ public final class ModStructureNbtProvider implements DataProvider {
         // 4. Swept Aerodynamic Wing Strakes
         for (int x = 16; x <= 33; x++) {
             int reach = (x < 20) ? 1 : 2;
-            for (int side : new int[]{-1, 1}) {
+            for (int side : new int[] { -1, 1 }) {
                 int z1 = cz + side * 8;
-                b.set(x, 4, z1, (x == 16) ? stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM) : astralTiles);
+                b.set(x, 4, z1,
+                        (x == 16) ? stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM) : astralTiles);
                 b.set(x, 5, z1, (x >= 21 && x <= 31 && x % 2 == 0) ? enlightened : astralSlabBot);
                 if (reach == 2) {
                     int z2 = cz + side * 9;
-                    b.set(x, 4, z2, (x == 20) ? stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM) : astralSlabBot);
+                    b.set(x, 4, z2, (x == 20) ? stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM)
+                            : astralSlabBot);
                 }
             }
         }
 
-        // 5. Twin Giant Circular Stern Thrusters (X=35..40) — Item 4: Exact 4-quadrant symmetric outer+inner circular arc stairs!
-        for (int tcZ : new int[]{5, 13}) {
+        // 5. Twin Giant Circular Stern Thrusters (X=35..40) — Item 4: Exact 4-quadrant
+        // symmetric outer+inner circular arc stairs!
+        for (int tcZ : new int[] { 5, 13 }) {
             for (int x = 35; x <= 40; x++) {
                 for (int dy = -3; dy <= 3; dy++) {
                     for (int dz = -3; dz <= 3; dz++) {
@@ -1565,13 +1694,15 @@ public final class ModStructureNbtProvider implements DataProvider {
                                 Half half = (dy > 0) ? Half.BOTTOM : Half.TOP;
                                 b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(), inDir, half));
                             } else if (x >= 37 && ((ady == 2 && adz == 1) || (ady == 1 && adz == 2))) {
-                                // 8 inner diagonal bore chamfers: bevel inner circular exhaust bore smoothly outward!
+                                // 8 inner diagonal bore chamfers: bevel inner circular exhaust bore smoothly
+                                // outward!
                                 Direction outDir = (dz < 0) ? Direction.NORTH : Direction.SOUTH;
                                 Half half = (dy > 0) ? Half.TOP : Half.BOTTOM;
                                 b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(), outDir, half));
                             } else if (x == 40 && ady == 3 && adz <= 1) {
                                 // Top & bottom exhaust rim lip tapering symmetrically inward
-                                b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.WEST, dy > 0 ? Half.BOTTOM : Half.TOP));
+                                b.set(x, y, z, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.WEST,
+                                        dy > 0 ? Half.BOTTOM : Half.TOP));
                             } else {
                                 b.set(x, y, z, ((x % 2 == 0) ? astralTiles : astralBlock));
                             }
@@ -1588,10 +1719,12 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 7, cz, astralPillarX);
         }
 
-        // 6. Internal Bulkheads & Unobstructed Boarding Airlock (ZERO blocking slabs near doors!)
+        // 6. Internal Bulkheads & Unobstructed Boarding Airlock (ZERO blocking slabs
+        // near doors!)
         for (int z = 4; z <= 14; z++) {
             for (int y = 4; y <= 9; y++) {
-                if (z == cz && (y == 4 || y == 5)) continue;
+                if (z == cz && (y == 4 || y == 5))
+                    continue;
                 boolean viewport = ((z == cz - 2 || z == cz + 2) && (y == 5 || y == 6));
                 b.set(13, y, z, viewport ? memorialRiuri : ((y == 4 || y == 9) ? astralBlock : astralTiles));
             }
@@ -1602,7 +1735,8 @@ public final class ModStructureNbtProvider implements DataProvider {
 
         for (int z = 3; z <= 15; z++) {
             for (int y = 4; y <= 9; y++) {
-                if (z == cz && (y == 4 || y == 5)) continue;
+                if (z == cz && (y == 4 || y == 5))
+                    continue;
                 boolean viewport = ((z == cz - 2 || z == cz + 2) && (y == 5 || y == 6));
                 b.set(25, y, z, viewport ? memorialRiuri : ((y == 4 || y == 9) ? astralBlock : astralTiles));
             }
@@ -1632,86 +1766,105 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(9, 4, cz, ModBlocks.ASTRAL_PEDESTAL.get().defaultBlockState());
 
         // Forward Helm Console (X=5..6, Z=8..10):
-        // Item III.2: Outer-side central computer screen (X=5, Y=5, Z=9, open=true facing EAST toward captain!)
+        // Item III.2: Outer-side central computer screen (X=5, Y=5, Z=9, open=true
+        // facing EAST toward captain!)
         b.set(5, 4, cz, astralBlock);
         b.set(5, 5, cz, computerScreen(Direction.EAST));
         b.set(6, 4, cz - 1, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.WEST, Half.TOP));
         b.set(6, 5, cz - 1, Blocks.LEVER.defaultBlockState()
-                .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.EAST).setValue(LeverBlock.POWERED, true));
+                .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.EAST)
+                .setValue(LeverBlock.POWERED, true));
         b.set(6, 4, cz, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.WEST, Half.TOP));
         b.set(6, 5, cz, Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE.defaultBlockState());
         b.set(6, 4, cz + 1, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.WEST, Half.TOP));
         b.set(6, 5, cz + 1, Blocks.STONE_BUTTON.defaultBlockState()
                 .setValue(ButtonBlock.FACE, AttachFace.FLOOR).setValue(ButtonBlock.FACING, Direction.EAST));
 
-        // Item III.1: Two inner bow Glacial Prism Lamps placed FORWARD flush right against the X=3 curved windshield glass (ZERO air gap!),
-        // powered by 100% deeply buried Redstone Blocks directly beneath them in opaque solid deck/sub-deck (Y=2..3 -> lamp Y=4)!
-        for (int lz : new int[]{7, 11}) {
-            // Solid opaque Astral casing at (3..5, 2..3, lz-1..lz+1) beneath and around buried redstone at (4, 3, lz)
+        // Item III.1: Two inner bow Glacial Prism Lamps placed FORWARD flush right
+        // against the X=3 curved windshield glass (ZERO air gap!),
+        // powered by 100% deeply buried Redstone Blocks directly beneath them in opaque
+        // solid deck/sub-deck (Y=2..3 -> lamp Y=4)!
+        for (int lz : new int[] { 7, 11 }) {
+            // Solid opaque Astral casing at (3..5, 2..3, lz-1..lz+1) beneath and around
+            // buried redstone at (4, 3, lz)
             b.set(4, 2, lz, astralBlock);
             b.set(3, 3, lz, astralBlock);
             b.set(5, 3, lz, astralBlock);
             b.set(4, 3, lz - 1, astralBlock);
             b.set(4, 3, lz + 1, astralBlock);
-            b.set(4, 3, lz, redstoneBlock); // UP=lampOn(4,4,lz), DOWN/N/S/E/W=solid astralBlock (ZERO glass or air contact!)
-            b.set(4, 4, lz, lampOn);        // Flush directly against X=3 front Memorial Riuri glass & Z=6/12 side hull (ZERO air gap!)
+            b.set(4, 3, lz, redstoneBlock); // UP=lampOn(4,4,lz), DOWN/N/S/E/W=solid astralBlock (ZERO glass or air
+                                            // contact!)
+            b.set(4, 4, lz, lampOn); // Flush directly against X=3 front Memorial Riuri glass & Z=6/12 side hull
+                                     // (ZERO air gap!)
         }
 
-        // Item III.2: Port & Starboard Side Tactical Consoles with upright computer screens (open=true, facing inward toward bridge!)
-        for (int x : new int[]{9, 10}) {
+        // Item III.2: Port & Starboard Side Tactical Consoles with upright computer
+        // screens (open=true, facing inward toward bridge!)
+        for (int x : new int[] { 9, 10 }) {
             b.set(x, 4, 5, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.NORTH, Half.TOP));
             b.set(x, 4, 13, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.SOUTH, Half.TOP));
         }
         b.set(9, 5, 5, computerScreen(Direction.SOUTH));
         b.set(10, 5, 5, Blocks.LEVER.defaultBlockState()
-                .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.SOUTH).setValue(LeverBlock.POWERED, true));
+                .setValue(LeverBlock.FACE, AttachFace.FLOOR).setValue(LeverBlock.FACING, Direction.SOUTH)
+                .setValue(LeverBlock.POWERED, true));
         b.set(9, 5, 13, computerScreen(Direction.NORTH));
         b.set(10, 5, 13, Blocks.STONE_BUTTON.defaultBlockState()
                 .setValue(ButtonBlock.FACE, AttachFace.FLOOR).setValue(ButtonBlock.FACING, Direction.NORTH));
-        // Rear bridge dark broken lamp mounted flush against ceiling Y=10 (ZERO floating lamps!)
+        // Rear bridge dark broken lamp mounted flush against ceiling Y=10 (ZERO
+        // floating lamps!)
         b.set(11, 9, cz, lampOff);
 
-        // 8. Section 2 — Clean Symmetrical Mid-Ship Passenger Cabin (side pillars removed, 3-wide flush seats!)
-        // Forward-facing 3-wide passenger seats (FACING=EAST -> face WEST toward bow) placed FLUSH against Z=2 & Z=16 hull walls!
-        for (int sx : new int[]{15, 17, 21, 23}) {
-            // Port 3-wide row flush against Z=2 hull wall (Z=3..5) with aisle armrest at Z=6
+        // 8. Section 2 — Clean Symmetrical Mid-Ship Passenger Cabin (side pillars
+        // removed, 3-wide flush seats!)
+        // Forward-facing 3-wide passenger seats (FACING=EAST -> face WEST toward bow)
+        // placed FLUSH against Z=2 & Z=16 hull walls!
+        for (int sx : new int[] { 15, 17, 21, 23 }) {
+            // Port 3-wide row flush against Z=2 hull wall (Z=3..5) with aisle armrest at
+            // Z=6
             b.set(sx, 4, 3, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 4, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 5, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 6, computerScreen(Direction.SOUTH));
-            // Starboard 3-wide row flush against Z=16 hull wall (Z=13..15) with aisle armrest at Z=12
+            // Starboard 3-wide row flush against Z=16 hull wall (Z=13..15) with aisle
+            // armrest at Z=12
             b.set(sx, 4, 13, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 14, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 15, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(sx, 4, 12, computerScreen(Direction.NORTH));
         }
-        // Item 2: Starboard mid-cabin telemetry computer console placed FLUSH against Z=16 hull wall at (19, 4..5, 15)!
+        // Item 2: Starboard mid-cabin telemetry computer console placed FLUSH against
+        // Z=16 hull wall at (19, 4..5, 15)!
         b.set(19, 4, 15, stairs(ModBlocks.ASTRAL_STAIRS.get(), Direction.SOUTH, Half.TOP));
         b.set(19, 5, 15, computerScreen(Direction.NORTH));
 
-        // Item 3: Active Stardust Monolith in dead center of passenger cabin (19, 4..6, 9), powered by deeply buried Redstone Block at (19, 2, 9)!
+        // Item 3: Active Stardust Monolith in dead center of passenger cabin (19, 4..6,
+        // 9), powered by deeply buried Redstone Block at (19, 2, 9)!
         b.set(19, 1, 9, astralBlock);
         b.set(18, 2, 9, astralBlock);
         b.set(20, 2, 9, astralBlock);
         b.set(19, 2, 8, astralBlock);
         b.set(19, 2, 10, astralBlock);
         b.set(19, 2, 9, redstoneBlock); // 100% hermetically sealed inside solid sub-deck hull!
-        b.set(19, 3, 9, astralBlock);   // Solid redstone conductor directly beneath Stardust Monolith
+        b.set(19, 3, 9, astralBlock); // Solid redstone conductor directly beneath Stardust Monolith
         placeMonolith(b, 19, 4, 9, ModBlocks.STARDUST_MONOLITH.get(), 1);
 
-        // Corridor ceiling lamps powered by 100% sealed redstone blocks inside dorsal spine (Y=10, enclosed by Y=11 spine & Y=10 armor)
+        // Corridor ceiling lamps powered by 100% sealed redstone blocks inside dorsal
+        // spine (Y=10, enclosed by Y=11 spine & Y=10 armor)
         b.set(16, 9, cz, lampOn);
         b.set(16, 10, cz, redstoneBlock);
         b.set(19, 9, cz, lampOff);
         b.set(22, 9, cz, lampOn);
         b.set(22, 10, cz, redstoneBlock);
 
-        // 9. Section 3 — Large Cargo Hold (Item III.4: rich stacked cargo piles along walls/corners + single real chest naturally hidden inside cargo!)
+        // 9. Section 3 — Large Cargo Hold (Item III.4: rich stacked cargo piles along
+        // walls/corners + single real chest naturally hidden inside cargo!)
         // Wall-mounted AE2 Charger at (28, 4, 3) facing SOUTH into open aisle
         Block ae2Charger = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("ae2:charger"));
         if (ae2Charger != Blocks.AIR) {
             BlockState chargerState = ae2Charger.defaultBlockState();
-            chargerState = IOrientationStrategy.get(chargerState).setOrientation(chargerState, Direction.SOUTH, Direction.UP);
+            chargerState = IOrientationStrategy.get(chargerState).setOrientation(chargerState, Direction.SOUTH,
+                    Direction.UP);
             b.set(28, 4, 3, chargerState);
         }
         b.set(27, 4, 3, astralPillarY);
@@ -1719,7 +1872,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(29, 4, 3, astralPillarY);
         b.set(29, 5, 3, chiseled);
 
-        // Port-Aft Cargo Stack (X=30..33, Z=3..6): multi-tier empty barrels, empty trapped chests, & decorative Astral crates
+        // Port-Aft Cargo Stack (X=30..33, Z=3..6): multi-tier empty barrels, empty
+        // trapped chests, & decorative Astral crates
         b.set(30, 4, 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.SOUTH));
         b.set(31, 4, 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         b.set(31, 5, 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.SOUTH));
@@ -1735,7 +1889,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(33, 5, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         b.set(33, 4, 6, chiseled);
 
-        // Starboard Cargo Stack (X=27..33, Z=12..15) — THE SINGLE REAL minecraft:chest is naturally hidden among cargo at (32, 4, 14)!
+        // Starboard Cargo Stack (X=27..33, Z=12..15) — THE SINGLE REAL minecraft:chest
+        // is naturally hidden among cargo at (32, 4, 14)!
         b.set(27, 4, 15, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.NORTH));
         b.set(27, 5, 15, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         b.set(28, 4, 15, Blocks.TRAPPED_CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH));
@@ -1751,7 +1906,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(33, 6, 15, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST));
         b.set(30, 4, 14, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.NORTH));
         b.set(31, 4, 14, Blocks.TRAPPED_CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH));
-        // THE SINGLE REAL LOOT CHEST naturally tucked inside the starboard cargo stack (facing NORTH, open air above & in front!)
+        // THE SINGLE REAL LOOT CHEST naturally tucked inside the starboard cargo stack
+        // (facing NORTH, open air above & in front!)
         b.set(32, 4, 14, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH));
         b.set(33, 4, 14, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST));
         b.set(33, 5, 14, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
@@ -1762,7 +1918,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(33, 4, 8, astralTiles);
         b.set(33, 4, 10, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST));
 
-        // Central Cargo Hold Islands (2 staggered pallet stacks in middle of cargo bay with smooth walkable aisles all around!)
+        // Central Cargo Hold Islands (2 staggered pallet stacks in middle of cargo bay
+        // with smooth walkable aisles all around!)
         // Island 1 (forward-port center: X=28..29, Z=7..8)
         b.set(28, 4, 7, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         b.set(28, 5, 7, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST));
@@ -1779,7 +1936,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(28, 10, cz, redstoneBlock);
         b.set(31, 9, cz, lampOff);
 
-        // 10. Sculpted Crash Battle-Damage Baseline (enhanced further by LostAstralShipProcessor's 42% cracks + 3 crash craters!)
+        // 10. Sculpted Crash Battle-Damage Baseline (enhanced further by
+        // LostAstralShipProcessor's 42% cracks + 3 crash craters!)
         for (int x = 19; x <= 23; x++) {
             b.set(x, 8, 16, air);
             b.set(x, 9, 15, air);
@@ -1799,7 +1957,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         return b;
     }
 
-    // ==================== 4. Tree of Miracles (~85 x 75 x 85 Umbrella World Tree) ====================
+    // ==================== 4. Tree of Miracles (~85 x 75 x 85 Umbrella World Tree)
+    // ====================
 
     private static final int TREE_SIZE_XZ = 45;
     private static final int TREE_CENTER = 22;
@@ -1847,11 +2006,15 @@ public final class ModStructureNbtProvider implements DataProvider {
     }
 
     /**
-     * Places the rectified 2-block-wide walkable Sakura Stairs spiral staircase (Item II.2):
+     * Places the rectified 2-block-wide walkable Sakura Stairs spiral staircase
+     * (Item II.2):
      * <ul>
-     *   <li>Inverted Sakura Stairs directly underneath every ascending stair step (smooth underside, ZERO jagged teeth!)</li>
-     *   <li>Continuous inner Sakura Crystal Fence handrail preventing falls along every flight and corner landing</li>
-     *   <li>Explicit 4-block vertical AIR headroom clearance above every single stair &amp; landing (ZERO blocking cherry wood!)</li>
+     * <li>Inverted Sakura Stairs directly underneath every ascending stair step
+     * (smooth underside, ZERO jagged teeth!)</li>
+     * <li>Continuous inner Sakura Crystal Fence handrail preventing falls along
+     * every flight and corner landing</li>
+     * <li>Explicit 4-block vertical AIR headroom clearance above every single stair
+     * &amp; landing (ZERO blocking cherry wood!)</li>
      * </ul>
      */
     private static void placeTreeSpiralStaircase(NbtBuilder b, int yOffset, int segmentHeight) {
@@ -1865,7 +2028,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         int segMin = yOffset;
         int segMax = yOffset + segmentHeight - 1;
 
-        // Pass A: Clear generous 4-block headroom directly above every spiral step & landing so NO cherry wood ever blocks climbing!
+        // Pass A: Clear generous 4-block headroom directly above every spiral step &
+        // landing so NO cherry wood ever blocks climbing!
         for (int totalY = 4; totalY <= 49; totalY++) {
             int rel = totalY - 4;
             int side = (rel / 7) % 4;
@@ -1885,7 +2049,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Pass B: Place stairs + inverted underside stairs + continuous inner crystal fence handrails!
+        // Pass B: Place stairs + inverted underside stairs + continuous inner crystal
+        // fence handrails!
         for (int totalY = 4; totalY <= 49; totalY++) {
             int rel = totalY - 4;
             int side = (rel / 7) % 4; // 0=West(NORTH), 1=North(EAST), 2=East(SOUTH), 3=South(WEST)
@@ -2026,7 +2191,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Glowing Wall Alcoves every 4 blocks of height (brightening the entire trunk climb!)
+        // Glowing Wall Alcoves every 4 blocks of height (brightening the entire trunk
+        // climb!)
         for (int totalY = 7; totalY <= 45; totalY += 4) {
             if (totalY < segMin || totalY > segMax) {
                 continue;
@@ -2038,20 +2204,24 @@ public final class ModStructureNbtProvider implements DataProvider {
             switch (wall) {
                 case 0 -> {
                     b.set(15, ly, TREE_CENTER, cherryWood);
-                    b.set(16, ly, TREE_CENTER, useGlacial ? chiseledGlacial : cluster.setValue(AmethystClusterBlock.FACING, Direction.EAST));
+                    b.set(16, ly, TREE_CENTER, useGlacial ? chiseledGlacial
+                            : cluster.setValue(AmethystClusterBlock.FACING, Direction.EAST));
                 }
                 case 1 -> {
                     b.set(TREE_CENTER, ly, 15, cherryWood);
-                    b.set(TREE_CENTER, ly, 16, useGlacial ? chiseledGlacial : cluster.setValue(AmethystClusterBlock.FACING, Direction.SOUTH));
+                    b.set(TREE_CENTER, ly, 16, useGlacial ? chiseledGlacial
+                            : cluster.setValue(AmethystClusterBlock.FACING, Direction.SOUTH));
                 }
                 case 2 -> {
                     b.set(29, ly, TREE_CENTER, cherryWood);
-                    b.set(28, ly, TREE_CENTER, useGlacial ? chiseledGlacial : cluster.setValue(AmethystClusterBlock.FACING, Direction.WEST));
+                    b.set(28, ly, TREE_CENTER, useGlacial ? chiseledGlacial
+                            : cluster.setValue(AmethystClusterBlock.FACING, Direction.WEST));
                 }
                 default -> {
                     if (totalY >= 12) {
                         b.set(TREE_CENTER, ly, 29, cherryWood);
-                        b.set(TREE_CENTER, ly, 28, useGlacial ? chiseledGlacial : cluster.setValue(AmethystClusterBlock.FACING, Direction.NORTH));
+                        b.set(TREE_CENTER, ly, 28, useGlacial ? chiseledGlacial
+                                : cluster.setValue(AmethystClusterBlock.FACING, Direction.NORTH));
                     }
                 }
             }
@@ -2060,10 +2230,14 @@ public final class ModStructureNbtProvider implements DataProvider {
 
     private static int[][] spiralStepFootprint(int side, int k) {
         return switch (side) {
-            case 0 -> k == 6 ? new int[][]{{17, 19}, {18, 19}, {17, 18}, {18, 18}, {18, 17}} : new int[][]{{17, 25 - k}, {18, 25 - k}};
-            case 1 -> k == 6 ? new int[][]{{25, 17}, {25, 18}, {26, 17}, {26, 18}, {27, 18}} : new int[][]{{19 + k, 17}, {19 + k, 18}};
-            case 2 -> k == 6 ? new int[][]{{26, 25}, {27, 25}, {26, 26}, {27, 26}, {26, 27}} : new int[][]{{26, 19 + k}, {27, 19 + k}};
-            default -> k == 6 ? new int[][]{{19, 26}, {19, 27}, {17, 26}, {18, 26}, {18, 27}} : new int[][]{{25 - k, 26}, {25 - k, 27}};
+            case 0 -> k == 6 ? new int[][] { { 17, 19 }, { 18, 19 }, { 17, 18 }, { 18, 18 }, { 18, 17 } }
+                    : new int[][] { { 17, 25 - k }, { 18, 25 - k } };
+            case 1 -> k == 6 ? new int[][] { { 25, 17 }, { 25, 18 }, { 26, 17 }, { 26, 18 }, { 27, 18 } }
+                    : new int[][] { { 19 + k, 17 }, { 19 + k, 18 } };
+            case 2 -> k == 6 ? new int[][] { { 26, 25 }, { 27, 25 }, { 26, 26 }, { 27, 26 }, { 26, 27 } }
+                    : new int[][] { { 26, 19 + k }, { 27, 19 + k } };
+            default -> k == 6 ? new int[][] { { 19, 26 }, { 19, 27 }, { 17, 26 }, { 18, 26 }, { 18, 27 } }
+                    : new int[][] { { 25 - k, 26 }, { 25 - k, 27 } };
         };
     }
 
@@ -2086,7 +2260,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState caveVineTip = Blocks.CAVE_VINES.defaultBlockState().setValue(CaveVines.BERRIES, true);
         BlockState lanternStand = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
 
-        // 1. Subterranean Pad (Y=0..2) + Organic Moss Meadow (Y=3) + Pink Petals & Scattered Ground Lights (Item II.3!)
+        // 1. Subterranean Pad (Y=0..2) + Organic Moss Meadow (Y=3) + Pink Petals &
+        // Scattered Ground Lights (Item II.3!)
         for (int x = 0; x < TREE_SIZE_XZ; x++) {
             for (int z = 0; z < TREE_SIZE_XZ; z++) {
                 double dx = x - TREE_CENTER;
@@ -2101,7 +2276,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                     }
                 }
                 if (dist <= meadowR) {
-                    // Scatter recessed glowing Shroomlight / Chiseled Glacial ground lights beneath Moss Carpet across the meadow!
+                    // Scatter recessed glowing Shroomlight / Chiseled Glacial ground lights beneath
+                    // Moss Carpet across the meadow!
                     boolean groundLight = dist >= 10.5 && dist <= meadowR - 1.5
                             && ((x % 5 == 2 && z % 5 == 2) || (x % 7 == 0 && z % 7 == 3));
                     if (groundLight) {
@@ -2116,7 +2292,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Decorative Sakura Tiles stepping trail approaching South entrance + warm ground lanterns
+        // Decorative Sakura Tiles stepping trail approaching South entrance + warm
+        // ground lanterns
         for (int z = 31; z <= 39; z++) {
             for (int x = TREE_CENTER - 1; x <= TREE_CENTER + 1; x++) {
                 if ((x == TREE_CENTER) || (z % 2 == 0)) {
@@ -2131,8 +2308,9 @@ public final class ModStructureNbtProvider implements DataProvider {
             placeTreeTrunkSlice(b, y, y);
         }
 
-        // 3. Nine Giant Sprawling Arched Buttress Roots + Warm Root Lanterns (Item II.3!)
-        double[] rootAnglesDeg = {0, 42, 72, 108, 138, 180, 225, 270, 315};
+        // 3. Nine Giant Sprawling Arched Buttress Roots + Warm Root Lanterns (Item
+        // II.3!)
+        double[] rootAnglesDeg = { 0, 42, 72, 108, 138, 180, 225, 270, 315 };
         for (int rIdx = 0; rIdx < rootAnglesDeg.length; rIdx++) {
             double rad = Math.toRadians(rootAnglesDeg[rIdx]);
             double cos = Math.cos(rad);
@@ -2157,9 +2335,12 @@ public final class ModStructureNbtProvider implements DataProvider {
                 for (int x = x0; x <= x1; x++) {
                     for (int y = y0; y <= y1; y++) {
                         for (int z = z0; z <= z1; z++) {
-                            if (x < 0 || x >= TREE_SIZE_XZ || z < 0 || z >= TREE_SIZE_XZ) continue;
-                            if (Math.abs(x - TREE_CENTER) <= 5 && Math.abs(z - TREE_CENTER) <= 5) continue;
-                            double d3 = Math.sqrt((x - cx) * (x - cx) + ((y - cy) * 1.15) * ((y - cy) * 1.15) + (z - cz) * (z - cz));
+                            if (x < 0 || x >= TREE_SIZE_XZ || z < 0 || z >= TREE_SIZE_XZ)
+                                continue;
+                            if (Math.abs(x - TREE_CENTER) <= 5 && Math.abs(z - TREE_CENTER) <= 5)
+                                continue;
+                            double d3 = Math.sqrt(
+                                    (x - cx) * (x - cx) + ((y - cy) * 1.15) * ((y - cy) * 1.15) + (z - cz) * (z - cz));
                             if (d3 <= thickness) {
                                 b.set(x, y, z, cherryWood);
                             }
@@ -2167,7 +2348,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                     }
                 }
             }
-            // Place a warm standing lantern perched gently near the tip of every buttress root to brightly illuminate the ground!
+            // Place a warm standing lantern perched gently near the tip of every buttress
+            // root to brightly illuminate the ground!
             int lx = (int) Math.round(TREE_CENTER + cos * (rootLen - 2.0));
             int lz = (int) Math.round(TREE_CENTER + sin * (rootLen - 2.0));
             if (lx >= 1 && lx < TREE_SIZE_XZ - 1 && lz >= 1 && lz < TREE_SIZE_XZ - 1) {
@@ -2197,12 +2379,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(21, 9, 31, caveVineTip);
         b.set(23, 9, 31, caveVineTip);
 
-        // 5. Heart Spring Pool + Center Moss Plinth + Active Sakura Monolith (radius 32)
+        // 5. Heart Spring Pool + Center Moss Plinth + Active Sakura Monolith (radius
+        // 32)
         for (int x = TREE_CENTER - 3; x <= TREE_CENTER + 3; x++) {
             for (int z = TREE_CENTER - 3; z <= TREE_CENTER + 3; z++) {
                 double d = Math.hypot(x - TREE_CENTER, z - TREE_CENTER);
                 if (d <= 3.4) {
-                    b.set(x, 2, z, (Math.abs(x - TREE_CENTER) == 2 && Math.abs(z - TREE_CENTER) == 2) ? chiseledGlacial : moss);
+                    b.set(x, 2, z, (Math.abs(x - TREE_CENTER) == 2 && Math.abs(z - TREE_CENTER) == 2) ? chiseledGlacial
+                            : moss);
                     b.set(x, 3, z, water);
                 }
             }
@@ -2211,15 +2395,17 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(TREE_CENTER, 3, TREE_CENTER, moss);
         placeMonolith(b, TREE_CENTER, 4, TREE_CENTER, ModBlocks.SAKURA_MONOLITH.get(), 2);
 
-        // 6. Rectified Spiral Staircase with Inverted Undersides & Inner Handrails (Lower portion Y=4..37)
+        // 6. Rectified Spiral Staircase with Inverted Undersides & Inner Handrails
+        // (Lower portion Y=4..37)
         placeTreeSpiralStaircase(b, 0, TREE_LOWER_H);
 
-        // 7. Decorative Mid-Trunk Blossom Boughs with hidden Shroomlight glow & hanging glow-berries!
+        // 7. Decorative Mid-Trunk Blossom Boughs with hidden Shroomlight glow & hanging
+        // glow-berries!
         int[][] midBoughs = {
-                {11, 29, 17, 4},
-                {33, 32, 27, 4},
-                {25, 27, 11, 3},
-                {17, 34, 33, 4}
+                { 11, 29, 17, 4 },
+                { 33, 32, 27, 4 },
+                { 25, 27, 11, 3 },
+                { 17, 34, 33, 4 }
         };
         for (int[] mb : midBoughs) {
             int bx = mb[0], by = mb[1], bz = mb[2], br = mb[3];
@@ -2253,7 +2439,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         return b;
     }
 
-    // ---- 4B. Tree of Miracles UPPER Core Segment (45 x 37 x 45, totalY = 38..74) ----
+    // ---- 4B. Tree of Miracles UPPER Core Segment (45 x 37 x 45, totalY = 38..74)
+    // ----
 
     private static NbtBuilder buildTreeOfMiraclesUpper() {
         NbtBuilder b = new NbtBuilder(TREE_SIZE_XZ, TREE_UPPER_H, TREE_SIZE_XZ);
@@ -2266,9 +2453,11 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState sakuraBlock = protectedState(ModBlocks.SAKURA_BLOCK.get());
         BlockState galvanizedSakura = protectedState(ModBlocks.GALVANIZED_SAKURA_BLOCK.get());
         BlockState sakuraTiles = ModBlocks.SAKURA_TILES.get().defaultBlockState();
-        BlockState sakuraSlabBot = ModBlocks.SAKURA_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState sakuraSlabBot = ModBlocks.SAKURA_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
         BlockState crystalFence = ModBlocks.SAKURA_CRYSTAL_FENCE.get().defaultBlockState();
-        BlockState crystalClusterUp = ModBlocks.SAKURA_CRYSTAL_CLUSTER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP);
+        BlockState crystalClusterUp = ModBlocks.SAKURA_CRYSTAL_CLUSTER.get().defaultBlockState()
+                .setValue(AmethystClusterBlock.FACING, Direction.UP);
         BlockState chiseledGlacial = ModBlocks.CHISELED_GLACIAL_PRISM_BLOCK.get().defaultBlockState();
         BlockState sporeBlossom = Blocks.SPORE_BLOSSOM.defaultBlockState();
         BlockState caveVinePlant = Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(CaveVines.BERRIES, true);
@@ -2281,8 +2470,10 @@ public final class ModStructureNbtProvider implements DataProvider {
             placeTreeTrunkSlice(b, ly, TREE_LOWER_H + ly);
         }
 
-        // 2. Massive Branching Crown Limbs reaching smoothly out to join the 8 Umbrella Canopy Wings!
-        // Item II.2c: STRICTLY keep limbs outside the hollow spiral staircase shaft (ax <= 5 && az <= 5) below localY=12!
+        // 2. Massive Branching Crown Limbs reaching smoothly out to join the 8 Umbrella
+        // Canopy Wings!
+        // Item II.2c: STRICTLY keep limbs outside the hollow spiral staircase shaft (ax
+        // <= 5 && az <= 5) below localY=12!
         for (int bIdx = 0; bIdx < 8; bIdx++) {
             double rad = Math.toRadians(bIdx * 45.0);
             double cos = Math.cos(rad);
@@ -2322,21 +2513,22 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 3. Central Billowing Canopy Core (localY=8..36 -> total height 75!) + Hidden Canopy Glow Lights (Item II.3!)
+        // 3. Central Billowing Canopy Core (localY=8..36 -> total height 75!) + Hidden
+        // Canopy Glow Lights (Item II.3!)
         double[][] leafClouds = {
-                {22, 26, 22, 16.5, 10.2, 16.5},
-                {36, 19, 22, 9.2, 7.2, 10.0},
-                {8, 19, 22, 9.2, 7.2, 10.0},
-                {22, 19, 36, 10.0, 7.2, 9.2},
-                {22, 19, 8, 10.0, 7.2, 9.2},
-                {33, 21, 33, 9.8, 7.5, 9.8},
-                {11, 21, 33, 9.8, 7.5, 9.8},
-                {33, 21, 11, 9.8, 7.5, 9.8},
-                {11, 21, 11, 9.8, 7.5, 9.8},
-                {29, 29, 22, 9.0, 6.5, 9.0},
-                {15, 29, 22, 9.0, 6.5, 9.0},
-                {22, 29, 29, 9.0, 6.5, 9.0},
-                {22, 29, 15, 9.0, 6.5, 9.0}
+                { 22, 26, 22, 16.5, 10.2, 16.5 },
+                { 36, 19, 22, 9.2, 7.2, 10.0 },
+                { 8, 19, 22, 9.2, 7.2, 10.0 },
+                { 22, 19, 36, 10.0, 7.2, 9.2 },
+                { 22, 19, 8, 10.0, 7.2, 9.2 },
+                { 33, 21, 33, 9.8, 7.5, 9.8 },
+                { 11, 21, 33, 9.8, 7.5, 9.8 },
+                { 33, 21, 11, 9.8, 7.5, 9.8 },
+                { 11, 21, 11, 9.8, 7.5, 9.8 },
+                { 29, 29, 22, 9.0, 6.5, 9.0 },
+                { 15, 29, 22, 9.0, 6.5, 9.0 },
+                { 22, 29, 29, 9.0, 6.5, 9.0 },
+                { 22, 29, 15, 9.0, 6.5, 9.0 }
         };
 
         for (int y = 8; y < TREE_UPPER_H; y++) {
@@ -2358,7 +2550,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                         }
                     }
                     if (insideLeaf && b.get(x, y, z) == null) {
-                        // Embed hidden warm Shroomlight / Chiseled Glacial glow pockets throughout the outer canopy!
+                        // Embed hidden warm Shroomlight / Chiseled Glacial glow pockets throughout the
+                        // outer canopy!
                         boolean glowNode = ((x * 7 + y * 13 + z * 11) % 109 == 0) && y >= 13 && y <= 34;
                         b.set(x, y, z, glowNode ? (((x + z) % 2 == 0) ? shroomlight : chiseledGlacial) : cherryLeaves);
                     }
@@ -2366,11 +2559,12 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 4. Hanging Spore Blossoms, Glowing Cave Vines & Hanging Lanterns beneath the central canopy (Item II.3!)
+        // 4. Hanging Spore Blossoms, Glowing Cave Vines & Hanging Lanterns beneath the
+        // central canopy (Item II.3!)
         int[][] sporeCoords = {
-                {8, 16}, {10, 29}, {15, 8}, {28, 8}, {34, 15}, {36, 28},
-                {14, 35}, {29, 36}, {6, 22}, {22, 6}, {22, 38}, {12, 13},
-                {32, 13}, {12, 31}, {32, 31}, {18, 10}, {26, 34}
+                { 8, 16 }, { 10, 29 }, { 15, 8 }, { 28, 8 }, { 34, 15 }, { 36, 28 },
+                { 14, 35 }, { 29, 36 }, { 6, 22 }, { 22, 6 }, { 22, 38 }, { 12, 13 },
+                { 32, 13 }, { 12, 31 }, { 32, 31 }, { 18, 10 }, { 26, 34 }
         };
         for (int[] sc : sporeCoords) {
             int leafY = findLowestLeafY(b, sc[0], sc[1], 9, 20);
@@ -2379,11 +2573,11 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
         int[][] vineCoords = {
-                {5, 20, 4}, {7, 26, 5}, {10, 10, 4}, {13, 36, 5}, {17, 6, 4},
-                {20, 39, 5}, {25, 5, 4}, {29, 38, 6}, {33, 10, 4}, {36, 16, 5},
-                {38, 25, 4}, {34, 33, 5}, {9, 33, 4}, {15, 11, 3}, {28, 11, 4},
-                {11, 21, 5}, {31, 29, 4}, {22, 8, 5}, {23, 35, 4}, {6, 15, 3},
-                {38, 19, 3}, {16, 38, 4}, {27, 7, 3}, {35, 30, 4}
+                { 5, 20, 4 }, { 7, 26, 5 }, { 10, 10, 4 }, { 13, 36, 5 }, { 17, 6, 4 },
+                { 20, 39, 5 }, { 25, 5, 4 }, { 29, 38, 6 }, { 33, 10, 4 }, { 36, 16, 5 },
+                { 38, 25, 4 }, { 34, 33, 5 }, { 9, 33, 4 }, { 15, 11, 3 }, { 28, 11, 4 },
+                { 11, 21, 5 }, { 31, 29, 4 }, { 22, 8, 5 }, { 23, 35, 4 }, { 6, 15, 3 },
+                { 38, 19, 3 }, { 16, 38, 4 }, { 27, 7, 3 }, { 35, 30, 4 }
         };
         for (int[] vc : vineCoords) {
             int leafY = findLowestLeafY(b, vc[0], vc[1], 9, 22);
@@ -2393,10 +2587,11 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Warm hanging lanterns tucked beneath outer canopy edges for vibrant End-night visibility
+        // Warm hanging lanterns tucked beneath outer canopy edges for vibrant End-night
+        // visibility
         int[][] canopyLanterns = {
-                {8, 22}, {36, 14}, {22, 8}, {22, 36},
-                {12, 12}, {32, 12}, {12, 32}, {32, 32}
+                { 8, 22 }, { 36, 14 }, { 22, 8 }, { 22, 36 },
+                { 12, 12 }, { 32, 12 }, { 12, 32 }, { 32, 32 }
         };
         for (int[] cl : canopyLanterns) {
             int leafY = findLowestLeafY(b, cl[0], cl[1], 9, 22);
@@ -2406,11 +2601,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 5. Spiral Staircase Upper Continuation (localY=0..11, inverted undersides + inner railings + clear headroom!)
+        // 5. Spiral Staircase Upper Continuation (localY=0..11, inverted undersides +
+        // inner railings + clear headroom!)
         placeTreeSpiralStaircase(b, TREE_LOWER_H, TREE_UPPER_H);
 
-        // 6. Spacious Canopy Secret Workshop (X=15..29, Z=15..29, floor localY=11, air localY=12..18, roof localY=19)
-        // Item II.5: ALL interior useless Riuri panes facing leaves/cherry wood are replaced directly with solid CHERRY_PLANKS!
+        // 6. Spacious Canopy Secret Workshop (X=15..29, Z=15..29, floor localY=11, air
+        // localY=12..18, roof localY=19)
+        // Item II.5: ALL interior useless Riuri panes facing leaves/cherry wood are
+        // replaced directly with solid CHERRY_PLANKS!
         b.fill(15, 12, 15, 29, 18, 29, air);
         for (int x = 14; x <= 30; x++) {
             for (int z = 14; z <= 30; z++) {
@@ -2427,7 +2625,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                         if (corner || y == 12 || y == 18 || x == TREE_CENTER || z == TREE_CENTER) {
                             b.set(x, y, z, cherryWood);
                         } else {
-                            // Solid cozy Cherry Planks everywhere (ZERO waste Riuri glass facing leaves/wood!)
+                            // Solid cozy Cherry Planks everywhere (ZERO waste Riuri glass facing
+                            // leaves/wood!)
                             b.set(x, y, z, cherryPlanks);
                         }
                     }
@@ -2435,15 +2634,18 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Machine pad highlight (shifted 2 blocks WEST so Polymerizer has 2 full blocks of air separating it from stairwell fence!)
+        // Machine pad highlight (shifted 2 blocks WEST so Polymerizer has 2 full blocks
+        // of air separating it from stairwell fence!)
         for (int x = 18; x <= 22; x++) {
             for (int z = 16; z <= 18; z++) {
                 b.set(x, 11, z, sakuraTiles);
             }
         }
 
-        // Item II.2d: Generous tall-ceiling stairwell exit (4+ blocks clear air headroom — ZERO head-bonking on cherry planks!)
-        // Cut open workshop floor over ALL ascending East steps (X=26..27, Z=17..21) AND NE corner approach (X=24..25, Z=17..18)!
+        // Item II.2d: Generous tall-ceiling stairwell exit (4+ blocks clear air
+        // headroom — ZERO head-bonking on cherry planks!)
+        // Cut open workshop floor over ALL ascending East steps (X=26..27, Z=17..21)
+        // AND NE corner approach (X=24..25, Z=17..18)!
         for (int z = 17; z <= 21; z++) {
             b.set(26, 11, z, air);
             b.set(27, 11, z, air);
@@ -2458,12 +2660,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(26, 11, 23, sakuraTiles);
         b.set(27, 11, 23, sakuraTiles);
 
-        // Safety Sakura Crystal Fence railing cleanly guarding the entire stairwell cutout (West X=24..25, North Z=16, East X=28)!
+        // Safety Sakura Crystal Fence railing cleanly guarding the entire stairwell
+        // cutout (West X=24..25, North Z=16, East X=28)!
         for (int z = 17; z <= 22; z++) {
             b.set(25, 12, z, crystalFence);
             b.set(28, 12, z, crystalFence);
         }
-        // Keep floor under X=25, Z=19..22 solid so fence sits cleanly on floor; step fence west around Z=17..18 opening!
+        // Keep floor under X=25, Z=19..22 solid so fence sits cleanly on floor; step
+        // fence west around Z=17..18 opening!
         b.set(25, 12, 17, air);
         b.set(25, 12, 18, air);
         b.set(24, 12, 17, crystalFence);
@@ -2476,16 +2680,20 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(28, 12, 16, crystalFence);
 
         // Bright workshop ceiling lighting + hanging lanterns
-        for (int[] lg : new int[][]{{18, 18}, {26, 18}, {18, 26}, {26, 26}, {22, 22}}) {
+        for (int[] lg : new int[][] { { 18, 18 }, { 26, 18 }, { 18, 26 }, { 26, 26 }, { 22, 22 } }) {
             b.set(lg[0], 19, lg[1], chiseledGlacial);
             b.set(lg[0], 18, lg[1], lanternHang);
         }
 
-        // Core Machine Array shifted 2 blocks LEFT (X=19..21, Z=17) — ZERO fence connection to Polymerizer!
-        b.set(20, 12, 17, ModBlocks.SAKURA_GENERATOR.get().defaultBlockState().setValue(SakuraMachineBlock.FACING, Direction.SOUTH));
+        // Core Machine Array shifted 2 blocks LEFT (X=19..21, Z=17) — ZERO fence
+        // connection to Polymerizer!
+        b.set(20, 12, 17, ModBlocks.SAKURA_GENERATOR.get().defaultBlockState().setValue(SakuraMachineBlock.FACING,
+                Direction.SOUTH));
         b.set(20, 13, 17, ModBlocks.ASTRAL_PEDESTAL.get().defaultBlockState());
-        b.set(19, 12, 17, ModBlocks.SAKURA_REFLUENTOR.get().defaultBlockState().setValue(SakuraMachineBlock.FACING, Direction.SOUTH));
-        b.set(21, 12, 17, ModBlocks.SAKURA_POLYMERIZER.get().defaultBlockState().setValue(SakuraMachineBlock.FACING, Direction.SOUTH));
+        b.set(19, 12, 17, ModBlocks.SAKURA_REFLUENTOR.get().defaultBlockState().setValue(SakuraMachineBlock.FACING,
+                Direction.SOUTH));
+        b.set(21, 12, 17, ModBlocks.SAKURA_POLYMERIZER.get().defaultBlockState().setValue(SakuraMachineBlock.FACING,
+                Direction.SOUTH));
 
         Block cableBus = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("ae2:cable_bus"));
         if (cableBus != Blocks.AIR) {
@@ -2501,7 +2709,8 @@ public final class ModStructureNbtProvider implements DataProvider {
 
         // Archive & Supply Corner (West, X=15..16, Z=19..27) — STRICTLY ZERO BEDS!
         for (int z = 19; z <= 26; z++) {
-            if (z == 22) continue;
+            if (z == 22)
+                continue;
             b.set(15, 12, z, Blocks.BOOKSHELF.defaultBlockState());
             b.set(15, 13, z, Blocks.BOOKSHELF.defaultBlockState());
             if (z == 20 || z == 25) {
@@ -2518,7 +2727,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(21, 13, 28, lanternStand);
         b.set(19, 13, 28, Blocks.POTTED_CHERRY_SAPLING.defaultBlockState());
 
-        // 7. Protruding East Openwork Viewing Balcony (Item II.4: 100% closed orthogonal fence perimeter — ZERO corner gaps!)
+        // 7. Protruding East Openwork Viewing Balcony (Item II.4: 100% closed
+        // orthogonal fence perimeter — ZERO corner gaps!)
         b.fill(30, 12, 19, 43, 16, 25, air);
         b.fill(31, 12, 18, 43, 16, 26, air);
         for (int y = 12; y <= 16; y++) {
@@ -2547,7 +2757,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(41, 11, z, (z == TREE_CENTER) ? chiseledGlacial : sakuraTiles);
         }
 
-        // Completely sealed orthogonal Sakura Crystal Fence balustrade around ENTIRE balcony (including the 2 corner fill posts at (40,12,20) & (40,12,24)!)
+        // Completely sealed orthogonal Sakura Crystal Fence balustrade around ENTIRE
+        // balcony (including the 2 corner fill posts at (40,12,20) & (40,12,24)!)
         for (int x = 31; x <= 40; x++) {
             b.set(x, 12, 18, crystalFence);
             b.set(x, 12, 26, crystalFence);
@@ -2561,7 +2772,7 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(40, 13, 18, crystalClusterUp);
         b.set(40, 13, 26, crystalClusterUp);
-        for (int[] bv : new int[][]{{34, 18}, {38, 18}, {34, 26}, {38, 26}, {41, 22}}) {
+        for (int[] bv : new int[][] { { 34, 18 }, { 38, 18 }, { 34, 26 }, { 38, 26 }, { 41, 22 } }) {
             b.set(bv[0], 10, bv[1], caveVinePlant);
             b.set(bv[0], 9, bv[1], caveVinePlant);
             b.set(bv[0], 8, bv[1], caveVineTip);
@@ -2571,9 +2782,12 @@ public final class ModStructureNbtProvider implements DataProvider {
     }
 
     /**
-     * Builds one of the 8 modular umbrella canopy expansion wings ({@code N/S/E/W/NE/NW/SE/SW})
-     * attached around the upper crown of the 75-block Tree of Miracles, expanding total canopy span to ~85x85!
-     * Strictly uses sparse placement (ZERO AIR written) so neighboring wings overlap seamlessly.
+     * Builds one of the 8 modular umbrella canopy expansion wings
+     * ({@code N/S/E/W/NE/NW/SE/SW})
+     * attached around the upper crown of the 75-block Tree of Miracles, expanding
+     * total canopy span to ~85x85!
+     * Strictly uses sparse placement (ZERO AIR written) so neighboring wings
+     * overlap seamlessly.
      */
     private static NbtBuilder buildTreeCanopyWing(String dir) {
         BlockState cherryWood = Blocks.CHERRY_WOOD.defaultBlockState();
@@ -2585,21 +2799,103 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState caveVineTip = Blocks.CAVE_VINES.defaultBlockState().setValue(CaveVines.BERRIES, true);
         BlockState lanternHang = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
 
-        // Unified-space origin (ox, oy, oz), template dimensions (sx, sy, sz), and outward direction unit vector (dx, dz)
+        // Unified-space origin (ox, oy, oz), template dimensions (sx, sy, sz), and
+        // outward direction unit vector (dx, dz)
         int ox, oy, oz, sx, sy, sz;
         double ux, uz;
         boolean balconyAware = false;
         int seed;
 
         switch (dir) {
-            case "n" -> { ox = 8; oy = 46; oz = -20; sx = 29; sy = 28; sz = 26; ux = 0; uz = -1; seed = 11; }
-            case "s" -> { ox = 8; oy = 46; oz = 39; sx = 29; sy = 28; sz = 26; ux = 0; uz = 1; seed = 22; }
-            case "w" -> { ox = -20; oy = 46; oz = 8; sx = 26; sy = 28; sz = 29; ux = -1; uz = 0; seed = 33; }
-            case "e" -> { ox = 39; oy = 49; oz = 8; sx = 26; sy = 26; sz = 29; ux = 1; uz = 0; balconyAware = true; seed = 44; }
-            case "nw" -> { ox = -15; oy = 46; oz = -15; sx = 27; sy = 27; sz = 27; ux = -0.7071; uz = -0.7071; seed = 55; }
-            case "ne" -> { ox = 33; oy = 46; oz = -15; sx = 27; sy = 27; sz = 27; ux = 0.7071; uz = -0.7071; seed = 66; }
-            case "sw" -> { ox = -15; oy = 46; oz = 33; sx = 27; sy = 27; sz = 27; ux = -0.7071; uz = 0.7071; seed = 77; }
-            default -> { ox = 33; oy = 46; oz = 33; sx = 27; sy = 27; sz = 27; ux = 0.7071; uz = 0.7071; seed = 88; } // se
+            case "n" -> {
+                ox = 8;
+                oy = 46;
+                oz = -20;
+                sx = 29;
+                sy = 28;
+                sz = 26;
+                ux = 0;
+                uz = -1;
+                seed = 11;
+            }
+            case "s" -> {
+                ox = 8;
+                oy = 46;
+                oz = 39;
+                sx = 29;
+                sy = 28;
+                sz = 26;
+                ux = 0;
+                uz = 1;
+                seed = 22;
+            }
+            case "w" -> {
+                ox = -20;
+                oy = 46;
+                oz = 8;
+                sx = 26;
+                sy = 28;
+                sz = 29;
+                ux = -1;
+                uz = 0;
+                seed = 33;
+            }
+            case "e" -> {
+                ox = 39;
+                oy = 49;
+                oz = 8;
+                sx = 26;
+                sy = 26;
+                sz = 29;
+                ux = 1;
+                uz = 0;
+                balconyAware = true;
+                seed = 44;
+            }
+            case "nw" -> {
+                ox = -15;
+                oy = 46;
+                oz = -15;
+                sx = 27;
+                sy = 27;
+                sz = 27;
+                ux = -0.7071;
+                uz = -0.7071;
+                seed = 55;
+            }
+            case "ne" -> {
+                ox = 33;
+                oy = 46;
+                oz = -15;
+                sx = 27;
+                sy = 27;
+                sz = 27;
+                ux = 0.7071;
+                uz = -0.7071;
+                seed = 66;
+            }
+            case "sw" -> {
+                ox = -15;
+                oy = 46;
+                oz = 33;
+                sx = 27;
+                sy = 27;
+                sz = 27;
+                ux = -0.7071;
+                uz = 0.7071;
+                seed = 77;
+            }
+            default -> {
+                ox = 33;
+                oy = 46;
+                oz = 33;
+                sx = 27;
+                sy = 27;
+                sz = 27;
+                ux = 0.7071;
+                uz = 0.7071;
+                seed = 88;
+            } // se
         }
 
         NbtBuilder b = new NbtBuilder(sx, sy, sz);
@@ -2608,12 +2904,13 @@ public final class ModStructureNbtProvider implements DataProvider {
         double px = -uz;
         double pz = ux;
 
-        // 1. Sweeping primary bough + 2 forked lateral sub-boughs arching outward from the core crown (r=16 -> r=35)
+        // 1. Sweeping primary bough + 2 forked lateral sub-boughs arching outward from
+        // the core crown (r=16 -> r=35)
         double[][] branches = {
                 // {startR, endR, startY, endY, lateralEnd, baseThick}
-                {16.0, 35.5, balconyAware ? 58.0 : 54.5, balconyAware ? 64.0 : 61.5, 0.0, 1.85},
-                {20.0, 33.0, balconyAware ? 59.5 : 56.0, balconyAware ? 63.5 : 61.0, 7.5, 1.35},
-                {20.0, 33.0, balconyAware ? 59.5 : 56.0, balconyAware ? 63.5 : 61.0, -7.5, 1.35}
+                { 16.0, 35.5, balconyAware ? 58.0 : 54.5, balconyAware ? 64.0 : 61.5, 0.0, 1.85 },
+                { 20.0, 33.0, balconyAware ? 59.5 : 56.0, balconyAware ? 63.5 : 61.0, 7.5, 1.35 },
+                { 20.0, 33.0, balconyAware ? 59.5 : 56.0, balconyAware ? 63.5 : 61.0, -7.5, 1.35 }
         };
 
         for (int bi = 0; bi < branches.length; bi++) {
@@ -2637,8 +2934,10 @@ public final class ModStructureNbtProvider implements DataProvider {
                     for (int y = y0; y <= y1; y++) {
                         for (int z = z0; z <= z1; z++) {
                             int lx = x - ox, ly = y - oy, lz = z - oz;
-                            if (lx < 0 || lx >= sx || ly < 0 || ly >= sy || lz < 0 || lz >= sz) continue;
-                            if (balconyAware && z >= 17 && z <= 27 && y <= 56) continue;
+                            if (lx < 0 || lx >= sx || ly < 0 || ly >= sy || lz < 0 || lz >= sz)
+                                continue;
+                            if (balconyAware && z >= 17 && z <= 27 && y <= 56)
+                                continue;
                             double d3 = Math.sqrt((x - wx) * (x - wx) + (y - wy) * (y - wy) + (z - wz) * (z - wz));
                             if (d3 <= thick) {
                                 b.set(lx, ly, lz, cherryWood);
@@ -2649,14 +2948,15 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 2. Four billowing umbrella foliage clouds blanketing the primary & forked boughs (spanning radius 17..42!)
+        // 2. Four billowing umbrella foliage clouds blanketing the primary & forked
+        // boughs (spanning radius 17..42!)
         double baseCloudY = balconyAware ? 64.5 : 61.5;
         double[][] clouds = {
                 // {rDist, latOff, yCenter, rx, ry, rz}
-                {24.0, 0.0, baseCloudY + 2.5, 11.0, 7.2, 11.0},
-                {33.5, 0.0, baseCloudY - 0.5, 9.5, 6.2, 9.5},
-                {29.5, 7.8, baseCloudY - 1.2, 8.8, 5.8, 8.8},
-                {29.5, -7.8, baseCloudY - 1.2, 8.8, 5.8, 8.8}
+                { 24.0, 0.0, baseCloudY + 2.5, 11.0, 7.2, 11.0 },
+                { 33.5, 0.0, baseCloudY - 0.5, 9.5, 6.2, 9.5 },
+                { 29.5, 7.8, baseCloudY - 1.2, 8.8, 5.8, 8.8 },
+                { 29.5, -7.8, baseCloudY - 1.2, 8.8, 5.8, 8.8 }
         };
 
         for (int ly = 0; ly < sy; ly++) {
@@ -2665,7 +2965,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 int wx = ox + lx;
                 for (int lz = 0; lz < sz; lz++) {
                     int wz = oz + lz;
-                    // Keep the East viewing balcony sightline (X>=39, Z=17..27, Y<=56) 100% open to the End sky!
+                    // Keep the East viewing balcony sightline (X>=39, Z=17..27, Y<=56) 100% open to
+                    // the End sky!
                     if (balconyAware && wz >= 17 && wz <= 27 && wy <= 56) {
                         continue;
                     }
@@ -2688,7 +2989,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                         }
                     }
                     if (inside) {
-                        // Hidden glowing Shroomlight / Chiseled Glacial nodes throughout the umbrella canopy (Item II.3!)
+                        // Hidden glowing Shroomlight / Chiseled Glacial nodes throughout the umbrella
+                        // canopy (Item II.3!)
                         boolean glow = ((wx * 11 + wy * 17 + wz * 13 + seed) % 83 == 0);
                         b.set(lx, ly, lz, glow ? (((wx + wz) % 2 == 0) ? shroomlight : chiseledGlacial) : cherryLeaves);
                     }
@@ -2696,13 +2998,16 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // 3. Hanging Glow-Berry Vines, Spore Blossoms & Warm Lanterns under each umbrella wing!
+        // 3. Hanging Glow-Berry Vines, Spore Blossoms & Warm Lanterns under each
+        // umbrella wing!
         for (int lx = 3; lx < sx - 3; lx += 4) {
             for (int lz = 3; lz < sz - 3; lz += 4) {
                 int wz = oz + lz;
-                if (balconyAware && wz >= 17 && wz <= 27) continue;
+                if (balconyAware && wz >= 17 && wz <= 27)
+                    continue;
                 int lowestLeaf = findLowestLeafY(b, lx, lz, 4, sy - 4);
-                if (lowestLeaf < 6) continue;
+                if (lowestLeaf < 6)
+                    continue;
                 int hash = Math.abs((ox + lx) * 31 + (oz + lz) * 17 + seed);
                 if (hash % 7 == 0) {
                     b.set(lx, lowestLeaf - 1, lz, sporeBlossom);
@@ -2744,7 +3049,7 @@ public final class ModStructureNbtProvider implements DataProvider {
     // ==================== 10. Alice in Wonderland Landmarks ====================
 
     private static NbtBuilder buildWhiteRabbitHouse() {
-        NbtBuilder b = new NbtBuilder(27, 16, 24);
+        NbtBuilder b = new NbtBuilder(35, 16, 32);
         BlockState soil = ModBlocks.WONDERLAND_SOIL.get().defaultBlockState();
         BlockState grass = ModBlocks.WONDERLAND_GRASS_BLOCK.get().defaultBlockState();
         BlockState stoneBricks = ModBlocks.WONDERLAND_STONE_BRICKS.get().defaultBlockState();
@@ -2754,9 +3059,11 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState ivoryPillar = ModBlocks.IVORY_CHESS_PILLAR.get().defaultBlockState();
         BlockState tumLog = ModBlocks.TUMTUM_LOG.get().defaultBlockState();
         BlockState tumPlanks = ModBlocks.TUMTUM_PLANKS.get().defaultBlockState();
-        BlockState tumSlabBottom = ModBlocks.TUMTUM_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState tumSlabBottom = ModBlocks.TUMTUM_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE,
+                SlabType.BOTTOM);
         BlockState tumFence = ModBlocks.TUMTUM_FENCE.get().defaultBlockState();
-        BlockState tumGate = ModBlocks.TUMTUM_FENCE_GATE.get().defaultBlockState().setValue(FenceGateBlock.FACING, Direction.SOUTH);
+        BlockState tumGate = ModBlocks.TUMTUM_FENCE_GATE.get().defaultBlockState().setValue(FenceGateBlock.FACING,
+                Direction.SOUTH);
         BlockState glass = ModBlocks.LOOKING_GLASS_BLOCK.get().defaultBlockState();
         BlockState lamp = ModBlocks.HEART_PALACE_LAMP.get().defaultBlockState();
         BlockState heart = ModBlocks.CARD_SUIT_HEART_BLOCK.get().defaultBlockState();
@@ -2768,120 +3075,138 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState roofStairE = stairs(Blocks.RED_NETHER_BRICK_STAIRS, Direction.WEST, Half.BOTTOM);
         BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH);
 
-        // Foundation & garden lawn (Y=0..1)
-        b.fill(0, 0, 0, 26, 0, 23, soil);
-        b.fill(0, 1, 0, 26, 1, 23, grass);
-        b.fill(0, 2, 0, 26, 15, 23, Blocks.AIR.defaultBlockState());
+        // Foundation & spacious garden lawn (Y=0..1)
+        b.fill(0, 0, 0, 34, 0, 31, soil);
+        b.fill(0, 1, 0, 34, 1, 31, grass);
+        b.fill(0, 2, 0, 34, 15, 31, Blocks.AIR.defaultBlockState());
 
-        // Checkered garden walkway from south gate (Z=21) to cottage front door (Z=14)
-        for (int z = 14; z <= 21; z++) {
-            for (int x = 9; x <= 11; x++) {
+        // Spacious picket fence border (X=1..33, Z=1..30) with front gate at (12, 2,
+        // 30)
+        for (int x = 1; x <= 33; x++) {
+            b.set(x, 2, 1, tumFence);
+            if (x != 10 && x != 12 && x != 14) {
+                b.set(x, 2, 30, tumFence);
+            }
+        }
+        for (int z = 1; z <= 30; z++) {
+            b.set(1, 2, z, tumFence);
+            b.set(33, 2, z, tumFence);
+        }
+        b.set(12, 2, 30, tumGate);
+        b.set(10, 2, 30, ivoryPillar);
+        b.set(10, 3, 30, lamp);
+        b.set(14, 2, 30, ivoryPillar);
+        b.set(14, 3, 30, lamp);
+
+        // Lush front & side rose garden beds
+        for (int x = 4; x <= 9; x++) {
+            b.set(x, 2, 21, (x % 2 == 0) ? whiteRose : redRose);
+            b.set(x, 2, 22, (x % 2 == 0) ? paintedRose : whiteRose);
+            b.set(x, 2, 26, (x % 2 == 0) ? redRose : whiteRose);
+            b.set(x, 2, 27, (x % 2 == 0) ? whiteRose : paintedRose);
+        }
+        for (int x = 15; x <= 21; x++) {
+            b.set(x, 2, 21, (x % 2 == 0) ? redRose : paintedRose);
+            b.set(x, 2, 22, (x % 2 == 0) ? whiteRose : redRose);
+            b.set(x, 2, 26, (x % 2 == 0) ? paintedRose : whiteRose);
+            b.set(x, 2, 27, (x % 2 == 0) ? redRose : whiteRose);
+        }
+        for (int x = 25; x <= 30; x++) {
+            b.set(x, 2, 20, (x % 2 == 0) ? whiteRose : redRose);
+            b.set(x, 2, 23, (x % 2 == 0) ? paintedRose : whiteRose);
+            b.set(x, 2, 26, (x % 2 == 0) ? redRose : paintedRose);
+        }
+        for (int z = 8; z <= 16; z += 2) {
+            b.set(3, 2, z, (z % 4 == 0) ? whiteRose : redRose);
+            b.set(29, 2, z, (z % 4 == 0) ? paintedRose : whiteRose);
+        }
+
+        // Cottage footprint: X=6..18, Z=6..17 (13x12 spacious two-story storybook
+        // cottage)
+        b.fill(6, 1, 6, 18, 1, 17, stoneBricks);
+        b.fill(7, 1, 7, 17, 1, 16, tumPlanks);
+        // Clear interior & build walls (Y=2..5 ground floor, Y=6 ceiling/2nd floor,
+        // Y=7..9 upper story)
+        for (int y = 2; y <= 9; y++) {
+            b.fill(6, y, 6, 18, y, 17, Blocks.AIR.defaultBlockState());
+        }
+        for (int y = 2; y <= 5; y++) {
+            for (int x = 6; x <= 18; x++) {
+                b.set(x, y, 6, (y == 2) ? stoneBricks : ivory);
+                b.set(x, y, 17, (y == 2) ? stoneBricks : ivory);
+            }
+            for (int z = 6; z <= 17; z++) {
+                b.set(6, y, z, (y == 2) ? stoneBricks : ivory);
+                b.set(18, y, z, (y == 2) ? stoneBricks : ivory);
+            }
+            // Corner timber beams
+            b.set(6, y, 6, tumLog);
+            b.set(18, y, 6, tumLog);
+            b.set(6, y, 17, tumLog);
+            b.set(18, y, 17, tumLog);
+        }
+        // 2nd floor deck & half-timbered upper walls
+        b.fill(6, 6, 6, 18, 6, 17, tumPlanks);
+        for (int y = 7; y <= 9; y++) {
+            for (int x = 6; x <= 18; x++) {
+                b.set(x, y, 6, ivory);
+                b.set(x, y, 17, ivory);
+            }
+            for (int z = 6; z <= 17; z++) {
+                b.set(6, y, z, ivory);
+                b.set(18, y, z, ivory);
+            }
+            b.set(6, y, 6, tumLog);
+            b.set(18, y, 6, tumLog);
+            b.set(6, y, 17, tumLog);
+            b.set(18, y, 17, tumLog);
+        }
+        // Unbroken checkered garden walkway from south gate (Z=30) straight under
+        // cottage front door (Z=17)
+        for (int z = 17; z <= 30; z++) {
+            for (int x = 11; x <= 13; x++) {
                 b.set(x, 1, z, (((x + z) & 1) == 0) ? ivory : onyx);
             }
         }
-        // Picket fence border & front gate (connected cleanly between gateposts at X=8 and X=12)
-        for (int x = 2; x <= 24; x++) {
-            b.set(x, 2, 2, tumFence);
-            if (x != 8 && x != 10 && x != 12) {
-                b.set(x, 2, 21, tumFence);
-            }
-        }
-        for (int z = 2; z <= 21; z++) {
-            b.set(2, 2, z, tumFence);
-            b.set(24, 2, z, tumFence);
-        }
-        b.set(10, 2, 21, tumGate);
-        b.set(8, 2, 21, ivoryPillar);
-        b.set(8, 3, 21, lamp);
-        b.set(12, 2, 21, ivoryPillar);
-        b.set(12, 3, 21, lamp);
+        // Front door & heart crest + bay windows (front lamp fence posts grounded
+        // cleanly from Y=2..3!)
+        placeDoor(b, 12, 2, 17, ModBlocks.TUMTUM_DOOR.get(), Direction.NORTH);
+        b.set(12, 4, 17, heart);
+        b.set(11, 2, 18, tumFence);
+        b.set(11, 3, 18, tumFence);
+        b.set(11, 4, 18, lamp);
+        b.set(13, 2, 18, tumFence);
+        b.set(13, 3, 18, tumFence);
+        b.set(13, 4, 18, lamp);
+        b.fill(8, 3, 17, 10, 4, 17, glass);
+        b.fill(14, 3, 17, 16, 4, 17, glass);
+        b.fill(6, 3, 14, 6, 4, 15, glass);
+        b.fill(11, 3, 6, 13, 4, 6, glass);
+        b.fill(11, 7, 17, 13, 8, 17, glass);
+        b.fill(11, 7, 6, 13, 8, 6, glass);
+        b.fill(6, 7, 10, 6, 8, 13, glass);
+        b.fill(18, 7, 10, 18, 8, 13, glass);
 
-        // Front rose & flower garden beds
-        for (int x = 4; x <= 7; x++) {
-            b.set(x, 2, 18, (x % 2 == 0) ? whiteRose : redRose);
-            b.set(x, 2, 19, (x % 2 == 0) ? paintedRose : whiteRose);
-        }
-        for (int x = 13; x <= 16; x++) {
-            b.set(x, 2, 18, (x % 2 == 0) ? redRose : paintedRose);
-            b.set(x, 2, 19, (x % 2 == 0) ? whiteRose : redRose);
-        }
-
-        // Cottage footprint: X=4..16, Z=3..14 (13x12 spacious two-story storybook cottage)
-        b.fill(4, 1, 3, 16, 1, 14, stoneBricks);
-        b.fill(5, 1, 4, 15, 1, 13, tumPlanks);
-        // Clear interior & build walls (Y=2..5 ground floor, Y=6 ceiling/2nd floor, Y=7..9 upper story)
-        for (int y = 2; y <= 9; y++) {
-            b.fill(4, y, 3, 16, y, 14, Blocks.AIR.defaultBlockState());
-        }
-        for (int y = 2; y <= 5; y++) {
-            for (int x = 4; x <= 16; x++) {
-                b.set(x, y, 3, (y == 2) ? stoneBricks : ivory);
-                b.set(x, y, 14, (y == 2) ? stoneBricks : ivory);
-            }
-            for (int z = 3; z <= 14; z++) {
-                b.set(4, y, z, (y == 2) ? stoneBricks : ivory);
-                b.set(16, y, z, (y == 2) ? stoneBricks : ivory);
-            }
-            // Corner timber beams
-            b.set(4, y, 3, tumLog);
-            b.set(16, y, 3, tumLog);
-            b.set(4, y, 14, tumLog);
-            b.set(16, y, 14, tumLog);
-        }
-        // 2nd floor deck & half-timbered upper walls
-        b.fill(4, 6, 3, 16, 6, 14, tumPlanks);
-        for (int y = 7; y <= 9; y++) {
-            for (int x = 4; x <= 16; x++) {
-                b.set(x, y, 3, ivory);
-                b.set(x, y, 14, ivory);
-            }
-            for (int z = 3; z <= 14; z++) {
-                b.set(4, y, z, ivory);
-                b.set(16, y, z, ivory);
-            }
-            b.set(4, y, 3, tumLog);
-            b.set(16, y, 3, tumLog);
-            b.set(4, y, 14, tumLog);
-            b.set(16, y, 14, tumLog);
-        }
-        // Front door & heart crest + bay windows (front lamp fence posts grounded cleanly from Y=2..3!)
-        placeDoor(b, 10, 2, 14, ModBlocks.TUMTUM_DOOR.get(), Direction.NORTH);
-        b.set(10, 4, 14, heart);
-        b.set(9, 2, 15, tumFence);
-        b.set(9, 3, 15, tumFence);
-        b.set(9, 4, 15, lamp);
-        b.set(11, 2, 15, tumFence);
-        b.set(11, 3, 15, tumFence);
-        b.set(11, 4, 15, lamp);
-        b.fill(6, 3, 14, 8, 4, 14, glass);
-        b.fill(12, 3, 14, 14, 4, 14, glass);
-        b.fill(4, 3, 11, 4, 4, 12, glass);
-        b.fill(16, 3, 7, 16, 4, 10, ivory);
-        b.fill(9, 3, 3, 11, 4, 3, glass);
-        b.fill(9, 7, 14, 11, 8, 14, glass);
-        b.fill(9, 7, 3, 11, 8, 3, glass);
-        b.fill(4, 7, 7, 4, 8, 10, glass);
-        b.fill(16, 7, 7, 16, 8, 10, glass);
-
-        // Pitched storybook gable roof (X slopes inward to ridge at X=10) with inverted backing stairs
+        // Pitched storybook gable roof (X slopes inward to ridge at X=12) with inverted
+        // backing stairs
         for (int step = 0; step <= 7; step++) {
             int ry = 9 + step;
-            int xl = 3 + step;
-            int xr = 17 - step;
+            int xl = 5 + step;
+            int xr = 19 - step;
             if (ry >= 16) {
                 break;
             }
-            for (int z = 2; z <= 15; z++) {
+            for (int z = 5; z <= 18; z++) {
                 if (xl == xr) {
                     b.set(xl, ry, z, roofRed);
                 } else {
                     b.set(xl, ry, z, roofStairW);
                     b.set(xr, ry, z, roofStairE);
-                    if (step >= 1 && xl + 1 <= xr - 1 && z >= 3 && z <= 14) {
+                    if (step >= 1 && xl + 1 <= xr - 1 && z >= 6 && z <= 17) {
                         b.set(xl + 1, ry, z, stairs(Blocks.RED_NETHER_BRICK_STAIRS, Direction.WEST, Half.TOP));
                         b.set(xr - 1, ry, z, stairs(Blocks.RED_NETHER_BRICK_STAIRS, Direction.EAST, Half.TOP));
                     }
-                    if (z == 3 || z == 14) {
+                    if (z == 6 || z == 17) {
                         for (int gx = xl + 1; gx < xr; gx++) {
                             b.set(gx, ry, z, ivory);
                         }
@@ -2889,61 +3214,67 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        b.fill(10, 15, 2, 10, 15, 15, roofRed);
+        b.fill(12, 15, 5, 12, 15, 18, roofRed);
         // Chimney on east roof edge
         for (int y = 2; y <= 14; y++) {
-            b.set(15, y, 4, stoneBricks);
+            b.set(17, y, 7, stoneBricks);
         }
-        b.set(15, 15, 4, brickWall);
+        b.set(17, 15, 7, brickWall);
 
-        // Cozy interior: spacious 2-wide staircase flush against west wall (X=5..6, Z=6..10, rising Y=2..6)
+        // Cozy interior: spacious 2-wide staircase flush against west wall (X=7..8,
+        // Z=9..13, rising Y=2..6)
         for (int i = 0; i < 5; i++) {
-            b.set(5, 2 + i, 6 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
-            b.set(6, 2 + i, 6 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
+            b.set(7, 2 + i, 9 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
+            b.set(8, 2 + i, 9 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
             if (i > 0) {
-                b.set(5, 1 + i, 6 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.NORTH, Half.TOP));
-                b.set(6, 1 + i, 6 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.NORTH, Half.TOP));
+                b.set(7, 1 + i, 9 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.NORTH, Half.TOP));
+                b.set(8, 1 + i, 9 + i, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.NORTH, Half.TOP));
             }
         }
-        b.fill(5, 6, 6, 6, 6, 9, Blocks.AIR.defaultBlockState());
-        b.fill(7, 7, 6, 7, 7, 9, tumFence);
-        b.set(10, 5, 8, lamp);
-        b.set(10, 9, 8, lamp);
-        b.fill(10, 10, 8, 10, 14, 8, tumFence);
-        b.set(12, 2, 6, tumFence);
-        b.set(12, 3, 6, Blocks.CAKE.defaultBlockState());
-        b.set(13, 2, 6, tumSlabBottom);
-        b.set(10, 7, 5, chest);
-        b.set(12, 7, 5, Blocks.BOOKSHELF.defaultBlockState());
-        b.set(8, 7, 5, Blocks.BOOKSHELF.defaultBlockState());
+        b.fill(7, 6, 9, 8, 6, 12, Blocks.AIR.defaultBlockState());
+        b.fill(9, 7, 9, 9, 7, 12, tumFence);
+        b.set(12, 5, 11, lamp);
+        b.set(12, 9, 11, lamp);
+        b.fill(12, 10, 11, 12, 14, 11, tumFence);
+        b.set(14, 2, 9, tumFence);
+        b.set(14, 3, 9, Blocks.CAKE.defaultBlockState());
+        b.set(15, 2, 9, tumSlabBottom);
+        b.set(12, 7, 8, chest);
+        b.set(14, 7, 8, Blocks.BOOKSHELF.defaultBlockState());
+        b.set(10, 7, 8, Blocks.BOOKSHELF.defaultBlockState());
 
-        // Secret 0.5x Shrinking Keyhole Conservatory Annex (X=16..22, Z=6..11, Y=1..6)
-        for (int x = 16; x <= 22; x++) {
-            for (int z = 6; z <= 11; z++) {
+        // Secret 0.5x Shrinking Keyhole Conservatory Annex (X=19..25, Z=9..14, Y=1..6)
+        // Starts strictly at X=19 so the cottage East interior wall (X=18) stays
+        // completely spotless!
+        for (int x = 19; x <= 25; x++) {
+            for (int z = 9; z <= 14; z++) {
                 b.set(x, 1, z, (((x + z) & 1) == 0) ? ivory : onyx);
             }
         }
-        b.fill(16, 2, 6, 22, 5, 6, ivory);
-        b.fill(16, 2, 11, 22, 5, 11, ivory);
-        b.fill(22, 2, 6, 22, 5, 11, stoneBricks);
-        b.fill(17, 2, 7, 21, 4, 10, Blocks.AIR.defaultBlockState());
-        b.fill(16, 5, 7, 21, 5, 10, tumPlanks);
-        b.fill(16, 6, 5, 22, 6, 12, roofRed);
-        b.fill(23, 2, 6, 23, 3, 11, ModBlocks.ROYAL_HEDGE.get().defaultBlockState());
-        b.set(18, 4, 8, lamp);
-        b.set(19, 2, 7, Blocks.POTTED_RED_TULIP.defaultBlockState());
-        b.set(20, 2, 9, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST));
-        b.set(20, 3, 9, Blocks.AIR.defaultBlockState());
-        b.set(16, 2, 10, ModBlocks.WONDERLAND_KEYHOLE_DOOR.get().defaultBlockState()
+        for (int y = 2; y <= 5; y++) {
+            b.fill(19, y, 9, 25, y, 9, (y == 2) ? stoneBricks : ivory);
+            b.fill(19, y, 14, 25, y, 14, (y == 2) ? stoneBricks : ivory);
+        }
+        b.fill(25, 2, 9, 25, 5, 14, stoneBricks);
+        b.fill(19, 2, 10, 24, 4, 13, Blocks.AIR.defaultBlockState());
+        b.fill(19, 5, 10, 24, 5, 13, tumPlanks);
+        b.fill(19, 6, 8, 25, 6, 15, roofRed);
+        b.fill(26, 2, 9, 26, 3, 14, ModBlocks.ROYAL_HEDGE.get().defaultBlockState());
+        b.set(21, 4, 11, lamp);
+        b.set(22, 2, 10, Blocks.POTTED_RED_TULIP.defaultBlockState());
+        b.set(23, 2, 12, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST));
+        b.set(23, 3, 12, Blocks.AIR.defaultBlockState());
+        b.set(18, 2, 13, ModBlocks.WONDERLAND_KEYHOLE_DOOR.get().defaultBlockState()
                 .setValue(com.sakurarina.sakuramemorial.block.WonderlandKeyholeDoorBlock.FACING, Direction.WEST)
                 .setValue(StructureProtectedBlock.FROM_STRUCTURE, true));
-        b.set(15, 2, 10, Blocks.AIR.defaultBlockState());
-        b.set(15, 3, 10, Blocks.AIR.defaultBlockState());
+        b.set(17, 2, 13, Blocks.AIR.defaultBlockState());
+        b.set(17, 3, 13, Blocks.AIR.defaultBlockState());
 
-        // Clear resident spawn point at (10, 2, 19)
-        b.set(10, 1, 19, ivory);
-        b.set(10, 2, 19, Blocks.AIR.defaultBlockState());
-        b.set(10, 3, 19, Blocks.AIR.defaultBlockState());
+        // Clear resident spawn point at (12, 2, 23) without altering the checkerboard
+        // walkway underneath!
+        b.set(12, 2, 23, Blocks.AIR.defaultBlockState());
+        b.set(12, 3, 23, Blocks.AIR.defaultBlockState());
+        b.pruneSkyAir(10);
         return b;
     }
 
@@ -2968,7 +3299,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState heart = ModBlocks.CARD_SUIT_HEART_BLOCK.get().defaultBlockState();
         BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH);
 
-        // Ground foundation (Y=0..1) + elevated checkered terrace (Y=2) + perimeter stairs
+        // Ground foundation (Y=0..1) + elevated checkered terrace (Y=2) + perimeter
+        // stairs
         b.fill(0, 0, 0, 26, 0, 18, soil);
         b.fill(0, 1, 0, 26, 1, 18, grass);
         b.fill(0, 2, 0, 26, 13, 18, Blocks.AIR.defaultBlockState());
@@ -2985,7 +3317,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(1, 2, z, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(25, 2, z, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.WEST, Half.BOTTOM));
         }
-        // Decorative grass-backed rose planter beds flanked by hedges (so roses never pop off!)
+        // Decorative grass-backed rose planter beds flanked by hedges (so roses never
+        // pop off!)
         for (int x = 2; x <= 24; x++) {
             if (x < 11 || x > 15) {
                 boolean isHedge = (x == 2 || x == 10 || x == 16 || x == 24);
@@ -3000,9 +3333,10 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Colonnade pillars supporting airy persistent tea-blossom & looking-glass pergola canopy
-        int[] colXs = {3, 8, 13, 18, 23};
-        int[] colZs = {3, 15};
+        // Colonnade pillars supporting airy persistent tea-blossom & looking-glass
+        // pergola canopy
+        int[] colXs = { 3, 8, 13, 18, 23 };
+        int[] colZs = { 3, 15 };
         for (int cx : colXs) {
             for (int cz : colZs) {
                 for (int y = 3; y <= 8; y++) {
@@ -3036,7 +3370,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(13, 10, 9, heart);
         b.set(13, 11, 9, lamp);
 
-        // Long Eternal 6-O'Clock Banquet Table (X=7..20, Z=8..10) with solid corner/center legs resting on Y=2 floor
+        // Long Eternal 6-O'Clock Banquet Table (X=7..20, Z=8..10) with solid
+        // corner/center legs resting on Y=2 floor
         for (int x = 7; x <= 20; x++) {
             for (int z = 8; z <= 10; z++) {
                 boolean isLeg = (x == 7 || x == 13 || x == 14 || x == 20) && (z == 8 || z == 10);
@@ -3050,7 +3385,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             } else if (x == 11 || x == 16) {
                 b.set(x, 4, 9, Blocks.POTTED_RED_TULIP.defaultBlockState());
             } else if (x == 10 || x == 13 || x == 17) {
-                b.set(x, 4, 9, Blocks.PINK_CANDLE.defaultBlockState().setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
+                b.set(x, 4, 9, Blocks.PINK_CANDLE.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
             } else if (x == 12 || x == 15) {
                 b.set(x, 4, 9, Blocks.LANTERN.defaultBlockState());
             }
@@ -3060,20 +3396,22 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(4, 3, 9, heart);
         b.set(4, 4, 9, heart);
         // Side mismatched chairs
-        for (int x : new int[]{9, 11, 15, 17, 19}) {
+        for (int x : new int[] { 9, 11, 15, 17, 19 }) {
             b.set(x, 3, 6, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
             b.set(x, 3, 12, stairs(ModBlocks.TUMTUM_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
         }
         // Tea Party Loot Chest on ornate side pedestal
         b.set(22, 3, 9, chest);
 
-        // Clear resident spawn spots: Mad Hatter (6,3,9), March Hare (13,3,7), Dormouse (16,3,11)
+        // Clear resident spawn spots: Mad Hatter (6,3,9), March Hare (13,3,7), Dormouse
+        // (16,3,11)
         b.set(6, 3, 9, Blocks.AIR.defaultBlockState());
         b.set(6, 4, 9, Blocks.AIR.defaultBlockState());
         b.set(13, 3, 7, Blocks.AIR.defaultBlockState());
         b.set(13, 4, 7, Blocks.AIR.defaultBlockState());
         b.set(16, 3, 11, Blocks.AIR.defaultBlockState());
         b.set(16, 4, 11, Blocks.AIR.defaultBlockState());
+        b.pruneSkyAir(10);
         return b;
     }
 
@@ -3107,7 +3445,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Monumental ribbed mushroom stem (center 11,11, hollow root alcove housing chest)
+        // Monumental ribbed mushroom stem (center 11,11, hollow root alcove housing
+        // chest)
         for (int y = 2; y <= 11; y++) {
             int r = (y <= 3) ? 3 : 2;
             for (int dx = -r; dx <= r; dx++) {
@@ -3123,7 +3462,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(11, 2, 11, chest);
         b.set(11, 4, 12, spore);
 
-        // Broad flat Blue Mushroom Cap deck at Y=12 (radius 6) with glowing spore gills underneath
+        // Broad flat Blue Mushroom Cap deck at Y=12 (radius 6) with glowing spore gills
+        // underneath
         for (int dx = -6; dx <= 6; dx++) {
             for (int dz = -6; dz <= 6; dz++) {
                 int d2 = dx * dx + dz * dz;
@@ -3138,7 +3478,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Continuous walkable spiral half-slab staircase (radius 4.6, +0.5 Y per step!) climbing to Y=13 cap surface
+        // Continuous walkable spiral half-slab staircase (radius 4.6, +0.5 Y per step!)
+        // climbing to Y=13 cap surface
         int steps = 22;
         for (int i = 0; i < steps; i++) {
             double ang = 1.9 + i * 0.25;
@@ -3180,7 +3521,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(5, 7, 8, spore);
 
-        // Overarching Tumtum Tree on east side providing Cheshire Cat perch at (16, 14, 10)
+        // Overarching Tumtum Tree on east side providing Cheshire Cat perch at (16, 14,
+        // 10)
         for (int y = 2; y <= 14; y++) {
             b.set(18, y, 10, tumLog);
         }
@@ -3205,19 +3547,27 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(10, 13, 10, 12, 15, 12, Blocks.AIR.defaultBlockState());
         b.set(16, 14, 10, Blocks.AIR.defaultBlockState());
         b.set(16, 15, 10, Blocks.AIR.defaultBlockState());
+        b.pruneSkyAir(10);
         return b;
     }
 
     /**
-     * Grand Royal Citadel of Hearts (137 x 96 x 161, groundLevelDelta = 3, center X = 68):
+     * Grand Royal Citadel of Hearts (137 x 96 x 161, groundLevelDelta = 3, center X
+     * = 68):
      * <ul>
-     *   <li>Habitable Double-Deck Cloistered Curtain Walls (7 thick, 1F arcade + 2F battlements + 4 staircases)</li>
-     *   <li>Twin-Towered North Triumphal Gatehouse (X=50..86, Z=4..16, Y=3..42)</li>
-     *   <li>Four 15x15 4-Story Corner Suit Citadels (NW Heart, NE Spade, SW Diamond, SE Club, Y=3..52)</li>
-     *   <li>Walkable Queen's Rose Labyrinth + Fountain Gazebo (West) &amp; Croquet Court + Tea Pavilion (East)</li>
-     *   <li>Monumental Portico, West Banquet Hall, East Hall of Mirrors, Vaulted Throne Cathedral (77x45x67),
-     *       flush 2F colonnaded galleries, twin grand staircases, 3-tier Heart Sovereign Throne Dais,
-     *       unbreakable Trial Altar at (68, 5, 120), 4 Treasury Chests, and 96-block Sovereign Crown Spire</li>
+     * <li>Habitable Double-Deck Cloistered Curtain Walls (7 thick, 1F arcade + 2F
+     * battlements + 4 staircases)</li>
+     * <li>Twin-Towered North Triumphal Gatehouse (X=50..86, Z=4..16, Y=3..42)</li>
+     * <li>Four 15x15 4-Story Corner Suit Citadels (NW Heart, NE Spade, SW Diamond,
+     * SE Club, Y=3..52)</li>
+     * <li>Walkable Queen's Rose Labyrinth + Fountain Gazebo (West) &amp; Croquet
+     * Court + Tea Pavilion (East)</li>
+     * <li>Monumental Portico, West Banquet Hall, East Hall of Mirrors, Vaulted
+     * Throne Cathedral (77x45x67),
+     * flush 2F colonnaded galleries, twin grand staircases, 3-tier Heart Sovereign
+     * Throne Dais,
+     * unbreakable Trial Altar at (68, 5, 120), 4 Treasury Chests, and 96-block
+     * Sovereign Crown Spire</li>
      * </ul>
      */
     private static NbtBuilder buildQueenCroquetPalace() {
@@ -3255,11 +3605,12 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState water = Blocks.WATER.defaultBlockState();
         BlockState cake = Blocks.CAKE.defaultBlockState();
         BlockState chestN = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH);
-        BlockState[] allRoses = {redRose, paintedRose, whiteRose};
-        BlockState[] suitBlocks = {heart, spade, diamond, club};
+        BlockState[] allRoses = { redRose, paintedRose, whiteRose };
+        BlockState[] suitBlocks = { heart, spade, diamond, club };
 
         // Helper lambdas via local methods/loops
-        // ==================== 1. Foundation Plinth & Ground Paving (Y = 0..2) ====================
+        // ==================== 1. Foundation Plinth & Ground Paving (Y = 0..2)
+        // ====================
         for (int x = 0; x < W; x++) {
             for (int z = 0; z < D; z++) {
                 boolean outerBorder = (x < 6 || x > 130 || z < 6 || z > 158);
@@ -3276,12 +3627,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Clear outer 4-block apron (Y = 3..14) so BEARD_THIN leaves no terrain mounds against curtain walls
+        // Clear outer 4-block apron (Y = 3..14) so BEARD_THIN leaves no terrain mounds
+        // against curtain walls
         b.fill(0, 3, 0, 3, 14, D - 1, AIR);
         b.fill(W - 4, 3, 0, W - 1, 14, D - 1, AIR);
         b.fill(0, 3, 0, W - 1, 14, 3, AIR);
         b.fill(0, 3, D - 4, W - 1, 14, D - 1, AIR);
-        // Clear Forecourt open-air band (Y = 3..14) so no natural hill pokes into the gardens
+        // Clear Forecourt open-air band (Y = 3..14) so no natural hill pokes into the
+        // gardens
         b.fill(11, 3, 13, 125, 14, 74, AIR);
         // Clear North Ceremonial Approach (Z = 0..5, X = 54..82)
         b.fill(54, 3, 0, 82, 14, 5, AIR);
@@ -3291,7 +3644,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(56, 3, z, brickWall);
             b.set(80, 3, z, brickWall);
         }
-        for (int ox : new int[]{56, 80}) {
+        for (int ox : new int[] { 56, 80 }) {
             b.fill(ox - 1, 3, 2, ox + 1, 4, 2, stoneBricks);
             b.fill(ox, 3, 2, ox, 12, 2, onyxPillar);
             b.set(ox, 13, 2, gold);
@@ -3300,15 +3653,16 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(ox, 16, 2, lamp);
         }
 
-        // Unbroken 5-wide Royal Red Carpet from North Approach through Forecourt (Z = 1..73, Y = 3)
+        // Unbroken 5-wide Royal Red Carpet from North Approach through Forecourt (Z =
+        // 1..73, Y = 3)
         for (int z = 1; z <= 73; z++) {
             for (int x = CX - 2; x <= CX + 2; x++) {
                 b.set(x, 3, z, redCarpet);
             }
         }
         // Avenue Lamp Standards flanking the central avenue
-        for (int z : new int[]{20, 30, 40, 50, 60, 70}) {
-            for (int lx : new int[]{62, 74}) {
+        for (int z : new int[] { 20, 30, 40, 50, 60, 70 }) {
+            for (int lx : new int[] { 62, 74 }) {
                 b.set(lx, 3, z, onyxPillar);
                 b.set(lx, 4, z, onyxPillar);
                 b.set(lx, 5, z, brickWall);
@@ -3317,9 +3671,11 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // ==================== 2. Habitable Double-Deck Cloistered Curtain Walls (7 thick, Y = 3..12) ====================
-        // North wall segments: Z=6..12, X=17..49 and X=87..119 (outer Z=6..7, corridor Z=8..10, colonnade Z=11..12)
-        for (int[] seg : new int[][]{{17, 49}, {87, 119}}) {
+        // ==================== 2. Habitable Double-Deck Cloistered Curtain Walls (7
+        // thick, Y = 3..12) ====================
+        // North wall segments: Z=6..12, X=17..49 and X=87..119 (outer Z=6..7, corridor
+        // Z=8..10, colonnade Z=11..12)
+        for (int[] seg : new int[][] { { 17, 49 }, { 87, 119 } }) {
             for (int x = seg[0]; x <= seg[1]; x++) {
                 boolean pier = ((x - seg[0]) % 6 == 0);
                 boolean win = !pier && ((x - seg[0]) % 6 == 3);
@@ -3350,8 +3706,10 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // South wall: Z=152..158, X=17..119 (outer Z=157..158, corridor Z=154..156, colonnade Z=152..153)
-        // Leaves spacious 5-block courtyard alley Z=147..151 behind south palace wall Z=146
+        // South wall: Z=152..158, X=17..119 (outer Z=157..158, corridor Z=154..156,
+        // colonnade Z=152..153)
+        // Leaves spacious 5-block courtyard alley Z=147..151 behind south palace wall
+        // Z=146
         for (int x = 17; x <= 119; x++) {
             boolean pier = ((x - 17) % 6 == 0);
             boolean win = !pier && ((x - 17) % 6 == 3);
@@ -3421,7 +3779,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(126, 12, z, ivory);
             }
         }
-        // 4 Real Courtyard Rampart Staircases (3-wide rising Y=3..10 onto West/East 2F ramparts)
+        // 4 Real Courtyard Rampart Staircases (3-wide rising Y=3..10 onto West/East 2F
+        // ramparts)
         for (int s = 0; s < 8; s++) {
             int y = 3 + s;
             int zN = 22 + s;
@@ -3441,35 +3800,27 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Connect Rampart stair landings through inner crenellation at Y=11..12 with full structural support piers
-        for (int zLanding : new int[]{30, 31, 32, 58, 59, 60}) {
+        // Connect Rampart stair landings through inner crenellation at Y=11..12 with
+        // full structural support piers
+        for (int zLanding : new int[] { 30, 31, 32, 58, 59, 60 }) {
             b.fill(10, 10, zLanding, 13, 10, zLanding, ivory);
             b.fill(10, 11, zLanding, 10, 13, zLanding, AIR);
             b.fill(123, 10, zLanding, 126, 10, zLanding, ivory);
             b.fill(126, 11, zLanding, 126, 13, zLanding, AIR);
         }
-        // Grounded masonry support under stair arrival (Z=30, 60) + corner ivoryPillar piers & arch corbels under (31..32, 58..59)
-        for (int dx = 0; dx < 3; dx++) {
-            b.fill(11 + dx, 3, 30, 11 + dx, 9, 30, stoneBricks);
-            b.fill(11 + dx, 3, 60, 11 + dx, 9, 60, stoneBricks);
-            b.fill(123 + dx, 3, 30, 123 + dx, 9, 30, stoneBricks);
-            b.fill(123 + dx, 3, 60, 123 + dx, 9, 60, stoneBricks);
+        // Solid masonry support under all 4 courtyard rampart stair landings (Y=3..9,
+        // zero hollow slits!)
+        for (int[] lz : new int[][] { { 30, 32 }, { 58, 60 } }) {
+            for (int[] lx : new int[][] { { 11, 13 }, { 123, 125 } }) {
+                for (int y = 3; y <= 9; y++) {
+                    BlockState wallMat = (y == 3 || y == 9) ? crimson : stoneBricks;
+                    b.fill(lx[0], y, lz[0], lx[1], y, lz[1], wallMat);
+                }
+                int outerZ = (lz[0] == 30) ? 32 : 58;
+                b.fill(lx[0], 3, outerZ, lx[0], 9, outerZ, ivoryPillar);
+                b.fill(lx[1], 3, outerZ, lx[1], 9, outerZ, ivoryPillar);
+            }
         }
-        for (int[] col : new int[][]{
-                {11, 32}, {13, 32}, {11, 58}, {13, 58},
-                {123, 32}, {125, 32}, {123, 58}, {125, 58}
-        }) {
-            b.fill(col[0], 3, col[1], col[0], 9, col[1], ivoryPillar);
-        }
-        // Arch corbels under landing midpoints
-        b.set(12, 9, 32, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.TOP));
-        b.set(13, 9, 31, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.EAST, Half.TOP));
-        b.set(12, 9, 58, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.NORTH, Half.TOP));
-        b.set(13, 9, 59, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.EAST, Half.TOP));
-        b.set(124, 9, 32, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.TOP));
-        b.set(123, 9, 31, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.WEST, Half.TOP));
-        b.set(124, 9, 58, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.NORTH, Half.TOP));
-        b.set(123, 9, 59, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.WEST, Half.TOP));
         // Safety parapets along exposed courtyard edges of all 4 landings
         for (int dx = 0; dx < 3; dx++) {
             b.set(11 + dx, 11, 32, brickWall);
@@ -3477,14 +3828,15 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(123 + dx, 11, 32, brickWall);
             b.set(123 + dx, 11, 58, brickWall);
         }
-        for (int zSide : new int[]{30, 31, 59, 60}) {
+        for (int zSide : new int[] { 30, 31, 59, 60 }) {
             b.set(13, 11, zSide, brickWall);
             b.set(123, 11, zSide, brickWall);
         }
 
-        // ==================== 3. Twin-Towered North Triumphal Gatehouse (X=50..86, Z=4..16, Y=3..42) ====================
+        // ==================== 3. Twin-Towered North Triumphal Gatehouse (X=50..86,
+        // Z=4..16, Y=3..42) ====================
         // Outer shell for West Bastion (50..62) & East Bastion (74..86)
-        for (int[] bx : new int[][]{{50, 62}, {74, 86}}) {
+        for (int[] bx : new int[][] { { 50, 62 }, { 74, 86 } }) {
             int x0 = bx[0], x1 = bx[1];
             int midX = (x0 + x1) / 2;
             for (int x = x0; x <= x1; x++) {
@@ -3492,7 +3844,7 @@ public final class ModStructureNbtProvider implements DataProvider {
                     boolean wall = (x <= x0 + 1 || x >= x1 - 1 || z <= 5 || z >= 15);
                     if (wall) {
                         for (int y = 3; y <= 18; y++) {
-                            boolean win = (y >= 12 && y <= 15) && (x == midX || z == 10);
+                            boolean win = (y >= 12 && y <= 15) && (x == midX) && (z <= 5 || z >= 15);
                             b.set(x, y, z, win ? glass : ((y == 3 || y == 10 || y == 18) ? crimson : stoneBricks));
                         }
                     } else {
@@ -3511,29 +3863,64 @@ public final class ModStructureNbtProvider implements DataProvider {
             int wallXIn = (x0 == 50) ? 51 : 85;
             b.fill(Math.min(wallX, wallXIn), 3, 8, Math.max(wallX, wallXIn), 7, 10, AIR);
             b.fill(Math.min(wallX, wallXIn), 11, 8, Math.max(wallX, wallXIn), 14, 10, AIR);
-            // Guard room furnishing on 1F
-            b.fill(midX - 1, 3, 8, midX + 1, 3, 10, slabTop);
-            b.set(midX, 4, 9, lamp);
-            // Real interior 2-wide staircase from 1F (Y=3) to 2F (Y=10), clear of outer cloister doorway (Z=8..10)
-            for (int s = 0; s < 8; s++) {
-                int sxA = (x0 == 50) ? 53 : 82;
-                int sxB = sxA + 1;
-                int sz = 6 + s;
-                b.set(sxA, 3 + s, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
-                b.set(sxB, 3 + s, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
-                if (s > 0) {
-                    b.set(sxA, 2 + s, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.NORTH, Half.TOP));
-                    b.set(sxB, 2 + s, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.NORTH, Half.TOP));
-                }
-                if (s >= 4 && s <= 6) {
-                    b.set(sxA, 10, sz, AIR);
-                    b.set(sxB, 10, sz, AIR);
+            // Guard room furnishing on 1F (shifted North to leave full runway for
+            // L-staircase)
+            b.fill(midX - 1, 3, 7, midX + 1, 3, 8, slabTop);
+            b.set(midX, 4, 7, lamp);
+            // Non-blocking 2-wide L-shaped corner staircase from 1F (Y=3) to 2F (Y=10):
+            // 4-block 1F entry runway (Z=6..9) + 3 steps South + 2x2 landing (Y=6) + 4
+            // steps outward + 3-block 2F landing
+            boolean isWest = (x0 == 50);
+            int[] run1Xs = isWest ? new int[] { 59, 60 } : new int[] { 76, 77 };
+            for (int s = 0; s < 3; s++) {
+                int sy = 3 + s;
+                int sz = 10 + s;
+                for (int wx : run1Xs) {
+                    if (s > 0) {
+                        b.fill(wx, 3, sz, wx, sy - 1, sz, stoneBricks);
+                    }
+                    b.set(wx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
+                    b.fill(wx, sy + 1, sz, wx, s >= 1 ? 13 : 9, sz, AIR);
                 }
             }
+            // 2x2 Corner Landing at Y=6 (tucked cleanly away from the 1F Courtyard Doorway)
+            for (int wx : run1Xs) {
+                for (int lz = 13; lz <= 14; lz++) {
+                    b.fill(wx, 3, lz, wx, 5, lz, stoneBricks);
+                    b.set(wx, 6, lz, ivory);
+                    b.fill(wx, 7, lz, wx, 14, lz, AIR);
+                }
+            }
+            // Run 2: 4 steps rising Y=7..10 outward along South wall (Z=13..14)
+            Direction run2Dir = isWest ? Direction.WEST : Direction.EAST;
+            Direction run2Back = run2Dir.getOpposite();
+            for (int s = 0; s < 4; s++) {
+                int sy = 7 + s;
+                int sx = isWest ? (58 - s) : (78 + s);
+                for (int sz = 13; sz <= 14; sz++) {
+                    b.set(sx, sy - 1, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2Back, Half.TOP));
+                    b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2Dir, Half.BOTTOM));
+                    if (s < 3) {
+                        b.fill(sx, sy + 1, sz, sx, 11, sz, AIR);
+                    }
+                }
+            }
+            // 2F stairwell safety railings (keeps X=55/81 top exit and Z=7..9 Herald Hall
+            // stairs clear)
+            for (int wx : run1Xs) {
+                b.set(wx, 11, 10, brickWall);
+            }
+            int innerEdgeX = isWest ? 58 : 78;
+            b.set(innerEdgeX, 11, 11, brickWall);
+            for (int rx : (isWest ? new int[] { 56, 57, 58 } : new int[] { 78, 79, 80 })) {
+                b.set(rx, 11, 12, brickWall);
+            }
         }
-        // Central Gatehouse Archway (X=63..73, Z=4..16, Y=3..15 CLEAR!) + Over-Gate Herald Hall (Y=16..20)
+        // Central Gatehouse Archway (X=63..73, Z=4..16, Y=3..15 CLEAR!) + Over-Gate
+        // Herald Hall (Y=16..20)
         b.fill(63, 3, 4, 73, 15, 16, AIR);
-        // Re-lay unbroken 5-wide Royal Red Carpet through the Gatehouse archway (Z=4..16)
+        // Re-lay unbroken 5-wide Royal Red Carpet through the Gatehouse archway
+        // (Z=4..16)
         for (int z = 4; z <= 16; z++) {
             for (int x = CX - 2; x <= CX + 2; x++) {
                 b.set(x, 3, z, redCarpet);
@@ -3541,8 +3928,10 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         for (int z = 4; z <= 16; z++) {
             b.set(63, 14, z, ivory);
+            b.set(63, 15, z, ivory);
             b.set(64, 15, z, crimson);
             b.set(73, 14, z, ivory);
+            b.set(73, 15, z, ivory);
             b.set(72, 15, z, crimson);
         }
         b.fill(63, 16, 4, 73, 16, 16, ivory);
@@ -3570,7 +3959,7 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(68, 23, 4, lamp);
         b.set(68, 19, 10, lamp);
         // Twin Watertight Heart Spires atop Gatehouse Bastions (Y=19..42)
-        for (int sCenterX : new int[]{56, 80}) {
+        for (int sCenterX : new int[] { 56, 80 }) {
             for (int y = 19; y <= 38; y++) {
                 int rOuter = Math.max(1, 5 - (y - 19) / 4);
                 int rInner = Math.max(0, rOuter - 2);
@@ -3590,7 +3979,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(sCenterX, 41, 10, gold);
             b.set(sCenterX, 42, 10, lamp);
         }
-        // Symmetrical 3-wide interior staircases from 2F Gatehouse Bastions (Y=10) into Over-Gate Herald Hall (Y=16)
+        // Symmetrical 3-wide interior staircases from 2F Gatehouse Bastions (Y=10) into
+        // Over-Gate Herald Hall (Y=16)
         for (int s = 0; s < 6; s++) {
             int sy = 11 + s;
             int wx = 57 + s;
@@ -3607,8 +3997,9 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.fill(ex, sy + 1, 7, ex, Math.min(18, sy + 3), 9, AIR);
         }
 
-        // ==================== 4. Four 15x15 4-Story Corner Suit Citadels (Y=3..52) ====================
-        int[][] citadelCenters = {{9, 11}, {127, 11}, {9, 155}, {127, 155}};
+        // ==================== 4. Four 15x15 4-Story Corner Suit Citadels (Y=3..52)
+        // ====================
+        int[][] citadelCenters = { { 9, 11 }, { 127, 11 }, { 9, 155 }, { 127, 155 } };
         for (int c = 0; c < 4; c++) {
             int tcx = citadelCenters[c][0];
             int tcz = citadelCenters[c][1];
@@ -3623,7 +4014,10 @@ public final class ModStructureNbtProvider implements DataProvider {
                         int wx = tcx + dx;
                         int wz = tcz + dz;
                         if (wall) {
-                            boolean win3 = (y >= 20 && y <= 24) && (Math.abs(dx) <= 1 || Math.abs(dz) <= 1);
+                            boolean isInnerXWall = (tcx < CX) ? (dx >= 6) : (dx <= -6);
+                            boolean isInnerZWall = (tcz < 80) ? (dz >= 6) : (dz <= -6);
+                            boolean win3 = (y >= 20 && y <= 24)
+                                    && ((isInnerXWall && Math.abs(dz) <= 1) || (isInnerZWall && Math.abs(dx) <= 1));
                             boolean belfryArch = (y >= 28 && y <= 31) && (Math.abs(dx) <= 2 || Math.abs(dz) <= 2);
                             boolean frieze = (y == 32 || y == 33) && (Math.abs(dx) <= 1 || Math.abs(dz) <= 1);
                             if (belfryArch) {
@@ -3666,7 +4060,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(tcx, 25, tcz, lamp);
             b.set(tcx, 33, tcz, lamp);
 
-            // Cut exact corridor-aligned 1F & 2F doorways connecting seamlessly to Cloister Corridors & Ramparts
+            // Cut exact corridor-aligned 1F & 2F doorways connecting seamlessly to Cloister
+            // Corridors & Ramparts
             int dxTowardX = (tcx < CX) ? 1 : -1;
             int dzTowardZ = (tcz < 80) ? 1 : -1;
             int ox = -dxTowardX;
@@ -3689,80 +4084,76 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.fill(tcx + vDx0, 11, Math.min(vzA, vzB), tcx + vDx1, 14, Math.max(vzA, vzB), AIR);
             b.fill(tcx + vDx0, 11, tcz + dzTowardZ * 8, tcx + vDx1, 13, tcz + dzTowardZ * 8, AIR);
 
-            // Spacious Non-Blocking Interior Staircases:
-            // 1F->2F: L-shaped 2-wide stair hugging outer corner (ox, oz), completely clear of both doorways!
+            // Stacked 3-Level Non-Blocking 2-Wide L-Shaped Corner Stairwell
+            // (1F->2F->3F->4F):
+            // Occupies strictly the (ox, oz) outer corner — NEVER crosses any doorway OR
+            // any window!
             Direction run1Dir = ox > 0 ? Direction.EAST : Direction.WEST;
+            Direction run1BackDir = ox > 0 ? Direction.WEST : Direction.EAST;
             Direction run2Dir = oz < 0 ? Direction.SOUTH : Direction.NORTH;
             Direction run2BackDir = oz < 0 ? Direction.NORTH : Direction.SOUTH;
-            for (int s = 0; s < 4; s++) {
-                int sx = tcx + ox * s;
-                int sy = 3 + s;
-                for (int w = 4; w <= 5; w++) {
-                    int sz = tcz + oz * w;
-                    if (s > 0) {
-                        b.fill(sx, 3, sz, sx, sy - 1, sz, stoneBricks);
-                    }
-                    b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run1Dir, Half.BOTTOM));
-                    b.set(sx, 10, sz, AIR);
-                }
-            }
-            // Grounded 2x2 corner landing at Y=6
-            for (int lx = 4; lx <= 5; lx++) {
-                for (int lz = 4; lz <= 5; lz++) {
-                    b.fill(tcx + ox * lx, 3, tcz + oz * lz, tcx + ox * lx, 6, tcz + oz * lz, stoneBricks);
-                    b.set(tcx + ox * lx, 6, tcz + oz * lz, ivory);
-                    b.fill(tcx + ox * lx, 7, tcz + oz * lz, tcx + ox * lx, 13, tcz + oz * lz, AIR);
-                }
-            }
-            // Run 2: 4 steps Y=7..10 heading back from landing toward center (completely clear of doorways)
-            for (int s = 0; s < 4; s++) {
-                int sz = tcz + oz * (3 - s);
-                int sy = 7 + s;
-                for (int w = 4; w <= 5; w++) {
-                    int sx = tcx + ox * w;
-                    b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2Dir, Half.BOTTOM));
-                    b.set(sx, sy - 1, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2BackDir, Half.TOP));
-                    if (s <= 2) {
-                        b.set(sx, 10, sz, AIR);
-                    }
-                    b.fill(sx, sy + 1, sz, sx, Math.min(13, sy + 3), sz, AIR);
-                }
-            }
-
-            // 2F->3F: Spacious 3-wide stair along dzTowardZ inner wall (overhead at vertDoorDx, Y=17..18!)
-            Direction d2to3 = ox > 0 ? Direction.EAST : Direction.WEST;
-            Direction d2to3Back = ox > 0 ? Direction.WEST : Direction.EAST;
-            for (int s = 0; s < 8; s++) {
-                int sx = tcx + (-ox * 5) + ox * s;
-                int sy = 11 + s;
-                for (int w = 3; w <= 5; w++) {
-                    int sz = tcz + dzTowardZ * w;
-                    b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), d2to3, Half.BOTTOM));
-                    if (s > 0) {
-                        b.set(sx, sy - 1, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), d2to3Back, Half.TOP));
-                    }
-                    if (s >= 4 && s <= 6) {
-                        b.set(sx, 18, sz, AIR);
+            for (int floorBaseY : new int[] { 3, 11, 19 }) {
+                int topFloorY = floorBaseY + 7;
+                // Run 1: 4 steps rising floorBaseY .. floorBaseY+3 along oz wall
+                for (int s = 0; s < 4; s++) {
+                    int sx = tcx + ox * s;
+                    int sy = floorBaseY + s;
+                    for (int w = 4; w <= 5; w++) {
+                        int sz = tcz + oz * w;
+                        if (s > 0) {
+                            if (floorBaseY == 3) {
+                                b.fill(sx, 3, sz, sx, sy - 1, sz, stoneBricks);
+                            } else {
+                                b.set(sx, sy - 1, sz,
+                                        stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run1BackDir, Half.TOP));
+                            }
+                        }
+                        b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run1Dir, Half.BOTTOM));
+                        b.fill(sx, sy + 1, sz, sx, Math.min(topFloorY + 3, sy + 4), sz, AIR);
+                        if (s >= 1) {
+                            b.set(sx, topFloorY, sz, AIR);
+                        }
                     }
                 }
-            }
-
-            // 3F->4F: Spacious 3-wide stair along oz inner wall (no doorways on 3F!)
-            for (int s = 0; s < 8; s++) {
-                int sx = tcx + (-ox * 4) + ox * s;
-                int sy = 19 + s;
-                for (int w = 3; w <= 5; w++) {
-                    int sz = tcz + oz * w;
-                    b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), d2to3, Half.BOTTOM));
-                    if (s > 0) {
-                        b.set(sx, sy - 1, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), d2to3Back, Half.TOP));
-                    }
-                    if (s >= 4 && s <= 6) {
-                        b.set(sx, 26, sz, AIR);
+                // 2x2 Corner Landing at floorBaseY + 3 (Y = 6, 14, 22)
+                for (int lx = 4; lx <= 5; lx++) {
+                    for (int lz = 4; lz <= 5; lz++) {
+                        int px = tcx + ox * lx;
+                        int pz = tcz + oz * lz;
+                        if (floorBaseY == 3) {
+                            b.fill(px, 3, pz, px, floorBaseY + 2, pz, stoneBricks);
+                        }
+                        b.set(px, floorBaseY + 3, pz, ivory);
+                        b.fill(px, floorBaseY + 4, pz, px, topFloorY + 3, pz, AIR);
                     }
                 }
+                // Run 2: 4 steps rising floorBaseY+4 .. topFloorY heading back toward center
+                for (int s = 0; s < 4; s++) {
+                    int sz = tcz + oz * (3 - s);
+                    int sy = floorBaseY + 4 + s;
+                    for (int w = 4; w <= 5; w++) {
+                        int sx = tcx + ox * w;
+                        b.set(sx, sy, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2Dir, Half.BOTTOM));
+                        b.set(sx, sy - 1, sz, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), run2BackDir, Half.TOP));
+                        if (s <= 2) {
+                            b.set(sx, topFloorY, sz, AIR);
+                        }
+                        b.fill(sx, sy + 1, sz, sx, Math.min(topFloorY + 3, sy + 3), sz, AIR);
+                    }
+                }
+                // Safety railings framing the stairwell cutout on upper floor (keep
+                // arrival/departure open!)
+                int railY = topFloorY + 1;
+                b.set(tcx + ox * 3, railY, tcz + oz * 3, brickWall);
+                for (int rw = 1; rw <= 2; rw++) {
+                    b.set(tcx + ox * 3, railY, tcz + oz * rw, brickWall);
+                }
+                for (int rw = 1; rw <= 2; rw++) {
+                    b.set(tcx + ox * rw, railY, tcz + oz * 3, brickWall);
+                }
             }
-            // Watertight Hollow Pyramid Spire (Y=34..52, rOuter tapers 7 -> 0, rInner = max(0, rOuter - 2))
+            // Watertight Hollow Pyramid Spire (Y=34..52, rOuter tapers 7 -> 0, rInner =
+            // max(0, rOuter - 2))
             for (int y = 34; y <= 49; y++) {
                 int rOuter = Math.max(1, 7 - (y - 34) / 2);
                 int rInner = Math.max(0, rOuter - 2);
@@ -3777,7 +4168,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                     }
                 }
             }
-            // Hang 4F chandelier solidly from the hollow pyramid spire interior apex (no floating lamp!)
+            // Hang 4F chandelier solidly from the hollow pyramid spire interior apex (no
+            // floating lamp!)
             b.fill(tcx, 35, tcz, tcx, 44, tcz, onyxPillar);
             b.set(tcx, 34, tcz, gold);
             b.set(tcx, 50, tcz, suit);
@@ -3785,9 +4177,10 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(tcx, 52, tcz, lamp);
         }
 
-        // ==================== 5. Forecourt West: Walkable Queen's Rose Labyrinth (X=20..56, Z=27..63) ====================
+        // ==================== 5. Forecourt West: Walkable Queen's Rose Labyrinth
+        // (X=20..56, Z=27..63) ====================
         int lcx = 38, lcz = 45;
-        for (int r : new int[]{18, 14, 10, 6}) {
+        for (int r : new int[] { 18, 14, 10, 6 }) {
             for (int x = lcx - r; x <= lcx + r; x++) {
                 b.fill(x, 3, lcz - r, x, 5, lcz - r, hedge);
                 b.fill(x, 3, lcz + r, x, 5, lcz + r, hedge);
@@ -3801,12 +4194,13 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(lcx + 18, 3, lcz - 1, lcx + 18, 5, lcz + 1, AIR); // Outer East entry
         b.fill(lcx - 1, 3, lcz - 14, lcx + 1, 5, lcz - 14, AIR); // Ring 14 North gap
         b.fill(lcx - 10, 3, lcz - 1, lcx - 10, 5, lcz + 1, AIR); // Ring 10 West gap
-        b.fill(lcx - 1, 3, lcz + 6, lcx + 1, 5, lcz + 6, AIR);   // Ring 6 South gap
-        b.fill(lcx + 6, 3, lcz - 1, lcx + 6, 5, lcz + 1, AIR);   // Bonus East shortcut
+        b.fill(lcx - 1, 3, lcz + 6, lcx + 1, 5, lcz + 6, AIR); // Ring 6 South gap
+        b.fill(lcx + 6, 3, lcz - 1, lcx + 6, 5, lcz + 1, AIR); // Bonus East shortcut
         // Plant roses strictly on grass inside labyrinth walkways
         for (int x = 22; x <= 54; x += 2) {
             for (int z = 29; z <= 61; z += 4) {
-                if (b.get(x, 3, z) == AIR && b.get(x, 2, z) != null && b.get(x, 2, z).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get())) {
+                if (b.get(x, 3, z) == AIR && b.get(x, 2, z) != null
+                        && b.get(x, 2, z).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get())) {
                     b.set(x, 3, z, allRoses[(x + z) % 3]);
                 }
             }
@@ -3826,7 +4220,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.fill(lcx, 3, lcz, lcx, 5, lcz, ivoryPillar);
         b.set(lcx, 6, lcz, water);
-        for (int[] pOff : new int[][]{{-4, -2}, {-4, 2}, {4, -2}, {4, 2}, {-2, -4}, {2, -4}, {-2, 4}, {2, 4}}) {
+        for (int[] pOff : new int[][] { { -4, -2 }, { -4, 2 }, { 4, -2 }, { 4, 2 }, { -2, -4 }, { 2, -4 }, { -2, 4 },
+                { 2, 4 } }) {
             b.fill(lcx + pOff[0], 3, lcz + pOff[1], lcx + pOff[0], 9, lcz + pOff[1], ivoryPillar);
         }
         for (int y = 10; y <= 14; y++) {
@@ -3841,7 +4236,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(lcx, 15, lcz, lamp);
 
-        // ==================== 6. Forecourt East: Royal Croquet Court & Tea Pavilion (X=80..116, Z=24..64) ====================
+        // ==================== 6. Forecourt East: Royal Croquet Court & Tea Pavilion
+        // (X=80..116, Z=24..64) ====================
         for (int x = 80; x <= 116; x++) {
             b.fill(x, 3, 24, x, 4, 24, hedge);
             b.fill(x, 3, 64, x, 4, 64, hedge);
@@ -3854,11 +4250,13 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(95, 3, 64, 101, 4, 64, AIR); // South wide opening
         // Grass-backed rose borders
         for (int x = 82; x <= 114; x += 2) {
-            if (b.get(x, 2, 26).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get())) b.set(x, 3, 26, allRoses[x % 3]);
-            if (b.get(x, 2, 62).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get())) b.set(x, 3, 62, allRoses[(x + 1) % 3]);
+            if (b.get(x, 2, 26).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get()))
+                b.set(x, 3, 26, allRoses[x % 3]);
+            if (b.get(x, 2, 62).is(ModBlocks.WONDERLAND_GRASS_BLOCK.get()))
+                b.set(x, 3, 62, allRoses[(x + 1) % 3]);
         }
         // 6 Golden-Crimson Croquet Wicket Arches
-        for (int[] wk : new int[][]{{86, 30}, {110, 30}, {86, 44}, {110, 44}, {86, 58}, {110, 58}}) {
+        for (int[] wk : new int[][] { { 86, 30 }, { 110, 30 }, { 86, 44 }, { 110, 44 }, { 86, 58 }, { 110, 58 } }) {
             b.fill(wk[0] - 2, 3, wk[1], wk[0] - 2, 5, wk[1], gold);
             b.fill(wk[0] + 2, 3, wk[1], wk[0] + 2, 5, wk[1], gold);
             b.fill(wk[0] - 2, 6, wk[1], wk[0] + 2, 6, wk[1], crimson);
@@ -3876,7 +4274,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(91, 3, 44 + i, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.EAST, Half.BOTTOM));
             b.set(105, 3, 44 + i, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.WEST, Half.BOTTOM));
         }
-        for (int[] cp : new int[][]{{93, 39}, {103, 39}, {93, 49}, {103, 49}}) {
+        for (int[] cp : new int[][] { { 93, 39 }, { 103, 39 }, { 93, 49 }, { 103, 49 } }) {
             b.fill(cp[0], 4, cp[1], cp[0], 9, cp[1], ivoryPillar);
         }
         b.fill(96, 4, 43, 100, 4, 45, planks);
@@ -3897,7 +4295,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.set(98, 15, 44, lamp);
 
-        // ==================== 7. Grand Palace Plinth & Sweeping Staircase (X=14..122, Z=76..146, Y=3..4) ====================
+        // ==================== 7. Grand Palace Plinth & Sweeping Staircase (X=14..122,
+        // Z=76..146, Y=3..4) ====================
         b.fill(14, 3, 76, 122, 3, 146, stoneBricks);
         for (int x = 14; x <= 122; x++) {
             for (int z = 76; z <= 146; z++) {
@@ -3905,7 +4304,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
         // Inlaid 9x9 Four-Suit Floor Mosaics inside Cathedral Quadrants
-        int[][] mosaics = {{48, 96}, {88, 96}, {48, 124}, {88, 124}};
+        int[][] mosaics = { { 48, 96 }, { 88, 96 }, { 48, 124 }, { 88, 124 } };
         for (int m = 0; m < 4; m++) {
             for (int dx = -4; dx <= 4; dx++) {
                 for (int dz = -4; dz <= 4; dz++) {
@@ -3926,14 +4325,16 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.fill(x, 5, 75, x, 7, 75, AIR);
         }
 
-        // ==================== 8. Monumental Portico (X=44..92, Z=76..79, Y=5..36) ====================
+        // ==================== 8. Monumental Portico (X=44..92, Z=76..79, Y=5..36)
+        // ====================
         b.fill(44, 5, 76, 92, 24, 79, AIR);
-        for (int colX : new int[]{46, 54, 60, 75, 81, 89}) {
+        for (int colX : new int[] { 46, 54, 60, 75, 81, 89 }) {
             b.fill(colX, 5, 76, colX + 1, 24, 77, ivoryPillar);
             b.fill(colX, 5, 76, colX + 1, 5, 77, gold);
             b.fill(colX, 24, 76, colX + 1, 24, 77, gold);
         }
-        // Entablature & Sculpted Hollow Triangular Pediment (interior gallery behind front facade Z=76)
+        // Entablature & Sculpted Hollow Triangular Pediment (interior gallery behind
+        // front facade Z=76)
         b.fill(44, 25, 76, 92, 26, 79, ivory);
         b.fill(44, 27, 76, 92, 27, 79, crimson);
         for (int py = 28; py <= 35; py++) {
@@ -3942,7 +4343,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             if (py >= 29 && py <= 33 && half >= 6) {
                 b.fill(CX - half + 2, py, 76, CX + half - 2, py, 76, crimson);
             }
-            // Hollow rear gallery inside pediment so it never forms a solid 6x6x6 block mass with Z=80..81
+            // Hollow rear gallery inside pediment so it never forms a solid 6x6x6 block
+            // mass with Z=80..81
             if (py <= 33 && half >= 5) {
                 b.fill(CX - half + 3, py, 77, CX + half - 3, py, 79, AIR);
             }
@@ -3954,39 +4356,78 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(CX - 2, 30, 76, CX + 2, 32, 76, heart);
         b.set(CX, 36, 77, lamp);
 
-        // ==================== 9. Central Vaulted Throne & Trial Cathedral (X=30..106, Z=80..146) ====================
+        // ==================== 9. Central Vaulted Throne & Trial Cathedral (X=30..106,
+        // Z=80..146) ====================
         // Clear interior arena volume (X=32..104, Z=82..144, Y=5..38)
         b.fill(32, 5, 82, 104, 38, 144, AIR);
         // Thick 2-block North & South Cathedral Walls (Z=80..81 & Z=145..146, Y=5..38)
         for (int x = 30; x <= 106; x++) {
             boolean portal = (x >= 62 && x <= 74);
-            boolean frameN = (x == 30 || x == 31 || x == 40 || x == 50 || x == 60 || x == 61 || x == 75 || x == 76 || x == 86 || x == 96 || x == 105 || x == 106);
-            boolean winN = !frameN && ((x - 30) % 10 >= 3 && (x - 30) % 10 <= 7);
+            boolean frameN = (x == 30 || x == 31 || x == 40 || x == 50 || x == 60 || x == 61
+                    || x == 75 || x == 76 || x == 86 || x == 96 || x == 105 || x == 106);
+            boolean winN = !frameN && ((x >= 33 && x <= 57 && (x - 30) % 10 >= 3 && (x - 30) % 10 <= 7)
+                    || (x >= 79 && x <= 103 && (106 - x) % 10 >= 3 && (106 - x) % 10 <= 7));
             boolean winRose = (x >= 60 && x <= 76);
+            int portalDx = Math.abs(x - CX);
             for (int y = 5; y <= 38; y++) {
-                // North facade
-                if (portal && y <= 20) {
-                    b.set(x, y, 80, AIR);
-                    b.set(x, y, 81, AIR);
+                // North facade with symmetrical sculpted archway flush to Portico ceiling
+                // (Y=24)
+                BlockState nSt;
+                if (portal) {
+                    if (y <= 19) {
+                        nSt = AIR;
+                    } else if (y == 20) {
+                        nSt = (portalDx == 6) ? crimson : AIR;
+                    } else if (y == 21) {
+                        nSt = (portalDx >= 5) ? crimson : ((portalDx == 4) ? gold : AIR);
+                    } else if (y == 22) {
+                        nSt = (portalDx >= 4) ? crimson : ((portalDx >= 2) ? gold : AIR);
+                    } else if (y == 23) {
+                        nSt = (portalDx == 0) ? heart : ((portalDx <= 2) ? gold : ivory);
+                    } else if (y == 24) {
+                        nSt = crimson;
+                    } else {
+                        nSt = (y % 8 == 0) ? crimson : ivory;
+                    }
                 } else {
-                    BlockState nSt = frameN ? ivoryPillar : ((winN && y >= 12 && y <= 32) || (portal && y >= 24 && y <= 34) ? glass : ((y % 8 == 0) ? crimson : ivory));
-                    b.set(x, y, 80, nSt);
-                    b.set(x, y, 81, nSt);
+                    boolean outerUncoveredBay = (x <= 39 || x >= 97);
+                    boolean nWinGlass = winN && ((y >= 8 && y <= 22) || (outerUncoveredBay && y >= 26 && y <= 34));
+                    nSt = frameN ? ivoryPillar : (nWinGlass ? glass : ((y % 8 == 0) ? crimson : ivory));
                 }
-                // South throne facade with grand stained rose-window behind throne
-                BlockState sSt = frameN ? onyxPillar : ((winRose && y >= 16 && y <= 34) || (winN && y >= 12 && y <= 30) ? glass : ((y % 8 == 0) ? crimson : ivory));
+                b.set(x, y, 80, nSt);
+                b.set(x, y, 81, nSt);
+                // South throne facade with story-aligned side lancets & grand stained
+                // rose-window behind throne
+                boolean sBayGlass = winN && ((y >= 9 && y <= 14) || (y >= 19 && y <= 30));
+                boolean roseGlass = !frameN && winRose && (y >= 19 && y <= 34);
+                BlockState sSt = frameN ? onyxPillar
+                        : ((roseGlass || sBayGlass) ? glass : ((y % 8 == 0) ? crimson : ivory));
                 b.set(x, y, 145, sSt);
                 b.set(x, y, 146, sSt);
             }
         }
-        // Thick 2-block West & East Cathedral Walls (X=30..31 & X=105..106, Z=80..146, Y=5..38)
-        // Clerestory windows along wing-covered bays (Z=84..142) are elevated above the aisle roof to Y=31..36!
+        // Symmetrical interior Royal Heart Crest relief facing the Cathedral nave
+        // (Z=81, Y=27..33)
+        for (int x = 65; x <= 71; x++) {
+            for (int y = 27; y <= 33; y++) {
+                boolean border = (x == 65 || x == 71 || y == 27 || y == 33);
+                if (border) {
+                    b.set(x, y, 81, (y == 30 && (x == 65 || x == 71)) ? lamp : gold);
+                } else {
+                    boolean emblem = (x == CX && y >= 29 && y <= 31) || (y == 30 && Math.abs(x - CX) <= 1);
+                    b.set(x, y, 81, emblem ? heart : crimson);
+                }
+            }
+        }
+        // Thick 2-block West & East Cathedral Walls (X=30..31 & X=105..106, Z=80..146,
+        // Y=5..38)
+        // Uniform upper clerestory windows cleanly above aisle roofs (no notched
+        // L-windows or vertical slits!)
         for (int z = 80; z <= 146; z++) {
             boolean rib = ((z - 80) % 10 == 0 || z == 146);
-            boolean win = !rib && ((z - 80) % 10 >= 3 && (z - 80) % 10 <= 7);
-            boolean wingCovered = (z >= 84 && z <= 142);
+            boolean win = !rib && z >= 83 && z <= 137 && ((z - 80) % 10 >= 3 && (z - 80) % 10 <= 7);
             for (int y = 5; y <= 38; y++) {
-                boolean isGlass = win && (wingCovered ? (y >= 31 && y <= 36) : (y >= 16 && y <= 35));
+                boolean isGlass = win && (y >= 31 && y <= 36);
                 BlockState st = rib ? ivoryPillar : (isGlass ? glass : ((y % 8 == 0) ? crimson : ivory));
                 b.set(30, y, z, st);
                 b.set(31, y, z, st);
@@ -3995,13 +4436,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Flush 2nd-Floor Colonnaded Royal Galleries (starts at Z=95 so Z=83..94 grand stairs rise in open double-height nave!)
-        for (int z = 95; z <= 144; z++) {
+        // Flush 2nd-Floor Colonnaded Royal Galleries (starts at Z=99 so Z=82..86 forms
+        // a spacious 5-block north landing!)
+        for (int z = 99; z <= 144; z++) {
             b.fill(32, 16, z, 38, 16, z, (((z & 1) == 0) ? ivory : onyx));
             b.fill(98, 16, z, 104, 16, z, (((z & 1) == 0) ? ivory : onyx));
             b.set(38, 17, z, brickWall);
             b.set(98, 17, z, brickWall);
-            boolean isGalleryCol = (z == 95 || z == 100 || z == 110 || z == 120 || z == 130 || z == 140 || z == 144);
+            boolean isGalleryCol = (z == 99 || z == 104 || z == 110 || z == 120 || z == 130 || z == 140 || z == 144);
             if (isGalleryCol) {
                 b.fill(38, 5, z, 38, 15, z, ivoryPillar);
                 b.fill(98, 5, z, 98, 15, z, ivoryPillar);
@@ -4009,19 +4451,22 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.set(38, 19, z, lamp);
                 b.set(98, 18, z, gold);
                 b.set(98, 19, z, lamp);
-            } else if (z == 96 || z == 101 || z == 109 || z == 111 || z == 119 || z == 121 || z == 129 || z == 131 || z == 139 || z == 141) {
+            } else if (z == 100 || z == 105 || z == 109 || z == 111 || z == 119 || z == 121 || z == 129 || z == 131
+                    || z == 139 || z == 141) {
                 b.set(38, 15, z, ivory);
                 b.set(98, 15, z, ivory);
             }
         }
-        // North gallery edge railings flanking the open 5-wide stair landings (X=32..36 & X=100..104 remain open!)
-        b.set(37, 17, 95, brickWall);
-        b.set(99, 17, 95, brickWall);
+        // North gallery edge railings flanking the open 5-wide stair landings (X=32..36
+        // & X=100..104 remain open!)
+        b.set(37, 17, 99, brickWall);
+        b.set(99, 17, 99, brickWall);
 
-        // Twin 5-wide Grand Interior Staircases flush against Cathedral walls (X=32..36 & X=100..104, Z=83..94)
+        // Twin 5-wide Grand Interior Staircases shifted south to Z=87..98 (leaves wide
+        // 5-block walkway Z=82..86!)
         for (int s = 0; s < 12; s++) {
             int y = 5 + s;
-            int z = 83 + s;
+            int z = 87 + s;
             for (int dx = 0; dx < 5; dx++) {
                 b.set(32 + dx, y, z, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
                 b.set(100 + dx, y, z, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
@@ -4037,12 +4482,13 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(99, y + 1, z, brickWall);
         }
         // Golden lamp newel posts at foot of both grand staircases
-        b.set(37, 6, 83, gold);
-        b.set(37, 7, 83, lamp);
-        b.set(99, 6, 83, gold);
-        b.set(99, 7, 83, lamp);
+        b.set(37, 6, 87, gold);
+        b.set(37, 7, 87, lamp);
+        b.set(99, 6, 87, gold);
+        b.set(99, 7, 87, lamp);
 
-        // Royal Red Carpet runner inside Cathedral stopping cleanly at Z=119 before Trial Altar (68, 5, 120)
+        // Royal Red Carpet runner inside Cathedral stopping cleanly at Z=119 before
+        // Trial Altar (68, 5, 120)
         for (int z = 76; z <= 119; z++) {
             for (int x = CX - 2; x <= CX + 2; x++) {
                 b.set(x, 5, z, redCarpet);
@@ -4050,13 +4496,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
 
         // Grand Hanging Cathedral Chandeliers
-        for (int[] ch : new int[][]{{50, 96}, {86, 96}, {50, 118}, {86, 118}, {68, 96}}) {
+        for (int[] ch : new int[][] { { 50, 96 }, { 86, 96 }, { 50, 118 }, { 86, 118 }, { 68, 96 } }) {
             b.fill(ch[0], 31, ch[1], ch[0], 38, ch[1], onyxPillar);
             b.fill(ch[0] - 1, 30, ch[1] - 1, ch[0] + 1, 30, ch[1] + 1, gold);
             b.set(ch[0], 29, ch[1], lamp);
         }
 
-        // ==================== 10. West Banquet Hall (X=14..29) & East Hall of Mirrors (X=107..122) ====================
+        // ==================== 10. West Banquet Hall (X=14..29) & East Hall of Mirrors
+        // (X=107..122) ====================
         for (int side = 0; side < 2; side++) {
             boolean isWest = (side == 0);
             int wx0 = isWest ? 14 : 107;
@@ -4070,7 +4517,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int z = 84; z <= 142; z++) {
                 boolean win = ((z - 84) % 8 >= 2 && (z - 84) % 8 <= 5);
                 for (int y = 5; y <= 24; y++) {
-                    BlockState st = (win && y >= 9 && y <= 20) ? glass : ((y % 6 == 0) ? crimson : ivory);
+                    boolean wingGlass = win && ((y >= 8 && y <= 13) || (y >= 18 && y <= 22));
+                    BlockState st = wingGlass ? glass : ((y % 6 == 0) ? crimson : ivory);
                     b.set(outerX, y, z, st);
                     b.set(outerX + 1, y, z, st);
                 }
@@ -4078,16 +4526,18 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int x = wx0; x <= wx1; x++) {
                 boolean win = (Math.abs(x - (wx0 + wx1) / 2) <= 2);
                 for (int y = 5; y <= 24; y++) {
-                    BlockState st = (win && y >= 9 && y <= 20) ? glass : ((y % 6 == 0) ? crimson : ivory);
+                    boolean wingGlass = win && ((y >= 8 && y <= 13) || (y >= 18 && y <= 22));
+                    BlockState st = wingGlass ? glass : ((y % 6 == 0) ? crimson : ivory);
                     b.set(x, y, 84, st);
                     b.set(x, y, 85, st);
                     b.set(x, y, 141, st);
                     b.set(x, y, 142, st);
                 }
             }
-            // Open 1F (5x7) & 2F (5x5) archways centered at Z=105 and Z=125 — cleanly BETWEEN Cathedral ribs (100/110, 120/130)!
+            // Open 1F (5x7) & 2F (5x5) archways centered at Z=105 and Z=125 — cleanly
+            // BETWEEN Cathedral ribs (100/110, 120/130)!
             int archX0 = isWest ? 30 : 105;
-            for (int az : new int[]{105, 125}) {
+            for (int az : new int[] { 105, 125 }) {
                 // Solid framed jambs & lintels so portals never cut raw glass or ribs
                 b.fill(archX0, 5, az - 3, archX0 + 1, 22, az - 3, ivoryPillar);
                 b.fill(archX0, 5, az + 3, archX0 + 1, 22, az + 3, ivoryPillar);
@@ -4098,20 +4548,27 @@ public final class ModStructureNbtProvider implements DataProvider {
                 b.fill(archX0, 17, az - 2, archX0 + 1, 21, az + 2, AIR);
                 b.fill(archX0, 22, az - 3, archX0 + 1, 22, az + 3, crimson);
             }
-            // 2F Minstrel Mezzanine perimeter balcony (Y=16, railing Y=17) around open central atrium
+            // 2F Minstrel Mezzanine perimeter balcony (Y=16, railing Y=17) with strictly
+            // symmetrical 3 & 3 walkways
+            int atriumX0 = isWest ? 20 : 111;
+            int atriumX1 = isWest ? 25 : 116;
+            int atriumZ0 = 91;
+            int atriumZ1 = 135;
             for (int x = innerStart; x <= innerEnd; x++) {
                 for (int z = 86; z <= 140; z++) {
-                    boolean atrium = (x >= wx0 + 5 && x <= wx1 - 5 && z >= 92 && z <= 132);
+                    boolean atrium = (x >= atriumX0 && x <= atriumX1 && z >= atriumZ0 && z <= atriumZ1);
                     if (!atrium) {
                         b.set(x, 16, z, (((x + z) & 1) == 0) ? ivory : onyx);
-                        boolean edge = (x == wx0 + 4 || x == wx1 - 4 || z == 91 || z == 133);
-                        if (edge && x >= wx0 + 4 && x <= wx1 - 4 && z >= 91 && z <= 133) {
+                        boolean edge = (x == atriumX0 - 1 || x == atriumX1 + 1 || z == atriumZ0 - 1
+                                || z == atriumZ1 + 1);
+                        if (edge && x >= atriumX0 - 1 && x <= atriumX1 + 1 && z >= atriumZ0 - 1 && z <= atriumZ1 + 1) {
                             b.set(x, 17, z, brickWall);
                         }
                     }
                 }
             }
-            // Watertight Flush Lean-To Half-Hipped Basilica Aisle Roof (Y=25..30, abuts Cathedral flush at X=29 / X=107!)
+            // Watertight Flush Lean-To Half-Hipped Basilica Aisle Roof (Y=25..30, abuts
+            // Cathedral flush at X=29 / X=107!)
             for (int ry = 25; ry <= 30; ry++) {
                 int step = ry - 25;
                 int xA = isWest ? Math.min(27, 14 + step * 2) : 107;
@@ -4133,7 +4590,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
             // Grounded chandeliers hung from the aisle roof structure (no floating lamps!)
             int midWingX = (wx0 + wx1) / 2;
-            for (int cz : new int[]{98, 114, 130}) {
+            for (int cz : new int[] { 98, 114, 130 }) {
                 b.set(midWingX, 23, cz, lamp);
                 b.set(midWingX, 24, cz, gold);
                 for (int sy = 25; sy <= 30; sy++) {
@@ -4145,7 +4602,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // West Wing Furnishing: 32-block Royal Banquet Table + Cakes + Chairs + Treasury Chest (22, 5, 136)
+        // West Wing Furnishing: 32-block Royal Banquet Table + Cakes + Chairs +
+        // Treasury Chest (22, 5, 136)
         b.fill(21, 5, 92, 23, 5, 123, planks);
         for (int z = 92; z <= 123; z += 4) {
             b.set(22, 6, z, cake);
@@ -4157,8 +4615,9 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(22, 5, 136, chestN);
         b.set(22, 6, 136, AIR);
 
-        // East Wing Furnishing: Gilded Looking-Glass Mirrors + 4-Suit Honor Podiums + Treasury Chest (114, 5, 136)
-        for (int mz : new int[]{94, 108, 122}) {
+        // East Wing Furnishing: Gilded Looking-Glass Mirrors + 4-Suit Honor Podiums +
+        // Treasury Chest (114, 5, 136)
+        for (int mz : new int[] { 94, 108, 122 }) {
             b.fill(119, 6, mz - 3, 119, 14, mz + 3, gold);
             b.fill(119, 7, mz - 2, 119, 13, mz + 2, glass);
             b.set(114, 5, mz, onyxPillar);
@@ -4169,7 +4628,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(114, 5, 136, chestN);
         b.set(114, 6, 136, AIR);
 
-        // ==================== 11. Focal Altar, Monumental Throne Dais & Cathedral Vaults ====================
+        // ==================== 11. Focal Altar, Monumental Throne Dais & Cathedral
+        // Vaults ====================
         // Unbreakable Trial Altar at (68, 5, 120)
         b.set(CX, 5, 120, ModBlocks.QUEEN_TRIAL_ALTAR.get().defaultBlockState());
 
@@ -4182,14 +4642,16 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 6, 129, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
             b.set(x, 7, 131, stairs(ModBlocks.IVORY_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
         }
-        // Golden Sovereign Baldachin Canopy (all 4 pillars grounded continuously from Y=5..25!)
-        for (int[] bp : new int[][]{{62, 138}, {74, 138}, {62, 143}, {74, 143}}) {
+        // Golden Sovereign Baldachin Canopy (all 4 pillars grounded continuously from
+        // Y=5..25!)
+        for (int[] bp : new int[][] { { 62, 138 }, { 74, 138 }, { 62, 143 }, { 74, 143 } }) {
             b.fill(bp[0], 5, bp[1], bp[0], 25, bp[1], gold);
             b.set(bp[0], 8, bp[1], onyxPillar);
         }
         b.fill(62, 25, 138, 74, 26, 143, crimson);
         b.fill(64, 27, 139, 72, 27, 142, gold);
-        // Grand Multi-Block Heart Sovereign Throne resting solidly on Y=7 dais (keeps Queen spawn (68,8,134) clear!)
+        // Grand Multi-Block Heart Sovereign Throne resting solidly on Y=7 dais (keeps
+        // Queen spawn (68,8,134) clear!)
         b.fill(65, 8, 137, 71, 8, 141, crimson);
         b.fill(67, 8, 137, 69, 8, 140, gold);
         for (int x = 66; x <= 70; x++) {
@@ -4204,16 +4666,17 @@ public final class ModStructureNbtProvider implements DataProvider {
         for (int x = 67; x <= 69; x++) {
             b.set(x, 9, 138, stairs(ModBlocks.ONYX_CHESS_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
         }
-        for (int ax : new int[]{66, 70}) {
+        for (int ax : new int[] { 66, 70 }) {
             b.set(ax, 9, 138, gold);
-            b.set(ax, 10, 138, ModBlocks.ONYX_CHESS_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM));
+            b.set(ax, 10, 138,
+                    ModBlocks.ONYX_CHESS_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM));
             b.fill(ax, 9, 139, ax, 10, 139, onyxPillar);
             b.set(ax, 11, 139, gold);
             b.set(ax, 12, 139, lamp);
         }
         // Sculpted 3D Ruby-Heart & Golden Crown Backrest (Y=9..18, Z=140..141)
         b.fill(65, 9, 141, 71, 16, 141, onyx);
-        for (int px : new int[]{65, 71}) {
+        for (int px : new int[] { 65, 71 }) {
             b.fill(px, 9, 140, px, 15, 140, onyxPillar);
             b.set(px, 16, 140, gold);
             b.set(px, 17, 140, lamp);
@@ -4234,7 +4697,7 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(CX, 24, 140, lamp);
 
         // Twin Cathedral Treasury Chests at (44, 5, 138) & (92, 5, 138)
-        for (int cxPos : new int[]{44, 92}) {
+        for (int cxPos : new int[] { 44, 92 }) {
             b.fill(cxPos - 2, 5, 139, cxPos + 2, 10, 139, gold);
             b.set(cxPos - 2, 5, 138, onyxPillar);
             b.set(cxPos + 2, 5, 138, onyxPillar);
@@ -4244,8 +4707,10 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(cxPos + 2, 6, 138, lamp);
         }
 
-        // Royal Sovereign 0.5x Keyhole Vault beneath West Cathedral Gallery (X=32..38, Y=5..15, Z=131..139)
-        // Leaves gallery columns at Z=130 and Z=140 completely intact and panels cleanly up to Y=16 soffit!
+        // Royal Sovereign 0.5x Keyhole Vault beneath West Cathedral Gallery (X=32..38,
+        // Y=5..15, Z=131..139)
+        // Leaves gallery columns at Z=130 and Z=140 completely intact and panels
+        // cleanly up to Y=16 soffit!
         b.fill(32, 5, 131, 38, 15, 131, crimson);
         b.fill(32, 5, 139, 38, 15, 139, crimson);
         b.fill(38, 5, 131, 38, 15, 139, gold);
@@ -4265,7 +4730,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(39, 5, 135, AIR);
         b.set(39, 6, 135, AIR);
 
-        // ==================== 12. Watertight Ribbed Cathedral Vault (Y=39..50) & 96-Block Crown Spire ====================
+        // ==================== 12. Watertight Ribbed Cathedral Vault (Y=39..50) &
+        // 96-Block Crown Spire ====================
         int domeCx = CX;
         int domeCz = 120;
         for (int y = 39; y <= 50; y++) {
@@ -4296,8 +4762,9 @@ public final class ModStructureNbtProvider implements DataProvider {
                 for (int dz = -14; dz <= 14; dz++) {
                     double d = Math.hypot(dx, dz);
                     if (d <= 14.3 && d >= 10.7) {
-                        boolean win = (y >= 51 && y <= 60) && ((Math.abs(dx) <= 2 || Math.abs(dz) <= 2 || Math.abs(Math.abs(dx) - Math.abs(dz)) <= 1));
-                        b.set(domeCx + dx, y, domeCz + dz, win ? glass : ((y == 46 || y == 50 || y == 63) ? gold : ((y % 4 == 0) ? crimson : ivory)));
+                        boolean win = (y >= 51 && y <= 60) && (Math.abs(dx) <= 2 || Math.abs(dz) <= 2);
+                        b.set(domeCx + dx, y, domeCz + dz, win ? glass
+                                : ((y == 46 || y == 50 || y == 63) ? gold : ((y % 4 == 0) ? crimson : ivory)));
                     } else if (d < 10.7) {
                         b.set(domeCx + dx, y, domeCz + dz, AIR);
                     }
@@ -4319,7 +4786,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        // Golden Sovereign Crown Gallery (Y=77..82) & Giant 3D Ruby-Heart Spire (Y=83..95)
+        // Golden Sovereign Crown Gallery (Y=77..82) & Giant 3D Ruby-Heart Spire
+        // (Y=83..95)
         for (int y = 77; y <= 82; y++) {
             for (int dx = -5; dx <= 5; dx++) {
                 for (int dz = -5; dz <= 5; dz++) {
@@ -4343,9 +4811,9 @@ public final class ModStructureNbtProvider implements DataProvider {
 
         // Clear all 9 resident & boss spawn footprints
         int[][] spawns = {
-                {64, 3, 18}, {72, 3, 18}, {64, 3, 46}, {72, 3, 46},
-                {63, 5, 78}, {73, 5, 78}, {56, 5, 112}, {80, 5, 112},
-                {68, 8, 134}
+                { 64, 3, 18 }, { 72, 3, 18 }, { 64, 3, 46 }, { 72, 3, 46 },
+                { 63, 5, 78 }, { 73, 5, 78 }, { 56, 5, 112 }, { 80, 5, 112 },
+                { 68, 8, 134 }
         };
         for (int[] sp : spawns) {
             b.set(sp[0], sp[1], sp[2], AIR);
@@ -4354,13 +4822,31 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
 
         validateQueenCastleIntegrity(b);
+        b.pruneSkyAir(15);
         return b;
     }
 
     /**
-     * Automated anti-hollow, anti-leak, rose-soil, gallery, stair, chest, altar, and spawn audit
-     * executed during {@code runData}. Fails the build immediately with exact coordinates on defect.
+     * Automated anti-hollow, anti-leak, rose-soil, gallery, stair, chest, altar,
+     * and spawn audit
+     * executed during {@code runData}. Fails the build immediately with exact
+     * coordinates on defect.
      */
+    private static boolean isSideClearBeyondGlass(NbtBuilder b, BlockPos start, int dx, int dz) {
+        BlockPos cur = start.offset(dx, 0, dz);
+        for (int step = 0; step < 5; step++) {
+            BlockState st = b.get(cur);
+            if (st == null || st.isAir()) {
+                return true;
+            }
+            if (!st.is(ModBlocks.LOOKING_GLASS_BLOCK.get())) {
+                return false;
+            }
+            cur = cur.offset(dx, 0, dz);
+        }
+        return false;
+    }
+
     private static void validateQueenCastleIntegrity(NbtBuilder b) {
         if (b.sizeX != 137 || b.sizeY != 96 || b.sizeZ != 165) {
             throw new IllegalStateException("Castle dimensions mismatch: " + b.sizeX + "x" + b.sizeY + "x" + b.sizeZ);
@@ -4383,15 +4869,15 @@ public final class ModStructureNbtProvider implements DataProvider {
 
         // 2. Zero roof leaks over enclosed interiors
         int[][] roofs = {
-                {32, 104, 82, 144}, // Cathedral
-                {16, 28, 86, 140},  // West Wing
-                {108, 120, 86, 140}, // East Wing
-                {4, 14, 6, 16},     // NW Citadel
-                {122, 132, 6, 16},  // NE Citadel
-                {4, 14, 150, 160},  // SW Citadel
-                {122, 132, 150, 160}, // SE Citadel
-                {52, 60, 6, 14},    // Gatehouse W
-                {76, 84, 6, 14}     // Gatehouse E
+                { 32, 104, 82, 144 }, // Cathedral
+                { 16, 28, 86, 140 }, // West Wing
+                { 108, 120, 86, 140 }, // East Wing
+                { 4, 14, 6, 16 }, // NW Citadel
+                { 122, 132, 6, 16 }, // NE Citadel
+                { 4, 14, 150, 160 }, // SW Citadel
+                { 122, 132, 150, 160 }, // SE Citadel
+                { 52, 60, 6, 14 }, // Gatehouse W
+                { 76, 84, 6, 14 } // Gatehouse E
         };
         for (int[] box : roofs) {
             for (int x = box[0]; x <= box[1]; x++) {
@@ -4416,8 +4902,7 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int x = 0; x <= b.sizeX - 6; x++) {
                 for (int z = 0; z <= b.sizeZ - 6; z++) {
                     boolean allSolid = true;
-                    outer:
-                    for (int dx = 0; dx < 6; dx++) {
+                    outer: for (int dx = 0; dx < 6; dx++) {
                         for (int dy = 0; dy < 6; dy++) {
                             for (int dz = 0; dz < 6; dz++) {
                                 BlockState st = b.get(x + dx, y + dy, z + dz);
@@ -4429,18 +4914,20 @@ public final class ModStructureNbtProvider implements DataProvider {
                         }
                     }
                     if (allSolid) {
-                        throw new IllegalStateException("Lazy 6x6x6 solid block mass detected at (" + x + "," + y + "," + z + ")");
+                        throw new IllegalStateException(
+                                "Lazy 6x6x6 solid block mass detected at (" + x + "," + y + "," + z + ")");
                     }
                 }
             }
         }
 
         // 4. Corner Citadels must be hollow and contain real stairs between Y=3..26
-        for (int[] cc : new int[][]{{9, 11}, {127, 11}, {9, 155}, {127, 155}}) {
-            for (int cy : new int[]{4, 12, 20, 28}) {
+        for (int[] cc : new int[][] { { 9, 11 }, { 127, 11 }, { 9, 155 }, { 127, 155 } }) {
+            for (int cy : new int[] { 4, 12, 20, 28 }) {
                 BlockState st = b.get(cc[0], cy, cc[1]);
                 if (st != null && !st.isAir()) {
-                    throw new IllegalStateException("Sealed tower center at (" + cc[0] + "," + cy + "," + cc[1] + "): " + st);
+                    throw new IllegalStateException(
+                            "Sealed tower center at (" + cc[0] + "," + cy + "," + cc[1] + "): " + st);
                 }
             }
             int stairsFound = 0;
@@ -4455,12 +4942,13 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
             if (stairsFound < 40) {
-                throw new IllegalStateException("Corner citadel at (" + cc[0] + "," + cc[1] + ") missing interior stairs: " + stairsFound);
+                throw new IllegalStateException(
+                        "Corner citadel at (" + cc[0] + "," + cc[1] + ") missing interior stairs: " + stairsFound);
             }
         }
 
         // 5. Flush Cathedral galleries & WallBlock railings
-        for (int z = 96; z <= 134; z++) {
+        for (int z = 99; z <= 134; z++) {
             for (int x = 31; x <= 38; x++) {
                 BlockState floor = b.get(x, 16, z);
                 if (floor == null || floor.isAir()) {
@@ -4486,11 +4974,13 @@ public final class ModStructureNbtProvider implements DataProvider {
         if (altar == null || !altar.is(ModBlocks.QUEEN_TRIAL_ALTAR.get())) {
             throw new IllegalStateException("Missing QUEEN_TRIAL_ALTAR at (68,5,120)");
         }
-        for (int[] cp : new int[][]{{44, 5, 138}, {92, 5, 138}, {22, 5, 136}, {114, 5, 136}, {33, 5, 135}}) {
+        for (int[] cp : new int[][] { { 44, 5, 138 }, { 92, 5, 138 }, { 22, 5, 136 }, { 114, 5, 136 },
+                { 33, 5, 135 } }) {
             BlockState ch = b.get(cp[0], cp[1], cp[2]);
             BlockState above = b.get(cp[0], cp[1] + 1, cp[2]);
             if (ch == null || !ch.is(Blocks.CHEST) || (above != null && !above.isAir())) {
-                throw new IllegalStateException("Invalid chest or blocked lid at (" + cp[0] + "," + cp[1] + "," + cp[2] + ")");
+                throw new IllegalStateException(
+                        "Invalid chest or blocked lid at (" + cp[0] + "," + cp[1] + "," + cp[2] + ")");
             }
         }
         BlockState keyhole = b.get(38, 5, 135);
@@ -4505,13 +4995,14 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
             BlockState head = b.get(68, checkY + 1, z);
             if (head != null && !head.isAir()) {
-                throw new IllegalStateException("Blocked center headroom at (68," + (checkY + 1) + "," + z + "): " + head);
+                throw new IllegalStateException(
+                        "Blocked center headroom at (68," + (checkY + 1) + "," + z + "): " + head);
             }
         }
         int[][] spawns = {
-                {64, 3, 18}, {72, 3, 18}, {64, 3, 46}, {72, 3, 46},
-                {63, 5, 78}, {73, 5, 78}, {56, 5, 112}, {80, 5, 112},
-                {68, 8, 134}
+                { 64, 3, 18 }, { 72, 3, 18 }, { 64, 3, 46 }, { 72, 3, 46 },
+                { 63, 5, 78 }, { 73, 5, 78 }, { 56, 5, 112 }, { 80, 5, 112 },
+                { 68, 8, 134 }
         };
         for (int[] sp : spawns) {
             BlockState ground = b.get(sp[0], sp[1] - 1, sp[2]);
@@ -4521,37 +5012,146 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int dy = 0; dy <= 2; dy++) {
                 BlockState st = b.get(sp[0], sp[1] + dy, sp[2]);
                 if (st != null && !st.isAir() && !st.is(Blocks.RED_CARPET)) {
-                    throw new IllegalStateException("Blocked spawn (" + sp[0] + "," + (sp[1] + dy) + "," + sp[2] + "): " + st);
+                    throw new IllegalStateException(
+                            "Blocked spawn (" + sp[0] + "," + (sp[1] + dy) + "," + sp[2] + "): " + st);
                 }
             }
         }
 
-        // 7. Top stairs must remain intact StairBlocks & 2F rampart doorway floors must be solid
+        // 7. Top stairs must remain intact StairBlocks & Gatehouse/Cathedral landings
+        // must be spacious
         int[][] topStairs = {
-                {53, 10, 13}, {54, 10, 13}, {82, 10, 13}, {83, 10, 13},
-                {62, 16, 7}, {74, 16, 7},
-                {32, 16, 94}, {36, 16, 94}, {100, 16, 94}, {104, 16, 94}
+                { 55, 10, 13 }, { 55, 10, 14 }, { 81, 10, 13 }, { 81, 10, 14 },
+                { 62, 16, 7 }, { 74, 16, 7 },
+                { 32, 16, 98 }, { 36, 16, 98 }, { 100, 16, 98 }, { 104, 16, 98 }
         };
         for (int[] ts : topStairs) {
             BlockState st = b.get(ts[0], ts[1], ts[2]);
             if (st == null || !(st.getBlock() instanceof StairBlock)) {
-                throw new IllegalStateException("Missing top stair at (" + ts[0] + "," + ts[1] + "," + ts[2] + "): " + st);
+                throw new IllegalStateException(
+                        "Missing top stair at (" + ts[0] + "," + ts[1] + "," + ts[2] + "): " + st);
             }
         }
-        for (int[] cc : new int[][]{{9, 11}, {127, 11}, {9, 155}, {127, 155}}) {
+        // Verify Gatehouse Bastion 1F bottom runways (4 blocks) and 2F top landings (3
+        // blocks)
+        for (int[] rx : new int[][] { { 59, 60 }, { 76, 77 } }) {
+            for (int x : rx) {
+                for (int z = 6; z <= 9; z++) {
+                    for (int y = 3; y <= 6; y++) {
+                        BlockState bs = b.get(x, y, z);
+                        if (bs != null && !bs.isAir()) {
+                            throw new IllegalStateException(
+                                    "Blocked Gatehouse 1F stair runway at (" + x + "," + y + "," + z + "): " + bs);
+                        }
+                    }
+                }
+            }
+        }
+        for (int[] lx : new int[][] { { 52, 54 }, { 82, 84 } }) {
+            for (int x = lx[0]; x <= lx[1]; x++) {
+                for (int z = 13; z <= 14; z++) {
+                    BlockState floor = b.get(x, 10, z);
+                    if (floor == null || floor.isAir()) {
+                        throw new IllegalStateException(
+                                "Missing Gatehouse 2F stair landing floor at (" + x + ",10," + z + ")");
+                    }
+                    for (int y = 11; y <= 13; y++) {
+                        BlockState head = b.get(x, y, z);
+                        if (head != null && !head.isAir()) {
+                            throw new IllegalStateException(
+                                    "Blocked Gatehouse 2F stair landing at (" + x + "," + y + "," + z + "): " + head);
+                        }
+                    }
+                }
+            }
+        }
+        // Verify every LOOKING_GLASS_BLOCK window has unobstructed AIR on both faces
+        // (skip East mirror wall X=119)
+        for (Map.Entry<BlockPos, NbtBuilder.Entry> e : b.blocks.entrySet()) {
+            if (!e.getValue().state().is(ModBlocks.LOOKING_GLASS_BLOCK.get())) {
+                continue;
+            }
+            BlockPos p = e.getKey();
+            if (p.getX() == 119) {
+                continue; // Decorative gold-backed wall mirrors in East Hall of Mirrors
+            }
+            boolean openX = isSideClearBeyondGlass(b, p, -1, 0) && isSideClearBeyondGlass(b, p, 1, 0);
+            boolean openZ = isSideClearBeyondGlass(b, p, 0, -1) && isSideClearBeyondGlass(b, p, 0, 1);
+            if (!openX && !openZ) {
+                throw new IllegalStateException("Blocked LOOKING_GLASS_BLOCK window at " + p);
+            }
+        }
+        // Verify strict mirror symmetry across the Palace North facade & Portico
+        // (Z=76..81, Y=5..38)
+        for (int z = 76; z <= 81; z++) {
+            for (int y = 5; y <= 38; y++) {
+                for (int x = 30; x <= 68; x++) {
+                    BlockState left = b.get(x, y, z);
+                    BlockState right = b.get(136 - x, y, z);
+                    Block lb = left != null ? left.getBlock() : Blocks.AIR;
+                    Block rb = right != null ? right.getBlock() : Blocks.AIR;
+                    if (lb != rb) {
+                        throw new IllegalStateException("Asymmetric Palace North facade at (" + x + "," + y + "," + z
+                                + ") left=" + lb + " right=" + rb);
+                    }
+                }
+            }
+        }
+        // Verify wide 5-block walkway at bottom of Cathedral grand stairs (Z=82..86)
+        for (int z = 82; z <= 86; z++) {
+            for (int y = 5; y <= 8; y++) {
+                for (int x : new int[] { 32, 33, 34, 35, 36, 37, 99, 100, 101, 102, 103, 104 }) {
+                    BlockState ws = b.get(x, y, z);
+                    if (ws != null && !ws.isAir()) {
+                        throw new IllegalStateException(
+                                "Blocked Cathedral north stair landing at (" + x + "," + y + "," + z + "): " + ws);
+                    }
+                }
+            }
+        }
+        // Verify Gatehouse front arch upper corbel pockets are sealed solid (no 1-block
+        // air gap)
+        for (int z = 4; z <= 16; z++) {
+            for (int gx : new int[] { 63, 73 }) {
+                BlockState gs = b.get(gx, 15, z);
+                if (gs == null || gs.isAir()) {
+                    throw new IllegalStateException("Open air pocket in Gatehouse arch at (" + gx + ",15," + z + ")");
+                }
+            }
+        }
+        for (int[] cc : new int[][] { { 9, 11 }, { 127, 11 }, { 9, 155 }, { 127, 155 } }) {
             int dxTowardX = (cc[0] < 68) ? 1 : -1;
             int dzTowardZ = (cc[1] < 80) ? 1 : -1;
             int ox = -dxTowardX;
-            int oz = -dzTowardZ;
+            // int oz = -dzTowardZ;
             int[][] cTops = {
-                    {cc[0] + ox * 4, 10, cc[1]},
-                    {cc[0] + ox * 2, 18, cc[1] + dzTowardZ * 4},
-                    {cc[0] + ox * 3, 26, cc[1] + oz * 4}
+                    { cc[0] + ox * 4, 10, cc[1] },
+                    { cc[0] + ox * 4, 18, cc[1] },
+                    { cc[0] + ox * 4, 26, cc[1] }
             };
             for (int[] ts : cTops) {
                 BlockState st = b.get(ts[0], ts[1], ts[2]);
                 if (st == null || !(st.getBlock() instanceof StairBlock)) {
-                    throw new IllegalStateException("Missing citadel top stair at (" + ts[0] + "," + ts[1] + "," + ts[2] + "): " + st);
+                    throw new IllegalStateException(
+                            "Missing citadel top stair at (" + ts[0] + "," + ts[1] + "," + ts[2] + "): " + st);
+                }
+            }
+            // Verify no citadel stair sits directly adjacent to any LOOKING_GLASS_BLOCK
+            // window
+            for (int dx = -5; dx <= 5; dx++) {
+                for (int dz = -5; dz <= 5; dz++) {
+                    for (int y = 3; y <= 26; y++) {
+                        BlockState st = b.get(cc[0] + dx, y, cc[1] + dz);
+                        if (st != null && st.getBlock() instanceof StairBlock) {
+                            BlockPos sp = new BlockPos(cc[0] + dx, y, cc[1] + dz);
+                            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                                BlockState nb = b.get(sp.relative(dir));
+                                if (nb != null && nb.is(ModBlocks.LOOKING_GLASS_BLOCK.get())) {
+                                    throw new IllegalStateException("Citadel stair crosses glass window at " + sp);
+                                }
+                            }
+                        }
+                    }
                 }
             }
             // Verify all 1F & 2F corridor doorways are open AIR
@@ -4560,18 +5160,20 @@ public final class ModStructureNbtProvider implements DataProvider {
             int vDx0 = (cc[0] == 9) ? -3 : 1;
             int vDx1 = (cc[0] == 9) ? -1 : 3;
             for (int dz = hDz0; dz <= hDz1; dz++) {
-                for (int y : new int[]{4, 12}) {
+                for (int y : new int[] { 4, 12 }) {
                     BlockState d = b.get(cc[0] + dxTowardX * 7, y, cc[1] + dz);
                     if (d != null && !d.isAir()) {
-                        throw new IllegalStateException("Blocked citadel horizontal doorway at (" + (cc[0] + dxTowardX * 7) + "," + y + "," + (cc[1] + dz) + "): " + d);
+                        throw new IllegalStateException("Blocked citadel horizontal doorway at ("
+                                + (cc[0] + dxTowardX * 7) + "," + y + "," + (cc[1] + dz) + "): " + d);
                     }
                 }
             }
             for (int dx = vDx0; dx <= vDx1; dx++) {
-                for (int y : new int[]{4, 12}) {
+                for (int y : new int[] { 4, 12 }) {
                     BlockState d = b.get(cc[0] + dx, y, cc[1] + dzTowardZ * 7);
                     if (d != null && !d.isAir()) {
-                        throw new IllegalStateException("Blocked citadel vertical doorway at (" + (cc[0] + dx) + "," + y + "," + (cc[1] + dzTowardZ * 7) + "): " + d);
+                        throw new IllegalStateException("Blocked citadel vertical doorway at (" + (cc[0] + dx) + "," + y
+                                + "," + (cc[1] + dzTowardZ * 7) + "): " + d);
                     }
                 }
             }
@@ -4589,14 +5191,16 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        for (int[] df : new int[][]{{52, 10, 9}, {84, 10, 9}, {7, 10, 148}, {129, 10, 148}}) {
+        for (int[] df : new int[][] { { 52, 10, 9 }, { 84, 10, 9 }, { 7, 10, 148 }, { 129, 10, 148 } }) {
             BlockState floor = b.get(df[0], df[1], df[2]);
             if (floor == null || floor.isAir()) {
-                throw new IllegalStateException("Open pit inside 2F rampart doorway at (" + df[0] + "," + df[1] + "," + df[2] + ")");
+                throw new IllegalStateException(
+                        "Open pit inside 2F rampart doorway at (" + df[0] + "," + df[1] + "," + df[2] + ")");
             }
         }
 
-        // 8. Anti-floating lamps, grounded baldachin & throne, unbroken cathedral ribs, supported rampart stair landings
+        // 8. Anti-floating lamps, grounded baldachin & throne, unbroken cathedral ribs,
+        // supported rampart stair landings
         for (Map.Entry<BlockPos, NbtBuilder.Entry> e : b.blocks.entrySet()) {
             Block blk = e.getValue().state().getBlock();
             if (blk == ModBlocks.HEART_PALACE_LAMP.get() || blk == ModBlocks.WONDERLAND_SPORE_LANTERN.get()) {
@@ -4609,11 +5213,12 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        for (int[] bp : new int[][]{{62, 138}, {74, 138}, {62, 143}, {74, 143}}) {
+        for (int[] bp : new int[][] { { 62, 138 }, { 74, 138 }, { 62, 143 }, { 74, 143 } }) {
             for (int y = 5; y <= 25; y++) {
                 BlockState ps = b.get(bp[0], y, bp[1]);
                 if (ps == null || ps.isAir()) {
-                    throw new IllegalStateException("Unsupported baldachin pillar at (" + bp[0] + "," + y + "," + bp[1] + ")");
+                    throw new IllegalStateException(
+                            "Unsupported baldachin pillar at (" + bp[0] + "," + y + "," + bp[1] + ")");
                 }
             }
         }
@@ -4623,7 +5228,7 @@ public final class ModStructureNbtProvider implements DataProvider {
                 throw new IllegalStateException("Floating throne seat at (68,9," + zSeat + ")");
             }
         }
-        for (int rz : new int[]{80, 90, 100, 110, 120, 130, 140}) {
+        for (int rz : new int[] { 80, 90, 100, 110, 120, 130, 140 }) {
             for (int y = 5; y <= 38; y++) {
                 if (b.get(30, y, rz) == null || !b.get(30, y, rz).is(ModBlocks.IVORY_CHESS_PILLAR.get())) {
                     throw new IllegalStateException("Broken West Cathedral rib at (30," + y + "," + rz + ")");
@@ -4633,22 +5238,32 @@ public final class ModStructureNbtProvider implements DataProvider {
                 }
             }
         }
-        for (int[] lc : new int[][]{{13, 32}, {13, 58}, {123, 32}, {123, 58}}) {
-            for (int y = 3; y <= 10; y++) {
-                BlockState ls = b.get(lc[0], y, lc[1]);
-                if (ls == null || ls.isAir()) {
-                    throw new IllegalStateException("Unsupported rampart stair landing at (" + lc[0] + "," + y + "," + lc[1] + ")");
+        for (int[] lz : new int[][] { { 30, 32 }, { 58, 60 } }) {
+            for (int[] lx : new int[][] { { 11, 13 }, { 123, 125 } }) {
+                for (int x = lx[0]; x <= lx[1]; x++) {
+                    for (int z = lz[0]; z <= lz[1]; z++) {
+                        for (int y = 3; y <= 10; y++) {
+                            BlockState ls = b.get(x, y, z);
+                            if (ls == null || ls.isAir()) {
+                                throw new IllegalStateException(
+                                        "Hollow rampart stair landing at (" + x + "," + y + "," + z + ")");
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
-    // ==================== Phase 4 Alice in Wonderland Landmarks ====================
+    // ==================== Phase 4 Alice in Wonderland Landmarks
+    // ====================
 
     /**
      * Jabberwock's Tumtum Lair (31 x 28 x 35, groundLevelDelta = 3):
-     * Twisted giant ancient Tumtum Tree (persistent leaves, unclipped canopy, limbs &amp; roots),
-     * ruined chess-pillar circle, spore lanterns, 1 chest, and Jabberwock spawn at (15, 3, 20).
+     * Twisted giant ancient Tumtum Tree (persistent leaves, unclipped canopy, limbs
+     * &amp; roots),
+     * ruined chess-pillar circle, spore lanterns, 1 chest, and Jabberwock spawn at
+     * (15, 3, 20).
      */
     private static NbtBuilder buildJabberwockTumtumLair() {
         NbtBuilder b = new NbtBuilder(31, 28, 35);
@@ -4672,14 +5287,17 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         b.fill(0, 3, 0, 30, 27, 34, AIR);
         // Ruined chess-pillar ring around clearing (15, 20)
-        int[][] pillars = {{6, 20}, {24, 20}, {15, 11}, {15, 29}, {9, 14}, {21, 14}, {9, 26}, {21, 26}};
+        int[][] pillars = { { 6, 20 }, { 24, 20 }, { 15, 11 }, { 15, 29 }, { 9, 14 }, { 21, 14 }, { 9, 26 },
+                { 21, 26 } };
         for (int i = 0; i < pillars.length; i++) {
             int px = pillars[i][0], pz = pillars[i][1];
             int h = 4 + (i % 3) * 2;
             b.fill(px, 3, pz, px, 2 + h, pz, (i % 2 == 0) ? onyxPillar : ivoryPillar);
-            if (i % 2 == 0) b.set(px, 3 + h, pz, sporeLamp);
+            if (i % 2 == 0)
+                b.set(px, 3 + h, pz, sporeLamp);
         }
-        // Ancient twisted Tumtum Tree centered at (15, *, 9) with roots, 3x3 trunk, and 4 limbs
+        // Ancient twisted Tumtum Tree centered at (15, *, 9) with roots, 3x3 trunk, and
+        // 4 limbs
         b.fill(13, 3, 7, 17, 5, 11, log);
         b.fill(12, 3, 9, 12, 4, 9, log);
         b.fill(18, 3, 9, 18, 4, 9, log);
@@ -4693,7 +5311,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(15 - s, ly, 9 + s, log);
             b.set(15 + s, ly, 9 + s, log);
         }
-        // Full unclipped persistent leaf canopy centered at (15, 20, 9) (Z=1..17, Y=17..26)
+        // Full unclipped persistent leaf canopy centered at (15, 20, 9) (Z=1..17,
+        // Y=17..26)
         for (int dy = -3; dy <= 6; dy++) {
             for (int dx = -8; dx <= 8; dx++) {
                 for (int dz = -8; dz <= 8; dz++) {
@@ -4708,14 +5327,18 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(18, 3, 13, blueShroom);
         b.set(15, 3, 12, chest);
         b.set(15, 4, 12, AIR);
-        validateSmallLandmark(b, "jabberwock_tumtum_lair", new int[][]{{15, 3, 20}}, new int[][]{{15, 3, 12}});
+        validateSmallLandmark(b, "jabberwock_tumtum_lair", new int[][] { { 15, 3, 20 } },
+                new int[][] { { 15, 3, 12 } });
+        b.pruneSkyAir(10);
         return b;
     }
 
     /**
      * Looking-Glass Promotion Chessboard (29 x 14 x 35, groundLevelDelta = 3):
-     * 8x8 giant chessboard arena (24x24), 4 sculpted 3x3 crenellated Rook towers, full perimeter wall,
-     * 1 chest, {@code chess_promotion_pedestal} at (14, 3, 29), and 3 Black chess guards.
+     * 8x8 giant chessboard arena (24x24), 4 sculpted 3x3 crenellated Rook towers,
+     * full perimeter wall,
+     * 1 chest, {@code chess_promotion_pedestal} at (14, 3, 29), and 3 Black chess
+     * guards.
      */
     private static NbtBuilder buildLookingGlassChessBoard() {
         NbtBuilder b = new NbtBuilder(29, 14, 35);
@@ -4742,7 +5365,7 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(11, 2, 28, 17, 2, 31, gold);
         b.fill(0, 3, 0, 28, 13, 34, AIR);
         // 4 Corner 3x3 Crenellated Chess Rook Turrets
-        for (int[] c : new int[][]{{0, 1}, {26, 1}, {0, 31}, {26, 31}}) {
+        for (int[] c : new int[][] { { 0, 1 }, { 26, 1 }, { 0, 31 }, { 26, 31 } }) {
             b.fill(c[0], 3, c[1], c[0] + 2, 9, c[1] + 2, ivory);
             b.fill(c[0] + 1, 4, c[1] + 1, c[0] + 1, 8, c[1] + 1, onyx);
             b.fill(c[0], 10, c[1], c[0] + 2, 10, c[1] + 2, ivory);
@@ -4754,7 +5377,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
         // Low perimeter border walls on all 4 sides (with north entrance gap X=12..16)
         for (int x = 3; x <= 25; x++) {
-            if (x < 12 || x > 16) b.set(x, 3, 2, wall);
+            if (x < 12 || x > 16)
+                b.set(x, 3, 2, wall);
             b.set(x, 3, 32, wall);
         }
         for (int z = 4; z <= 30; z++) {
@@ -4767,16 +5391,20 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(14, 3, 31, chest);
         b.set(14, 4, 31, AIR);
         validateSmallLandmark(b, "looking_glass_chess_board",
-                new int[][]{{8, 3, 22}, {14, 3, 22}, {20, 3, 22}, {7, 3, 29}, {21, 3, 29}},
-                new int[][]{{14, 3, 31}});
+                new int[][] { { 8, 3, 22 }, { 14, 3, 22 }, { 20, 3, 22 }, { 7, 3, 29 }, { 21, 3, 29 } },
+                new int[][] { { 14, 3, 31 } });
+        b.pruneSkyAir(10);
         return b;
     }
 
     /**
      * Humpty Dumpty's High Wall (29 x 18 x 19, groundLevelDelta = 3):
-     * Authentic Through the Looking-Glass / John Tenniel high narrow 1-block-coped estate boundary wall
-     * with masonry buttresses, rounded garden archway, recessed wall niche chest, unobtrusive rear climb
-     * steps, climbing foliage, woodland backdrop trees, and Humpty perched precariously at (14, 12, 9).
+     * Authentic Through the Looking-Glass / John Tenniel high narrow 1-block-coped
+     * estate boundary wall
+     * with masonry buttresses, rounded garden archway, recessed wall niche chest,
+     * unobtrusive rear climb
+     * steps, climbing foliage, woodland backdrop trees, and Humpty perched
+     * precariously at (14, 12, 9).
      */
     private static NbtBuilder buildHumptyHighWall() {
         NbtBuilder b = new NbtBuilder(29, 18, 19);
@@ -4785,12 +5413,14 @@ public final class ModStructureNbtProvider implements DataProvider {
         BlockState grass = ModBlocks.WONDERLAND_GRASS_BLOCK.get().defaultBlockState();
         BlockState cobble = ModBlocks.WONDERLAND_COBBLESTONE.get().defaultBlockState();
         BlockState bricks = ModBlocks.WONDERLAND_STONE_BRICKS.get().defaultBlockState();
-        BlockState brickSlabBot = ModBlocks.WONDERLAND_STONE_BRICK_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState brickSlabBot = ModBlocks.WONDERLAND_STONE_BRICK_SLAB.get().defaultBlockState()
+                .setValue(SlabBlock.TYPE, SlabType.BOTTOM);
         BlockState crimson = Blocks.RED_NETHER_BRICKS.defaultBlockState();
         BlockState ivory = ModBlocks.IVORY_CHESS_TILE.get().defaultBlockState();
         BlockState sporeLamp = ModBlocks.WONDERLAND_SPORE_LANTERN.get().defaultBlockState();
         BlockState tumLog = ModBlocks.TUMTUM_LOG.get().defaultBlockState();
-        BlockState teaLeaves = ModBlocks.TEA_BLOSSOM_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+        BlockState teaLeaves = ModBlocks.TEA_BLOSSOM_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT,
+                true);
         BlockState tumLeaves = ModBlocks.TUMTUM_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
         BlockState redRose = ModBlocks.WONDERLAND_RED_ROSE.get().defaultBlockState();
         BlockState whiteRose = ModBlocks.WONDERLAND_WHITE_ROSE.get().defaultBlockState();
@@ -4801,7 +5431,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(0, 2, 0, 28, 2, 18, grass);
         b.fill(0, 3, 0, 28, 17, 18, AIR);
 
-        // High narrow 1-block-thick antique estate boundary wall (X=2..26, Z=9, Y=3..11)
+        // High narrow 1-block-thick antique estate boundary wall (X=2..26, Z=9,
+        // Y=3..11)
         b.fill(2, 3, 9, 26, 10, 9, bricks);
         b.fill(2, 7, 9, 26, 7, 9, crimson);
         // Ground plinth molding flanking both sides of the narrow wall
@@ -4809,7 +5440,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             b.set(x, 3, 8, stairs(ModBlocks.WONDERLAND_STONE_BRICK_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
             b.set(x, 3, 10, stairs(ModBlocks.WONDERLAND_STONE_BRICK_STAIRS.get(), Direction.NORTH, Half.BOTTOM));
         }
-        // Narrow 1-block stone coping at Y=11, Z=9 (flat full ivory ridge at center X=12..16 for Humpty!)
+        // Narrow 1-block stone coping at Y=11, Z=9 (flat full ivory ridge at center
+        // X=12..16 for Humpty!)
         for (int x = 2; x <= 26; x++) {
             if (x >= 12 && x <= 16) {
                 b.set(x, 11, 9, ivory);
@@ -4821,8 +5453,9 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(2, 12, 9, brickSlabBot);
         b.set(26, 12, 9, brickSlabBot);
 
-        // Projecting stone masonry buttresses (Z=8..10, Y=3..8 with sloped stair caps at Y=9)
-        for (int bx : new int[]{2, 8, 11, 17, 20, 26}) {
+        // Projecting stone masonry buttresses (Z=8..10, Y=3..8 with sloped stair caps
+        // at Y=9)
+        for (int bx : new int[] { 2, 8, 11, 17, 20, 26 }) {
             b.fill(bx, 3, 8, bx, 8, 8, bricks);
             b.set(bx, 9, 8, stairs(ModBlocks.WONDERLAND_STONE_BRICK_STAIRS.get(), Direction.SOUTH, Half.BOTTOM));
             if (bx != 20 && bx != 26) {
@@ -4831,7 +5464,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // West Rounded Garden Archway (X=4..6, Y=3..6, Z=8..10 CLEAR) + cobblestone garden path
+        // West Rounded Garden Archway (X=4..6, Y=3..6, Z=8..10 CLEAR) + cobblestone
+        // garden path
         for (int z = 3; z <= 15; z++) {
             for (int x = 4; x <= 6; x++) {
                 b.set(x, 2, z, ((x + z) % 3 == 0) ? ivory : cobble);
@@ -4842,7 +5476,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(6, 6, 9, stairs(ModBlocks.WONDERLAND_STONE_BRICK_STAIRS.get(), Direction.EAST, Half.TOP));
         b.fill(4, 7, 9, 6, 7, 9, crimson);
 
-        // East Recessed Wall Niche Housing Loot Chest (X=21..23, Z=8..10, Y=3..7, chest inside wall at (22,3,9))
+        // East Recessed Wall Niche Housing Loot Chest (X=21..23, Z=8..10, Y=3..7, chest
+        // inside wall at (22,3,9))
         b.fill(21, 3, 9, 23, 7, 10, bricks);
         b.set(21, 3, 8, bricks);
         b.set(23, 3, 8, bricks);
@@ -4857,7 +5492,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.set(22, 5, 9, AIR);
         b.set(22, 6, 9, sporeLamp);
 
-        // Unobtrusive rear stepped climb ledge along South (back) woodland face (Z=10, X=25 -> 18, rising Y=3..10)
+        // Unobtrusive rear stepped climb ledge along South (back) woodland face (Z=10,
+        // X=25 -> 18, rising Y=3..10)
         for (int s = 0; s < 8; s++) {
             int sx = 25 - s;
             int sy = 3 + s;
@@ -4869,7 +5505,7 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(17, 3, 10, 17, 10, 10, bricks);
 
         // Small Tenniel woodland backdrop trees behind the wall (Z=14)
-        for (int[] tree : new int[][]{{5, 14, 7}, {24, 14, 8}}) {
+        for (int[] tree : new int[][] { { 5, 14, 7 }, { 24, 14, 8 } }) {
             int tx = tree[0], tz = tree[1], th = tree[2];
             b.fill(tx, 3, tz, tx, 2 + th, tz, tumLog);
             BlockState leaves = (tx == 5) ? teaLeaves : tumLeaves;
@@ -4887,12 +5523,16 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Organic climbing foliage on front wall face & grass-backed Wonderland roses on front lawn
-        for (int y = 3; y <= 6; y++) b.set(3, y, 8, teaLeaves);
+        // Organic climbing foliage on front wall face & grass-backed Wonderland roses
+        // on front lawn
+        for (int y = 3; y <= 6; y++)
+            b.set(3, y, 8, teaLeaves);
         b.set(2, 4, 7, teaLeaves);
-        for (int y = 3; y <= 5; y++) b.set(18, y, 8, tumLeaves);
+        for (int y = 3; y <= 5; y++)
+            b.set(18, y, 8, tumLeaves);
         b.set(19, 3, 8, tumLeaves);
-        for (int y = 3; y <= 7; y++) b.set(25, y, 8, teaLeaves);
+        for (int y = 3; y <= 7; y++)
+            b.set(25, y, 8, teaLeaves);
         for (int x = 3; x <= 25; x += 2) {
             if (x < 4 || x > 6) {
                 BlockState rose = (x % 6 == 1) ? redRose : ((x % 6 == 3) ? paintedRose : whiteRose);
@@ -4905,25 +5545,30 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
 
-        // Clear narrow archway thoroughly & validate Humpty perched at (14, 12, 9) + recessed chest at (22, 3, 9)
+        // Clear narrow archway thoroughly & validate Humpty perched at (14, 12, 9) +
+        // recessed chest at (22, 3, 9)
         for (int ax = 4; ax <= 6; ax++) {
             for (int ay = 3; ay <= 5; ay++) {
                 for (int az = 8; az <= 10; az++) {
                     BlockState ast = b.get(ax, ay, az);
                     if (ast != null && !ast.isAir()) {
-                        throw new IllegalStateException("humpty_high_wall: blocked archway at (" + ax + "," + ay + "," + az + "): " + ast);
+                        throw new IllegalStateException(
+                                "humpty_high_wall: blocked archway at (" + ax + "," + ay + "," + az + "): " + ast);
                     }
                 }
             }
         }
-        validateSmallLandmark(b, "humpty_high_wall", new int[][]{{14, 12, 9}}, new int[][]{{22, 3, 9}});
+        validateSmallLandmark(b, "humpty_high_wall", new int[][] { { 14, 12, 9 } }, new int[][] { { 22, 3, 9 } });
+        b.pruneSkyAir(10);
         return b;
     }
 
     /**
      * Pool of Tears (29 x 12 x 29, groundLevelDelta = 5):
-     * Stepped sunken crystal-lined water pool with central tear fountain, surrounded by
-     * a checkered Caucus-Race track, banner posts, 1 shore chest, and 2 resident Dodos.
+     * Stepped sunken crystal-lined water pool with central tear fountain,
+     * surrounded by
+     * a checkered Caucus-Race track, banner posts, 1 shore chest, and 2 resident
+     * Dodos.
      */
     private static NbtBuilder buildPoolOfTears() {
         NbtBuilder b = new NbtBuilder(29, 12, 29);
@@ -4963,19 +5608,22 @@ public final class ModStructureNbtProvider implements DataProvider {
         b.fill(14, 2, 14, 14, 5, 14, crystal);
         b.set(14, 6, 14, sporeLamp);
         // Banner/Lantern posts around Caucus-Race ring
-        for (int[] lp : new int[][]{{14, 3}, {14, 25}, {3, 14}, {25, 14}}) {
+        for (int[] lp : new int[][] { { 14, 3 }, { 14, 25 }, { 3, 14 }, { 25, 14 } }) {
             b.fill(lp[0], 5, lp[1], lp[0], 7, lp[1], fence);
             b.set(lp[0], 8, lp[1], sporeLamp);
         }
         b.set(14, 5, 2, chest);
         b.set(14, 6, 2, AIR);
-        validateSmallLandmark(b, "pool_of_tears", new int[][]{{5, 5, 14}, {23, 5, 14}}, new int[][]{{14, 5, 2}});
+        validateSmallLandmark(b, "pool_of_tears", new int[][] { { 5, 5, 14 }, { 23, 5, 14 } },
+                new int[][] { { 14, 5, 2 } });
+        b.pruneSkyAir(10);
         return b;
     }
 
     /**
      * Lobster Quadrille Cove (31 x 15 x 31, groundLevelDelta = 4):
-     * Stepped crystal lagoon, checkered coastal dance floor, sculpted acoustic shell arch,
+     * Stepped crystal lagoon, checkered coastal dance floor, sculpted acoustic
+     * shell arch,
      * 1 cove chest, and resident Mock Turtle &amp; Gryphon.
      */
     private static NbtBuilder buildLobsterQuadrilleCove() {
@@ -5016,14 +5664,17 @@ public final class ModStructureNbtProvider implements DataProvider {
         // North half: checkered Lobster Quadrille Dance Shore (X=6..24, Z=6..13, Y=3)
         for (int x = 6; x <= 24; x++) {
             for (int z = 6; z <= 13; z++) {
-                boolean rim = (x == 6 || x == 24 || z == 6);
+                boolean rim = (x == 6 || x == 24 || z == 6 || (z == 13 && (x <= 11 || x >= 19)));
                 b.set(x, 3, z, rim ? gold : ((((x + z) & 1) == 0) ? ivory : onyx));
             }
         }
-        // Sculpted Acoustic Crystal Shell Stage Arch (X=10..20, Z=4..5, Y=4..10)
+        // Pave under shell stage arch flush at Y=3
+        b.fill(10, 3, 4, 20, 3, 5, ivory);
+        // Sculpted Acoustic Crystal Shell Stage Arch (X=10..20, Z=4..5, Y=4..10) —
+        // continuous 1-block steps!
+        int[] archTops = { 7, 8, 9, 10, 10, 10, 10, 10, 9, 8, 7 };
         for (int x = 10; x <= 20; x++) {
-            double dx = (x - 15) / 5.2;
-            int archTop = 4 + (int) Math.round(Math.sqrt(Math.max(0.0, 1.0 - dx * dx)) * 6.0);
+            int archTop = archTops[x - 10];
             for (int y = 4; y <= archTop; y++) {
                 b.set(x, y, 4, (y == archTop) ? crystal : ivory);
                 if (x == 10 || x == 20 || y == archTop) {
@@ -5032,14 +5683,15 @@ public final class ModStructureNbtProvider implements DataProvider {
             }
         }
         // Cove lantern posts flanking dance shore
-        for (int[] lp : new int[][]{{6, 13}, {24, 13}, {8, 6}, {22, 6}}) {
+        for (int[] lp : new int[][] { { 6, 13 }, { 24, 13 }, { 8, 6 }, { 22, 6 } }) {
             b.fill(lp[0], 4, lp[1], lp[0], 6, lp[1], fence);
             b.set(lp[0], 7, lp[1], sporeLamp);
         }
         b.set(15, 4, 6, chest);
         b.set(15, 5, 6, AIR);
         validateSmallLandmark(b, "lobster_quadrille_cove",
-                new int[][]{{12, 4, 10}, {18, 4, 10}}, new int[][]{{15, 4, 6}});
+                new int[][] { { 12, 4, 10 }, { 18, 4, 10 } }, new int[][] { { 15, 4, 6 } });
+        b.pruneSkyAir(10);
         return b;
     }
 
@@ -5077,7 +5729,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             for (int dy = 0; dy <= 2; dy++) {
                 BlockState s = b.get(sp[0], sp[1] + dy, sp[2]);
                 if (s != null && !s.isAir()) {
-                    throw new IllegalStateException(name + ": blocked spawn at " + sp[0] + "," + (sp[1] + dy) + "," + sp[2]);
+                    throw new IllegalStateException(
+                            name + ": blocked spawn at " + sp[0] + "," + (sp[1] + dy) + "," + sp[2]);
                 }
             }
         }
@@ -5092,7 +5745,8 @@ public final class ModStructureNbtProvider implements DataProvider {
     }
 
     /**
-     * Returns an upright ({@code open = true}) sci-fi computer screen {@code astral_trapdoor}
+     * Returns an upright ({@code open = true}) sci-fi computer screen
+     * {@code astral_trapdoor}
      * whose display faces the specified horizontal direction.
      */
     private static BlockState computerScreen(Direction facing) {
@@ -5103,7 +5757,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                 .setValue(TrapDoorBlock.POWERED, false);
     }
 
-    private static void placeMonolith(NbtBuilder b, int x, int baseY, int z, SakuraMonolithBlock block, int radiusStage) {
+    private static void placeMonolith(NbtBuilder b, int x, int baseY, int z, SakuraMonolithBlock block,
+            int radiusStage) {
         b.set(x, baseY, z, block.defaultBlockState()
                 .setValue(SakuraMonolithBlock.PART, SakuraMonolithBlock.MonolithPart.LOWER)
                 .setValue(SakuraMonolithBlock.POWERED, true)
@@ -5129,7 +5784,8 @@ public final class ModStructureNbtProvider implements DataProvider {
     }
 
     /**
-     * Minimal, lossless Minecraft StructureTemplate NBT builder with automatic vanilla-accurate
+     * Minimal, lossless Minecraft StructureTemplate NBT builder with automatic
+     * vanilla-accurate
      * Fence / Wall / Pane connection baking and Stair corner-shape baking.
      */
     private static final class NbtBuilder {
@@ -5182,7 +5838,37 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
 
         /**
-         * Computes and bakes exact vanilla horizontal connection states for all {@link WallBlock},
+         * Strips redundant open-sky air entries above
+         * {@code max(minKeepY, highestSolidY[x][z])}
+         * while preserving all ground/courtyard clearing and enclosed interior/spire
+         * air.
+         */
+        void pruneSkyAir(int minKeepY) {
+            int[][] maxSolidY = new int[sizeX][sizeZ];
+            for (int x = 0; x < sizeX; x++) {
+                java.util.Arrays.fill(maxSolidY[x], -1);
+            }
+            for (Map.Entry<BlockPos, Entry> e : blocks.entrySet()) {
+                if (!e.getValue().state().isAir()) {
+                    BlockPos p = e.getKey();
+                    if (p.getY() > maxSolidY[p.getX()][p.getZ()]) {
+                        maxSolidY[p.getX()][p.getZ()] = p.getY();
+                    }
+                }
+            }
+            blocks.entrySet().removeIf(e -> {
+                if (!e.getValue().state().isAir()) {
+                    return false;
+                }
+                BlockPos p = e.getKey();
+                int keep = Math.max(minKeepY, maxSolidY[p.getX()][p.getZ()]);
+                return p.getY() > keep;
+            });
+        }
+
+        /**
+         * Computes and bakes exact vanilla horizontal connection states for all
+         * {@link WallBlock},
          * {@link FenceBlock}, and {@link IronBarsBlock} instances inside this template.
          */
         void refreshConnections() {
@@ -5202,7 +5888,8 @@ public final class ModStructureNbtProvider implements DataProvider {
                     boolean straightNS = n && s && !ew && !w;
                     boolean straightEW = ew && w && !n && !s;
                     boolean up = hasAbove || (!straightNS && !straightEW);
-                    WallSide tallOrLow = (above != null && above.getBlock() instanceof WallBlock) ? WallSide.TALL : WallSide.LOW;
+                    WallSide tallOrLow = (above != null && above.getBlock() instanceof WallBlock) ? WallSide.TALL
+                            : WallSide.LOW;
                     BlockState updated = st
                             .setValue(WallBlock.NORTH_WALL, n ? tallOrLow : WallSide.NONE)
                             .setValue(WallBlock.SOUTH_WALL, s ? tallOrLow : WallSide.NONE)
@@ -5230,7 +5917,8 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
 
         /**
-         * Computes and bakes exact vanilla {@link StairsShape} values (STRAIGHT / OUTER / INNER)
+         * Computes and bakes exact vanilla {@link StairsShape} values (STRAIGHT / OUTER
+         * / INNER)
          * for every {@link StairBlock} inside this template.
          */
         void refreshStairShapes() {
@@ -5255,7 +5943,8 @@ public final class ModStructureNbtProvider implements DataProvider {
             BlockState front = get(pos.relative(facing));
             if (isStairWithHalf(front, half)) {
                 Direction f2 = front.getValue(StairBlock.FACING);
-                if (f2.getAxis() != facing.getAxis() && isDifferentOrientation(pos.relative(f2.getOpposite()), facing, half)) {
+                if (f2.getAxis() != facing.getAxis()
+                        && isDifferentOrientation(pos.relative(f2.getOpposite()), facing, half)) {
                     return f2 == facing.getCounterClockWise() ? StairsShape.OUTER_LEFT : StairsShape.OUTER_RIGHT;
                 }
             }
@@ -5309,19 +5998,23 @@ public final class ModStructureNbtProvider implements DataProvider {
         }
 
         private static boolean connectsWall(@Nullable BlockState st) {
-            if (st == null) return false;
+            if (st == null)
+                return false;
             Block blk = st.getBlock();
-            return blk instanceof WallBlock || blk instanceof FenceGateBlock || blk instanceof IronBarsBlock || isFullSolidConnector(st);
+            return blk instanceof WallBlock || blk instanceof FenceGateBlock || blk instanceof IronBarsBlock
+                    || isFullSolidConnector(st);
         }
 
         private static boolean connectsFence(@Nullable BlockState st) {
-            if (st == null) return false;
+            if (st == null)
+                return false;
             Block blk = st.getBlock();
             return blk instanceof FenceBlock || blk instanceof FenceGateBlock || isFullSolidConnector(st);
         }
 
         private static boolean connectsPane(@Nullable BlockState st) {
-            if (st == null) return false;
+            if (st == null)
+                return false;
             Block blk = st.getBlock();
             return blk instanceof IronBarsBlock || blk instanceof WallBlock || isFullSolidConnector(st);
         }

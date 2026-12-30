@@ -292,10 +292,8 @@ public class AuroraBowItem extends Item implements IAEItemPowerStorage, IDynamic
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.9F,
-                1.25F + level.getRandom().nextFloat() * 0.2F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.45F, 1.7F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_SHOOT.get(), SoundSource.PLAYERS, 0.95F,
+                0.96F + level.getRandom().nextFloat() * 0.12F);
     }
 
     // ==================== Right-Click Skills ====================
@@ -370,9 +368,7 @@ public class AuroraBowItem extends Item implements IAEItemPowerStorage, IDynamic
             }
 
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.35F);
-            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.4F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_SHOOT.get(), SoundSource.PLAYERS, 0.95F, 1.08F);
             player.swing(hand, true);
             return InteractionResultHolder.consume(stack);
         }
@@ -390,13 +386,13 @@ public class AuroraBowItem extends Item implements IAEItemPowerStorage, IDynamic
         int usedTicks = getUseDuration(stack, livingEntity) - remainingUseDuration;
         if (usedTicks == SHORT_PRESS_MAX_TICKS + 1) {
             serverLevel.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65F, 1.3F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_CHARGE.get(), SoundSource.PLAYERS, 0.75F, 0.96F);
             serverLevel.sendParticles(CYAN_CHARGE_DUST,
                     livingEntity.getX(), livingEntity.getY() + 1.1, livingEntity.getZ(),
                     6, 0.35, 0.35, 0.35, 0.0);
         } else if (usedTicks == SKY_FULL_CHARGE_TICKS) {
             serverLevel.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.8F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_CHARGE.get(), SoundSource.PLAYERS, 0.9F, 1.08F);
             serverLevel.sendParticles(BLUE_CHARGE_DUST,
                     livingEntity.getX(), livingEntity.getY() + 1.2, livingEntity.getZ(),
                     14, 0.45, 0.45, 0.45, 0.0);
@@ -464,9 +460,9 @@ public class AuroraBowItem extends Item implements IAEItemPowerStorage, IDynamic
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 0.9F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_SHOOT.get(), SoundSource.PLAYERS, 1.05F, 0.90F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.55F, 1.25F);
+                SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.50F, 1.25F);
     }
 
     private void performSkyArrowBarrage(
@@ -545,9 +541,7 @@ public class AuroraBowItem extends Item implements IAEItemPowerStorage, IDynamic
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.45F);
-        level.playSound(null, target.pos.x, target.pos.y, target.pos.z,
-                SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.55F, 1.7F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.AURORA_BOW_THUNDER.get(), SoundSource.PLAYERS, 1.05F, 1.0F);
     }
 
     private record SkyTarget(Vec3 pos, double topY) {

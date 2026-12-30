@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "minecraft:honeycomb",
+      "count": 16
+    },
+    {
+      "item": "minecraft:honeycomb_block",
+      "count": 4
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "sakuramemorial:waxing"
+      }
+    }
+  ]
+}

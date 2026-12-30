@@ -66,9 +66,33 @@
       },
       {
         "type": "minecraft:mooshroom",
-        "maxCount": 2,
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 6
+      },
+      {
+        "type": "minecraft:frog",
+        "weight": 7,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:fox",
+        "weight": 6,
         "minCount": 1,
-        "weight": 3
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:rabbit",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:sniffer",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],

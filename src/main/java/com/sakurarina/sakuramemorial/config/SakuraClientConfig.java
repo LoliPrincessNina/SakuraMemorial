@@ -30,6 +30,15 @@ public final class SakuraClientConfig {
     private static final ModConfigSpec.IntValue WONDERLAND_BARRIER_MAX_RENDERED;
     private static final ModConfigSpec.IntValue WONDERLAND_BARRIER_MAX_PARTICLES_PER_TICK;
 
+    // [audio]
+    private static final ModConfigSpec.DoubleValue BOSS_MUSIC_VOLUME;
+    private static final ModConfigSpec.DoubleValue WONDERLAND_SFX_VOLUME;
+    private static final ModConfigSpec.DoubleValue WEAPON_SFX_VOLUME;
+    private static final ModConfigSpec.DoubleValue TOOL_SFX_VOLUME;
+    private static final ModConfigSpec.DoubleValue ARMOR_SFX_VOLUME;
+    private static final ModConfigSpec.DoubleValue ICY_SFX_VOLUME;
+    private static final ModConfigSpec.DoubleValue CURIO_SFX_VOLUME;
+
     // ==================== Baked Runtime Cache ====================
 
     private static volatile int multiblockVfxViewDistance = 256;
@@ -44,6 +53,14 @@ public final class SakuraClientConfig {
     private static volatile int wonderlandBarrierScanRadius = 16;
     private static volatile int wonderlandBarrierMaxRendered = 420;
     private static volatile int wonderlandBarrierMaxParticlesPerTick = 64;
+
+    private static volatile double bossMusicVolume = 1.0;
+    private static volatile double wonderlandSfxVolume = 1.0;
+    private static volatile double weaponSfxVolume = 1.0;
+    private static volatile double toolSfxVolume = 1.0;
+    private static volatile double armorSfxVolume = 1.0;
+    private static volatile double icySfxVolume = 1.0;
+    private static volatile double curioSfxVolume = 1.0;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -100,6 +117,38 @@ public final class SakuraClientConfig {
                 .defineInRange("wonderlandBarrierMaxParticlesPerTick", 64, 0, 128);
         b.pop();
 
+        // [audio]
+        b.translation("sakuramemorial.configuration.audio").push("audio");
+        BOSS_MUSIC_VOLUME = b
+                .comment("Global volume multiplier for Queen of Hearts boss battle music (0.0 mutes, 1.0 default).")
+                .translation("sakuramemorial.configuration.audio.bossMusicVolume")
+                .defineInRange("bossMusicVolume", 1.0, 0.0, 2.0);
+        WONDERLAND_SFX_VOLUME = b
+                .comment("Global volume multiplier for Wonderland dimension, mechanics, and Queen boss SFX.")
+                .translation("sakuramemorial.configuration.audio.wonderlandSfxVolume")
+                .defineInRange("wonderlandSfxVolume", 1.0, 0.0, 2.0);
+        WEAPON_SFX_VOLUME = b
+                .comment("Global volume multiplier for all mod weapon SFX (Cryo Saber, Aurora Bow, Vorpal Sword).")
+                .translation("sakuramemorial.configuration.audio.weaponSfxVolume")
+                .defineInRange("weaponSfxVolume", 1.0, 0.0, 2.0);
+        TOOL_SFX_VOLUME = b
+                .comment("Global volume multiplier for all mod tool and staff SFX (Cosmilite Omni-Tool, Dreamwand, Memorial Staff).")
+                .translation("sakuramemorial.configuration.audio.toolSfxVolume")
+                .defineInRange("toolSfxVolume", 1.0, 0.0, 2.0);
+        ARMOR_SFX_VOLUME = b
+                .comment("Global volume multiplier for all mod armor and Memorial Totem SFX.")
+                .translation("sakuramemorial.configuration.audio.armorSfxVolume")
+                .defineInRange("armorSfxVolume", 1.0, 0.0, 2.0);
+        ICY_SFX_VOLUME = b
+                .comment("Global volume multiplier for all Icy companion attack and Cryo-Soul Totem SFX.")
+                .translation("sakuramemorial.configuration.audio.icySfxVolume")
+                .defineInRange("icySfxVolume", 1.0, 0.0, 2.0);
+        CURIO_SFX_VOLUME = b
+                .comment("Global volume multiplier for all mod curio, charm, and decorative interactive block SFX.")
+                .translation("sakuramemorial.configuration.audio.curioSfxVolume")
+                .defineInRange("curioSfxVolume", 1.0, 0.0, 2.0);
+        b.pop();
+
         SPEC = b.build();
     }
 
@@ -129,6 +178,21 @@ public final class SakuraClientConfig {
                     WONDERLAND_BARRIER_MAX_RENDERED.get(), 32, 1_024, 420, "hud_and_preview.wonderlandBarrierMaxRendered");
             wonderlandBarrierMaxParticlesPerTick = ConfigSanitizer.clampInt(
                     WONDERLAND_BARRIER_MAX_PARTICLES_PER_TICK.get(), 0, 128, 64, "hud_and_preview.wonderlandBarrierMaxParticlesPerTick");
+
+            bossMusicVolume = ConfigSanitizer.clampDouble(
+                    BOSS_MUSIC_VOLUME.get(), 0.0, 2.0, 1.0, "audio.bossMusicVolume");
+            wonderlandSfxVolume = ConfigSanitizer.clampDouble(
+                    WONDERLAND_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.wonderlandSfxVolume");
+            weaponSfxVolume = ConfigSanitizer.clampDouble(
+                    WEAPON_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.weaponSfxVolume");
+            toolSfxVolume = ConfigSanitizer.clampDouble(
+                    TOOL_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.toolSfxVolume");
+            armorSfxVolume = ConfigSanitizer.clampDouble(
+                    ARMOR_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.armorSfxVolume");
+            icySfxVolume = ConfigSanitizer.clampDouble(
+                    ICY_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.icySfxVolume");
+            curioSfxVolume = ConfigSanitizer.clampDouble(
+                    CURIO_SFX_VOLUME.get(), 0.0, 2.0, 1.0, "audio.curioSfxVolume");
         } catch (Exception ex) {
             SakuraMemorial.LOGGER.error("[SakuraConfig] Failed to bake client config, keeping last valid values", ex);
         }
@@ -198,5 +262,33 @@ public final class SakuraClientConfig {
 
     public static int getWonderlandBarrierMaxParticlesPerTick() {
         return wonderlandBarrierMaxParticlesPerTick;
+    }
+
+    public static float getBossMusicVolume() {
+        return (float) bossMusicVolume;
+    }
+
+    public static float getWonderlandSfxVolume() {
+        return (float) wonderlandSfxVolume;
+    }
+
+    public static float getWeaponSfxVolume() {
+        return (float) weaponSfxVolume;
+    }
+
+    public static float getToolSfxVolume() {
+        return (float) toolSfxVolume;
+    }
+
+    public static float getArmorSfxVolume() {
+        return (float) armorSfxVolume;
+    }
+
+    public static float getIcySfxVolume() {
+        return (float) icySfxVolume;
+    }
+
+    public static float getCurioSfxVolume() {
+        return (float) curioSfxVolume;
     }
 }

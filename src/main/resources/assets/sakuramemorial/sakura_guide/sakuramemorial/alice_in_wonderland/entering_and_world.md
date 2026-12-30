@@ -59,7 +59,7 @@ When you arrive in Wonderland, a **Looking-Glass Return Mirror** (<ItemLink id="
 - **White Rabbit Meadow**: Lush clover hills lined with tea-blossom trees, roses, and wild rabbits.
 - **Tulgey Mushroom Wood**: Glowing blue and pink giant mushrooms towering beside Tumtum trees.
 - **Mad Tea-Party Grove**: Dense golden-pink blossom groves bathed in eternal 6-o'clock twilight.
-- **Queen's Rose Garden**: Manicured hedge parterres overflowing with white, half-painted, and red roses. *(Tip: right-click a white rose with Red Dye or Sakura Dye to paint it red!)*
+- **Queen's Rose Garden**: Manicured hedge parterres overflowing with white, half-painted, and red roses. *(Tip: right-click a white rose with Red Dye or Sakura Dye to paint it red! You can also craft **Royal Hedges** directly on a crafting table using Wonderland leaves or Cherry Leaves around a Wonderland Red Rose.)*
 - **Looking-Glass Chessboard Fields**: Sweeping ivory-and-onyx checkered plains dotted with card-suit obelisks.
 
 ---

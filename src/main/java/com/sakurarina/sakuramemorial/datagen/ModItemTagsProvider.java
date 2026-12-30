@@ -268,6 +268,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                                 .addOptional(ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "wireless_mnemosyne_terminal"));
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", "pocket_watch")))
                                 .add(ModItems.WHITE_RABBIT_POCKET_WATCH.get());
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", "head")))
+                                .add(ModBlocks.AUTHOR_FUMO.asItem());
+                tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
+                                .add(ModBlocks.AUTHOR_FUMO.asItem());
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "music_discs")))
                                 .add(ModItems.WONDERLAND_MUSIC_DISC.get());
 

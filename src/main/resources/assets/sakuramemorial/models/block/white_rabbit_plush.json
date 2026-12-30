@@ -37,7 +37,7 @@
       "name": "left_ear",
       "from": [5.2, 11.3, 8.2],
       "to": [7.2, 15.8, 9.6],
-      "rotation": {"angle": 10, "axis": "z", "origin": [6.2, 11.3, 8.9]},
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [6.2, 11.3, 8.9]},
       "faces": {
         "north": {"uv": [0, 8, 8, 16], "texture": "#tex"},
         "south": {"uv": [8, 8, 16, 16], "texture": "#tex"},
@@ -51,7 +51,7 @@
       "name": "right_ear",
       "from": [8.8, 11.3, 8.2],
       "to": [10.8, 15.8, 9.6],
-      "rotation": {"angle": -10, "axis": "z", "origin": [9.8, 11.3, 8.9]},
+      "rotation": {"angle": -22.5, "axis": "z", "origin": [9.8, 11.3, 8.9]},
       "faces": {
         "north": {"uv": [0, 8, 8, 16], "texture": "#tex"},
         "south": {"uv": [8, 8, 16, 16], "texture": "#tex"},

@@ -234,8 +234,11 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
         this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
         this.totemInvulnTicks = 60;
 
-        // 3. Play vanilla totem activation particles & sound
+        // 3. Play totem activation particles + custom Icy Cryo-Soul Totem sound
         serverLevel.broadcastEntityEvent(this, EntityEvent.TALISMAN_ACTIVATE);
+        serverLevel.playSound(null, this.getX(), this.getY() + 0.5, this.getZ(),
+                com.sakurarina.sakuramemorial.sound.ModSounds.ICY_TOTEM_TRIGGER.get(),
+                SoundSource.PLAYERS, 1.05F, 1.0F);
         return true;
     }
 
@@ -518,7 +521,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
                     this.getX(), this.getY() + 0.4, this.getZ(), 16, 0.3, 0.35, 0.3, 0.06);
             serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.65F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.ICY_RECALL.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
             clearSavedDataIfMatching(serverLevel);
         }
         this.discard();
@@ -569,9 +572,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
         serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, originX, originY, originZ, 28, 0.6, 0.25, 0.6, 0.1);
         serverLevel.sendParticles(ICE_HEAL_PARTICLE, originX, originY, originZ, 22, 0.55, 0.2, 0.55, 0.0);
         serverLevel.playSound(null, originX, originY, originZ,
-                SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.9F, 1.35F);
-        serverLevel.playSound(null, originX, originY, originZ,
-                SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, 0.65F, 1.5F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.ICY_BOLT_HIT.get(), SoundSource.NEUTRAL, 1.0F, 0.85F);
     }
 
     @Override
@@ -730,7 +731,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
                     this.getX(), this.getY() + 0.45, this.getZ(), 6, 0.22, 0.25, 0.22, 0.04);
             serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.75F, 1.75F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.ICY_HEAL.get(), SoundSource.NEUTRAL, 0.78F, 1.0F);
         }
     }
 
@@ -808,7 +809,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ALLAY_DEATH;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.ICY_DEATH.get();
     }
 
     @Override
@@ -887,9 +888,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
         serverLevel.addFreshEntity(bolt);
         serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, spawnPos.x, spawnPos.y, spawnPos.z, 5, 0.15, 0.15, 0.15, 0.04);
         serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.65F, 1.55F);
-        serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.45F, 1.95F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.ICY_BOLT_CAST.get(), SoundSource.NEUTRAL, 0.72F, 1.08F);
     }
 
     // ==================== Combat Target Validation ====================
@@ -902,6 +901,9 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
             return false;
         }
         if (candidate instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            return false;
+        }
+        if (candidate instanceof QueenOfHeartsEntity queen && !queen.isCombatActive()) {
             return false;
         }
         if (candidate.isAlliedTo(owner)) {
@@ -1195,9 +1197,7 @@ public class IcyEntity extends PathfinderMob implements OwnableEntity {
 
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, spawnPos.x, spawnPos.y, spawnPos.z, 5, 0.15, 0.15, 0.15, 0.04);
             serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                    SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.65F, 1.45F);
-            serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.45F, 1.85F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.ICY_BOLT_CAST.get(), SoundSource.NEUTRAL, 0.72F, 1.0F);
 
             // Cryo-Soul synergy: schedule follow-up ice bolt 6 ticks (0.3s) later if >= 5,000 AE available
             ServerPlayer owner = icy.getServerOwner();

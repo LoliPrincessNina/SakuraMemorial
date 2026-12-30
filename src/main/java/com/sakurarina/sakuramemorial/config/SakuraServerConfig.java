@@ -127,6 +127,9 @@ public final class SakuraServerConfig {
     // [world_and_ae2.cheshire_phase]
     private static final ModConfigSpec.IntValue CHESHIRE_PHASE_MAX_RANGE;
 
+    // [world_and_ae2.queen_castle]
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> QUEEN_CASTLE_ALLOWED_ITEMS;
+
     // [world_and_ae2.infinite_cells]
     private static final ModConfigSpec.ConfigValue<List<? extends String>> EXTRA_INFINITE_RESOURCE_STORAGE_CLASSES;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDE_INFINITE_RESOURCE_STORAGE_CLASSES;
@@ -292,6 +295,11 @@ public final class SakuraServerConfig {
             "neoecoprototype:cryotheum_ice_cream_block|2|60|1|16.0"
     );
 
+    public static final List<String> DEFAULT_QUEEN_CASTLE_ALLOWED_ITEMS = List.of(
+            "explorerscompass:explorerscompass",
+            "naturescompass:naturescompass"
+    );
+
     public static final List<String> DEFAULT_MEMORIAL_STAFF_WHITELIST = List.of(
             // Vanilla (7)
             "minecraft:bedrock",
@@ -417,6 +425,10 @@ public final class SakuraServerConfig {
     private static volatile int buddingGrowthChance = 5;
     private static volatile int buddingDecayChance = 12;
     private static volatile int cheshirePhaseMaxRange = 32;
+    private static volatile java.util.Set<net.minecraft.resources.ResourceLocation> queenCastleAllowedItemIds =
+            parseIdOrTagSet(DEFAULT_QUEEN_CASTLE_ALLOWED_ITEMS, false);
+    private static volatile java.util.Set<net.minecraft.resources.ResourceLocation> queenCastleAllowedItemTags =
+            parseIdOrTagSet(DEFAULT_QUEEN_CASTLE_ALLOWED_ITEMS, true);
 
     private static volatile List<String> extraInfiniteResourceStorageClasses = List.of();
     private static volatile List<String> excludeInfiniteResourceStorageClasses = List.of();
@@ -805,6 +817,14 @@ public final class SakuraServerConfig {
                 .defineInRange("cheshirePhaseMaxRange", 32, 16, 128);
         b.pop();
 
+        // [world_and_ae2.queen_castle]
+        b.translation("sakuramemorial.configuration.world_and_ae2.queen_castle").push("queen_castle");
+        QUEEN_CASTLE_ALLOWED_ITEMS = b
+                .comment("External mod item IDs (e.g. 'explorerscompass:explorerscompass') or item tags prefixed with '#' allowed inside the Queen of Hearts' Royal Castle.")
+                .translation("sakuramemorial.configuration.world_and_ae2.queen_castle.allowedExternalItems")
+                .defineListAllowEmpty("allowedExternalItems", () -> DEFAULT_QUEEN_CASTLE_ALLOWED_ITEMS, () -> "", o -> o instanceof String);
+        b.pop();
+
         // [world_and_ae2.infinite_cells]
         b.translation("sakuramemorial.configuration.world_and_ae2.infinite_cells").push("infinite_cells");
         EXTRA_INFINITE_RESOURCE_STORAGE_CLASSES = b
@@ -978,6 +998,9 @@ public final class SakuraServerConfig {
                     BUDDING_DECAY_CHANCE.get(), 0, 100, 12, "world_and_ae2.budding_crystal.decayChance");
             cheshirePhaseMaxRange = ConfigSanitizer.clampInt(
                     CHESHIRE_PHASE_MAX_RANGE.get(), 16, 128, 32, "world_and_ae2.cheshire_phase.cheshirePhaseMaxRange");
+            List<? extends String> castleWhitelist = QUEEN_CASTLE_ALLOWED_ITEMS.get();
+            queenCastleAllowedItemIds = parseIdOrTagSet(castleWhitelist, false);
+            queenCastleAllowedItemTags = parseIdOrTagSet(castleWhitelist, true);
 
             extraInfiniteResourceStorageClasses = sanitizeClassPrefixList(EXTRA_INFINITE_RESOURCE_STORAGE_CLASSES.get());
             excludeInfiniteResourceStorageClasses = sanitizeClassPrefixList(EXCLUDE_INFINITE_RESOURCE_STORAGE_CLASSES.get());
@@ -1292,6 +1315,38 @@ public final class SakuraServerConfig {
 
     public static int getCheshirePhaseMaxRange() {
         return cheshirePhaseMaxRange;
+    }
+
+    public static boolean isQueenCastleWhitelistedItem(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (queenCastleAllowedItemIds.contains(id)) {
+            return true;
+        }
+        for (net.minecraft.resources.ResourceLocation tagId : queenCastleAllowedItemTags) {
+            if (stack.is(net.minecraft.tags.ItemTags.create(tagId))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static java.util.Set<net.minecraft.resources.ResourceLocation> parseIdOrTagSet(List<? extends String> raw, boolean tagsOnly) {
+        java.util.Set<net.minecraft.resources.ResourceLocation> out = new java.util.HashSet<>();
+        if (raw != null) {
+            for (String entry : raw) {
+                if (entry == null) continue;
+                String s = entry.trim();
+                if (s.isEmpty()) continue;
+                boolean isTag = s.startsWith("#");
+                if (isTag != tagsOnly) continue;
+                net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(isTag ? s.substring(1).trim() : s);
+                if (rl != null) out.add(rl);
+            }
+        }
+        return out.isEmpty() ? java.util.Set.of() : java.util.Set.copyOf(out);
     }
 
     private static List<String> sanitizeClassPrefixList(List<? extends String> raw) {

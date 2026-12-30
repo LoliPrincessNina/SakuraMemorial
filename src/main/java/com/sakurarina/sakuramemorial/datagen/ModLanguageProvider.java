@@ -5108,6 +5108,39 @@ public class ModLanguageProvider extends LanguageProvider {
                 "粒子密度倍率", "全模组客户端自主生成粒子的全局倍率（0.0 为关闭，2.0 为双倍）。",
                 "粒子密度倍率", "全模組客戶端自主生成粒子的全域倍率（0.0 為關閉，2.0 為雙倍）。");
 
+        addCfg("sakuramemorial.configuration.audio", zhCn, zhTw,
+                "Audio & SFX", "Per-category client volume multipliers for Sakura Memorial music and custom SFX.",
+                "音效与音乐", "繁樱幻忆各分类自定义音效与音乐的客户端全局音量比例。",
+                "音效與音樂", "繁櫻幻憶各分類自訂音效與音樂的客戶端全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.bossMusicVolume", zhCn, zhTw,
+                "Boss Music Volume", "Global volume multiplier for Queen of Hearts boss battle music (0.0 mutes, 1.0 default).",
+                "BOSS 战音乐音量", "红心皇后 BOSS 战多阶段音乐的全局音量比例（0.0 为静音，1.0 为默认）。",
+                "BOSS 戰音樂音量", "紅心皇后 BOSS 戰多階段音樂的全域音量比例（0.0 為靜音，1.0 為預設）。");
+        addCfg("sakuramemorial.configuration.audio.wonderlandSfxVolume", zhCn, zhTw,
+                "Wonderland & Boss SFX Volume", "Global volume multiplier for Wonderland dimension, mechanics, and Queen boss SFX.",
+                "仙境与皇后技能音效音量", "仙境维度进出、机制事件与红心皇后技能音效的全局音量比例。",
+                "仙境與皇后技能音效音量", "仙境維度進出、機制事件與紅心皇后技能音效的全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.weaponSfxVolume", zhCn, zhTw,
+                "Weapon SFX Volume", "Global volume multiplier for all mod weapon SFX (Cryo Saber, Aurora Bow, Vorpal Sword).",
+                "武器音效音量", "所有模组武器（霜华光剑、极光弓、佛帕尔神剑等）音效的全局音量比例。",
+                "武器音效音量", "所有模組武器（霜華光劍、極光弓、佛帕爾神劍等）音效的全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.toolSfxVolume", zhCn, zhTw,
+                "Tool & Staff SFX Volume", "Global volume multiplier for all mod tool and staff SFX (Omni-Tool, Dreamwand, Memorial Staff).",
+                "工具与法杖音效音量", "所有模组工具与法杖（星穹万用工具、梦境法杖、忆念之杖等）音效的全局音量比例。",
+                "工具與法杖音效音量", "所有模組工具與法杖（星穹萬用工具、夢境法杖、憶念之杖等）音效的全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.armorSfxVolume", zhCn, zhTw,
+                "Armor & Totem SFX Volume", "Global volume multiplier for all mod armor shield and Memorial Totem SFX.",
+                "盔甲与图腾音效音量", "所有模组盔甲挡伤与往昔幻影图腾触发音效的全局音量比例。",
+                "盔甲與圖騰音效音量", "所有模組盔甲擋傷與往昔幻影圖騰觸發音效的全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.icySfxVolume", zhCn, zhTw,
+                "Icy Companion SFX Volume", "Global volume multiplier for Icy attack and Cryo-Soul Totem SFX.",
+                "冰儿音效音量", "冰儿冰弹攻击与冰魂图腾触发音效的全局音量比例。",
+                "冰兒音效音量", "冰兒冰彈攻擊與冰魂圖騰觸發音效的全域音量比例。");
+        addCfg("sakuramemorial.configuration.audio.curioSfxVolume", zhCn, zhTw,
+                "Curio & Decor SFX Volume", "Global volume multiplier for curio, charm, and interactive decorative block SFX.",
+                "饰品与交互方块音效音量", "所有饰品护符、怀表与玫瑰茶具／奖杯等交互音效的全局音量比例。",
+                "飾品與互動方塊音效音量", "所有飾品護符、懷錶與玫瑰茶具／獎盃等互動音效的全域音量比例。");
+
         addCfg("sakuramemorial.configuration.hud_and_preview", zhCn, zhTw,
                 "HUD & Preview", "HUD layout offsets and ghost preview / barrier rendering limits.",
                 "HUD 与预览", "HUD 位置偏移及投影预览／幻境边界渲染上限。",
@@ -6817,6 +6850,10 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Queen's Heart Trial Altar",
                 "紅心審判祭壇",
                 "红心审判祭坛");
+        addTri("container.sakuramemorial.queen_victory_chest", zhCn, zhTw,
+                "Queen of Hearts' Royal Spoils",
+                "紅心皇后的皇室戰利品",
+                "红心皇后的皇室战利品");
         addTri("block.sakuramemorial.queen_of_hearts_trophy", zhCn, zhTw,
                 "Queen of Hearts Crown Trophy",
                 "紅心皇后王冠獎盃",
@@ -6875,6 +6912,26 @@ public class ModLanguageProvider extends LanguageProvider {
                 "\"WHO HAS BEEN PAINTING MY ROSES?! OFF WITH THEIR HEADS!\" The Queen of Hearts descends!",
                 "「是誰把我的玫瑰漆成這樣的？！通通砍掉腦袋！」紅心皇后降臨！",
                 "「是谁把我的玫瑰漆成这样的？！通通砍掉脑袋！」红心皇后降临！");
+        addTri("message.sakuramemorial.wonderland.queen_interact_to_start", zhCn, zhTw,
+                "Right-click the Queen of Hearts to begin the Royal Trial!",
+                "右鍵紅心皇后以開啟皇室審判試煉！",
+                "右键红心皇后以开启皇室审判试炼！");
+        addTri("message.sakuramemorial.wonderland.queen_battle_start", zhCn, zhTw,
+                "\"Court is in session! Take your place, challenger!\" The Royal Trial begins!",
+                "「開庭了！站好你的位置，挑戰者！」皇室審判正式開始！",
+                "「开庭了！站好你的位置，挑战者！」皇室审判正式开始！");
+        addTri("message.sakuramemorial.wonderland.queen_phase2_banter", zhCn, zhTw,
+                "\"Sentence first—verdict afterwards! Cards, seize the challenger!\"",
+                "「先宣判——後審理！撲克牌衛隊，給我拿下挑戰者！」",
+                "「先宣判——后审理！扑克牌卫队，给我拿下挑战者！」");
+        addTri("message.sakuramemorial.wonderland.queen_phase3_banter", zhCn, zhTw,
+                "\"Enough of this nonsense! Off with their heads! ALL of their heads!\"",
+                "「胡鬧夠了！砍掉腦袋！把他們的腦袋通通砍掉！」",
+                "「胡闹够了！砍掉脑袋！把他们的脑袋通通砍掉！」");
+        addTri("message.sakuramemorial.wonderland.queen_defeat_banter", zhCn, zhTw,
+                "\"Why, you're nothing but a pack of cards...\" The crimson court falls silent.",
+                "「哼，你們不過是一副紙牌罷了……」猩紅法庭歸於寂靜。",
+                "「哼，你们不过是一副纸牌罢了……」猩红法庭归于寂静。");
         addTri("message.sakuramemorial.wonderland.queen_p3_shield", zhCn, zhTw,
                 "Four Royal Suit Captains rush to shield the Queen (75% damage reduction)! Defeat them all!",
                 "四花色親衛隊長護駕！紅心皇后獲得 75% 減傷護盾，請先擊敗四名隊長！",
@@ -7316,6 +7373,10 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Cheshire Phase Connector", "柴郡貓相位橋接器", "柴郡猫相位桥接器");
         addTri("sakuramemorial.configuration.world_and_ae2.cheshire_phase.cheshirePhaseMaxRange", zhCn, zhTw,
                 "Max Phase Link Range (blocks)", "相位橋接最大距離（格）", "相位桥接最大距离（格）");
+        addTri("sakuramemorial.configuration.world_and_ae2.queen_castle", zhCn, zhTw,
+                "Queen of Hearts Castle", "紅心皇后城堡", "红心皇后城堡");
+        addTri("sakuramemorial.configuration.world_and_ae2.queen_castle.allowedExternalItems", zhCn, zhTw,
+                "Allowed External Items", "允許攜帶的外來物品白名單", "允许携带的外来物品白名单");
 
         // Phase 7: Underground Wonderland Ores
         addTri("block.sakuramemorial.sakura_ore", zhCn, zhTw,
@@ -7396,7 +7457,15 @@ public class ModLanguageProvider extends LanguageProvider {
                 "來自紅心城堡縮小密室的珍藏茶具。右鍵能獲得療癒的茶香祝福！",
                 "来自红心城堡缩小密室的珍藏茶具。右键能获得疗愈的茶香祝福！");
         addTri("block.sakuramemorial.author_fumo", zhCn, zhTw,
-                "Author Fumo Plushie", "作者 Fumo 玩偶", "作者 Fumo 玩偶");
+                "Author Fumo Plushie", "作者玩偶", "作者玩偶");
+        addTri("block.sakuramemorial.author_fumo.named", zhCn, zhTw,
+                "%s Fumo", "%s 玩偶", "%s 玩偶");
+        addTri("recipe_group.sakuramemorial.sakuramemorial.vanilla_tool_right_click", zhCn, zhTw,
+                "Vanilla Tool Right-Click", "原版工具右鍵", "原版工具右键");
+        addTri("recipe_group.sakuramemorial.sakuramemorial.waxing", zhCn, zhTw,
+                "Waxing", "上蠟", "上蜡");
+        addTri("jei.sakuramemorial.vanilla_tool_right_click", zhCn, zhTw,
+                "Starbreaker: Vanilla Tool Right-Click", "繁櫻碎星儀：原版工具右鍵", "繁樱碎星仪：原版工具右键");
         addTri("tooltip.sakuramemorial.author_fumo", zhCn, zhTw,
                 "A bouncy sitting Fumo! Wear it on your head or right-click to toggle spinning.",
                 "軟綿綿的坐姿 Fumo！可戴在頭上，右鍵切換旋轉並彈跳！",
@@ -7449,6 +7518,12 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Interval: %st | x%s | -%s%% AE",
                 "間隔：%s刻 | x%s段 | -%s%% 耗電",
                 "间隔：%s刻 | x%s段 | -%s%% 耗电");
+        addTri("gui.sakuramemorial.chrono.interval_line", zhCn, zhTw,
+                "Interval: %s ticks", "脈衝間隔：%s 刻", "脉冲间隔：%s 刻");
+        addTri("gui.sakuramemorial.chrono.stages_line", zhCn, zhTw,
+                "Growth: ×%s stage / pulse", "生長階段：每次 ×%s 段", "生长阶段：每次 ×%s 段");
+        addTri("gui.sakuramemorial.chrono.discount_line", zhCn, zhTw,
+                "AE Cost: -%s%%", "能源減免：-%s%%", "能源减免：-%s%%");
         addTri("gui.sakuramemorial.wonderland.rs_ignore", zhCn, zhTw,
                 "Always Active", "無視紅石信號", "无视红石信号");
         addTri("gui.sakuramemorial.wonderland.rs_high", zhCn, zhTw,
@@ -7466,73 +7541,73 @@ public class ModLanguageProvider extends LanguageProvider {
         addTri("gui.sakuramemorial.celestial.lock_status", zhCn, zhTw,
                 "Time:%s | Weather:%s", "時鎖:%s | 天鎖:%s", "时锁:%s | 天锁:%s");
 
-        // Dedicated Alice in Wonderland Advancement Tab
+        // Dedicated Alice in Wonderland Advancement Tab (poetic fairytale style matching main tree)
         addTri("advancement.sakuramemorial.alice_in_wonderland.root.title", zhCn, zhTw,
                 "Alice in Wonderland", "愛麗絲夢遊仙境", "爱丽丝梦游仙境");
         addTri("advancement.sakuramemorial.alice_in_wonderland.root.description", zhCn, zhTw,
-                "Craft or obtain a Sakura Wonderland Core to open the dream gate.",
-                "獲得一個繁櫻幻夢仙境核心，準備踏入童話仙境。",
-                "获得一个繁樱幻梦仙境核心，准备踏入童话仙境。");
+                "When cherry petals drift softly upon the pavilion floor, a gilded dream awaits beyond the clock's chime.",
+                "當落櫻輕拂涼亭石階，鐘聲盡頭的童話長夢，正靜候著敢於閉眼的旅人。",
+                "当落樱轻拂凉亭石阶，钟声尽头的童话长梦，正静候着敢于闭眼的旅人。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.white_rabbit_egg.title", zhCn, zhTw,
-                "Late for a Very Important Date", "趕時間的白兔先生", "赶时间的白兔先生");
+                "Late for a Very Important Date", "懷錶滴答的引路人", "怀表滴答的引路人");
         addTri("advancement.sakuramemorial.alice_in_wonderland.white_rabbit_egg.description", zhCn, zhTw,
-                "Obtain a White Rabbit Spawn Egg to invite your guide.",
-                "取得白兔生怪蛋，準備請牠帶領你入夢。",
-                "取得白兔刷怪蛋，准备请它带领你入梦。");
+                "\"Oh dear, oh dear, I shall be too late!\" Coax the hurried White Rabbit to wait beneath the blossoms.",
+                "「糟了、糟了，要來不及了！」捧起金色懷錶，邀請那位匆忙的白兔先生駐足花下。",
+                "「糟了、糟了，要来不及了！」捧起金色怀表，邀请那位匆忙的白兔先生驻足花下。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.enter_wonderland.title", zhCn, zhTw,
-                "Down the Rabbit Hole", "墜入兔子洞", "坠入兔子洞");
+                "Down the Rabbit Hole", "墜入兔子洞的午後", "坠入兔子洞的午后");
         addTri("advancement.sakuramemorial.alice_in_wonderland.enter_wonderland.description", zhCn, zhTw,
-                "Fall asleep beside a White Rabbit in a formed Sakura Wonderland to enter Alice in Wonderland.",
-                "在成型的繁櫻幻夢仙境核心旁與白兔一同入睡，進入愛麗絲夢遊仙境。",
-                "在成型的繁樱幻梦仙境核心旁与白兔一同入睡，进入爱丽丝梦游仙境。");
+                "Close your eyes upon pink silk beside the White Rabbit, and tumble gently where tea-parties never end.",
+                "在白兔先生的守候下枕著柔粉入夢，輕輕跌進那座永恆六點鐘的奇幻庭園。",
+                "在白兔先生的守候下枕着柔粉入梦，轻轻跌进那座永恒六点钟的奇幻庭园。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.size_magic.title", zhCn, zhTw,
-                "Curiouser and Curiouser!", "越來越奇怪了！", "越来越奇怪了！");
+                "Curiouser and Curiouser!", "越發奇異的尺幅", "越发奇异的尺幅");
         addTri("advancement.sakuramemorial.alice_in_wonderland.size_magic.description", zhCn, zhTw,
-                "Obtain an Eat Me Cake or Drink Me Bottle to change your size.",
-                "獲得「吃我」蛋糕或「喝我」縮身幻飲，體驗奇妙的體型變化。",
-                "获得「吃我」蛋糕或「喝我」缩身幻饮，体验奇妙的体型变化。");
+                "One bite paints the clouds beneath your brow; one sip turns a keyhole into a grand archway.",
+                "一口蛋糕令雲霞垂落眉梢，一啜幻飲教小小鑰匙孔化作通天拱門。",
+                "一口蛋糕令云霞垂落眉梢，一啜幻饮教小小钥匙孔化作通天拱门。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.secret_souvenirs.title", zhCn, zhTw,
-                "Keyhole Keepsakes", "鑰匙孔秘寶收藏家", "钥匙孔秘宝收藏家");
+                "Keyhole Keepsakes", "鎖孔彼端的微光藏品", "锁孔彼端的微光藏品");
         addTri("advancement.sakuramemorial.alice_in_wonderland.secret_souvenirs.description", zhCn, zhTw,
-                "Shrink to 0.5x and collect both the White Rabbit Plush and Royal Rose Tea Set from the secret vaults.",
-                "縮小穿過鑰匙孔，集齊白兔懷錶絨毛玩偶與紅心皇室薔薇茶具。",
-                "缩小穿过钥匙孔，集齐白兔怀表毛绒玩偶与红心皇室蔷薇茶具。");
+                "Shrink to a whisper, slip past the golden lock, and gather the keepsakes no giant could ever reach.",
+                "化作輕風穿過金色鎖孔，將巨人永遠無法觸及的童話珍藏盡數擁入懷中。",
+                "化作轻风穿过金色锁孔，将巨人永远无法触及的童话珍藏尽数拥入怀中。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.pocket_watch.title", zhCn, zhTw,
-                "Golden Pocket Watch", "白兔的金色懷錶", "白兔的金色怀表");
+                "Golden Pocket Watch", "停擺的六點鐘", "停摆的六点钟");
         addTri("advancement.sakuramemorial.alice_in_wonderland.pocket_watch.description", zhCn, zhTw,
-                "Obtain the White Rabbit's Pocket Watch for speed and gentle AE trickle-charging.",
-                "取得白兔的金色懷錶，享受常駐疾速與隨身充電。",
-                "取得白兔的金色怀表，享受常驻疾速与随身充电。");
+                "Even if time refuses to move forward, its gilded ticking still mends your weary footsteps.",
+                "縱使時光停佇於無盡午茶，那聲清脆滴答仍溫柔牽引著你的每一步。",
+                "纵使时光停伫于无尽午茶，那声清脆滴答仍温柔牵引着你的每一步。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.wonderland_feast.title", zhCn, zhTw,
-                "Royal Tea-Party Feast", "童話午茶饗宴", "童话午茶盛宴");
+                "Royal Tea-Party Feast", "永不散席的午茶饗宴", "永不散席的午茶盛宴");
         addTri("advancement.sakuramemorial.alice_in_wonderland.wonderland_feast.description", zhCn, zhTw,
-                "Prepare any signature Wonderland royal dish.",
-                "製作任一道仙境特色皇室料理。",
-                "制作任一道仙境特色皇室料理。");
+                "Raise a porcelain cup beneath twilight boughs — every sweet crumb tastes of an unbirthday song.",
+                "於暮色花陰下舉起瓷杯，每一口溫熱佳餚，都哼唱著非生日的快樂歌謠。",
+                "于暮色花阴下举起瓷杯，每一口温热佳肴，都哼唱着非生日的快乐歌谣。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.chess_promotion.title", zhCn, zhTw,
-                "Eighth-Rank Promotion", "第八排升變加冕", "第八排升变加冕");
+                "Eighth-Rank Promotion", "第八格的加冕圓舞", "第八格的加冕圆舞");
         addTri("advancement.sakuramemorial.alice_in_wonderland.chess_promotion.description", zhCn, zhTw,
-                "Claim the White Queen's Crown Charm from the Chess Promotion Pedestal.",
-                "完成鏡中棋盤試煉並取得白皇后加冕護符。",
-                "完成镜中棋盘试炼并取得白皇后加冕护符。");
+                "Cross ivory and onyx without looking back, and watch a humble pawn blossom beneath a white crown.",
+                "踏過象牙與黑曜石的長階，在棋盤盡頭接過屬於自己的銀白加冕。",
+                "踏过象牙与黑曜石的长阶，在棋盘尽头接过属于自己的银白加冕。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.wonderland_ae2.title", zhCn, zhTw,
-                "Wonderland Automation", "仙境鏡像科技", "仙境镜像科技");
+                "Wonderland Automation", "鏡花與星盤的交響", "镜花与星盘的交响");
         addTri("advancement.sakuramemorial.alice_in_wonderland.wonderland_ae2.description", zhCn, zhTw,
-                "Craft any Wonderland × AE2 device.",
-                "製作任一台愛麗絲夢遊仙境主題 AE2 裝置。",
-                "制作任一台爱丽丝梦游仙境主题 AE2 装置。");
+                "Reflected patterns, hurried clocks, and painted skies — even fairy tales bow to elegant precision.",
+                "鏡中樣板、急行懷錶與四色天象，連童話也悄悄染上了精巧的秩序。",
+                "镜中样板、急行怀表与四色天象，连童话也悄悄染上了精巧的秩序。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.vorpal_sword.title", zhCn, zhTw,
-                "Snicker-Snack!", "嗤啦咔嚓！", "嗤啦咔嚓！");
+                "Snicker-Snack!", "林間的嗤啦清鳴", "林间的嗤啦清鸣");
         addTri("advancement.sakuramemorial.alice_in_wonderland.vorpal_sword.description", zhCn, zhTw,
-                "Forge the Vorpal Sword from Jabberwock trophies.",
-                "使用炸脖龍素材鍛造傳說中的佛帕爾之劍。",
-                "使用炸脖龙素材锻造传说中的佛帕尔之剑。");
+                "Through the dark Tumtum woods, a silver blade hums a tale of eyes of flame and gallant return.",
+                "穿越幽深的奇想木林，銀鋒輕吟著烈焰雙瞳與凱旋歸途的古詩。",
+                "穿越幽深的奇想木林，银锋轻吟着烈焰双瞳与凯旋归途的古诗。");
         addTri("advancement.sakuramemorial.alice_in_wonderland.queen_of_hearts.title", zhCn, zhTw,
-                "Off With Her Crown!", "紅心王朝的落幕", "红心王朝的落幕");
+                "Off With Her Crown!", "紅心落幕，夢醒薔薇", "红心落幕，梦醒蔷薇");
         addTri("advancement.sakuramemorial.alice_in_wonderland.queen_of_hearts.description", zhCn, zhTw,
-                "Defeat the Queen of Hearts fairly and claim the Heart Sovereign Core.",
-                "堂堂正正擊敗紅心皇后並奪得紅心主權核心。",
-                "堂堂正正击败红心皇后并夺得红心主权核心。");
+                "Beneath a storm of painted roses and flying cards, the proud Queen bows — and the garden falls silent at last.",
+                "在飛牌與落紅交織的穹頂下，驕傲的紅心終於低頭，喧囂的庭園重歸溫柔靜謐。",
+                "在飞牌与落红交织的穹顶下，骄傲的红心终于低头，喧嚣的庭园重归温柔静谧。");
     }
 
     private static final java.util.Set<String> ALICE_WONDERLAND_ITEM_PATHS = java.util.Set.of(

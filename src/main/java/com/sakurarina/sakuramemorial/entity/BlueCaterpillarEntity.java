@@ -153,6 +153,6 @@ public class BlueCaterpillarEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SLIME_DEATH_SMALL;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.BLUE_CATERPILLAR_DEATH.get();
     }
 }

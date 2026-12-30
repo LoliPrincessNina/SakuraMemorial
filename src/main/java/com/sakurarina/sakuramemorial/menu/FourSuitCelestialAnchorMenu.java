@@ -38,16 +38,16 @@ public class FourSuitCelestialAnchorMenu extends AbstractContainerMenu {
 
         if (be != null) {
             for (int i = 0; i < 4; i++) {
-                addSlot(new SlotItemHandler(be.getSuitInventory(), i, 52 + i * 18, 18));
+                addSlot(new SlotItemHandler(be.getSuitInventory(), i, 56 + i * 18, 19));
             }
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 126 + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, 12 + col * 18, 140 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, 8 + col * 18, 184));
+            addSlot(new Slot(playerInv, col, 12 + col * 18, 198));
         }
     }
 

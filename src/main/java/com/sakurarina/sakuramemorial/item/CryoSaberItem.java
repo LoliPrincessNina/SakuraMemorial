@@ -32,7 +32,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -128,10 +127,12 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
     private static final double CHARGE_RATE = 128_000.0;
 
-    // Powered without Glacial Aether: 16 attack damage (1 + 15), 1.6 attack speed (4.0 - 2.4)
+    // Powered without Glacial Aether: 16 attack damage (1 + 15), 1.6 attack speed
+    // (4.0 - 2.4)
     private static final double NO_FLUID_ATTACK_DAMAGE = 15.0;
     private static final double NO_FLUID_ATTACK_SPEED = -2.4;
-    // Powered with Glacial Aether (Full Blade): 24 attack damage (1 + 23), 2.0 attack speed (4.0 - 2.0)
+    // Powered with Glacial Aether (Full Blade): 24 attack damage (1 + 23), 2.0
+    // attack speed (4.0 - 2.0)
     private static final double FULL_BLADE_ATTACK_DAMAGE = 23.0;
     private static final double FULL_BLADE_ATTACK_SPEED = -2.0;
     private static final double BONUS_ENTITY_REACH = 2.0; // 3.0 base + 2.0 = 5.0 blocks reach
@@ -286,7 +287,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
         }
     }
 
-    // ==================== Wireless Auto-Refill & Icy Status Sync ====================
+    // ==================== Wireless Auto-Refill & Icy Status Sync
+    // ====================
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
@@ -299,7 +301,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             return;
         }
 
-        // Synchronize Icy summon status (NONE / ACTIVE / UNLOADED) to DataComponent for live Tooltip display
+        // Synchronize Icy summon status (NONE / ACTIVE / UNLOADED) to DataComponent for
+        // live Tooltip display
         if (entity instanceof ServerPlayer serverPlayer) {
             MinecraftServer server = serverLevel.getServer();
             IcySummonState state = IcySavedData.get(server).resolvePlayerIcyState(server, serverPlayer.getUUID());
@@ -471,7 +474,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        // Always pass block right-click through so holding RMB on a block still starts charging
+        // Always pass block right-click through so holding RMB on a block still starts
+        // charging
         return InteractionResult.PASS;
     }
 
@@ -493,7 +497,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
         int usedTicks = getUseDuration(stack, livingEntity) - remainingUseDuration;
         if (usedTicks == CHARGE_THRESHOLD) {
             serverLevel.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.55F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_CHARGE.get(), SoundSource.PLAYERS, 0.85F,
+                    1.05F);
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
                     livingEntity.getX(), livingEntity.getY() + 1.0, livingEntity.getZ(),
                     10, 0.4, 0.4, 0.4, 0.05);
@@ -515,7 +520,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
         if (!shift) {
             // Non-shift right-click enters item use so short tap triggers Glacial Iaijutsu
-            // and holding >= CHARGE_THRESHOLD ticks triggers Summon / Recall Icy on release.
+            // and holding >= CHARGE_THRESHOLD ticks triggers Summon / Recall Icy on
+            // release.
             player.startUsingItem(hand);
             return InteractionResultHolder.consume(stack);
         }
@@ -578,7 +584,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
-        if (level.isClientSide || !(level instanceof ServerLevel serverLevel) || !(livingEntity instanceof Player player)) {
+        if (level.isClientSide || !(level instanceof ServerLevel serverLevel)
+                || !(livingEntity instanceof Player player)) {
             return;
         }
 
@@ -635,7 +642,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
     /**
      * Charged Right-Click Skill (3rd Skill): Summon or Actively Recall Icy (冰兒).
      */
-    private void performIcySummonOrRecall(ServerLevel serverLevel, Player player, ItemStack stack, InteractionHand hand) {
+    private void performIcySummonOrRecall(ServerLevel serverLevel, Player player, ItemStack stack,
+            InteractionHand hand) {
         MinecraftServer server = serverLevel.getServer();
         IcySavedData savedData = IcySavedData.get(server);
         IcySummonState state = savedData.resolvePlayerIcyState(server, player.getUUID());
@@ -644,7 +652,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             IcyEntity icy = savedData.findRecallableIcy(server, player.getUUID());
             if (icy != null) {
                 float icyHp = icy.getHealth();
-                // Directly add Icy's remaining HP back to owner without firing heal events; clamp to max HP
+                // Directly add Icy's remaining HP back to owner without firing heal events;
+                // clamp to max HP
                 float restored = Math.min(player.getMaxHealth(), player.getHealth() + icyHp);
                 player.setHealth(restored);
                 icy.recallByOwner();
@@ -662,7 +671,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
                 serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
                         player.getX(), player.getY() + 1.0, player.getZ(), 12, 0.35, 0.45, 0.35, 0.05);
                 serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                        SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.4F);
+                        com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_CHARGE.get(), SoundSource.PLAYERS,
+                        0.9F, 1.0F);
                 player.displayClientMessage(
                         Component.translatable("message.sakuramemorial.cryo_saber.icy_recalled")
                                 .withStyle(ChatFormatting.AQUA),
@@ -680,7 +690,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
                 IcyEvents.syncSabersInInventory(serverPlayer, IcySummonState.UNLOADED);
             }
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65F, 0.65F);
+                    com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_CHARGE.get(), SoundSource.PLAYERS, 0.75F,
+                    0.82F);
             player.displayClientMessage(
                     Component.translatable("message.sakuramemorial.cryo_saber.icy_unloaded")
                             .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC),
@@ -705,7 +716,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             return;
         }
 
-        // Compute Icy's HP and apply survival health sacrifice (no hurt event / invulnerability frames)
+        // Compute Icy's HP and apply survival health sacrifice (no hurt event /
+        // invulnerability frames)
         float icyHp;
         if (creative) {
             icyHp = Math.max(1.0F, player.getMaxHealth());
@@ -719,7 +731,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
                 player.setHealth(currentHp - sacrifice);
                 icyHp = sacrifice;
             }
-            // Deduct 100,000 AE in survival (fluid >= 8,000 mB is check-only and NOT deducted)
+            // Deduct 100,000 AE in survival (fluid >= 8,000 mB is check-only and NOT
+            // deducted)
             extractAEPower(stack, SUMMON_ICY_ENERGY_COST, Actionable.MODULATE);
         }
 
@@ -754,9 +767,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
         serverLevel.sendParticles(ParticleTypes.END_ROD,
                 spawnPos.x, spawnPos.y + 0.5, spawnPos.z, 10, 0.25, 0.35, 0.25, 0.04);
         serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.9F, 1.35F);
-        serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
-                SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.PLAYERS, 0.75F, 1.3F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.ICY_SUMMON.get(), SoundSource.PLAYERS, 0.95F, 1.0F);
 
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.cryo_saber.icy_summoned")
@@ -803,13 +814,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
         // Multi-track layered frost shockwave audio
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.75F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0F, 0.95F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.85F, 1.1F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_BURST.get(), SoundSource.PLAYERS, 1.05F, 1.0F);
 
         AABB area = player.getBoundingBox().inflate(radius, 3.5, radius);
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
@@ -970,7 +975,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             playIaijutsuSounds(level, dest);
         }
 
-        // Apply distance-interpolated burst damage (25..53) + 2x multiplier (cap 105) if harmful effect or already frozen
+        // Apply distance-interpolated burst damage (25..53) + 2x multiplier (cap 105)
+        // if harmful effect or already frozen
         for (LivingEntity target : hitTargets) {
             double minHorizDist = computeMinHorizontalDistanceToPath(target.getX(), target.getZ(), pathPoints);
             double t = Mth.clamp(minHorizDist / 1.75, 0.0, 1.0);
@@ -1013,7 +1019,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
     }
 
     /**
-     * Computes the shortest horizontal (XZ) distance from point (px, pz) to the polyline formed by {@code pathPoints}
+     * Computes the shortest horizontal (XZ) distance from point (px, pz) to the
+     * polyline formed by {@code pathPoints}
      * (the Y-axis centerline of the Glacial Iaijutsu hitbox).
      */
     private static double computeMinHorizontalDistanceToPath(double px, double pz, List<Vec3> pathPoints) {
@@ -1048,13 +1055,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
     private static void playIaijutsuSounds(ServerLevel level, Vec3 pos) {
         level.playSound(null, pos.x, pos.y, pos.z,
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.6F);
-        level.playSound(null, pos.x, pos.y, pos.z,
-                SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 0.7F, 1.4F);
-        level.playSound(null, pos.x, pos.y, pos.z,
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.8F);
-        level.playSound(null, pos.x, pos.y, pos.z,
-                SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.35F, 1.5F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.CRYO_SABER_SLASH.get(), SoundSource.PLAYERS, 0.95F, 1.0F);
     }
 
     private static boolean isSafeStandingPosition(ServerLevel level, Player player, AABB baseBox,
@@ -1178,7 +1179,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
         return CHARGE_RATE;
     }
 
-    // ==================== Dual Bars (Rendered via CryoSaberItemDecorator) & Tooltip ====================
+    // ==================== Dual Bars (Rendered via CryoSaberItemDecorator) &
+    // Tooltip ====================
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
@@ -1234,15 +1236,16 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             String dim = linked.dimension().location().toString();
             tooltip.add(Component.translatable(
                     "tooltip.sakuramemorial.memory_card.wireless_linked",
-                    p.getX(), p.getY(), p.getZ(), dim
-            ).withStyle(WirelessLinkHelper.isNetworkOnline(stack) ? ChatFormatting.GREEN : ChatFormatting.RED));
+                    p.getX(), p.getY(), p.getZ(), dim)
+                    .withStyle(WirelessLinkHelper.isNetworkOnline(stack) ? ChatFormatting.GREEN : ChatFormatting.RED));
         } else {
             tooltip.add(Component.translatable("tooltip.sakuramemorial.memory_card.wireless_unlinked")
                     .withStyle(ChatFormatting.GRAY));
         }
 
         // Three separate skill lines with live cooldown / ready / unavailable status
-        // Key hints are shown in gray parentheses on the right ONLY when the action is currently executable.
+        // Key hints are shown in gray parentheses on the right ONLY when the action is
+        // currently executable.
         Level tipLevel = context.level();
         long now = tipLevel != null ? tipLevel.getGameTime() : 0L;
         long iaijutsuRem = tipLevel != null ? CryoSaberEvents.getClientIaijutsuRemainingTicks(now) : 0L;
@@ -1254,8 +1257,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
         MutableComponent iaijutsuLine = Component.translatable(
                 "tooltip.sakuramemorial.cryo_saber.skill_iaijutsu",
-                formatSkillStatus(canCastSkill, iaijutsuRem)
-        ).withStyle(ChatFormatting.AQUA);
+                formatSkillStatus(canCastSkill, iaijutsuRem)).withStyle(ChatFormatting.AQUA);
         if (canCastSkill && iaijutsuRem <= 0L) {
             iaijutsuLine.append(" ").append(
                     Component.translatable("tooltip.sakuramemorial.cryo_saber.skill_hint_iaijutsu")
@@ -1265,8 +1267,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
         MutableComponent burstLine = Component.translatable(
                 "tooltip.sakuramemorial.cryo_saber.skill_burst",
-                formatSkillStatus(canCastSkill, burstRem)
-        ).withStyle(ChatFormatting.AQUA);
+                formatSkillStatus(canCastSkill, burstRem)).withStyle(ChatFormatting.AQUA);
         if (canCastSkill && burstRem <= 0L) {
             burstLine.append(" ").append(
                     Component.translatable("tooltip.sakuramemorial.cryo_saber.skill_hint_burst")
@@ -1282,8 +1283,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             MutableComponent icyLine = Component.translatable(
                     "tooltip.sakuramemorial.cryo_saber.skill_icy",
                     Component.translatable("tooltip.sakuramemorial.cryo_saber.icy_active")
-                            .withStyle(ChatFormatting.AQUA)
-            ).withStyle(ChatFormatting.AQUA);
+                            .withStyle(ChatFormatting.AQUA))
+                    .withStyle(ChatFormatting.AQUA);
             icyLine.append(" ").append(
                     Component.translatable("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_recall")
                             .withStyle(ChatFormatting.GRAY));
@@ -1298,8 +1299,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
                             .withStyle(ChatFormatting.RED);
             MutableComponent icyLine = Component.translatable(
                     "tooltip.sakuramemorial.cryo_saber.skill_icy",
-                    icyStatus
-            ).withStyle(ChatFormatting.AQUA);
+                    icyStatus).withStyle(ChatFormatting.AQUA);
             if (canSummonIcy) {
                 icyLine.append(" ").append(
                         Component.translatable("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_summon")
@@ -1318,8 +1318,7 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
             return Component.translatable(
                     "tooltip.sakuramemorial.cryo_saber.skill_cooldown",
                     remainingTicks,
-                    String.format(Locale.ROOT, "%.1f", remainingTicks / 20.0)
-            ).withStyle(ChatFormatting.AQUA);
+                    String.format(Locale.ROOT, "%.1f", remainingTicks / 20.0)).withStyle(ChatFormatting.AQUA);
         }
         return Component.translatable("tooltip.sakuramemorial.cryo_saber.skill_ready")
                 .withStyle(ChatFormatting.GREEN);
@@ -1371,7 +1370,8 @@ public class CryoSaberItem extends Item implements IAEItemPowerStorage, IDynamic
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            // Disallow external draining so right-clicking machines/tanks never pours Glacial Aether out of the Cryo-Saber
+            // Disallow external draining so right-clicking machines/tanks never pours
+            // Glacial Aether out of the Cryo-Saber
             return FluidStack.EMPTY;
         }
 

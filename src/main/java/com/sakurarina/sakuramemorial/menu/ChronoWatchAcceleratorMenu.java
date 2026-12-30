@@ -39,7 +39,7 @@ public class ChronoWatchAcceleratorMenu extends AbstractContainerMenu {
         if (be != null) {
             IItemHandler h = be.getUpgradeInventory().toItemHandler();
             for (int i = 0; i < ChronoWatchAcceleratorBlockEntity.UPGRADE_SLOTS; i++) {
-                addSlot(new SlotItemHandler(h, i, 52 + i * 18, 22) {
+                addSlot(new SlotItemHandler(h, i, 56 + i * 18, 22) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return ChronoWatchAcceleratorBlockEntity.isValidUpgradeCard(stack);
@@ -49,11 +49,11 @@ public class ChronoWatchAcceleratorMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 98 + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, 12 + col * 18, 118 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, 8 + col * 18, 156));
+            addSlot(new Slot(playerInv, col, 12 + col * 18, 176));
         }
     }
 

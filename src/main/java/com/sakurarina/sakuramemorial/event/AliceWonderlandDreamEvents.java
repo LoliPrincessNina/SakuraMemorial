@@ -5,6 +5,7 @@ import com.sakurarina.sakuramemorial.block.ModBlocks;
 import com.sakurarina.sakuramemorial.block.entity.SakuraWonderlandCoreBlockEntity;
 import com.sakurarina.sakuramemorial.entity.WhiteRabbitEntity;
 import com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandTier;
+import com.sakurarina.sakuramemorial.sound.ModSounds;
 import com.sakurarina.sakuramemorial.worldgen.ModWorldgen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -344,16 +345,16 @@ public final class AliceWonderlandDreamEvents {
         }
         player.getPersistentData().put(RETURN_TAG, ret);
 
-        player.level().playSound(null, player.blockPosition(),
-                SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.55F, 1.35F);
         player.changeDimension(new DimensionTransition(
                 target,
                 spawnVec,
                 Vec3.ZERO,
                 180.0F,
                 0.0F,
-                DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)
+                DimensionTransition.PLACE_PORTAL_TICKET
         ));
+        target.playSound(null, spawnVec.x, spawnVec.y, spawnVec.z,
+                ModSounds.WONDERLAND_ENTER.get(), SoundSource.PLAYERS, 0.95F, 1.0F);
         target.sendParticles(ParticleTypes.CHERRY_LEAVES,
                 spawnVec.x, spawnVec.y + 1.0, spawnVec.z, 36, 1.2, 1.0, 1.2, 0.08);
         player.displayClientMessage(
@@ -434,8 +435,10 @@ public final class AliceWonderlandDreamEvents {
                 Vec3.ZERO,
                 player.getYRot(),
                 player.getXRot(),
-                DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)
+                DimensionTransition.PLACE_PORTAL_TICKET
         ));
+        target.playSound(null, dest.x, dest.y, dest.z,
+                ModSounds.WONDERLAND_EXIT.get(), SoundSource.PLAYERS, 0.95F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.wonderland.dream_woke")
                         .withStyle(ChatFormatting.AQUA),

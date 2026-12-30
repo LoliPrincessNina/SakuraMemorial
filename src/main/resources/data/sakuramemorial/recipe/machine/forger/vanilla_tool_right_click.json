@@ -1,0 +1,39 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_axe",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_shovel",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond_hoe",
+      "count": 1
+    },
+    {
+      "item": "minecraft:shears",
+      "count": 1
+    },
+    {
+      "item": "minecraft:brush",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "sakuramemorial:vanilla_tool_right_click"
+      }
+    }
+  ]
+}

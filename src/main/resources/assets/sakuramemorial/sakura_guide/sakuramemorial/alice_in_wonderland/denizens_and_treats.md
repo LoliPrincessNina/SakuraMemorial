@@ -68,4 +68,4 @@ item_ids:
 - **Vorpal Sword**: Crafted from **Jabberwock** drops; deals **2.5×** damage to the Jabberwock, triggers **Snicker-Snack** bonus strikes every 3rd hit (guaranteeing skull drops), and dashes forward on right-click!
 - **White Queen's Crown Charm**: Awarded by the **Chess Promotion Pedestal**; right-click (60s cooldown) to cleanse debuffs, heal 12 HP, and gain Absorption III + Speed II.
 - **Flamingo Croquet Mallet & Hedgehog Ball**: Place a **Croquet Hedgehog** and swat or right-click it with the **Flamingo Mallet** to bowl through enemies or shoot it through golden croquet wickets for Speed II, Luck, and a crystal! *(Sneak + empty-hand right-click picks the hedgehog right back up!)*
-- **Author Fumo Plushie**: A cute sitting keepsake plush crafted in the **Sakura Forger**. Place it as a decoration (right-click to toggle gentle spinning and bounce!) or wear it right on your head!
+- **Author Fumo Plushie**: A cute sitting keepsake plush crafted in the **Sakura Forger**. Place it as a decoration (right-click to toggle gentle spinning and bounce!), or wear it right on your **helmet slot** or **Curios head / cosmetic head slot**!

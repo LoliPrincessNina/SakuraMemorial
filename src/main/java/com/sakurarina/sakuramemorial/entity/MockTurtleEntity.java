@@ -5,7 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,7 +24,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 /**
- * The weeping Mock Turtle of the Lobster Quadrille Cove — sheds gentle tears and
+ * The weeping Mock Turtle of the Lobster Quadrille Cove — sheds gentle tears
+ * and
  * shares bowls of shimmering "Beautiful Soup" in exchange for seaside treats.
  */
 public class MockTurtleEntity extends PathfinderMob {
@@ -44,7 +44,8 @@ public class MockTurtleEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(3, new com.sakurarina.sakuramemorial.entity.ai.WonderlandSmartReturnHomeGoal(this, 0.85D));
+        this.goalSelector.addGoal(3,
+                new com.sakurarina.sakuramemorial.entity.ai.WonderlandSmartReturnHomeGoal(this, 0.85D));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.7D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
@@ -90,9 +91,11 @@ public class MockTurtleEntity extends PathfinderMob {
             }
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 2400, 0));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0));
-            sl.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 1.05F);
-            sl.playSound(null, this.blockPosition(), SoundEvents.DOLPHIN_SPLASH, SoundSource.NEUTRAL, 0.5F, 1.2F);
-            sl.sendParticles(ParticleTypes.NAUTILUS, this.getX(), this.getY() + 0.8, this.getZ(), 14, 0.4, 0.4, 0.4, 0.04);
+            sl.playSound(null, this.blockPosition(),
+                    com.sakurarina.sakuramemorial.sound.ModSounds.MOCK_TURTLE_SPLASH.get(), SoundSource.NEUTRAL, 0.9F,
+                    1.0F);
+            sl.sendParticles(ParticleTypes.NAUTILUS, this.getX(), this.getY() + 0.8, this.getZ(), 14, 0.4, 0.4, 0.4,
+                    0.04);
             player.displayClientMessage(
                     Component.translatable("message.sakuramemorial.wonderland.mock_turtle_soup")
                             .withStyle(ChatFormatting.AQUA),
@@ -101,11 +104,16 @@ public class MockTurtleEntity extends PathfinderMob {
         }
         player.displayClientMessage(
                 Component.translatable(this.random.nextBoolean()
-                                ? "message.sakuramemorial.wonderland.mock_turtle_quote_1"
-                                : "message.sakuramemorial.wonderland.mock_turtle_quote_2")
+                        ? "message.sakuramemorial.wonderland.mock_turtle_quote_1"
+                        : "message.sakuramemorial.wonderland.mock_turtle_quote_2")
                         .withStyle(ChatFormatting.DARK_AQUA),
                 true);
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return com.sakurarina.sakuramemorial.sound.ModSounds.MOCK_TURTLE_DEATH.get();
     }
 
     @Override

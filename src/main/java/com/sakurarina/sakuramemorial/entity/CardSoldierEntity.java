@@ -58,7 +58,8 @@ public class CardSoldierEntity extends PathfinderMob {
 
     private boolean summonedMinion = false;
     @Nullable
-    private UUID captainOfQueenId = null;
+    private UUID summonerQueenId = null;
+    private boolean royalCaptain = false;
 
     public CardSoldierEntity(EntityType<? extends CardSoldierEntity> entityType, Level level) {
         super(entityType, level);
@@ -97,10 +98,15 @@ public class CardSoldierEntity extends PathfinderMob {
     }
 
     public void markAsSummonedMinion(@Nullable UUID queenId) {
+        markAsSummonedMinion(queenId, queenId != null);
+    }
+
+    public void markAsSummonedMinion(@Nullable UUID queenId, boolean captain) {
         this.summonedMinion = true;
-        this.captainOfQueenId = queenId;
+        this.summonerQueenId = queenId;
+        this.royalCaptain = captain;
         this.setPersistenceRequired();
-        if (queenId != null) {
+        if (captain) {
             var maxHp = this.getAttribute(Attributes.MAX_HEALTH);
             if (maxHp != null && maxHp.getBaseValue() < 40.0D) {
                 maxHp.setBaseValue(40.0D);
@@ -118,7 +124,11 @@ public class CardSoldierEntity extends PathfinderMob {
     }
 
     public boolean isCaptainOf(UUID queenId) {
-        return queenId.equals(this.captainOfQueenId);
+        return this.royalCaptain && queenId.equals(this.summonerQueenId);
+    }
+
+    public boolean isMinionOf(UUID queenId) {
+        return this.summonedMinion && (this.summonerQueenId == null || queenId.equals(this.summonerQueenId));
     }
 
     @Override
@@ -139,7 +149,7 @@ public class CardSoldierEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, true));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false));
         this.goalSelector.addGoal(3, new PaintWhiteRosesGoal(this));
         this.goalSelector.addGoal(4, new com.sakurarina.sakuramemorial.entity.ai.WonderlandSmartReturnHomeGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.85D));
@@ -183,14 +193,33 @@ public class CardSoldierEntity extends PathfinderMob {
             if (pt > 0) {
                 setPaintingTicks(pt - 1);
             }
-            if (this.summonedMinion && this.captainOfQueenId != null
-                    && this.tickCount % 10 == 0 && this.getTarget() == null
-                    && this.level() instanceof ServerLevel sl) {
-                Entity q = sl.getEntity(this.captainOfQueenId);
-                if (q instanceof QueenOfHeartsEntity queen && queen.isAlive()) {
-                    LivingEntity qt = queen.getTarget();
-                    if (qt != null && qt.isAlive()) {
-                        this.setTarget(qt);
+            if (this.tickCount % 20 == 0 && this.level() instanceof ServerLevel sl) {
+                if (this.summonedMinion && this.summonerQueenId != null) {
+                    Entity q = sl.getEntity(this.summonerQueenId);
+                    if (!(q instanceof QueenOfHeartsEntity queen && queen.isAlive() && queen.isCombatActive(sl))) {
+                        this.discard();
+                        return;
+                    }
+                    if (this.royalCaptain && this.getTarget() == null) {
+                        LivingEntity qt = queen.getTarget();
+                        if (qt != null && qt.isAlive()) {
+                            this.setTarget(qt);
+                        }
+                    }
+                }
+                LivingEntity curTarget = this.getTarget();
+                if (curTarget != null) {
+                    boolean tooFar = !curTarget.isAlive() || this.distanceToSqr(curTarget) > 28.0D * 28.0D;
+                    if (!tooFar && !this.summonedMinion
+                            && com.sakurarina.sakuramemorial.entity.ai.WonderlandHomeHelper.hasBoundHome(this)) {
+                        BlockPos home = com.sakurarina.sakuramemorial.entity.ai.WonderlandHomeHelper.getHomePos(this);
+                        if (curTarget.distanceToSqr(home.getX() + 0.5D, home.getY(), home.getZ() + 0.5D) > 30.0D * 30.0D) {
+                            tooFar = true;
+                        }
+                    }
+                    if (tooFar) {
+                        this.setTarget(null);
+                        this.getNavigation().stop();
                     }
                 }
             }
@@ -202,8 +231,9 @@ public class CardSoldierEntity extends PathfinderMob {
         super.addAdditionalSaveData(tag);
         tag.putInt("Suit", getSuit());
         tag.putBoolean("SummonedMinion", this.summonedMinion);
-        if (this.captainOfQueenId != null) {
-            tag.putUUID("CaptainOfQueen", this.captainOfQueenId);
+        tag.putBoolean("RoyalCaptain", this.royalCaptain);
+        if (this.summonerQueenId != null) {
+            tag.putUUID("SummonerQueen", this.summonerQueenId);
         }
     }
 
@@ -212,10 +242,15 @@ public class CardSoldierEntity extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         setSuit(tag.getInt("Suit"));
         this.summonedMinion = tag.getBoolean("SummonedMinion");
-        if (tag.hasUUID("CaptainOfQueen")) {
-            this.captainOfQueenId = tag.getUUID("CaptainOfQueen");
+        if (tag.hasUUID("SummonerQueen")) {
+            this.summonerQueenId = tag.getUUID("SummonerQueen");
+            this.royalCaptain = tag.getBoolean("RoyalCaptain");
+        } else if (tag.hasUUID("CaptainOfQueen")) {
+            this.summonerQueenId = tag.getUUID("CaptainOfQueen");
+            this.royalCaptain = true;
         } else {
-            this.captainOfQueenId = null;
+            this.summonerQueenId = null;
+            this.royalCaptain = false;
         }
     }
 
@@ -232,7 +267,7 @@ public class CardSoldierEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.BOOK_PAGE_TURN;
+        return com.sakurarina.sakuramemorial.sound.ModSounds.CARD_SOLDIER_DEATH.get();
     }
 
     /**
@@ -242,12 +277,35 @@ public class CardSoldierEntity extends PathfinderMob {
         private final CardSoldierEntity soldier;
         @Nullable
         private BlockPos targetRose;
-        private int scanCooldown = 20;
+        private int scanCooldown = 40;
         private int paintTimer = 0;
+        private int repathCooldown = 0;
+        private int tryTicks = 0;
+        private final long[] failedRosePos = new long[6];
+        private final int[] failedRoseExpire = new int[6];
+        private int failCursor = 0;
 
         PaintWhiteRosesGoal(CardSoldierEntity soldier) {
             this.soldier = soldier;
             this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private void markFailed(BlockPos pos) {
+            this.failedRosePos[this.failCursor] = pos.asLong();
+            this.failedRoseExpire[this.failCursor] = this.soldier.tickCount + 300;
+            this.failCursor = (this.failCursor + 1) % this.failedRosePos.length;
+            this.targetRose = null;
+        }
+
+        private boolean isRecentlyFailed(BlockPos pos) {
+            long packed = pos.asLong();
+            int now = this.soldier.tickCount;
+            for (int i = 0; i < this.failedRosePos.length; i++) {
+                if (this.failedRosePos[i] == packed && now < this.failedRoseExpire[i]) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override
@@ -262,7 +320,7 @@ public class CardSoldierEntity extends PathfinderMob {
             if (--this.scanCooldown > 0) {
                 return false;
             }
-            this.scanCooldown = 40 + soldier.getRandom().nextInt(30);
+            this.scanCooldown = 70 + soldier.getRandom().nextInt(50);
             this.targetRose = findNearestUnpaintedRose();
             return this.targetRose != null;
         }
@@ -279,9 +337,13 @@ public class CardSoldierEntity extends PathfinderMob {
         @Override
         public void start() {
             this.paintTimer = 0;
+            this.tryTicks = 0;
+            this.repathCooldown = 25;
             if (this.targetRose != null) {
-                soldier.getNavigation().moveTo(
-                        this.targetRose.getX() + 0.5, this.targetRose.getY(), this.targetRose.getZ() + 0.5, 0.95D);
+                if (!soldier.getNavigation().moveTo(
+                        this.targetRose.getX() + 0.5, this.targetRose.getY(), this.targetRose.getZ() + 0.5, 0.95D)) {
+                    markFailed(this.targetRose);
+                }
             }
         }
 
@@ -290,12 +352,20 @@ public class CardSoldierEntity extends PathfinderMob {
             if (this.targetRose == null) {
                 return;
             }
+            this.tryTicks++;
+            if (this.tryTicks > 100) {
+                markFailed(this.targetRose);
+                return;
+            }
             double distSq = soldier.distanceToSqr(
                     this.targetRose.getX() + 0.5, this.targetRose.getY(), this.targetRose.getZ() + 0.5);
             if (distSq > 3.6D) {
-                if (soldier.getNavigation().isDone()) {
-                    soldier.getNavigation().moveTo(
-                            this.targetRose.getX() + 0.5, this.targetRose.getY(), this.targetRose.getZ() + 0.5, 0.95D);
+                if (--this.repathCooldown <= 0 && soldier.getNavigation().isDone()) {
+                    this.repathCooldown = 25;
+                    if (!soldier.getNavigation().moveTo(
+                            this.targetRose.getX() + 0.5, this.targetRose.getY(), this.targetRose.getZ() + 0.5, 0.95D)) {
+                        markFailed(this.targetRose);
+                    }
                 }
                 return;
             }
@@ -337,7 +407,7 @@ public class CardSoldierEntity extends PathfinderMob {
                 for (int dz = -8; dz <= 8; dz++) {
                     for (int dy = -2; dy <= 2; dy++) {
                         cursor.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
-                        if (isPaintableRose(soldier.level().getBlockState(cursor))) {
+                        if (!isRecentlyFailed(cursor) && isPaintableRose(soldier.level().getBlockState(cursor))) {
                             double dSq = center.distSqr(cursor);
                             if (dSq < bestDistSq) {
                                 bestDistSq = dSq;

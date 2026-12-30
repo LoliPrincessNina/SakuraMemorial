@@ -109,6 +109,11 @@ public class MemorialRiuriArmorItem extends ArmorItem implements IAEItemPowerSto
     }
 
     @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public void setDamage(ItemStack stack, int damage) {
         // AE-powered armor never takes durability damage
     }
@@ -224,6 +229,11 @@ public class MemorialRiuriArmorItem extends ArmorItem implements IAEItemPowerSto
         int pulseInterval = com.sakurarina.sakuramemorial.config.SakuraServerConfig
                 .getWirelessRefillIntervalTicks();
         if (serverLevel.getGameTime() % pulseInterval != 0) {
+            return;
+        }
+        // Seal wireless AE armor recharging inside active prohibition Queen's Castles
+        if (entity != null && com.sakurarina.sakuramemorial.worlddata.WonderlandCastleSavedData
+                .isInActiveProhibitionCastle(serverLevel, entity.blockPosition())) {
             return;
         }
 

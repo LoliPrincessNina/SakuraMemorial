@@ -5876,6 +5876,20 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .output(ModBlocks.AUTHOR_FUMO.get(), 1)
                                 .energy(2_000.0).time(60)
                                 .save(output, machineRecipeId("forger/author_fumo"));
+
+                // Royal Hedge: survival crafting recipe from Wonderland leaves & red rose
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.DECORATIONS, ModBlocks.ROYAL_HEDGE.get(), 8)
+                                .pattern(" L ")
+                                .pattern("LRL")
+                                .pattern(" L ")
+                                .define('L', net.minecraft.world.item.crafting.Ingredient.of(
+                                                ModBlocks.TUMTUM_LEAVES.get(),
+                                                ModBlocks.TEA_BLOSSOM_LEAVES.get(),
+                                                Items.CHERRY_LEAVES))
+                                .define('R', ModBlocks.WONDERLAND_RED_ROSE.get())
+                                .unlockedBy("has_red_rose", has(ModBlocks.WONDERLAND_RED_ROSE.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/royal_hedge"));
         }
 
         private static void addWonderlandMeatCooking(

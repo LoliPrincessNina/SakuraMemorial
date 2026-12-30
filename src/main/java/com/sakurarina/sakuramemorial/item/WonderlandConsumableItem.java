@@ -64,7 +64,7 @@ public class WonderlandConsumableItem extends Item {
             case DRINK_ME -> food.nutrition(2).saturationModifier(0.4F).usingConvertsTo(Items.GLASS_BOTTLE);
             case BEAUTIFUL_SOUP -> food.nutrition(8).saturationModifier(0.9F).usingConvertsTo(Items.BOWL);
         }
-        return kind.style.applyTo(new Properties().stacksTo(16).food(food.build()));
+        return kind.style.applyTo(new Properties().stacksTo(64).food(food.build()));
     }
 
     @Override

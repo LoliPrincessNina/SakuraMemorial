@@ -24,7 +24,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -174,7 +173,8 @@ public class FourSuitCelestialAnchorBlockEntity extends BlockEntity implements I
         if (action.isTime) selectedTimeIdx = action.timeIndex();
         else selectedWeatherIdx = action.weatherIndex();
         action.applyToLevel(sl, true);
-        sl.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.85F, 1.2F);
+        sl.playSound(null, worldPosition,
+                com.sakurarina.sakuramemorial.sound.ModSounds.CHRONO_WEATHER_CAST.get(), SoundSource.BLOCKS, 0.95F, 1.0F);
         sl.sendParticles(ParticleTypes.END_ROD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 20, 0.5, 0.5, 0.5, 0.06);
         sp.displayClientMessage(Component.translatable("message.sakuramemorial.wonderland.celestial_applied", Component.translatable(action.translationKey)).withStyle(ChatFormatting.AQUA), true);
         setChanged();
@@ -213,7 +213,8 @@ public class FourSuitCelestialAnchorBlockEntity extends BlockEntity implements I
         act.applyToLevel(sl, true);
         updateBlockState();
         setChanged();
-        sl.playSound(null, worldPosition, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.9F, 1.35F);
+        sl.playSound(null, worldPosition,
+                com.sakurarina.sakuramemorial.sound.ModSounds.MACHINE_INTERACT.get(), SoundSource.BLOCKS, 0.95F, 1.0F);
         sp.displayClientMessage(Component.translatable("message.sakuramemorial.wonderland.anchor_locked",
                 Component.translatable(act.translationKey)).withStyle(ChatFormatting.GOLD), true);
     }

@@ -451,6 +451,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.FENCE_GATES).add(ModBlocks.TUMTUM_FENCE_GATE.get());
         tag(BlockTags.WOODEN_DOORS).add(ModBlocks.TUMTUM_DOOR.get());
         tag(BlockTags.DOORS).add(ModBlocks.TUMTUM_DOOR.get());
+        tag(BlockTags.MOB_INTERACTABLE_DOORS).add(ModBlocks.TUMTUM_DOOR.get());
         tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get());
         tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.LOOKING_GLASS_BLOCK.get());

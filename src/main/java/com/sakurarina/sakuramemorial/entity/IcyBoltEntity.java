@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -37,9 +36,11 @@ import java.util.UUID;
 /**
  * Homing Ice Qi Bolt (追蹤冰氣彈) fired by {@link IcyEntity}.
  * <ul>
- *     <li>Deals {@value #BASE_DAMAGE} freezing damage ({@link DamageTypes#FREEZE}).</li>
- *     <li>Smoothly tracks valid targets; can NEVER hit Icy's master.</li>
- *     <li>Tagged in {@code #sakuramemorial:ice_projectiles} so hitting an Icy heals her instead of deflecting.</li>
+ * <li>Deals {@value #BASE_DAMAGE} freezing damage
+ * ({@link DamageTypes#FREEZE}).</li>
+ * <li>Smoothly tracks valid targets; can NEVER hit Icy's master.</li>
+ * <li>Tagged in {@code #sakuramemorial:ice_projectiles} so hitting an Icy heals
+ * her instead of deflecting.</li>
  * </ul>
  */
 public class IcyBoltEntity extends Projectile {
@@ -50,10 +51,10 @@ public class IcyBoltEntity extends Projectile {
     private static final double HOMING_TURN_RATE = 0.24D;
     private static final double AUTO_ACQUIRE_RANGE = 12.0D;
 
-    private static final DustParticleOptions ICE_TRAIL_CYAN =
-            new DustParticleOptions(new Vector3f(0.32F, 0.88F, 1.00F), 0.95F);
-    private static final DustParticleOptions ICE_TRAIL_WHITE =
-            new DustParticleOptions(new Vector3f(0.84F, 0.96F, 1.00F), 0.75F);
+    private static final DustParticleOptions ICE_TRAIL_CYAN = new DustParticleOptions(new Vector3f(0.32F, 0.88F, 1.00F),
+            0.95F);
+    private static final DustParticleOptions ICE_TRAIL_WHITE = new DustParticleOptions(
+            new Vector3f(0.84F, 0.96F, 1.00F), 0.75F);
 
     @Nullable
     private UUID masterUUID;
@@ -240,13 +241,13 @@ public class IcyBoltEntity extends Projectile {
             this.cachedTarget = null;
         }
 
-        // Auto-acquire nearest hostile target (for exit barrage bolts or if previous target died)
+        // Auto-acquire nearest hostile target (for exit barrage bolts or if previous
+        // target died)
         AABB box = this.getBoundingBox().inflate(AUTO_ACQUIRE_RANGE);
         List<LivingEntity> candidates = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
                 box,
-                this::isValidAutoAcquireTarget
-        );
+                this::isValidAutoAcquireTarget);
         if (candidates.isEmpty()) {
             return null;
         }
@@ -332,8 +333,7 @@ public class IcyBoltEntity extends Projectile {
                     serverLevel.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                             .getHolderOrThrow(DamageTypes.FREEZE),
                     this,
-                    cause
-            );
+                    cause);
             boolean hurt = target.hurt(frostSource, this.damage);
             if (hurt && target instanceof LivingEntity living && !(living instanceof IcyEntity) && living.isAlive()) {
                 boolean skipQueenFreeze = living instanceof QueenOfHeartsEntity
@@ -361,7 +361,7 @@ public class IcyBoltEntity extends Projectile {
         serverLevel.sendParticles(ICE_TRAIL_CYAN, loc.x, loc.y, loc.z, 8, 0.18, 0.18, 0.18, 0.0);
         serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, loc.x, loc.y, loc.z, 6, 0.2, 0.2, 0.2, 0.05);
         serverLevel.playSound(null, loc.x, loc.y, loc.z,
-                SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.35F, 1.75F);
+                com.sakurarina.sakuramemorial.sound.ModSounds.ICY_BOLT_HIT.get(), SoundSource.NEUTRAL, 0.55F, 1.05F);
     }
 
     @Override

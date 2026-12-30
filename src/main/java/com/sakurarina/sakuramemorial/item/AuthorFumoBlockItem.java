@@ -1,5 +1,6 @@
 package com.sakurarina.sakuramemorial.item;
 
+import com.sakurarina.sakuramemorial.block.AuthorFumoBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,6 +23,21 @@ public class AuthorFumoBlockItem extends SakuraNameStyle.StyledBlockItem impleme
     @Override
     public EquipmentSlot getEquipmentSlot() {
         return EquipmentSlot.HEAD;
+    }
+
+    @Override
+    public Component getStaticGradientName(ItemStack stack) {
+        return SakuraNameStyle.WONDERLAND_CORE.apply(AuthorFumoBlock.resolveRawFumoName());
+    }
+
+    @Override
+    public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
+        return SakuraNameStyle.WONDERLAND_CORE.applyDynamic(AuthorFumoBlock.resolveRawFumoName(), italic);
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return getStaticGradientName(stack);
     }
 
     @Override

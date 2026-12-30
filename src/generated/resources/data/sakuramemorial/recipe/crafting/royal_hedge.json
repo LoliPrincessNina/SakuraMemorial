@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": [
+      {
+        "item": "sakuramemorial:tumtum_leaves"
+      },
+      {
+        "item": "sakuramemorial:tea_blossom_leaves"
+      },
+      {
+        "item": "minecraft:cherry_leaves"
+      }
+    ],
+    "R": {
+      "item": "sakuramemorial:wonderland_red_rose"
+    }
+  },
+  "pattern": [
+    " L ",
+    "LRL",
+    " L "
+  ],
+  "result": {
+    "count": 8,
+    "id": "sakuramemorial:royal_hedge"
+  }
+}

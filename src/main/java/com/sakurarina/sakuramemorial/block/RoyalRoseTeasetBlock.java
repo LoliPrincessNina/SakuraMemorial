@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,7 +31,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Royal Rose Porcelain Tea Set souvenir found exclusively in the Queen of Hearts' Castle
+ * Royal Rose Porcelain Tea Set souvenir found exclusively in the Queen of
+ * Hearts' Castle
  * 0.5x shrinking keyhole vault.
  */
 public class RoyalRoseTeasetBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
@@ -82,7 +82,7 @@ public class RoyalRoseTeasetBlock extends HorizontalDirectionalBlock implements 
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor,
-                                     LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -96,10 +96,10 @@ public class RoyalRoseTeasetBlock extends HorizontalDirectionalBlock implements 
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                               Player player, BlockHitResult hitResult) {
+            Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && level instanceof ServerLevel sl) {
-            sl.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 0.85F, 1.75F);
-            sl.playSound(null, pos, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.95F, 1.4F);
+            sl.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.TEASET_CHIME.get(), SoundSource.BLOCKS, 0.95F, 1.0F);
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
             sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
                     pos.getX() + 0.5, pos.getY() + 0.72, pos.getZ() + 0.5, 4, 0.12, 0.15, 0.12, 0.015);

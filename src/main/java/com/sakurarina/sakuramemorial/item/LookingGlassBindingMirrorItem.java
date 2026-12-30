@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -62,7 +61,8 @@ public class LookingGlassBindingMirrorItem extends Item {
                 LookingGlassBindData data = stack.get(ModDataComponents.LOOKING_GLASS_BIND_TARGET.get());
                 if (data != null) {
                     mirror.bindMaster(data.pos(), data.partSideIndex(), data.targetName());
-                    level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.35F);
+                    level.playSound(null, pos,
+                            com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.9F, 1.05F);
                     player.displayClientMessage(
                             Component.translatable(mirror.isMasterValid()
                                             ? "message.sakuramemorial.wonderland.mirror_bound_online"
@@ -116,7 +116,8 @@ public class LookingGlassBindingMirrorItem extends Item {
                 if (!level.isClientSide) {
                     stack.set(ModDataComponents.LOOKING_GLASS_BIND_TARGET.get(),
                             new LookingGlassBindData(GlobalPos.of(level.dimension(), pos), partSide, targetName));
-                    level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.5F);
+                    level.playSound(null, pos,
+                            com.sakurarina.sakuramemorial.sound.ModSounds.MEMORY_CARD_BIND.get(), SoundSource.PLAYERS, 0.85F, 0.96F);
                     player.displayClientMessage(
                             Component.translatable("message.sakuramemorial.wonderland.mirror_recorded",
                                     targetName, pos.getX(), pos.getY(), pos.getZ())

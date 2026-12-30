@@ -90,7 +90,8 @@ public class ChessPromotionPedestalBlock extends Block {
                     sp.drop(charm, false);
                 }
             }
-            sl.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.15F);
+            sl.playSound(null, pos,
+                    com.sakurarina.sakuramemorial.sound.ModSounds.WHITE_QUEEN_CROWN.get(), SoundSource.PLAYERS, 1.0F, 1.05F);
             sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING,
                     pos.getX() + 0.5, pos.getY() + 1.4, pos.getZ() + 0.5, 42, 0.8, 0.8, 0.8, 0.25);
             sp.sendSystemMessage(

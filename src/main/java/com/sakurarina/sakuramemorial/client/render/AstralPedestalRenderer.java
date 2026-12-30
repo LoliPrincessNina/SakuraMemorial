@@ -75,15 +75,20 @@ public class AstralPedestalRenderer implements BlockEntityRenderer<AstralPedesta
         float angle = be.updateAndGetClientAngle(timeTicks);
         float bob = be.getClientBobOffset();
 
+        // Weapons & tools with internal fluid tanks (e.g. Cryo Saber holding Glacial Aether)
+        // must render as their actual item model instead of a fluid micro-cube.
+        boolean suppressContainerCube = stack.getItem() instanceof com.sakurarina.sakuramemorial.item.CryoSaberItem
+                || stack.getItem() instanceof net.minecraft.world.item.TieredItem;
+
         // Priority 1: Non-empty Fluid Container
-        FluidVisual fluidVisual = resolveContainedFluid(stack);
+        FluidVisual fluidVisual = suppressContainerCube ? null : resolveContainedFluid(stack);
         if (fluidVisual != null) {
             renderGlowingMicroCube(poseStack, bufferSource, fluidVisual.sprite(), fluidVisual.argbColor(), angle, bob);
             return;
         }
 
         // Priority 2: Non-empty Mekanism Chemical Container (soft-compat)
-        if (ModList.get().isLoaded("mekanism")) {
+        if (!suppressContainerCube && ModList.get().isLoaded("mekanism")) {
             AstralPedestalMekanismCompat.ChemicalVisual chemVisual =
                     AstralPedestalMekanismCompat.resolveContainedChemical(stack);
             if (chemVisual != null) {

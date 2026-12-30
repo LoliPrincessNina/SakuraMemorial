@@ -16,5 +16,203 @@
         "volume": 0.45
       }
     ]
+  },
+  "music.queen_phase1": {
+    "sounds": [
+      {
+        "name": "sakuramemorial:music/queen_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "music.queen_phase2": {
+    "sounds": [
+      {
+        "name": "sakuramemorial:music/queen_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "music.queen_phase3": {
+    "sounds": [
+      {
+        "name": "sakuramemorial:music/queen_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "sfx.wonderland.enter": {
+    "sounds": [ "sakuramemorial:sfx/wonderland_enter" ]
+  },
+  "sfx.wonderland.exit": {
+    "sounds": [ "sakuramemorial:sfx/wonderland_exit" ]
+  },
+  "sfx.wonderland.shrink": {
+    "sounds": [ "sakuramemorial:sfx/wonderland_shrink" ]
+  },
+  "sfx.wonderland.grow": {
+    "sounds": [ "sakuramemorial:sfx/wonderland_grow" ]
+  },
+  "sfx.wonderland.keyhole_unlock": {
+    "sounds": [ "sakuramemorial:sfx/keyhole_unlock" ]
+  },
+  "sfx.wonderland.cheshire_phase": {
+    "sounds": [ "sakuramemorial:sfx/cheshire_phase" ]
+  },
+  "sfx.queen.summon": {
+    "sounds": [ "sakuramemorial:sfx/queen_summon" ]
+  },
+  "sfx.queen.card_shuffle": {
+    "sounds": [ "sakuramemorial:sfx/queen_card_shuffle" ]
+  },
+  "sfx.queen.card_throw": {
+    "sounds": [ "sakuramemorial:sfx/queen_card_throw" ]
+  },
+  "sfx.queen.chess_cast": {
+    "sounds": [ "sakuramemorial:sfx/queen_chess_cast" ]
+  },
+  "sfx.queen.chess_erupt": {
+    "sounds": [ "sakuramemorial:sfx/queen_chess_erupt" ]
+  },
+  "sfx.queen.guillotine_warn": {
+    "sounds": [ "sakuramemorial:sfx/queen_guillotine_warn" ]
+  },
+  "sfx.queen.guillotine_execute": {
+    "sounds": [ "sakuramemorial:sfx/queen_guillotine_execute" ]
+  },
+  "sfx.queen.reposition": {
+    "sounds": [ "sakuramemorial:sfx/queen_reposition" ]
+  },
+  "sfx.queen.shield_break": {
+    "sounds": [ "sakuramemorial:sfx/queen_shield_break" ]
+  },
+  "sfx.weapon.cryo_saber_slash": {
+    "sounds": [ "sakuramemorial:sfx/cryo_saber_slash" ]
+  },
+  "sfx.weapon.cryo_saber_burst": {
+    "sounds": [ "sakuramemorial:sfx/cryo_saber_burst" ]
+  },
+  "sfx.weapon.cryo_saber_parry": {
+    "sounds": [ "sakuramemorial:sfx/cryo_saber_parry" ]
+  },
+  "sfx.weapon.aurora_bow_shoot": {
+    "sounds": [ "sakuramemorial:sfx/aurora_bow_shoot" ]
+  },
+  "sfx.weapon.vorpal_sword_crit": {
+    "sounds": [ "sakuramemorial:sfx/vorpal_sword_crit" ]
+  },
+  "sfx.tool.omnitool_mode_switch": {
+    "sounds": [ "sakuramemorial:sfx/omnitool_mode_switch" ]
+  },
+  "sfx.tool.dreamwand_cast": {
+    "sounds": [ "sakuramemorial:sfx/dreamwand_cast" ]
+  },
+  "sfx.armor.shield_absorb": {
+    "sounds": [ "sakuramemorial:sfx/armor_shield_absorb" ]
+  },
+  "sfx.armor.memorial_totem_trigger": {
+    "sounds": [ "sakuramemorial:sfx/memorial_totem_trigger" ]
+  },
+  "sfx.icy.bolt_cast": {
+    "sounds": [ "sakuramemorial:sfx/icy_bolt_cast" ]
+  },
+  "sfx.icy.bolt_hit": {
+    "sounds": [ "sakuramemorial:sfx/icy_bolt_hit" ]
+  },
+  "sfx.icy.totem_trigger": {
+    "sounds": [ "sakuramemorial:sfx/icy_totem_trigger" ]
+  },
+  "sfx.curio.white_queen_crown": {
+    "sounds": [ "sakuramemorial:sfx/white_queen_crown" ]
+  },
+  "sfx.curio.pocket_watch_tick": {
+    "sounds": [ "sakuramemorial:sfx/pocket_watch_tick" ]
+  },
+  "sfx.curio.teaset_chime": {
+    "sounds": [ "sakuramemorial:sfx/teaset_chime" ]
+  },
+  "sfx.icy.summon": {
+    "sounds": [ "sakuramemorial:sfx/icy_summon" ]
+  },
+  "sfx.icy.recall": {
+    "sounds": [ "sakuramemorial:sfx/icy_recall" ]
+  },
+  "sfx.icy.heal": {
+    "sounds": [ "sakuramemorial:sfx/icy_heal" ]
+  },
+  "sfx.weapon.aurora_bow_charge": {
+    "sounds": [ "sakuramemorial:sfx/aurora_bow_charge" ]
+  },
+  "sfx.weapon.aurora_bow_thunder": {
+    "sounds": [ "sakuramemorial:sfx/aurora_bow_thunder" ]
+  },
+  "sfx.weapon.cryo_saber_charge": {
+    "sounds": [ "sakuramemorial:sfx/cryo_saber_charge" ]
+  },
+  "sfx.curio.author_fumo_pat": {
+    "sounds": [ "sakuramemorial:sfx/author_fumo_pat" ]
+  },
+  "sfx.curio.plush_squeak_chime": {
+    "sounds": [ "sakuramemorial:sfx/plush_squeak_chime" ]
+  },
+  "sfx.wonderland.mad_hatter_tea_gift": {
+    "sounds": [ "sakuramemorial:sfx/mad_hatter_tea_gift" ]
+  },
+  "sfx.wonderland.mock_turtle_splash": {
+    "sounds": [ "sakuramemorial:sfx/mock_turtle_splash" ]
+  },
+  "sfx.wonderland.jabberwock_breath": {
+    "sounds": [ "sakuramemorial:sfx/jabberwock_breath" ]
+  },
+  "sfx.icy.death": {
+    "sounds": [ "sakuramemorial:sfx/icy_death" ]
+  },
+  "sfx.queen.death": {
+    "sounds": [ "sakuramemorial:sfx/queen_death" ]
+  },
+  "sfx.wonderland.jabberwock_death": {
+    "sounds": [ "sakuramemorial:sfx/jabberwock_death" ]
+  },
+  "sfx.wonderland.card_soldier_death": {
+    "sounds": [ "sakuramemorial:sfx/card_soldier_death" ]
+  },
+  "sfx.wonderland.chess_piece_death": {
+    "sounds": [ "sakuramemorial:sfx/chess_piece_death" ]
+  },
+  "sfx.wonderland.blue_caterpillar_death": {
+    "sounds": [ "sakuramemorial:sfx/blue_caterpillar_death" ]
+  },
+  "sfx.wonderland.mad_hatter_death": {
+    "sounds": [ "sakuramemorial:sfx/mad_hatter_death" ]
+  },
+  "sfx.wonderland.dormouse_death": {
+    "sounds": [ "sakuramemorial:sfx/dormouse_death" ]
+  },
+  "sfx.wonderland.mock_turtle_death": {
+    "sounds": [ "sakuramemorial:sfx/mock_turtle_death" ]
+  },
+  "sfx.wonderland.chess_queen_death": {
+    "sounds": [ "sakuramemorial:sfx/chess_queen_death" ]
+  },
+  "sfx.tool.dreamwand_build_start": {
+    "sounds": [ "sakuramemorial:sfx/dreamwand_build_start" ]
+  },
+  "sfx.tool.dreamwand_build_complete": {
+    "sounds": [ "sakuramemorial:sfx/dreamwand_build_complete" ]
+  },
+  "sfx.tool.dreamwand_build_error": {
+    "sounds": [ "sakuramemorial:sfx/dreamwand_build_error" ]
+  },
+  "sfx.tool.memory_card_bind": {
+    "sounds": [ "sakuramemorial:sfx/memory_card_bind" ]
+  },
+  "sfx.tool.machine_interact": {
+    "sounds": [ "sakuramemorial:sfx/machine_interact" ]
+  },
+  "sfx.tool.chrono_weather_cast": {
+    "sounds": [ "sakuramemorial:sfx/chrono_weather_cast" ]
+  },
+  "sfx.tool.lectern_page_turn": {
+    "sounds": [ "sakuramemorial:sfx/lectern_page_turn" ]
   }
 }

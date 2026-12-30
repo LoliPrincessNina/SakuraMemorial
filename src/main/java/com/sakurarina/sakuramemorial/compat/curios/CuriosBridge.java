@@ -53,6 +53,19 @@ public final class CuriosBridge {
         }
     }
 
+    public static void registerClientRenderers() {
+        if (isLoaded()) {
+            CuriosClientCompat.registerRenderers();
+        }
+    }
+
+    public static boolean disableOmniToolPhaseInCurios(@Nullable ServerPlayer player) {
+        if (!isLoaded() || player == null) {
+            return false;
+        }
+        return CuriosCompat.disableOmniToolPhaseInCurios(player);
+    }
+
     public static boolean hasPoweredCryoSoul(@Nullable LivingEntity owner) {
         if (!isLoaded() || owner == null || ModItems.CRYO_SOUL == null) {
             return false;

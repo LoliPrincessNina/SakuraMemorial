@@ -6,7 +6,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -41,7 +40,8 @@ public class CheshirePhaseLinkerItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext ctx) {
         Level level = ctx.getLevel();
         Player player = ctx.getPlayer();
-        if (player == null) return InteractionResult.PASS;
+        if (player == null)
+            return InteractionResult.PASS;
         BlockPos pos = ctx.getClickedPos();
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof CheshirePhaseConnectorBlockEntity connector)) {
@@ -58,7 +58,9 @@ public class CheshirePhaseLinkerItem extends Item {
                             true);
                 } else {
                     stack.set(ModDataComponents.CHESHIRE_LINK_SOURCE.get(), GlobalPos.of(level.dimension(), pos));
-                    level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.4F);
+                    level.playSound(null, pos,
+                            com.sakurarina.sakuramemorial.sound.ModSounds.CHESHIRE_PHASE.get(), SoundSource.PLAYERS,
+                            0.85F, 0.95F);
                     player.displayClientMessage(
                             Component.translatable("message.sakuramemorial.wonderland.cheshire_recorded",
                                     pos.getX(), pos.getY(), pos.getZ())
@@ -87,7 +89,8 @@ public class CheshirePhaseLinkerItem extends Item {
                                         .withStyle(ChatFormatting.RED),
                                 true);
                     } else if (!level.isLoaded(source.pos())
-                            || !(level.getBlockEntity(source.pos()) instanceof CheshirePhaseConnectorBlockEntity other)) {
+                            || !(level
+                                    .getBlockEntity(source.pos()) instanceof CheshirePhaseConnectorBlockEntity other)) {
                         player.displayClientMessage(
                                 Component.translatable("message.sakuramemorial.wonderland.cheshire_source_missing")
                                         .withStyle(ChatFormatting.RED),
@@ -96,8 +99,9 @@ public class CheshirePhaseLinkerItem extends Item {
                     } else {
                         other.linkWith(connector);
                         stack.remove(ModDataComponents.CHESHIRE_LINK_SOURCE.get());
-                        level.playSound(null, pos, SoundEvents.CAT_PURR, SoundSource.PLAYERS, 0.9F, 1.15F);
-                        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.4F);
+                        level.playSound(null, pos,
+                                com.sakurarina.sakuramemorial.sound.ModSounds.CHESHIRE_PHASE.get(), SoundSource.PLAYERS,
+                                0.95F, 1.05F);
                         player.displayClientMessage(
                                 Component.translatable("message.sakuramemorial.wonderland.cheshire_linked",
                                         String.format("%.1f", dist), maxRange)

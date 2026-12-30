@@ -50,6 +50,11 @@ public class RedQueenEntity extends PathfinderMob {
     }
 
     @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return com.sakurarina.sakuramemorial.sound.ModSounds.CHESS_QUEEN_DEATH.get();
+    }
+
+    @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
     }

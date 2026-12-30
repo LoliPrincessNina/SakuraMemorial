@@ -14,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -62,15 +61,23 @@ import java.util.Locale;
 /**
  * AE-powered Memorial Staff (幻憶手杖):
  * - Max energy: 1,024,000 AE (1,024 uses at 1,000 AE per harvested block)
- * - Starts at 0 AE when crafted; never takes vanilla durability damage or breaks.
+ * - Starts at 0 AE when crafted; never takes vanilla durability damage or
+ * breaks.
  * - Right-Click or Shift + Right-Click harvests:
- *   1. Unbreakable / special blocks (Budding blocks, Bedrock, Reinforced Deepslate, End Portal Frame,
- *      Spawners, Trial Spawners, Vaults, AE2LT Firmament Conversion Core, cross-mod special blocks).
- *   2. Any vanilla or modded block that requires Silk Touch to obtain intact (Glass, Ice, Ores,
- *      Sea Lantern, Glowstone, Sculk, Ender Chest, Beehive, Crystal Buds/Clusters, etc.).
- * - Supports 26-neighbor (3x3x3 including diagonals) BFS chain harvesting (default OFF, default limit 64,
- *   configurable 1..1024 via Right-Click / Shift + Right-Click air; holding Ctrl forces chain harvesting
- *   without altering the persisted toggle), deducting 1,000 AE per actually harvested block.
+ * 1. Unbreakable / special blocks (Budding blocks, Bedrock, Reinforced
+ * Deepslate, End Portal Frame,
+ * Spawners, Trial Spawners, Vaults, AE2LT Firmament Conversion Core, cross-mod
+ * special blocks).
+ * 2. Any vanilla or modded block that requires Silk Touch to obtain intact
+ * (Glass, Ice, Ores,
+ * Sea Lantern, Glowstone, Sculk, Ender Chest, Beehive, Crystal Buds/Clusters,
+ * etc.).
+ * - Supports 26-neighbor (3x3x3 including diagonals) BFS chain harvesting
+ * (default OFF, default limit 64,
+ * configurable 1..1024 via Right-Click / Shift + Right-Click air; holding Ctrl
+ * forces chain harvesting
+ * without altering the persisted toggle), deducting 1,000 AE per actually
+ * harvested block.
  */
 public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
 
@@ -113,7 +120,8 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
     }
 
     /**
-     * Intercepts Right-Click and Shift + Right-Click on harvestable blocks (special targets + Silk Touch targets)
+     * Intercepts Right-Click and Shift + Right-Click on harvestable blocks (special
+     * targets + Silk Touch targets)
      * before interactive blocks like Ender Chests or Beehives open their UI.
      */
     @Override
@@ -128,7 +136,8 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
         BlockState state = level.getBlockState(pos);
         Block block = state.getBlock();
         if (state.isAir()
-                || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper.isProtectedFromStaffAndWand(level, pos, state)) {
+                || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper.isProtectedFromStaffAndWand(level, pos,
+                        state)) {
             return InteractionResult.PASS;
         }
 
@@ -167,8 +176,7 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
                 player.displayClientMessage(
                         Component.translatable("message.sakuramemorial.memorial_staff.no_energy")
                                 .withStyle(ChatFormatting.RED),
-                        true
-                );
+                        true);
                 return InteractionResult.FAIL;
             }
         }
@@ -190,7 +198,8 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
             }
             BlockState targetState = serverLevel.getBlockState(targetPos);
             if (targetState.getBlock() != block
-                    || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper.isProtectedFromStaffAndWand(serverLevel, targetPos, targetState)) {
+                    || com.sakurarina.sakuramemorial.util.UnbreakableBlockHelper
+                            .isProtectedFromStaffAndWand(serverLevel, targetPos, targetState)) {
                 continue;
             }
 
@@ -249,43 +258,44 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
             player.displayClientMessage(
                     Component.translatable("message.sakuramemorial.memorial_staff.harvested_chain", harvested)
                             .withStyle(ChatFormatting.AQUA),
-                    true
-            );
+                    true);
         }
 
-        serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.15F);
+        serverLevel.playSound(null, pos,
+                com.sakurarina.sakuramemorial.sound.ModSounds.DREAMWAND_CAST.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
         return InteractionResult.CONSUME;
     }
 
     /**
-     * 26-neighbor (3x3x3 including diagonals) BFS traversal via {@link ChainMiningHelper}:
-     * collects up to {@code maxTargets} connected identical blocks strictly within already-loaded chunks.
+     * 26-neighbor (3x3x3 including diagonals) BFS traversal via
+     * {@link ChainMiningHelper}:
+     * collects up to {@code maxTargets} connected identical blocks strictly within
+     * already-loaded chunks.
      */
     public static List<BlockPos> collectChainBlocks(
             Level level,
             BlockPos originPos,
             Block targetBlock,
-            int maxTargets
-    ) {
+            int maxTargets) {
         return ChainMiningHelper.collectBfs(
                 level,
                 originPos,
                 maxTargets,
                 true,
-                pos -> level.getBlockState(pos).getBlock() == targetBlock
-        );
+                pos -> level.getBlockState(pos).getBlock() == targetBlock);
     }
 
     /**
-     * Dynamically tests on the server whether {@code state} requires Silk Touch to drop itself intact.
-     * Returns the enchanted Silk Touch dummy tool if true, or {@link ItemStack#EMPTY} otherwise.
+     * Dynamically tests on the server whether {@code state} requires Silk Touch to
+     * drop itself intact.
+     * Returns the enchanted Silk Touch dummy tool if true, or
+     * {@link ItemStack#EMPTY} otherwise.
      */
     private static ItemStack resolveSilkTouchToolIfRequired(
             ServerLevel level,
             BlockPos pos,
             BlockState state,
-            Item dropItem
-    ) {
+            Item dropItem) {
         if (state.getDestroySpeed(level, pos) < 0.0F) {
             return ItemStack.EMPTY;
         }
@@ -301,7 +311,8 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
             return ItemStack.EMPTY;
         }
 
-        // Roll normal drops 3 times to avoid false positives on probabilistic blocks (e.g., Gravel)
+        // Roll normal drops 3 times to avoid false positives on probabilistic blocks
+        // (e.g., Gravel)
         for (int i = 0; i < 3; i++) {
             List<ItemStack> normalDrops = state.getDrops(buildLootParams(level, pos, normalTool));
             if (containsItem(normalDrops, dropItem)) {
@@ -345,7 +356,8 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
     }
 
     /**
-     * Client-side check for whether {@code state} can be harvested by the Memorial Staff,
+     * Client-side check for whether {@code state} can be harvested by the Memorial
+     * Staff,
      * used for instant right-click feedback and chain-selection wireframe preview.
      */
     public static boolean isClientHarvestableTarget(BlockState state) {
@@ -360,8 +372,10 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
     }
 
     /**
-     * Fast client-side heuristic for Silk Touch blocks so client hand-swing and UI suppression feel instant.
-     * Server-side {@link #resolveSilkTouchToolIfRequired} remains authoritative for all vanilla & modded blocks.
+     * Fast client-side heuristic for Silk Touch blocks so client hand-swing and UI
+     * suppression feel instant.
+     * Server-side {@link #resolveSilkTouchToolIfRequired} remains authoritative for
+     * all vanilla & modded blocks.
      */
     public static boolean isLikelySilkTouchTarget(BlockState state) {
         Block block = state.getBlock();
@@ -517,17 +531,15 @@ public class MemorialStaffItem extends Item implements IAEItemPowerStorage {
 
         tooltip.add(Component.translatable(
                 "tooltip.sakuramemorial.memorial_staff.energy",
-                fmt.format(cur), fmt.format(max)
-        ).withStyle(ChatFormatting.LIGHT_PURPLE));
+                fmt.format(cur), fmt.format(max)).withStyle(ChatFormatting.LIGHT_PURPLE));
 
         tooltip.add(Component.translatable(
                 "tooltip.sakuramemorial.memorial_staff.chain_status",
                 Component.translatable(data.chainEnabled()
-                                ? "tooltip.sakuramemorial.common.on"
-                                : "tooltip.sakuramemorial.common.off")
+                        ? "tooltip.sakuramemorial.common.on"
+                        : "tooltip.sakuramemorial.common.off")
                         .withStyle(data.chainEnabled() ? ChatFormatting.GREEN : ChatFormatting.GRAY),
-                data.chainLimit()
-        ).withStyle(ChatFormatting.GRAY));
+                data.chainLimit()).withStyle(ChatFormatting.GRAY));
 
         tooltip.add(Component.translatable("tooltip.sakuramemorial.memorial_staff.desc")
                 .withStyle(ChatFormatting.GRAY));

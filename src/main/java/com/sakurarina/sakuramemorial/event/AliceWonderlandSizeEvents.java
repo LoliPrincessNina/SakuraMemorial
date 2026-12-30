@@ -132,8 +132,9 @@ public final class AliceWonderlandSizeEvents {
         ServerLevel sl = player.serverLevel();
         sl.sendParticles(ParticleTypes.CHERRY_LEAVES,
                 player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.7, 0.9, 0.7, 0.05);
-        sl.playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT,
-                SoundSource.PLAYERS, 0.75F, 0.75F);
+        sl.playSound(null, player.blockPosition(),
+                com.sakurarina.sakuramemorial.sound.ModSounds.WONDERLAND_GROW.get(),
+                SoundSource.PLAYERS, 0.9F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.wonderland.size_grown")
                         .withStyle(ChatFormatting.LIGHT_PURPLE),
@@ -158,8 +159,9 @@ public final class AliceWonderlandSizeEvents {
         ServerLevel sl = player.serverLevel();
         sl.sendParticles(ParticleTypes.END_ROD,
                 player.getX(), player.getY() + 0.6, player.getZ(), 20, 0.45, 0.5, 0.45, 0.04);
-        sl.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
-                SoundSource.PLAYERS, 0.85F, 1.65F);
+        sl.playSound(null, player.blockPosition(),
+                com.sakurarina.sakuramemorial.sound.ModSounds.WONDERLAND_SHRINK.get(),
+                SoundSource.PLAYERS, 0.9F, 1.0F);
         player.displayClientMessage(
                 Component.translatable("message.sakuramemorial.wonderland.size_shrunk")
                         .withStyle(ChatFormatting.AQUA),
