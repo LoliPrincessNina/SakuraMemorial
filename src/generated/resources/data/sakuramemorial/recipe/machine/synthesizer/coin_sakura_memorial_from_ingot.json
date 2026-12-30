@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:ingots/sakura_memorial"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 3,
+      "id": "sakuramemorial:sakura_memorial_coin"
+    }
+  ],
+  "machine": "sakura_synthesizer",
+  "recipe_group": "sakuramemorial:coin_mold",
+  "time": 60
+}

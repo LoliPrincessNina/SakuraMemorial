@@ -1,0 +1,39 @@
+{
+  "parent": "sakuramemorial:root",
+  "criteria": {
+    "in_sakura_memorial_hall": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:sakura_memorial_hall"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.visit_sakura_memorial_hall.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_crystal_cluster"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.visit_sakura_memorial_hall.title"
+    }
+  },
+  "requirements": [
+    [
+      "in_sakura_memorial_hall"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

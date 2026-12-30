@@ -1,0 +1,53 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 8192000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_storage_component_16m"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:comparator"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_overflow"
+    }
+  ],
+  "order": 129
+}

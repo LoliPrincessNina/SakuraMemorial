@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "ae2:charger",
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "ae2:charger"
+      }
+    }
+  ]
+}

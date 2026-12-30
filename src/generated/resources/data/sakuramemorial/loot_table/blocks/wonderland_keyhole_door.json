@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "sakuramemorial:wonderland_keyhole_door",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "from_structure": "false"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sakuramemorial:wonderland_keyhole_door"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sakuramemorial:blocks/wonderland_keyhole_door"
+}

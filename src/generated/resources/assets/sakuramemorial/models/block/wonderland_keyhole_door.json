@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sakuramemorial:block/wonderland_keyhole_door_front",
+    "side": "sakuramemorial:block/wonderland_keyhole_door_side",
+    "top": "sakuramemorial:block/wonderland_keyhole_door_top"
+  }
+}

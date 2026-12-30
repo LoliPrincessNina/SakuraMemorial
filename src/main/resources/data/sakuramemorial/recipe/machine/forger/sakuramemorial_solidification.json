@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blue_ice",
+      "count": 64
+    },
+    {
+      "item": "minecraft:snow_block",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "sakuramemorial:solidification"
+      }
+    }
+  ]
+}

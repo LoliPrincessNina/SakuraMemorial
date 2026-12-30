@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_prism_block"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:end_rod"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_chandelier"
+    }
+  ],
+  "order": 118
+}

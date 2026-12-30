@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    "K": {
+      "item": "sakuramemorial:sakura_memorial_storage_component_16k"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "S": {
+      "item": "minecraft:cobblestone"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "SHS",
+    "LKL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:infinite_cell_cobblestone"
+  }
+}

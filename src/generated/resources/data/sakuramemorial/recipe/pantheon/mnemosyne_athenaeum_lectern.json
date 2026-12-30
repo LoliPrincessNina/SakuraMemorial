@@ -1,0 +1,33 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1024000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:lectern"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_lectern"
+    }
+  ],
+  "order": 119
+}

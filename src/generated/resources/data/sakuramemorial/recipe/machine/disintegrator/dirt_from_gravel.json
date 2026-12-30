@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:gravel"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:dirt"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "recipe_group": "ae2:crushing",
+  "time": 60
+}

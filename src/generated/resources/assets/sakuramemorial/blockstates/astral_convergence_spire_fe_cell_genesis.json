@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/astral_convergence_spire_fe_cell_genesis"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/astral_convergence_spire_fe_cell_genesis_on"
+    }
+  }
+}

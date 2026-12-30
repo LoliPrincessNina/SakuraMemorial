@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "sakuramemorial:block/looking_glass_pattern_provider",
+    "east": "sakuramemorial:block/looking_glass_pattern_provider",
+    "north": "sakuramemorial:block/looking_glass_pattern_provider_arrow",
+    "particle": "sakuramemorial:block/looking_glass_pattern_provider",
+    "south": "sakuramemorial:block/looking_glass_pattern_provider",
+    "up": "sakuramemorial:block/looking_glass_pattern_provider",
+    "west": "sakuramemorial:block/looking_glass_pattern_provider"
+  }
+}

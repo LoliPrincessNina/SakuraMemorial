@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "D": {
+      "item": "sakuramemorial:card_suit_diamond_block"
+    },
+    "H": {
+      "item": "sakuramemorial:card_suit_heart_block"
+    },
+    "M": {
+      "item": "sakuramemorial:card_suit_club_block"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    "S": {
+      "item": "sakuramemorial:card_suit_spade_block"
+    },
+    "W": {
+      "item": "sakuramemorial:white_rabbit_pocket_watch"
+    }
+  },
+  "pattern": [
+    "HPS",
+    "CWC",
+    "DMD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:four_suit_celestial_anchor"
+  }
+}

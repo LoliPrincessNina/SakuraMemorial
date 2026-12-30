@@ -1,0 +1,49 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "sakuramemorial:molten_sakura"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_wonderland_blank_unit"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:galvanized_sakura_crystal_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 12,
+      "item": "ae2:crafting_accelerator"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_parallel_unit_sakura"
+    }
+  ],
+  "min_tier": "sakura",
+  "order": 95
+}

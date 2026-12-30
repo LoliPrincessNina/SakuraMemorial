@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/white_rabbit_house",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

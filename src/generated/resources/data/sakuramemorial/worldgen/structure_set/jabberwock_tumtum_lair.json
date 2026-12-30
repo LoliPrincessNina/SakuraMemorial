@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260505,
+    "separation": 8,
+    "spacing": 20
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:jabberwock_tumtum_lair",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,2056 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "sakuramemorial:block/sakura_memorial_drive_frame",
+    "top": "sakuramemorial:block/sakura_memorial_drive_top",
+    "bottom": "sakuramemorial:block/sakura_memorial_drive_bottom",
+    "frame": "sakuramemorial:block/sakura_memorial_drive_frame",
+    "bay": "sakuramemorial:block/sakura_memorial_drive_bay"
+  },
+  "elements": [
+    {
+      "name": "Top Panel",
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bay"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#frame",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#frame",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#frame",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#frame",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Bottom Panel",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bay"
+        },
+        "north": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#frame",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#frame",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#frame",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#frame",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Corner Pillar NW",
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        1,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "north"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Corner Pillar NE",
+      "from": [
+        15,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Corner Pillar SW",
+      "from": [
+        0,
+        1,
+        15
+      ],
+      "to": [
+        1,
+        15,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "north": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Corner Pillar SE",
+      "from": [
+        15,
+        1,
+        15
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#frame",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "north": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Core Backplane",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Middle Strut North",
+      "from": [
+        7,
+        1,
+        0.25
+      ],
+      "to": [
+        9,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Middle Strut South",
+      "from": [
+        7,
+        1,
+        15
+      ],
+      "to": [
+        9,
+        15,
+        15.75
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Middle Strut West",
+      "from": [
+        0.25,
+        1,
+        7
+      ],
+      "to": [
+        1,
+        15,
+        9
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "north": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Middle Strut East",
+      "from": [
+        15,
+        1,
+        7
+      ],
+      "to": [
+        15.75,
+        15,
+        9
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "north": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 3 L",
+      "from": [
+        1,
+        3,
+        0.5
+      ],
+      "to": [
+        7,
+        4,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 3 L",
+      "from": [
+        1,
+        3,
+        15
+      ],
+      "to": [
+        7,
+        4,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 3 L",
+      "from": [
+        0.5,
+        3,
+        1
+      ],
+      "to": [
+        1,
+        4,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 3 L",
+      "from": [
+        15,
+        3,
+        1
+      ],
+      "to": [
+        15.5,
+        4,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            7,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 3 R",
+      "from": [
+        9,
+        3,
+        0.5
+      ],
+      "to": [
+        15,
+        4,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 3 R",
+      "from": [
+        9,
+        3,
+        15
+      ],
+      "to": [
+        15,
+        4,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 3 R",
+      "from": [
+        0.5,
+        3,
+        9
+      ],
+      "to": [
+        1,
+        4,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 3 R",
+      "from": [
+        15,
+        3,
+        9
+      ],
+      "to": [
+        15.5,
+        4,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            9,
+            12,
+            15,
+            13
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 6 L",
+      "from": [
+        1,
+        6,
+        0.5
+      ],
+      "to": [
+        7,
+        7,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 6 L",
+      "from": [
+        1,
+        6,
+        15
+      ],
+      "to": [
+        7,
+        7,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 6 L",
+      "from": [
+        0.5,
+        6,
+        1
+      ],
+      "to": [
+        1,
+        7,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 6 L",
+      "from": [
+        15,
+        6,
+        1
+      ],
+      "to": [
+        15.5,
+        7,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            7,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 6 R",
+      "from": [
+        9,
+        6,
+        0.5
+      ],
+      "to": [
+        15,
+        7,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 6 R",
+      "from": [
+        9,
+        6,
+        15
+      ],
+      "to": [
+        15,
+        7,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 6 R",
+      "from": [
+        0.5,
+        6,
+        9
+      ],
+      "to": [
+        1,
+        7,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 6 R",
+      "from": [
+        15,
+        6,
+        9
+      ],
+      "to": [
+        15.5,
+        7,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            9,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 9 L",
+      "from": [
+        1,
+        9,
+        0.5
+      ],
+      "to": [
+        7,
+        10,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 9 L",
+      "from": [
+        1,
+        9,
+        15
+      ],
+      "to": [
+        7,
+        10,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 9 L",
+      "from": [
+        0.5,
+        9,
+        1
+      ],
+      "to": [
+        1,
+        10,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 9 L",
+      "from": [
+        15,
+        9,
+        1
+      ],
+      "to": [
+        15.5,
+        10,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 9 R",
+      "from": [
+        9,
+        9,
+        0.5
+      ],
+      "to": [
+        15,
+        10,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 9 R",
+      "from": [
+        9,
+        9,
+        15
+      ],
+      "to": [
+        15,
+        10,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 9 R",
+      "from": [
+        0.5,
+        9,
+        9
+      ],
+      "to": [
+        1,
+        10,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 9 R",
+      "from": [
+        15,
+        9,
+        9
+      ],
+      "to": [
+        15.5,
+        10,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            9,
+            6,
+            15,
+            7
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 12 L",
+      "from": [
+        1,
+        12,
+        0.5
+      ],
+      "to": [
+        7,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 12 L",
+      "from": [
+        1,
+        12,
+        15
+      ],
+      "to": [
+        7,
+        13,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 12 L",
+      "from": [
+        0.5,
+        12,
+        1
+      ],
+      "to": [
+        1,
+        13,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 12 L",
+      "from": [
+        15,
+        12,
+        1
+      ],
+      "to": [
+        15.5,
+        13,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            7,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "Sep North 12 R",
+      "from": [
+        9,
+        12,
+        0.5
+      ],
+      "to": [
+        15,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Sep South 12 R",
+      "from": [
+        9,
+        12,
+        15
+      ],
+      "to": [
+        15,
+        13,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        },
+        "down": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "Sep West 12 R",
+      "from": [
+        0.5,
+        12,
+        9
+      ],
+      "to": [
+        1,
+        13,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "Sep East 12 R",
+      "from": [
+        15,
+        12,
+        9
+      ],
+      "to": [
+        15.5,
+        13,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        },
+        "down": {
+          "uv": [
+            9,
+            3,
+            15,
+            4
+          ],
+          "texture": "#bay",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

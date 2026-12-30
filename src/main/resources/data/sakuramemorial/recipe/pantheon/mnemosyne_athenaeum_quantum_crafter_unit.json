@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advanced_ae"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 32768000.0,
+  "order": 125,
+  "min_tier": "none",
+  "fluid_input": {
+    "amount": 24000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "advanced_ae:quantum_crafter"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 48,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_quantum_crafter_unit"
+    }
+  ]
+}

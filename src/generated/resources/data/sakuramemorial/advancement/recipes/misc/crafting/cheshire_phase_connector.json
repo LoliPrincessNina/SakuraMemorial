@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_jabberwock_scale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:jabberwock_scale"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:crafting/cheshire_phase_connector"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_jabberwock_scale"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:crafting/cheshire_phase_connector"
+    ]
+  }
+}

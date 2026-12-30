@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "H": {
+      "item": "sakuramemorial:card_suit_heart_block"
+    },
+    "I": {
+      "item": "sakuramemorial:ivory_chess_tile"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "GHG",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:wonderland_keyhole_door"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/vorpal_sword",
+  "criteria": {
+    "has_heart_sovereign_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:heart_sovereign_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.queen_of_hearts.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:heart_sovereign_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.queen_of_hearts.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_heart_sovereign_core"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  },
+  "sends_telemetry_event": true
+}

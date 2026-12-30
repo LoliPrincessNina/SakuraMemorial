@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_crystal_pillar"
+    }
+  },
+  "pattern": [
+    " C ",
+    " P ",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_monolith"
+  }
+}

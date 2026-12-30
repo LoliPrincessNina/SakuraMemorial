@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.048576E9,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_convergence_spire_fe_cell_fathomless"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:genesis_codex"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_fe_cell_genesis"
+    }
+  ],
+  "order": 61,
+  "requirement": "genesis_strict"
+}

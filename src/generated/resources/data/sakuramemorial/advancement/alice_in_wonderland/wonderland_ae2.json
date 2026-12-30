@@ -1,0 +1,67 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_anchor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:four_suit_celestial_anchor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cheshire": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:cheshire_phase_connector"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_chrono": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:chrono_watch_accelerator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_lg_pp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:looking_glass_pattern_provider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.wonderland_ae2.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:chrono_watch_accelerator"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.wonderland_ae2.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_lg_pp",
+      "has_cheshire",
+      "has_chrono",
+      "has_anchor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

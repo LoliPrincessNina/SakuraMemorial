@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "minecraft:campfire",
+      "count": 64
+    },
+    {
+      "item": "minecraft:soul_campfire",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "minecraft:campfire_cooking"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.4, 0.4, 0.4]
+    }
+  },
+  "textures": {
+    "particle": "sakuramemorial:block/mnemosyne_athenaeum_lectern_sides",
+    "base": "sakuramemorial:block/mnemosyne_athenaeum_lectern_base",
+    "front": "sakuramemorial:block/mnemosyne_athenaeum_lectern_front",
+    "sides": "sakuramemorial:block/mnemosyne_athenaeum_lectern_sides",
+    "top": "sakuramemorial:block/mnemosyne_athenaeum_lectern_top",
+    "bottom": "sakuramemorial:block/mnemosyne_athenaeum_lectern_base"
+  },
+  "elements": [
+    {
+      "name": "base_plinth",
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#base" },
+        "north": { "uv": [0, 14, 16, 16], "texture": "#base", "cullface": "north" },
+        "south": { "uv": [0, 14, 16, 16], "texture": "#base", "cullface": "south" },
+        "west":  { "uv": [0, 14, 16, 16], "texture": "#base", "cullface": "west" },
+        "east":  { "uv": [0, 14, 16, 16], "texture": "#base", "cullface": "east" }
+      }
+    },
+    {
+      "name": "pedestal_post",
+      "from": [4, 2, 4],
+      "to": [12, 15, 12],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#front" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#sides" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#sides" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#sides" }
+      }
+    },
+    {
+      "name": "sloped_reading_desk",
+      "from": [0.0125, 12, 3],
+      "to": [15.9875, 16, 16],
+      "rotation": { "origin": [8, 8, 8], "axis": "x", "angle": -22.5 },
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 13], "texture": "#bottom" },
+        "up":    { "uv": [0, 0, 16, 16], "rotation": 180, "texture": "#top" },
+        "north": { "uv": [0, 12, 16, 16], "texture": "#front" },
+        "south": { "uv": [0, 12, 16, 16], "texture": "#sides" },
+        "west":  { "uv": [0, 12, 13, 16], "texture": "#sides" },
+        "east":  { "uv": [0, 12, 13, 16], "texture": "#sides" }
+      }
+    }
+  ]
+}

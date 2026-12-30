@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "sakuramemorial:sakura_dye"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    }
+  },
+  "pattern": [
+    " D ",
+    "DGD",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_riuri"
+  }
+}

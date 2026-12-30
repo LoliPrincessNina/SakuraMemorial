@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sakuramemorial:block/tumtum_log_top",
+    "side": "sakuramemorial:block/tumtum_log"
+  }
+}

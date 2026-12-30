@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "sakuramemorial:block/sakura_wonderland_blank_unit",
+    "east": "sakuramemorial:block/sakura_wonderland_blank_unit",
+    "north": "sakuramemorial:block/sakura_wonderland_core",
+    "particle": "sakuramemorial:block/sakura_wonderland_core",
+    "south": "sakuramemorial:block/sakura_wonderland_blank_unit",
+    "up": "sakuramemorial:block/sakura_wonderland_core",
+    "west": "sakuramemorial:block/sakura_wonderland_blank_unit"
+  }
+}

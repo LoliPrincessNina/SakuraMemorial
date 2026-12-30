@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:looking_glass_crystal_block"
+    },
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "G": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    "I": {
+      "item": "sakuramemorial:ivory_chess_tile"
+    },
+    "W": {
+      "item": "sakuramemorial:white_rabbit_pocket_watch"
+    }
+  },
+  "pattern": [
+    "CWC",
+    "IBI",
+    "CGC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:chrono_watch_accelerator"
+  }
+}

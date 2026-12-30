@@ -1,0 +1,7 @@
+{
+  "parent": "sakuramemorial:block/drive/sakura_drive_base",
+  "textures": {
+    "top": "sakuramemorial:block/sakura_memorial_drive_top_off",
+    "bay": "sakuramemorial:block/sakura_memorial_drive_bay_off"
+  }
+}

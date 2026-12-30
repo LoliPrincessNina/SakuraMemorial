@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    "S": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  },
+  "pattern": [
+    "M  ",
+    " S ",
+    "  S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:dreamwand"
+  }
+}

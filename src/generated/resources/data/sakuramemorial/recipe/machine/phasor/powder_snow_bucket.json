@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "sakuramemorial:powder_snow"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:bucket"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:powder_snow_bucket"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 60
+}

@@ -1,0 +1,14 @@
+{
+  "primaryColor": "#FF9ED2",
+  "secondaryColor": "#FFE6A8",
+  "particleColor": "#FF77BF",
+  "flowerBlock": "sakuramemorial:sakura_memorial_block",
+  "size": 0.6,
+  "renderer": "default",
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}

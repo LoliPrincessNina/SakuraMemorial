@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/chrono_watch_accelerator_bottom",
+    "side": "sakuramemorial:block/chrono_watch_accelerator_side",
+    "top": "sakuramemorial:block/chrono_watch_accelerator_top"
+  }
+}

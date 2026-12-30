@@ -1,0 +1,66 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "fluid_input": {
+    "amount": 32000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_astral_dust"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_chrono_echo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_ethereal_haze"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_weeping_rime"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_abyssal_dread"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_vitality_prima"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_blight_ichor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_radiant_gleam"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_infinite_essence"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 158
+}

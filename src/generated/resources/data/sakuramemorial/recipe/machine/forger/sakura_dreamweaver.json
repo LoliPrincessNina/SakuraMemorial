@@ -1,0 +1,34 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 96000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_dreamweaver"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 180
+}

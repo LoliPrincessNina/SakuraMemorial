@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:fathomless_coin"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:dragon_breath"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:dragon_head"
+    }
+  ],
+  "machine": "sakura_emporium",
+  "recipe_group": "sakuramemorial:fathomless_sigil",
+  "time": 100
+}

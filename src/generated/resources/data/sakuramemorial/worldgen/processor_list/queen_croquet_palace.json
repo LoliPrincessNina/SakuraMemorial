@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/queen_croquet_palace",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

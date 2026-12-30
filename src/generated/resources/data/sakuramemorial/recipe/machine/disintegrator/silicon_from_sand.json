@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 800.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:sands"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "ae2:silicon"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "recipe_group": "ae2:crushing",
+  "time": 60
+}

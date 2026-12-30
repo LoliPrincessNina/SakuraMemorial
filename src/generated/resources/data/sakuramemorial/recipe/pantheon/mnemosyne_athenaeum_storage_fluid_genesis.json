@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.048576E9,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_storage_fluid_fathomless"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:genesis_codex"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_fluid_genesis"
+    }
+  ],
+  "order": 137,
+  "requirement": "genesis_strict"
+}

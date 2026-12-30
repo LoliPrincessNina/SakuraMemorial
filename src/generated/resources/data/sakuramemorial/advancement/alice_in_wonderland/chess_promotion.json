@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_white_queen_charm": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:white_queen_crown_charm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.chess_promotion.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:white_queen_crown_charm"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.chess_promotion.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_white_queen_charm"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

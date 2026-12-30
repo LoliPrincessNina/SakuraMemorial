@@ -1,0 +1,33 @@
+{
+    "neoforge:conditions":  [
+                                {
+                                    "type":  "neoforge:mod_loaded",
+                                    "modid":  "pneumaticcraft"
+                                }
+                            ],
+    "type":  "sakuramemorial:machine_processing",
+    "machine":  "sakura_forger",
+    "item_inputs":  [
+                        {
+                            "count":  1,
+                            "item":  "sakuramemorial:blank_module"
+                        },
+                        {
+                            "count":  1,
+                            "item":  "pneumaticcraft:compressed_iron_block"
+                        },
+                        {
+                            "count":  1,
+                            "item":  "minecraft:tnt"
+                        }
+                    ],
+    "item_outputs":  [
+                         {
+                             "id":  "sakuramemorial:filled_module",
+                             "count":  1,
+                             "components":  {
+                                                "sakuramemorial:recipe_group":  "pneumaticcraft:explosion_crafting"
+                                            }
+                         }
+                     ]
+}

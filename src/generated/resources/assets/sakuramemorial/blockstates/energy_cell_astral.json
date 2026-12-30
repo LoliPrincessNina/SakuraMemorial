@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "fullness=0,online=false": {
+      "model": "sakuramemorial:block/energy_cell_astral_0_off"
+    },
+    "fullness=0,online=true": {
+      "model": "sakuramemorial:block/energy_cell_astral_0"
+    },
+    "fullness=1,online=false": {
+      "model": "sakuramemorial:block/energy_cell_astral_1_off"
+    },
+    "fullness=1,online=true": {
+      "model": "sakuramemorial:block/energy_cell_astral_1"
+    },
+    "fullness=2,online=false": {
+      "model": "sakuramemorial:block/energy_cell_astral_2_off"
+    },
+    "fullness=2,online=true": {
+      "model": "sakuramemorial:block/energy_cell_astral_2"
+    },
+    "fullness=3,online=false": {
+      "model": "sakuramemorial:block/energy_cell_astral_3_off"
+    },
+    "fullness=3,online=true": {
+      "model": "sakuramemorial:block/energy_cell_astral_3"
+    },
+    "fullness=4,online=false": {
+      "model": "sakuramemorial:block/energy_cell_astral_4_off"
+    },
+    "fullness=4,online=true": {
+      "model": "sakuramemorial:block/energy_cell_astral_4"
+    }
+  }
+}

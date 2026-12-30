@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/ctm/astral_block_full",
+    "side": "sakuramemorial:block/ctm/astral_block_full",
+    "top": "sakuramemorial:block/ctm/astral_block_full"
+  }
+}

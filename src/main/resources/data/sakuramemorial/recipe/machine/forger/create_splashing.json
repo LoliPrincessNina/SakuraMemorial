@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "create:encased_fan",
+      "count": 16
+    },
+    {
+      "type": "sakuramemorial:fluid_container",
+      "fluid": "minecraft:water",
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "create:splashing"
+      }
+    }
+  ]
+}

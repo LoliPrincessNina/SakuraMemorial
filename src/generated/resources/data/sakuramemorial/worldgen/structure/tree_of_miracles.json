@@ -1,0 +1,62 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "attached_pieces": [
+    {
+      "offset_x": 8,
+      "offset_y": 46,
+      "offset_z": -20,
+      "template": "sakuramemorial:tree_of_miracles_canopy_n"
+    },
+    {
+      "offset_x": 8,
+      "offset_y": 46,
+      "offset_z": 39,
+      "template": "sakuramemorial:tree_of_miracles_canopy_s"
+    },
+    {
+      "offset_x": -20,
+      "offset_y": 46,
+      "offset_z": 8,
+      "template": "sakuramemorial:tree_of_miracles_canopy_w"
+    },
+    {
+      "offset_x": 39,
+      "offset_y": 49,
+      "offset_z": 8,
+      "template": "sakuramemorial:tree_of_miracles_canopy_e"
+    },
+    {
+      "offset_x": -15,
+      "offset_y": 46,
+      "offset_z": -15,
+      "template": "sakuramemorial:tree_of_miracles_canopy_nw"
+    },
+    {
+      "offset_x": 33,
+      "offset_y": 46,
+      "offset_z": -15,
+      "template": "sakuramemorial:tree_of_miracles_canopy_ne"
+    },
+    {
+      "offset_x": -15,
+      "offset_y": 46,
+      "offset_z": 33,
+      "template": "sakuramemorial:tree_of_miracles_canopy_sw"
+    },
+    {
+      "offset_x": 33,
+      "offset_y": 46,
+      "offset_z": 33,
+      "template": "sakuramemorial:tree_of_miracles_canopy_se"
+    }
+  ],
+  "biomes": "#sakuramemorial:has_structure/tree_of_miracles",
+  "placement_mode": "end_island",
+  "processors": "sakuramemorial:tree_of_miracles",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:tree_of_miracles_lower",
+  "terrain_adaptation": "beard_thin",
+  "upper_template": "sakuramemorial:tree_of_miracles_upper",
+  "upper_y_offset": 38
+}

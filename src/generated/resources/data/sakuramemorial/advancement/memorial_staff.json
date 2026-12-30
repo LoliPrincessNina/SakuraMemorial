@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_processor",
+  "criteria": {
+    "has_memorial_staff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:memorial_staff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.memorial_staff.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:memorial_staff"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.memorial_staff.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_memorial_staff"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_capacity_card"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:shulker_shell"
+    },
+    {
+      "count": 1,
+      "item": "ae2:cell_component_256k"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_capacity_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

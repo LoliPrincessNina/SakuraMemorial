@@ -1,0 +1,38 @@
+{
+  "parent": "sakuramemorial:genesis_codex",
+  "criteria": {
+    "has_creative_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:creative_sakura_memorial_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.creative_cell.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:creative_sakura_memorial_cell"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.creative_cell.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_creative_cell"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "sakuramemorial:raw_wonderland_hare"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:cooked_wonderland_hare"
+  }
+}

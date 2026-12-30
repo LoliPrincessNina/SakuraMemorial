@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glacial_prism_pillar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:glacial_prism_pillar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:crafting/frost_monolith"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glacial_prism_pillar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:crafting/frost_monolith"
+    ]
+  }
+}

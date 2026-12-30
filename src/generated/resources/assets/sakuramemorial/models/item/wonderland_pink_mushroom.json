@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:block/wonderland_pink_mushroom"
+  }
+}

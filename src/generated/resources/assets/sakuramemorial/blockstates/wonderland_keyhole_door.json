@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sakuramemorial:block/wonderland_keyhole_door",
+      "y": 450
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/wonderland_keyhole_door",
+      "y": 360
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/wonderland_keyhole_door",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/wonderland_keyhole_door",
+      "y": 270
+    }
+  }
+}

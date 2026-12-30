@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "part=lower,powered=false": {
+      "model": "sakuramemorial:block/sakura_monolith_lower_off"
+    },
+    "part=lower,powered=true": {
+      "model": "sakuramemorial:block/sakura_monolith_lower_on"
+    },
+    "part=middle,powered=false": {
+      "model": "sakuramemorial:block/sakura_monolith_middle"
+    },
+    "part=middle,powered=true": {
+      "model": "sakuramemorial:block/sakura_monolith_middle"
+    },
+    "part=upper,powered=false": {
+      "model": "sakuramemorial:block/sakura_monolith_upper_off"
+    },
+    "part=upper,powered=true": {
+      "model": "sakuramemorial:block/sakura_monolith_upper_on"
+    }
+  }
+}

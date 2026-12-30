@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_wonderland_hare": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:raw_wonderland_hare"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:smelting/cooked_wonderland_hare"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_wonderland_hare"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:smelting/cooked_wonderland_hare"
+    ]
+  }
+}

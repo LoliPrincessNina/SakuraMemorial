@@ -1,0 +1,34 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 16384,
+      "item": "minecraft:cobbled_deepslate"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_cobbled_deepslate"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 142
+}

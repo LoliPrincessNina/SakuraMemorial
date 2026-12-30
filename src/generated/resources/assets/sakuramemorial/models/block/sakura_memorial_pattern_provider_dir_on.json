@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "sakuramemorial:block/sakura_memorial_pattern_provider_back_on",
+    "east": "sakuramemorial:block/sakura_memorial_pattern_provider_side_on",
+    "north": "sakuramemorial:block/sakura_memorial_pattern_provider_side_on",
+    "particle": "sakuramemorial:block/sakura_memorial_pattern_provider_front_on",
+    "south": "sakuramemorial:block/sakura_memorial_pattern_provider_side_on",
+    "up": "sakuramemorial:block/sakura_memorial_pattern_provider_front_on",
+    "west": "sakuramemorial:block/sakura_memorial_pattern_provider_side_on"
+  }
+}

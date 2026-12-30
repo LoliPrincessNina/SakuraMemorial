@@ -1,0 +1,34 @@
+{
+  "parent": "sakuramemorial:permafrost_pantheon",
+  "criteria": {
+    "has_somnium_planisphere_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:somnium_planisphere_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.somnium_planisphere.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:somnium_planisphere_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.somnium_planisphere.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_somnium_planisphere_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

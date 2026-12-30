@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_lectern",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_lectern"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_lectern",
+      "y": 270
+    }
+  }
+}

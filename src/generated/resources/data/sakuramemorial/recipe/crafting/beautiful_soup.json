@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:cooked_mock_turtle_meat"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "sakuramemorial:wonderland_blue_mushroom"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:beautiful_soup"
+  }
+}

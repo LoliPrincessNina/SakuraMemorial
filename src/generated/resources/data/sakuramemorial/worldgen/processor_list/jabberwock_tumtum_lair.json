@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/jabberwock_tumtum_lair",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

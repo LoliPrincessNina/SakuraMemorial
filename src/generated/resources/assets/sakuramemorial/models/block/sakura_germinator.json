@@ -1,0 +1,7 @@
+{
+  "parent": "sakuramemorial:block/sakura_machine_base",
+  "textures": {
+    "front": "sakuramemorial:block/sakura_germinator_front",
+    "top": "sakuramemorial:block/sakura_germinator_top"
+  }
+}

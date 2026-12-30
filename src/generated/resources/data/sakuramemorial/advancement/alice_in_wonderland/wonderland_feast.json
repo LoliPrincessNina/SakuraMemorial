@@ -1,0 +1,77 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_banquet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:royal_jabberwock_banquet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_dodo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:caucus_herb_roast_dodo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_hare": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mad_tea_glazed_hare"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_stew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:tulgey_mushroom_gryphon_stew"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tart": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:queen_stolen_berry_tart"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.wonderland_feast.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:royal_jabberwock_banquet"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.wonderland_feast.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_tart",
+      "has_hare",
+      "has_dodo",
+      "has_stew",
+      "has_banquet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

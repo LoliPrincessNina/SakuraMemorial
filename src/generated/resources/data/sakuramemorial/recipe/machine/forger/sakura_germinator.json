@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 48000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "count": 4,
+      "item": "ae2:growth_accelerator"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:moss_block"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_germinator"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 140
+}

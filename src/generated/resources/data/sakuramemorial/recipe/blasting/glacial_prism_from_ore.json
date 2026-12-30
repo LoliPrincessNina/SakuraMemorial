@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "sakuramemorial:glacial_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:glacial_prism"
+  }
+}

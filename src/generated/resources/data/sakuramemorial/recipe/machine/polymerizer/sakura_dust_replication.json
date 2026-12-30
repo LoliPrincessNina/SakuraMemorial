@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_dust"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_dye"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_pearl_dust"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:sakura_dust"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

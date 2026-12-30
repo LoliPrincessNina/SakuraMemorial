@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:sakura_machine_core"
+    },
+    "I": {
+      "item": "sakuramemorial:astral_ingot"
+    },
+    "L": {
+      "item": "minecraft:sea_lantern"
+    },
+    "S": {
+      "item": "ae2:charged_staff"
+    },
+    "T": {
+      "item": "ae2:sky_stone_tank"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "LCL",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_refluentor"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "ae2:chest" },
+    { "item": "sakuramemorial:sakura_memorial_storage_component_1m" },
+    { "item": "ae2:energy_cell" }
+  ],
+  "result": {
+    "id": "sakuramemorial:portable_sakura_memorial_cell_1m",
+    "count": 1
+  }
+}

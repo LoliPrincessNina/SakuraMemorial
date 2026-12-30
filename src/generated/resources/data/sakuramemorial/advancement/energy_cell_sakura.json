@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_machine_core",
+  "criteria": {
+    "has_energy_cell_sakura": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:energy_cell_sakura"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.energy_cell_sakura.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:energy_cell_sakura"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.energy_cell_sakura.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_energy_cell_sakura"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "ae2:fluix_smart_cable"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:sakura_memorial_cable"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

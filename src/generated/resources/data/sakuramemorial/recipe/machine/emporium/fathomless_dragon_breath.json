@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:fathomless_coin"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 64,
+      "id": "minecraft:dragon_breath"
+    }
+  ],
+  "machine": "sakura_emporium",
+  "recipe_group": "sakuramemorial:fathomless_sigil",
+  "time": 100
+}

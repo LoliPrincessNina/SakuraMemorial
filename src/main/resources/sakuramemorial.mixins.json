@@ -1,0 +1,52 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.sakurarina.sakuramemorial.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnnihilationPlanePartMixin",
+    "ChildCraftingSimulationStateMixin",
+    "ChunkGeneratorMixin",
+    "ChunkStatusTasksMixin",
+    "CompositeStorageAccessor",
+    "CraftingCPUMenuMixin",
+    "CraftingServiceMixin",
+    "CraftingSimulationStateMixin",
+    "CreativeCellInventoryMixin",
+    "DelegatingMEInventoryAccessor",
+    "ExplorersCompassWorkerMixin",
+    "FlatLevelSourceMixin",
+    "GridNodeMixin",
+    "MEStorageMenuMixin",
+    "NetworkCraftingSimulationStateMixin",
+    "NetworkStorageAccessor",
+    "NetworkStorageMixin",
+    "PatternEncodingTermMenuAccessor",
+    "PathingCalculationMixin",
+    "PathingServiceMixin",
+    "PlayerPhaseMixin",
+    "QuantumClusterMixin",
+    "SlotPositionAccessor",
+    "StorageServiceMixin",
+    "SupplierStorageAccessor",
+    "TianshuPatternUploadRoutingMixin",
+    "VariantCounterMixin",
+    "WirelessTerminalMenuHostMixin"
+  ],
+  "client": [
+    "BlockOcclusionMixin",
+    "BlockRenderDispatcherMixin",
+    "CableBuilderMixin",
+    "CableBusBakedModelMixin",
+    "CableBusContainerMixin",
+    "CableBusRenderStateMixin",
+    "MEStorageScreenMixin",
+    "RepoMixin",
+    "SodiumBlockOcclusionCacheMixin",
+    "SodiumBlockRendererMixin",
+    "VisGraphMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

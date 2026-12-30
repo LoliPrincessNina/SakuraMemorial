@@ -1,0 +1,21 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1024000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:somnium_planisphere_blank_unit"
+    },
+    {
+      "count": 1,
+      "item": "ae2:spatial_anchor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:somnium_planisphere_anchor_unit"
+    }
+  ],
+  "order": 70
+}

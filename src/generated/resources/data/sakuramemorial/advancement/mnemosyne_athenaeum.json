@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:fathomless_sigil",
+  "criteria": {
+    "has_mnemosyne_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.mnemosyne_athenaeum.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.mnemosyne_athenaeum.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_mnemosyne_core"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  },
+  "sends_telemetry_event": true
+}

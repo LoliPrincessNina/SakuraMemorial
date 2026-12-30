@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_pocket_watch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:white_rabbit_pocket_watch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.pocket_watch.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:white_rabbit_pocket_watch"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.pocket_watch.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_pocket_watch"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

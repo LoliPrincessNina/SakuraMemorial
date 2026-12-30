@@ -1,0 +1,49 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "fluid_input": {
+    "amount": 8640,
+    "fluid": "sakuramemorial:molten_astral"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:astral_convergence_spire_ae_cell_glacial"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:energy_cell_astral"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_ae_cell_astral"
+    }
+  ],
+  "min_tier": "astral",
+  "order": 52
+}

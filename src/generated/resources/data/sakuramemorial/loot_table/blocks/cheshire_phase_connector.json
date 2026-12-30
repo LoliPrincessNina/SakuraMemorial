@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sakuramemorial:cheshire_phase_connector"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sakuramemorial:blocks/cheshire_phase_connector"
+}

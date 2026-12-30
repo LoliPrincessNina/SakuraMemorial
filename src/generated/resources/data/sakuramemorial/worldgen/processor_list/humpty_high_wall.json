@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/humpty_high_wall",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "ae2:import_bus"
+    },
+    {
+      "count": 1,
+      "item": "ae2:storage_bus"
+    },
+    {
+      "count": 1,
+      "item": "ae2:interface"
+    },
+    {
+      "count": 1,
+      "item": "ae2:wireless_receiver"
+    },
+    {
+      "count": 4,
+      "item": "ae2:wireless_booster"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:galvanized_sakura_crystal"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:galvanized_sakura_pearl"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:ae_output_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 100
+}

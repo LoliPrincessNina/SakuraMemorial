@@ -1,0 +1,67 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1.6384E7,
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:permafrost_pantheon_blank_unit"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:permafrost_pantheon_iridescent_glass"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:glacial_prism_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:acolyte_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 8,
+      "item": "ae2:controller"
+    },
+    {
+      "count": 2,
+      "item": "ae2:quantum_link"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_core"
+    }
+  ],
+  "machine": "sakura_fabricator",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 400
+}

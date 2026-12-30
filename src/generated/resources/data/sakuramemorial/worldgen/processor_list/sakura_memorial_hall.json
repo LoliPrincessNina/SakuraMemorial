@@ -1,0 +1,7 @@
+{
+  "processors": [
+    {
+      "processor_type": "sakuramemorial:sakura_memorial_hall"
+    }
+  ]
+}

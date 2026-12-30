@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sakuramemorial:block/energy_cell_miracle_2"
+  }
+}

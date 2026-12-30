@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:item/humpty_dumpty_spawn_egg"
+  }
+}

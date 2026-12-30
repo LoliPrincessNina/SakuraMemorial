@@ -1,0 +1,37 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:permafrost_pantheon_blank_unit"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_catalyst_unit"
+    }
+  ],
+  "order": 2
+}

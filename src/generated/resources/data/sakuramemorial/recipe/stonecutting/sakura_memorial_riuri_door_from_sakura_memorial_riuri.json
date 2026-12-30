@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "sakuramemorial:sakura_memorial_riuri"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_memorial_riuri_door"
+  }
+}

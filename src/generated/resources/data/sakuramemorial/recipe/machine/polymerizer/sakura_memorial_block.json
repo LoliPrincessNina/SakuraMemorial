@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "tag": "c:storage_blocks/galvanized_sakura"
+    },
+    {
+      "count": 4,
+      "tag": "c:storage_blocks/galvanized_sakura_crystal"
+    },
+    {
+      "count": 4,
+      "tag": "c:storage_blocks/galvanized_sakura_pearl"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_block"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

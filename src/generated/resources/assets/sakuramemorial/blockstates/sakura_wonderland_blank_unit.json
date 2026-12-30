@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/sakura_wonderland_blank_unit"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/sakura_wonderland_blank_unit_on"
+    }
+  }
+}

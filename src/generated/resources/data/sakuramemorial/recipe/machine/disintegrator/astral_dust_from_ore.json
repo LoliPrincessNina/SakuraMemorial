@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_ore"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:astral_dust"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "recipe_group": "ae2:crushing",
+  "time": 150
+}

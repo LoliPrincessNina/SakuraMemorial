@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2cs"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ae2cs:blank_print_press"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:enlightened_astral_press"
+  }
+}

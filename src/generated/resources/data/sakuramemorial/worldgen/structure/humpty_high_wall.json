@@ -1,0 +1,10 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/humpty_high_wall",
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:humpty_high_wall",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:humpty_high_wall",
+  "terrain_adaptation": "beard_thin"
+}

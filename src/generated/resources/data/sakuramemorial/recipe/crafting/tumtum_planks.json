@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "sakuramemorial:tumtum_log"
+      },
+      {
+        "item": "sakuramemorial:stripped_tumtum_log"
+      },
+      {
+        "item": "sakuramemorial:tumtum_wood"
+      },
+      {
+        "item": "sakuramemorial:stripped_tumtum_wood"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "sakuramemorial:tumtum_planks"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "ae2:advanced_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:galvanized_sakura_ingot"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:end_rod"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:glowstone"
+    },
+    {
+      "count": 2,
+      "item": "ae2:crafting_accelerator"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_parallel_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

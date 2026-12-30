@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:item/smart_cable_base",
+  "textures": {
+    "base": "sakuramemorial:part/cable/smart/sakura_memorial",
+    "channelsEven": "sakuramemorial:part/cable/smart/sakura_memorial_channels_even",
+    "channelsOdd": "sakuramemorial:part/cable/smart/sakura_memorial_channels_odd"
+  }
+}

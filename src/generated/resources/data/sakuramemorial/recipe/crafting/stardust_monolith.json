@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:astral_dust"
+    },
+    "P": {
+      "item": "sakuramemorial:astral_pillar"
+    }
+  },
+  "pattern": [
+    " C ",
+    " P ",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:stardust_monolith"
+  }
+}

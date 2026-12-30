@@ -1,0 +1,7 @@
+{
+  "loader": "neoforge:obj",
+  "model": "sakuramemorial:models/special/somnium_planisphere_equatorial_ring.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "render_type": "minecraft:cutout"
+}

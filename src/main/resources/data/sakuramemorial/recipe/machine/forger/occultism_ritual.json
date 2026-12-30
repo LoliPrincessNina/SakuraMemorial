@@ -1,0 +1,85 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "occultism:golden_sacrificial_bowl",
+      "count": 1
+    },
+    {
+      "item": "occultism:sacrificial_bowl",
+      "count": 12
+    },
+    {
+      "item": "occultism:spirit_attuned_crystal",
+      "count": 8
+    },
+    {
+      "item": "minecraft:skeleton_skull",
+      "count": 8
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull",
+      "count": 4
+    },
+    {
+      "item": "minecraft:candle",
+      "count": 8
+    },
+    {
+      "item": "occultism:chalk_white",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_gold",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_purple",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_red",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_blue",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_lime",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_orange",
+      "count": 1
+    },
+    {
+      "item": "occultism:chalk_black",
+      "count": 1
+    },
+    {
+      "item": "occultism:otherstone",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "occultism:ritual"
+      }
+    }
+  ]
+}

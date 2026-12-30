@@ -1,0 +1,46 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "fluid_input": {
+    "amount": 8640,
+    "fluid": "sakuramemorial:molten_astral"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:mnemosyne_athenaeum_storage_special_glacial"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:nether_star"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 48,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_special_astral"
+    }
+  ],
+  "min_tier": "astral",
+  "order": 133
+}

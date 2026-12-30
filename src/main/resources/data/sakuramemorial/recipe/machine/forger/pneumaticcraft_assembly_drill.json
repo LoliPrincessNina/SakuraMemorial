@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pneumaticcraft"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_drill",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_controller",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_platform",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_io_unit_import",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_io_unit_export",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:assembly_program_drill",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "pneumaticcraft:assembly_drill"
+      }
+    }
+  ]
+}

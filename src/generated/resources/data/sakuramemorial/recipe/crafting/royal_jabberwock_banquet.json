@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "G": {
+      "item": "minecraft:golden_carrot"
+    },
+    "J": {
+      "item": "sakuramemorial:cooked_jabberwock_meat"
+    },
+    "M": {
+      "item": "sakuramemorial:cooked_mock_turtle_meat"
+    },
+    "P": {
+      "item": "minecraft:baked_potato"
+    },
+    "R": {
+      "item": "sakuramemorial:wonderland_red_rose"
+    },
+    "T": {
+      "item": "sakuramemorial:cooked_gryphon_meat"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "MJT",
+    "RBP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:royal_jabberwock_banquet"
+  }
+}

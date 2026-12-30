@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:fathomless_coin"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:anvil"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:heart_of_the_sea"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:heavy_core"
+    }
+  ],
+  "machine": "sakura_emporium",
+  "recipe_group": "sakuramemorial:fathomless_sigil",
+  "time": 100
+}

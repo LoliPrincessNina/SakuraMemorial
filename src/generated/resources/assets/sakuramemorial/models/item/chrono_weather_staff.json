@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "sakuramemorial:item/chrono_weather_staff_offline",
+      "predicate": {
+        "sakuramemorial:offline": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "sakuramemorial:item/chrono_weather_staff"
+  }
+}

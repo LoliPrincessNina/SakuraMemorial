@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:miracle_processor",
+  "criteria": {
+    "has_dreamwand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:dreamwand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.dreamwand.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:dreamwand"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.dreamwand.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_dreamwand"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

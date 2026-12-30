@@ -1,0 +1,82 @@
+{
+  "parent": "sakuramemorial:energy_cell_memorial",
+  "criteria": {
+    "has_genesis_acc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:genesis_acceleration_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_genesis_capacity": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:genesis_capacity_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_genesis_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:energy_cell_genesis"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_genesis_energy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:genesis_energy_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_genesis_parallel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:genesis_parallel_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.genesis_tier_mastery.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:genesis_acceleration_card"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.genesis_tier_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_genesis_cell",
+      "has_genesis_acc",
+      "has_genesis_energy",
+      "has_genesis_capacity",
+      "has_genesis_parallel"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  },
+  "sends_telemetry_event": true
+}

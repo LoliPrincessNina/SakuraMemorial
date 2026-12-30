@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.048576E9,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_wonderland_thread_unit_fathomless"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:genesis_codex"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_thread_unit_genesis"
+    }
+  ],
+  "order": 114,
+  "requirement": "genesis_strict"
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_ingot",
+  "criteria": {
+    "has_sakura_machine_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_machine_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.sakura_machine_core.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_machine_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.sakura_machine_core.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sakura_machine_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

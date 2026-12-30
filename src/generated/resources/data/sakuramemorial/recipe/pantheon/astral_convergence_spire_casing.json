@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "count": 3,
+      "item": "minecraft:deepslate_bricks"
+    },
+    {
+      "count": 1,
+      "item": "ae2:sky_stone_brick"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:astral_convergence_spire_casing"
+    }
+  ],
+  "order": 47
+}

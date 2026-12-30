@@ -1,0 +1,46 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1024000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "ethereal_haze"
+    },
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:energy_cell_astral"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_relic"
+    }
+  ],
+  "min_tier": "glacial",
+  "order": 9
+}

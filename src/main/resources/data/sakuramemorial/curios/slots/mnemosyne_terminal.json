@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    }
+  ],
+  "order": 211,
+  "size": 1,
+  "add_cosmetic": false,
+  "icon": "sakuramemorial:slot/empty_mnemosyne_terminal_slot",
+  "validators": [
+    "sakuramemorial:strict_tag"
+  ]
+}

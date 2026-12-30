@@ -1,0 +1,55 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+run-data/
+logs/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+### Local Agent Rules (contains secrets) ###
+.agents/rules/discord-notification.md
+.agents/rules/lang.md
+
+### Local Launch Scripts ###
+launch_mc.bat
+launch_mc_silent.vbs
+kill_mc.ps1
+kill_mc_silent.vbs
+
+### Local Procedural Model Tools (not synced) ###
+/tools/

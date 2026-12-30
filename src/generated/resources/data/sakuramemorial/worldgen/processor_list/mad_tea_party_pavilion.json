@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/mad_tea_party_pavilion",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "D": {
+      "item": "minecraft:diamond_sword"
+    },
+    "E": {
+      "item": "sakuramemorial:jabberwock_eye"
+    },
+    "S": {
+      "item": "sakuramemorial:jabberwock_scale"
+    }
+  },
+  "pattern": [
+    " S ",
+    "CEC",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:vorpal_sword"
+  }
+}

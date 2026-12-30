@@ -1,0 +1,54 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 5.24288E8,
+  "fluid_input": {
+    "amount": 32000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:somnium_planisphere_blank_unit"
+    },
+    {
+      "count": 48,
+      "item": "sakuramemorial:somnium_planisphere_casing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:permafrost_pantheon_thread_unit_miracle"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 96,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 6,
+      "item": "sakuramemorial:fathomless_sigil"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:somnium_planisphere_thread_unit"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 84
+}

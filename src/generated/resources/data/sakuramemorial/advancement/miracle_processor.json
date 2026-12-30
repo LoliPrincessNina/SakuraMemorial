@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:miracle_matter",
+  "criteria": {
+    "has_miracle_processor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:miracle_processor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.miracle_processor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:miracle_processor"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.miracle_processor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_miracle_processor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

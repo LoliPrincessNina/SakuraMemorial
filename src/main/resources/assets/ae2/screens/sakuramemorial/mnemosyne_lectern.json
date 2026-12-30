@@ -1,0 +1,173 @@
+{
+  "$schema": "../schema.json",
+  "includes": [
+    "../terminals/terminal.json"
+  ],
+  "helpTopic": "sakuramemorial:sakuramemorial/multiblocks/mnemosyne_athenaeum.md",
+  "terminalStyle": {
+    "slotsPerRow": 12,
+    "sortable": true,
+    "supportsAutoCrafting": true,
+    "header": {
+      "texture": "guis/terminal.png",
+      "srcRect": [0, 0, 249, 37]
+    },
+    "firstRow": {
+      "texture": "guis/terminal.png",
+      "srcRect": [0, 17, 249, 18]
+    },
+    "row": {
+      "texture": "guis/terminal.png",
+      "srcRect": [0, 35, 249, 18]
+    },
+    "lastRow": {
+      "texture": "guis/terminal.png",
+      "srcRect": [0, 53, 249, 18]
+    },
+    "bottom": {
+      "texture": "guis/terminal.png",
+      "srcRect": [0, 71, 249, 186]
+    }
+  },
+  "slots": {
+    "PLAYER_INVENTORY": {
+      "left": 78,
+      "bottom": 85,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 78,
+      "bottom": 27,
+      "grid": "HORIZONTAL"
+    },
+    "SAKURA_MNEMOSYNE_HELMET": {
+      "left": 9,
+      "bottom": 85
+    },
+    "SAKURA_MNEMOSYNE_CHEST": {
+      "left": 9,
+      "bottom": 67
+    },
+    "SAKURA_MNEMOSYNE_LEGS": {
+      "left": 9,
+      "bottom": 49
+    },
+    "SAKURA_MNEMOSYNE_BOOTS": {
+      "left": 9,
+      "bottom": 27
+    },
+    "SAKURA_MNEMOSYNE_OFFHAND": {
+      "left": 29,
+      "bottom": 27
+    },
+    "SAKURA_MNEMOSYNE_SINGULARITY": {
+      "right": -5,
+      "top": 92
+    },
+    "SAKURA_MNEMOSYNE_TRASH": {
+      "left": 55,
+      "bottom": 27
+    },
+    "SAKURA_MNEMOSYNE_CRAFT_GRID": {
+      "left": 30,
+      "bottom": 168,
+      "grid": "BREAK_AFTER_3COLS"
+    },
+    "SAKURA_MNEMOSYNE_CRAFT_RESULT": {
+      "left": 120,
+      "bottom": 150
+    },
+    "SAKURA_MNEMOSYNE_PATTERN_BLANK": {
+      "left": 212,
+      "bottom": 164
+    },
+    "SAKURA_MNEMOSYNE_PATTERN_ENCODED": {
+      "left": 212,
+      "bottom": 130
+    },
+    "SAKURA_MNEMOSYNE_CELL_WB": {
+      "left": 14,
+      "bottom": 168
+    },
+    "SAKURA_MNEMOSYNE_CELL_UPG": {
+      "left": 14,
+      "bottom": 148,
+      "grid": "BREAK_AFTER_3COLS"
+    },
+    "SAKURA_MNEMOSYNE_UTIL_IN": {
+      "left": 18,
+      "bottom": 150,
+      "grid": "HORIZONTAL"
+    },
+    "SAKURA_MNEMOSYNE_UTIL_OUT": {
+      "left": 142,
+      "bottom": 150
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "text": ""
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "player_inventory_title": {
+      "text": {
+        "text": ""
+      },
+      "position": {
+        "left": -9999,
+        "top": -9999
+      }
+    },
+    "entriesShown": {
+      "color": "DEFAULT_TEXT_COLOR",
+      "align": "RIGHT",
+      "scale": 0.6,
+      "position": {
+        "right": 26,
+        "top": 8
+      }
+    }
+  },
+  "widgets": {
+    "scrollbar": {
+      "right": 20,
+      "top": 38
+    },
+    "craftingStatus": {
+      "right": 24,
+      "top": -5,
+      "hideEdge": false,
+      "width": 20,
+      "height": 20
+    },
+    "search": {
+      "left": 96,
+      "top": 4,
+      "width": 107,
+      "height": 12
+    },
+    "upgrades": {
+      "left": -9999,
+      "top": -9999
+    },
+    "scrollingUpgrades": {
+      "left": -9999,
+      "top": -9999
+    },
+    "upgradeScrollbar": {
+      "left": -9999,
+      "top": -9999
+    },
+    "viewCells": {
+      "left": -9999,
+      "top": -9999
+    },
+    "terminalSelection": {
+    }
+  }
+}

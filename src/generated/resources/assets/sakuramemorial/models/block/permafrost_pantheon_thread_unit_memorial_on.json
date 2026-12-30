@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sakuramemorial:block/permafrost_pantheon_thread_unit_memorial_on"
+  }
+}

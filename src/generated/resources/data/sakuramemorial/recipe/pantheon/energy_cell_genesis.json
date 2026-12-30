@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.0E9,
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "genesis_quintessence"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:genesis_codex"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:energy_cell_fathomless"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:energy_cell_genesis"
+    }
+  ],
+  "order": 161,
+  "requirement": "genesis_strict"
+}

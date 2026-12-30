@@ -1,0 +1,38 @@
+{
+  "parent": "sakuramemorial:fathomless_sigil",
+  "criteria": {
+    "has_genesis_codex": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:genesis_codex"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.genesis_codex.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:genesis_codex"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.genesis_codex.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_genesis_codex"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  },
+  "sends_telemetry_event": true
+}

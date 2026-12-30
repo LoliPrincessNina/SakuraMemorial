@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "immersiveengineering:sheetmetal_iron",
+      "count": 16
+    },
+    {
+      "item": "immersiveengineering:steel_scaffolding_standard",
+      "count": 8
+    },
+    {
+      "item": "immersiveengineering:fluid_pipe",
+      "count": 5
+    },
+    {
+      "item": "immersiveengineering:heavy_engineering",
+      "count": 2
+    },
+    {
+      "item": "immersiveengineering:light_engineering",
+      "count": 2
+    },
+    {
+      "item": "immersiveengineering:rs_engineering",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "immersiveengineering:refinery"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+# Sakura Wonderland procedural materials (1A + 1C + 1B hybrid)
+
+newmtl marble
+Ka 0.2000 0.2000 0.2000
+Kd 0.9700 0.9500 0.9200
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_marble
+
+newmtl gold
+Ka 0.2000 0.2000 0.2000
+Kd 0.9300 0.7600 0.4200
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_gold
+
+newmtl sakura_wood
+Ka 0.2000 0.2000 0.2000
+Kd 0.8500 0.5500 0.6500
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_sakura_wood
+
+newmtl sakura_bark
+Ka 0.2000 0.2000 0.2000
+Kd 0.4800 0.3200 0.3400
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_sakura_bark
+
+newmtl sakura_petal_a
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.7200 0.8400
+Ke 0.0800 0.0400 0.0600
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_sakura_petal_a
+
+newmtl sakura_petal_b
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.8300 0.9100
+Ke 0.0800 0.0400 0.0600
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_sakura_petal_b
+
+newmtl hedge
+Ka 0.2000 0.2000 0.2000
+Kd 0.6200 0.7600 0.6400
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_hedge
+
+newmtl cabinet
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.9000 0.9400
+Ke 0.1200 0.0800 0.1400
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_cabinet
+
+newmtl chess_pink
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.7800 0.8600
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_chess_pink
+
+newmtl chess_ivory
+Ka 0.2000 0.2000 0.2000
+Kd 0.9800 0.9600 0.9400
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_chess_ivory
+
+newmtl moss
+Ka 0.2000 0.2000 0.2000
+Kd 0.4800 0.6600 0.4500
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_moss
+
+newmtl porcelain
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9700 0.9900
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_porcelain
+
+newmtl watch_glow
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9000 0.6200
+Ke 0.7800 0.6400 0.3000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_watch_glow
+
+newmtl watch_face
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9600 0.9000
+Ke 0.5500 0.5000 0.4200
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_watch_face
+
+newmtl wonderland_crest
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9400 0.9700
+Ke 0.6800 0.5800 0.6600
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_wonderland_crest
+
+newmtl spade_lavender
+Ka 0.2000 0.2000 0.2000
+Kd 0.8400 0.7400 1.0000
+Ke 0.5200 0.4400 0.7400
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_spade_lavender
+
+newmtl pattern_card
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9400 0.9800
+Ke 0.6500 0.5800 0.7500
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_pattern_card
+
+newmtl pattern_cartridge
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9600 0.9900
+Ke 0.7200 0.6600 0.8000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/wonderland_obj_pattern_cartridge
+
+newmtl crystal
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.8200 1.0000
+Ke 0.6500 0.5500 0.8500
+Ks 0.1500 0.1500 0.1500
+d 0.8600
+map_Kd sakuramemorial:block/wonderland_obj_crystal
+
+newmtl cupola_glass
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.8400 1.0000
+Ke 0.4500 0.3800 0.6200
+Ks 0.1500 0.1500 0.1500
+d 0.3100
+map_Kd sakuramemorial:block/wonderland_obj_cupola_glass
+
+newmtl barrier
+Ka 0.2000 0.2000 0.2000
+Kd 0.9200 0.8400 1.0000
+Ke 0.2800 0.2200 0.3600
+Ks 0.1500 0.1500 0.1500
+d 0.1400
+map_Kd sakuramemorial:block/wonderland_obj_barrier
+
+newmtl mushroom_mint
+Ka 0.2000 0.2000 0.2000
+Kd 0.6200 0.9600 0.8800
+Ke 0.3600 0.7200 0.6400
+Ks 0.1500 0.1500 0.1500
+d 0.8800
+map_Kd sakuramemorial:block/wonderland_obj_mushroom_mint
+
+newmtl mushroom_lav
+Ka 0.2000 0.2000 0.2000
+Kd 0.8200 0.7000 1.0000
+Ke 0.5200 0.4000 0.7800
+Ks 0.1500 0.1500 0.1500
+d 0.8800
+map_Kd sakuramemorial:block/wonderland_obj_mushroom_lav
+
+newmtl mushroom_rose
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.7200 0.8600
+Ke 0.7200 0.4000 0.5800
+Ks 0.1500 0.1500 0.1500
+d 0.8800
+map_Kd sakuramemorial:block/wonderland_obj_mushroom_rose

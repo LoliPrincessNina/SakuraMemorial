@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_jabberwock_eye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:jabberwock_eye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:crafting/vorpal_sword"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_jabberwock_eye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:crafting/vorpal_sword"
+    ]
+  }
+}

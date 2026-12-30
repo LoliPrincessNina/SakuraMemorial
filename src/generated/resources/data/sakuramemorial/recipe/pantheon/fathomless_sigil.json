@@ -1,0 +1,91 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.62144E8,
+  "fluid_input": {
+    "amount": 256000,
+    "fluid": "minecraft:water"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 8000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "ethereal_haze"
+    },
+    {
+      "#": 8000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    },
+    {
+      "#": 8000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "blight_ichor"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:copper_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:iron_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:gold_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:diamond_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:glacial_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:netherite_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_coin"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_coin"
+    },
+    {
+      "count": 36,
+      "item": "sakuramemorial:astral_nugget"
+    },
+    {
+      "count": 36,
+      "item": "sakuramemorial:sakura_nugget"
+    },
+    {
+      "count": 36,
+      "item": "sakuramemorial:sakura_memorial_nugget"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:fathomless_sigil"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 35
+}

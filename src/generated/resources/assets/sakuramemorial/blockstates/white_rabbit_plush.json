@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sakuramemorial:block/white_rabbit_plush",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/white_rabbit_plush"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/white_rabbit_plush",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/white_rabbit_plush",
+      "y": 270
+    }
+  }
+}

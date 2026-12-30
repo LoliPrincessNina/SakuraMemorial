@@ -1,0 +1,37 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "ae2:advanced_card"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:dimension_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

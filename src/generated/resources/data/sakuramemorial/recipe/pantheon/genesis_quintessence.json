@@ -1,0 +1,94 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 5.24288E8,
+  "fluid_inputs": [
+    {
+      "amount": 64000,
+      "fluid": "minecraft:water"
+    },
+    {
+      "amount": 64000,
+      "fluid": "minecraft:lava"
+    }
+  ],
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "sakura_memorial"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "voltaic_surge"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "cosmic_reverie"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "mortal_devotion"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "ethereal_haze"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "blight_ichor"
+    },
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    }
+  ],
+  "generic_key_outputs": [
+    {
+      "#": 1024000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "genesis_quintessence"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:enlightened_astral_block"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 36
+}

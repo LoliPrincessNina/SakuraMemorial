@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:gold_block"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:porkchop"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:piglin_head"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "ae2:tiny_tnt",
+  "time": 120
+}

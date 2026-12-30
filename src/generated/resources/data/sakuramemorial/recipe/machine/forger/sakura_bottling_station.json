@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 24000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:frost_sakura_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:astral_ingot"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:bucket"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dispenser"
+    },
+    {
+      "count": 2,
+      "item": "ae2:sky_stone_tank"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:glacial_prism"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_bottling_station"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

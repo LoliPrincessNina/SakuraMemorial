@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 3,
+      "item": "sakuramemorial:sakura_riuri"
+    },
+    {
+      "count": 3,
+      "item": "minecraft:lime_stained_glass"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:white_stained_glass"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:sakura_wonderland_border_barrier"
+    }
+  ],
+  "order": 90
+}

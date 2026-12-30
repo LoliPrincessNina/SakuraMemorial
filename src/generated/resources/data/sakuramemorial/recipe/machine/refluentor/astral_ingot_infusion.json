@@ -1,0 +1,31 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:lava"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_dust"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:stardust_shard"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_ingot"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 120
+}

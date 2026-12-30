@@ -1,0 +1,85 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_16k"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:white_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:orange_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:light_blue_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:yellow_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:gray_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:light_gray_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:cyan_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:blue_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:brown_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:red_dye"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:black_dye"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_dyes"
+    }
+  ],
+  "machine": "sakura_fabricator",
+  "recipe_group": "sakuramemorial:blank_module"
+}

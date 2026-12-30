@@ -1,0 +1,97 @@
+# Mnemosyne Athenaeum procedural materials (NeoForge OBJ — v7 hybrid)
+
+newmtl marble
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.9400 0.9100
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_marble
+
+newmtl spandrel
+Ka 0.2000 0.2000 0.2000
+Kd 0.9600 0.9400 0.9100
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_spandrel
+
+newmtl gold
+Ka 0.2000 0.2000 0.2000
+Kd 0.9300 0.7600 0.4200
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_gold
+
+newmtl sakura_wood
+Ka 0.2000 0.2000 0.2000
+Kd 0.8400 0.5300 0.6200
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_sakura_wood
+
+newmtl bookshelf
+Ka 0.2000 0.2000 0.2000
+Kd 0.9200 0.8500 0.8800
+Ke 0.0000 0.0000 0.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_bookshelf
+
+newmtl stained_glass
+Ka 0.2000 0.2000 0.2000
+Kd 0.9800 0.8200 0.9400
+Ke 0.4500 0.3400 0.4400
+Ks 0.1500 0.1500 0.1500
+d 0.8600
+map_Kd sakuramemorial:block/mnemosyne_obj_stained_glass
+
+newmtl window_glass
+Ka 0.2000 0.2000 0.2000
+Kd 0.9400 0.9600 1.0000
+Ke 0.3500 0.3800 0.4500
+Ks 0.1500 0.1500 0.1500
+d 0.5400
+map_Kd sakuramemorial:block/mnemosyne_obj_window_glass
+
+newmtl crystal
+Ka 0.2000 0.2000 0.2000
+Kd 0.7800 0.8000 1.0000
+Ke 0.6800 0.6200 0.9500
+Ks 0.1500 0.1500 0.1500
+d 0.9400
+map_Kd sakuramemorial:block/mnemosyne_obj_crystal
+
+newmtl ae2_port
+Ka 0.2000 0.2000 0.2000
+Kd 0.5500 0.9500 1.0000
+Ke 0.4500 0.9200 1.0000
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_ae2_port
+
+newmtl floor_rune
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.8800 0.6200
+Ke 0.7500 0.6200 0.3200
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_floor_rune
+
+newmtl book_glow
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 0.9800 0.9400
+Ke 0.7200 0.7000 0.6600
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_book_glow
+
+newmtl unit_emblem
+Ka 0.2000 0.2000 0.2000
+Kd 1.0000 1.0000 1.0000
+Ke 0.8500 0.8500 0.8500
+Ks 0.1500 0.1500 0.1500
+d 1.0000
+map_Kd sakuramemorial:block/mnemosyne_obj_unit_emblem

@@ -1,0 +1,8 @@
+{
+  "parent": "sakuramemorial:block/monolith_middle_base",
+  "textures": {
+    "base": "sakuramemorial:block/astral_block",
+    "side": "sakuramemorial:block/ctm/astral_pillar_side_middle",
+    "top": "sakuramemorial:block/astral_pillar_top"
+  }
+}

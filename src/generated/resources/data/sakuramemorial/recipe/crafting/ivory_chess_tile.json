@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "item": "sakuramemorial:wonderland_stone"
+    }
+  },
+  "pattern": [
+    "SQ",
+    "QS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "sakuramemorial:ivory_chess_tile"
+  }
+}

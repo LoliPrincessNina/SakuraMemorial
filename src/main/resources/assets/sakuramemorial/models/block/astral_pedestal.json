@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "sakuramemorial:block/enlightened_astral_block",
+    "base": "sakuramemorial:block/astral_tiles",
+    "pillar": "sakuramemorial:block/enlightened_astral_block",
+    "trim": "sakuramemorial:block/astral_block",
+    "tray_top": "sakuramemorial:block/astral_pedestal_top",
+    "riuri": "sakuramemorial:block/sakura_memorial_riuri"
+  },
+  "elements": [
+    {
+      "name": "base_plinth",
+      "from": [2, 0, 2],
+      "to": [14, 3, 14],
+      "faces": {
+        "down":  { "uv": [2, 2, 14, 14], "texture": "#base", "cullface": "down" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#trim" },
+        "north": { "uv": [2, 13, 14, 16], "texture": "#base" },
+        "south": { "uv": [2, 13, 14, 16], "texture": "#base" },
+        "west":  { "uv": [2, 13, 14, 16], "texture": "#base" },
+        "east":  { "uv": [2, 13, 14, 16], "texture": "#base" }
+      }
+    },
+    {
+      "name": "base_step",
+      "from": [4, 3, 4],
+      "to": [12, 4, 12],
+      "faces": {
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#trim" },
+        "north": { "uv": [4, 12, 12, 13], "texture": "#trim" },
+        "south": { "uv": [4, 12, 12, 13], "texture": "#trim" },
+        "west":  { "uv": [4, 12, 12, 13], "texture": "#trim" },
+        "east":  { "uv": [4, 12, 12, 13], "texture": "#trim" }
+      }
+    },
+    {
+      "name": "central_shaft",
+      "from": [5, 4, 5],
+      "to": [11, 10, 11],
+      "faces": {
+        "north": { "uv": [2, 2, 14, 14], "texture": "#pillar" },
+        "south": { "uv": [2, 2, 14, 14], "texture": "#pillar" },
+        "west":  { "uv": [2, 2, 14, 14], "texture": "#pillar" },
+        "east":  { "uv": [2, 2, 14, 14], "texture": "#pillar" }
+      }
+    },
+    {
+      "name": "upper_collar",
+      "from": [3, 10, 3],
+      "to": [13, 12, 13],
+      "faces": {
+        "down":  { "uv": [3, 3, 13, 13], "texture": "#trim" },
+        "north": { "uv": [3, 4, 13, 6], "texture": "#trim" },
+        "south": { "uv": [3, 4, 13, 6], "texture": "#trim" },
+        "west":  { "uv": [3, 4, 13, 6], "texture": "#trim" },
+        "east":  { "uv": [3, 4, 13, 6], "texture": "#trim" }
+      }
+    },
+    {
+      "name": "tray_platform",
+      "from": [2, 12, 2],
+      "to": [14, 13.5, 14],
+      "faces": {
+        "down":  { "uv": [2, 2, 14, 14], "texture": "#base" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#tray_top" },
+        "north": { "uv": [0, 0, 16, 2], "texture": "#pillar" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#pillar" },
+        "west":  { "uv": [0, 0, 16, 2], "texture": "#pillar" },
+        "east":  { "uv": [0, 0, 16, 2], "texture": "#pillar" }
+      }
+    },
+    {
+      "name": "riuri_cushion",
+      "from": [3.5, 13.5, 3.5],
+      "to": [12.5, 14.25, 12.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#riuri" },
+        "north": { "uv": [0, 0, 16, 2], "texture": "#riuri" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#riuri" },
+        "west":  { "uv": [0, 0, 16, 2], "texture": "#riuri" },
+        "east":  { "uv": [0, 0, 16, 2], "texture": "#riuri" }
+      }
+    }
+  ]
+}

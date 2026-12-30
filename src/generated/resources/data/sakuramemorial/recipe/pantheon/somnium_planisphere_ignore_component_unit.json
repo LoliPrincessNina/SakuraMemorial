@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1024000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:somnium_planisphere_blank_unit"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 1,
+      "item": "ae2:fuzzy_card"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:somnium_planisphere_ignore_component_unit"
+    }
+  ],
+  "order": 70
+}

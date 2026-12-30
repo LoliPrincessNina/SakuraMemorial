@@ -1,0 +1,45 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.62144E8,
+  "fluid_input": {
+    "amount": 128000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 268435456,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "cosmic_reverie"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_cosmic_reverie"
+    }
+  ],
+  "order": 147,
+  "requirement": "fathomless_strict"
+}

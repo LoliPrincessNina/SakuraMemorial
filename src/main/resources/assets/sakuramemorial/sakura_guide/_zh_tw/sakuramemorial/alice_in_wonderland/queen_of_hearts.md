@@ -1,0 +1,45 @@
+---
+navigation:
+  title: 首領挑戰：紅心皇后
+  icon: sakuramemorial:queen_of_hearts_trophy
+  parent: sakuramemorial/alice_in_wonderland/index.md
+  position: 5
+item_ids:
+  - sakuramemorial:queen_summon_seal
+  - sakuramemorial:queen_trial_altar
+  - sakuramemorial:heart_sovereign_core
+  - sakuramemorial:queen_of_hearts_trophy
+---
+# 首領挑戰：紅心皇后
+
+<Row gap="6">
+  <ItemImage id="sakuramemorial:queen_summon_seal" scale="2" />
+  <ItemImage id="sakuramemorial:queen_trial_altar" scale="2" />
+  <ItemImage id="sakuramemorial:heart_sovereign_core" scale="2" />
+  <ItemImage id="sakuramemorial:queen_of_hearts_trophy" scale="2" />
+</Row>
+
+**紅心皇后**坐鎮於宏偉的**皇家城堡**中，擁有 **2,500 點生命值** 與嚴格的皇室法庭規則。在她被堂堂正正擊敗前，城堡的禁制會持續生效。
+
+## 戰前準備與規則
+- **僅限指定物品**：進入城堡只能攜帶**原版 Minecraft**、**AE2** 與**繁櫻幻憶**物品（可攜帶**無線幻憶終端**、**AE2WTLib 無線萬能終端**、**探險家指南針**與**自然指南針**，但在城堡內禁止從 ME 終端取出物品）。若背包、容器或裝備含有其他物品會被傳回城門外*（無法脫下的詛咒飾品允許進入，但正面加成會暫時失效）*。
+- **公平對決**：禁制期間城堡外圍 5 區塊內會阻擋外來生物與投射物，並禁止召喚閃電。原版與 AE2 武器僅計算基礎無附魔傷害（單下最高 20 點）；繁櫻幻憶武器則可完整發揮，但超過 10 級的附魔會視為 10 級。
+- **重新召喚**：在合成台製作 <ItemLink id="sakuramemorial:queen_summon_seal" />，手持後於 **10 秒內連續右鍵兩次** <ItemLink id="sakuramemorial:queen_trial_altar" />，即可修補整座城堡*（已開啟過的寶箱不會補貨）*並重新迎戰皇后。
+
+<RecipeFor id="sakuramemorial:queen_summon_seal" />
+
+---
+
+## 戰鬥技巧
+- **千萬別原地發呆！**：靜止太久腳下會出現紅色警告圈，再不走位就會被**皇室斷頭台**直接處決！
+- **留意全高棋盤光柱與追蹤飛牌**：無論站在地上或飛在空中，都會受到高頻飛牌與**棋盤審判**光柱攻擊，並消耗護甲大量電力，請靈活走位閃避。
+- **禁止穿牆**：在法庭內穿牆會被封鎖相位移動 3 秒並拉回場地中央。
+- **第三階段護盾（30% 血量）**：皇后會召喚四名**四花色親衛隊長**（紅心、黑桃、方塊、梅花），在隊長全數擊破前皇后享有 **75% 減傷護盾**。
+
+---
+
+## 勝利獎勵
+堂堂正正擊敗紅心皇后後，該城堡禁制將會解除並掉落：
+- <ItemLink id="sakuramemorial:heart_sovereign_core" /> × **1** *（合成 **[創世原典](../materials/genesis.md)** 必需材料）*
+- <ItemLink id="sakuramemorial:queen_of_hearts_trophy" /> × **1** *（會發光的王冠獎盃，右鍵會奏響清脆鐘聲與花瓣特效）*
+- <ItemLink id="sakuramemorial:looking_glass_crystal" /> × **16～32**、<ItemLink id="sakuramemorial:miracle_matter" /> × **4～8**、隨機 **1 張幻憶或奇蹟升級卡** 以及 **500 點經驗**。

@@ -1,0 +1,20 @@
+{
+  "music_disc.golden_six_oclock_waltz": {
+    "sounds": [
+      {
+        "name": "sakuramemorial:music/golden_six_oclock_waltz",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.sakuramemorial.music_disc.golden_six_oclock_waltz"
+  },
+  "music.alice_in_wonderland": {
+    "sounds": [
+      {
+        "name": "sakuramemorial:music/golden_six_oclock_waltz",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  }
+}

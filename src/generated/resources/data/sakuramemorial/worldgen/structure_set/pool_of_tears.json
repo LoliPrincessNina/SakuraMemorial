@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260508,
+    "separation": 8,
+    "spacing": 19
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:pool_of_tears",
+      "weight": 1
+    }
+  ]
+}

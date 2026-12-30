@@ -1,0 +1,47 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_inputs": [
+    {
+      "amount": 4320,
+      "fluid": "sakuramemorial:molten_astral"
+    },
+    {
+      "amount": 8000,
+      "fluid": "sakuramemorial:glacial_aether"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_convergence_spire_blank_unit"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 8,
+      "item": "ae2:export_bus"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_download_unit"
+    }
+  ],
+  "order": 49
+}

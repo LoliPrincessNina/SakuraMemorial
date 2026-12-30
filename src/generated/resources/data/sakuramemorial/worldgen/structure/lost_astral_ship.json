@@ -1,0 +1,9 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/lost_astral_ship",
+  "placement_mode": "nether_shelf",
+  "processors": "sakuramemorial:lost_astral_ship",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:lost_astral_ship"
+}

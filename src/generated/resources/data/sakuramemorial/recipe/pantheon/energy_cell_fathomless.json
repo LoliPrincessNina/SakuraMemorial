@@ -1,0 +1,33 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6E7,
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:energy_cell_miracle"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:energy_cell_fathomless"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 160
+}

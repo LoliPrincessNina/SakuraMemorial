@@ -1,0 +1,41 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.56E8,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 16000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_energy_card"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:fathomless_energy_card"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 172
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "#front",
+    "down": "sakuramemorial:block/machine_bottom",
+    "up": "#top",
+    "north": "#front",
+    "south": "sakuramemorial:block/machine_back",
+    "east": "sakuramemorial:block/machine_side_left",
+    "west": "sakuramemorial:block/machine_side_right"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sakuramemorial:block/somnium_planisphere_core",
+    "side": "sakuramemorial:block/somnium_planisphere_blank_unit",
+    "top": "sakuramemorial:block/somnium_planisphere_blank_unit"
+  }
+}

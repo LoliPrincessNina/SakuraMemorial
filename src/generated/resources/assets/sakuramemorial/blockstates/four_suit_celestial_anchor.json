@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "locked=false,online=false": {
+      "model": "sakuramemorial:block/four_suit_celestial_anchor"
+    },
+    "locked=false,online=true": {
+      "model": "sakuramemorial:block/four_suit_celestial_anchor"
+    },
+    "locked=true,online=false": {
+      "model": "sakuramemorial:block/four_suit_celestial_anchor"
+    },
+    "locked=true,online=true": {
+      "model": "sakuramemorial:block/four_suit_celestial_anchor_on"
+    }
+  }
+}

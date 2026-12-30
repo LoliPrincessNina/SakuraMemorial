@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_16k"
+    },
+    {
+      "count": 256,
+      "item": "minecraft:sand"
+    },
+    {
+      "count": 256,
+      "item": "minecraft:gravel"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_water"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_dyes"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_concrete"
+    }
+  ],
+  "machine": "sakura_fabricator",
+  "recipe_group": "sakuramemorial:blank_module"
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    "B": {
+      "item": "sakuramemorial:sakura_crystal_block"
+    },
+    "C": {
+      "item": "ae2:calculation_processor_press"
+    },
+    "E": {
+      "item": "ae2:engineering_processor_press"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "L": {
+      "item": "ae2:logic_processor_press"
+    }
+  },
+  "pattern": [
+    "ALA",
+    "CBE",
+    "AIA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_memorial_press"
+  }
+}

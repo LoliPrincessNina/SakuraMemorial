@@ -1,0 +1,137 @@
+{
+  "parent": "sakuramemorial:mnemosyne_athenaeum",
+  "criteria": {
+    "has_mnemosyne_athenaeum_infinite_ae2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_ae2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_dye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_dye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_fluids": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_fluids"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_frost": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_frost"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_monument": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_monument"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_sakura": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_sakura"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_infinite_terrain": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_infinite_terrain"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_athenaeum_storage_omniverse": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_storage_omniverse"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.mnemosyne_omniverse.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_omniverse"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.mnemosyne_omniverse.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_mnemosyne_athenaeum_storage_omniverse",
+      "has_mnemosyne_athenaeum_infinite_fluids",
+      "has_mnemosyne_athenaeum_infinite_terrain",
+      "has_mnemosyne_athenaeum_infinite_stone",
+      "has_mnemosyne_athenaeum_infinite_frost",
+      "has_mnemosyne_athenaeum_infinite_dye",
+      "has_mnemosyne_athenaeum_infinite_sakura",
+      "has_mnemosyne_athenaeum_infinite_ae2",
+      "has_mnemosyne_athenaeum_infinite_essence",
+      "has_mnemosyne_athenaeum_infinite_monument"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  },
+  "sends_telemetry_event": true
+}

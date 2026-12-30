@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_onyx_chess_tile": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:onyx_chess_tile"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:stonecutting/card_suit_club_block_from_onyx_chess_tile"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_onyx_chess_tile"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:stonecutting/card_suit_club_block_from_onyx_chess_tile"
+    ]
+  }
+}

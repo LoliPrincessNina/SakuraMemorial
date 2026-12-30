@@ -1,0 +1,55 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:molten_sakura_memorial"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 8000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    },
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    },
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "blight_ichor"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_relic"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_coin"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:memorial_relic"
+    }
+  ],
+  "min_tier": "astral",
+  "order": 19
+}

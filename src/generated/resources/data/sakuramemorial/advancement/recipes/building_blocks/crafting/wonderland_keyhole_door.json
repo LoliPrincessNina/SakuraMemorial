@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ivory_chess": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:ivory_chess_tile"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:crafting/wonderland_keyhole_door"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ivory_chess"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:crafting/wonderland_keyhole_door"
+    ]
+  }
+}

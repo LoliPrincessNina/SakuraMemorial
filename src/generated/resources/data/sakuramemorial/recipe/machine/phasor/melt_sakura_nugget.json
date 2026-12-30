@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "fluid_output": {
+    "amount": 10,
+    "id": "sakuramemorial:molten_sakura"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_nugget"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "recipe_group": "sakuramemorial:melting",
+  "time": 60
+}

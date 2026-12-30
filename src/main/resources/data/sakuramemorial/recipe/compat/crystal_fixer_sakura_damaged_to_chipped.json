@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ],
+  "type": "extendedae:crystal_fixer",
+  "chance": 8000,
+  "fuel": {
+    "ingredient": {
+      "item": "sakuramemorial:galvanized_sakura_crystal"
+    }
+  },
+  "input": {
+    "id": "sakuramemorial:damaged_budding_sakura_crystal"
+  },
+  "output": {
+    "id": "sakuramemorial:chipped_budding_sakura_crystal"
+  }
+}

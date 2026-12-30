@@ -1,0 +1,145 @@
+# Astral Convergence Spire (47x80x47) Wavefront MTL
+
+newmtl astral_marble
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_astral_marble
+
+newmtl plaza_tile
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_plaza_tile
+
+newmtl astral_indigo
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_astral_indigo
+
+newmtl champagne_gold
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_champagne_gold
+
+newmtl champagne_gold_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_champagne_gold_glow
+
+newmtl eclipse_black
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_eclipse_black
+
+newmtl sakura_cyan_glass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.73
+illum 1
+map_Kd sakuramemorial:block/astral_obj_sakura_cyan_glass
+
+newmtl abyss_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_abyss_glow
+
+newmtl abyss_glass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.44
+illum 1
+map_Kd sakuramemorial:block/astral_obj_abyss_glass
+
+newmtl white_hole_corona
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_white_hole_corona
+
+newmtl black_hole_singularity
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_black_hole_singularity
+
+newmtl plasma_beam
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.52
+illum 1
+map_Kd sakuramemorial:block/astral_obj_plasma_beam
+
+newmtl cell_slate
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_cell_slate
+
+newmtl cell_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_cell_glow
+
+newmtl cell_glow_fe
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_cell_glow_fe
+
+newmtl fuel_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_fuel_glow
+
+newmtl core_crest
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_core_crest
+
+newmtl spire_dial
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/astral_obj_spire_dial

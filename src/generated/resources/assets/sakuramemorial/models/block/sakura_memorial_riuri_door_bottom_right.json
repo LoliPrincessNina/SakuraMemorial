@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "sakuramemorial:block/sakura_memorial_riuri_door_bottom",
+    "top": "sakuramemorial:block/sakura_memorial_riuri_door_top"
+  }
+}

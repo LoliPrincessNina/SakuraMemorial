@@ -1,0 +1,55 @@
+{
+  "parent": "sakuramemorial:sakura_machine_core",
+  "criteria": {
+    "has_astral_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:astral_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_enlightened_astral_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:enlightened_astral_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_glacial_prism": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:glacial_prism"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.glacial_and_astral.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:glacial_prism"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.glacial_and_astral.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_glacial_prism",
+      "has_astral_ingot",
+      "has_enlightened_astral_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

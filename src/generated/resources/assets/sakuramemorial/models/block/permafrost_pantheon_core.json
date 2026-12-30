@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sakuramemorial:block/permafrost_pantheon_core",
+    "side": "sakuramemorial:block/permafrost_pantheon_blank_unit",
+    "top": "sakuramemorial:block/permafrost_pantheon_blank_unit"
+  }
+}

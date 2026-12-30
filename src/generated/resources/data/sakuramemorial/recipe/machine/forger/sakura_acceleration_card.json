@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "ae2:speed_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:galvanized_sakura_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_acceleration_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

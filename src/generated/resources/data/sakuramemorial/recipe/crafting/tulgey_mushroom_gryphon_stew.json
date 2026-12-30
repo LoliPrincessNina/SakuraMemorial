@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:cooked_gryphon_meat"
+    },
+    {
+      "item": "sakuramemorial:wonderland_blue_mushroom"
+    },
+    {
+      "item": "sakuramemorial:wonderland_pink_mushroom"
+    },
+    {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:tulgey_mushroom_gryphon_stew"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "loader": "neoforge:obj",
+  "model": "sakuramemorial:models/special/astral_spire_white_hole_billboard.obj",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "flip_v": true,
+  "render_type": "minecraft:translucent"
+}

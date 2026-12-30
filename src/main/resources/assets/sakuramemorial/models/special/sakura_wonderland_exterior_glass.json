@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:obj",
+  "model": "sakuramemorial:models/special/sakura_wonderland_exterior_glass.obj",
+  "render_type": "minecraft:translucent",
+  "flip_v": true,
+  "automatic_culling": false,
+  "shade_quads": false,
+  "emissive_ambient": false
+}

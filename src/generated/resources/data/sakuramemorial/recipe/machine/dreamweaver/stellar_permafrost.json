@@ -1,0 +1,41 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "fluid": "sakuramemorial:powder_snow"
+    }
+  ],
+  "fluid_output": {
+    "amount": 1000,
+    "id": "sakuramemorial:stellar_permafrost"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 500,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:stardust_shard"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_dye"
+    }
+  ],
+  "machine": "sakura_dreamweaver",
+  "recipe_group": "sakuramemorial:blank_module"
+}

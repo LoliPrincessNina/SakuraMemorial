@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2lt"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 32768000.0,
+  "order": 13,
+  "min_tier": "memorial",
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "generic_key_inputs": [
+    {
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "voltaic_surge",
+      "#": 16000
+    },
+    {
+      "#t": "ae2lt:lightning",
+      "tier": "high_voltage",
+      "#": 32768
+    },
+    {
+      "#t": "ae2lt:lightning",
+      "tier": "extreme_high_voltage",
+      "#": 32768
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:permafrost_pantheon_blank_unit"
+    },
+    {
+      "count": 8,
+      "item": "ae2lt:lightning_collapse_matrix"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:permafrost_pantheon_iridescent_glass"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit"
+    }
+  ]
+}

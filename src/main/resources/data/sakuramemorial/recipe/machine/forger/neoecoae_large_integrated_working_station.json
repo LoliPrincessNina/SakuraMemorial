@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neoecoae"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "neoecoae:integrated_working_station",
+      "count": 1
+    },
+    {
+      "item": "neoecoae:large_integrated_working_station_casing",
+      "count": 7
+    },
+    {
+      "item": "neoecoae:large_integrated_working_station_smart_cooling_module",
+      "count": 1
+    },
+    {
+      "item": "neoecoae:large_integrated_working_station_interface",
+      "count": 1
+    },
+    {
+      "item": "neoecoae:large_integrated_working_station_input_hatch",
+      "count": 1
+    },
+    {
+      "item": "neoecoae:large_integrated_working_station_output_hatch",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "neoecoae:large_integrated_working_station"
+      }
+    }
+  ]
+}

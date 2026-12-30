@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_forger",
+  "criteria": {
+    "has_filled_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:filled_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.filled_module.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:filled_module"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.filled_module.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_filled_module"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

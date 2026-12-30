@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:permafrost_pantheon",
+  "criteria": {
+    "has_fathomless_sigil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:fathomless_sigil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.fathomless_sigil.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:fathomless_sigil"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.fathomless_sigil.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_fathomless_sigil"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "sakuramemorial:powder_snow"
+  },
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:snow_block"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:packed_ice"
+    }
+  ],
+  "machine": "sakura_dreamweaver",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 80
+}

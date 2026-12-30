@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/permafrost_pantheon_speed_unit_genesis"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/permafrost_pantheon_speed_unit_genesis_on"
+    }
+  }
+}

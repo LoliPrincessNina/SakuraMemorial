@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "linked=false,online=false": {
+      "model": "sakuramemorial:block/cheshire_phase_connector"
+    },
+    "linked=false,online=true": {
+      "model": "sakuramemorial:block/cheshire_phase_connector"
+    },
+    "linked=true,online=false": {
+      "model": "sakuramemorial:block/cheshire_phase_connector"
+    },
+    "linked=true,online=true": {
+      "model": "sakuramemorial:block/cheshire_phase_connector_on"
+    }
+  }
+}

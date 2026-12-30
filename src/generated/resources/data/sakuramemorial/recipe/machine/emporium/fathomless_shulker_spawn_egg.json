@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:fathomless_coin"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:purpur_block"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:shulker_spawn_egg"
+    }
+  ],
+  "machine": "sakura_emporium",
+  "recipe_group": "sakuramemorial:fathomless_sigil",
+  "time": 100
+}

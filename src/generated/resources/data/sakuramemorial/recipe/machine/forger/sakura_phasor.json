@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 48000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "count": 1,
+      "item": "ae2:entropy_manipulator"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_phasor"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 140
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "sakuramemorial:dreamwand",
+  "criteria": {
+    "has_astral_spire_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:astral_convergence_spire_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.astral_convergence_spire.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.astral_convergence_spire.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_astral_spire_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

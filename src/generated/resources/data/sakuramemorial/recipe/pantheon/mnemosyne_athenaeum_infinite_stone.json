@@ -1,0 +1,74 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 3.2768E7,
+  "fluid_input": {
+    "amount": 24000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_cobblestone"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_cobbled_deepslate"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_andesite"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_diorite"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_granite"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_tuff"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_calcite"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_netherrack"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_blackstone"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_obsidian"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_end_stone"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_infinite_stone"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 152
+}

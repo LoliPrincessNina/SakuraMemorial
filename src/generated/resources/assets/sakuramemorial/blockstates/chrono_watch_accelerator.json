@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/chrono_watch_accelerator"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/chrono_watch_accelerator_on"
+    }
+  }
+}

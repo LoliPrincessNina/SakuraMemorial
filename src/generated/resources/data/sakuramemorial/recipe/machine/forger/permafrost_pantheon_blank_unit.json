@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_prism"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:permafrost_pantheon_blank_unit"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

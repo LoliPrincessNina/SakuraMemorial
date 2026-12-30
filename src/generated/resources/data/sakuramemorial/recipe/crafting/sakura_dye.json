@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:cherry_leaves"
+    },
+    "P": {
+      "item": "minecraft:pink_petals"
+    },
+    "S": {
+      "item": "minecraft:cherry_sapling"
+    }
+  },
+  "pattern": [
+    "LPL",
+    "PSP",
+    "LPL"
+  ],
+  "result": {
+    "count": 16,
+    "id": "sakuramemorial:sakura_dye"
+  }
+}

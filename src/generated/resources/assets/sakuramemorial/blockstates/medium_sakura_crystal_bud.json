@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud"
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/medium_sakura_crystal_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

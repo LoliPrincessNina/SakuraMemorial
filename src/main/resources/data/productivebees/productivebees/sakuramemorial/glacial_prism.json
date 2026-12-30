@@ -1,0 +1,14 @@
+{
+  "primaryColor": "#7CE3FF",
+  "secondaryColor": "#D8F8FF",
+  "particleColor": "#4BC8FF",
+  "flowerBlock": "sakuramemorial:glacial_prism_block",
+  "size": 0.6,
+  "renderer": "default_crystal",
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}

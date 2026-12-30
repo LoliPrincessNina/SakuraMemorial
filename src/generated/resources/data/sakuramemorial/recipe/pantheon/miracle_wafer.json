@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 256000.0,
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:printed_sakura_memorial_circuit"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:miracle_wafer"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 26
+}

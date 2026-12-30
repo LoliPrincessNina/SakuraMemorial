@@ -1,0 +1,130 @@
+{
+  "criteria": {
+    "has_sakura_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sakura_dye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_dye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "in_cherry_grove": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "minecraft:cherry_grove"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "in_lost_astral_ship": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:lost_astral_ship"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "in_polar_observatory": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:polar_observatory"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "in_sakura_memorial_hall": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:sakura_memorial_hall"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "in_tree_of_miracles": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:tree_of_miracles"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "sakuramemorial:textures/block/sakura_crystal_tiles.png",
+    "description": {
+      "translate": "advancement.sakuramemorial.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_crystal"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "in_sakura_memorial_hall",
+      "in_polar_observatory",
+      "in_lost_astral_ship",
+      "in_tree_of_miracles",
+      "in_cherry_grove",
+      "has_sakura_crystal",
+      "has_sakura_dye"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

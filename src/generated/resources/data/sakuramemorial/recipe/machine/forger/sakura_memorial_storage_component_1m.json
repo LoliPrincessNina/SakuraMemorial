@@ -1,0 +1,33 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 3,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256k"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_storage_component_1m"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

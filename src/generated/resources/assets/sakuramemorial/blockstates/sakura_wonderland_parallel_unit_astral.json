@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/sakura_wonderland_parallel_unit_astral"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/sakura_wonderland_parallel_unit_astral_on"
+    }
+  }
+}

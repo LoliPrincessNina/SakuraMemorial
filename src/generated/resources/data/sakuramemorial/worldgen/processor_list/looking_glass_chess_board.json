@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/looking_glass_chess_board",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

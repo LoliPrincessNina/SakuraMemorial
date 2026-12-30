@@ -1,0 +1,45 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 512000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:stardust_shard"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:frost_sakura_core"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:glacial_coin"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_relic"
+    }
+  ],
+  "min_tier": "sakura",
+  "order": 4
+}

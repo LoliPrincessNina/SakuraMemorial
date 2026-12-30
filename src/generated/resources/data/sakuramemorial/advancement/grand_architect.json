@@ -1,0 +1,90 @@
+{
+  "parent": "sakuramemorial:mnemosyne_athenaeum",
+  "criteria": {
+    "has_astral_spire_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:astral_convergence_spire_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mnemosyne_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:mnemosyne_athenaeum_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_permafrost_pantheon_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:permafrost_pantheon_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sakura_wonderland_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_wonderland_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_somnium_planisphere_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:somnium_planisphere_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.grand_architect.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_chandelier"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.grand_architect.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_astral_spire_core"
+    ],
+    [
+      "has_permafrost_pantheon_core"
+    ],
+    [
+      "has_somnium_planisphere_core"
+    ],
+    [
+      "has_sakura_wonderland_core"
+    ],
+    [
+      "has_mnemosyne_core"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  },
+  "sends_telemetry_event": true
+}

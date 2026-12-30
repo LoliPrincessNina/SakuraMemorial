@@ -1,0 +1,34 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 4096000.0,
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "sakuramemorial:molten_sakura_memorial"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_energy_card"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:memorial_energy_card"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 170
+}

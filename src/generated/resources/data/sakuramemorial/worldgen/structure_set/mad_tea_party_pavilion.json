@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260502,
+    "separation": 6,
+    "spacing": 14
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:mad_tea_party_pavilion",
+      "weight": 1
+    }
+  ]
+}

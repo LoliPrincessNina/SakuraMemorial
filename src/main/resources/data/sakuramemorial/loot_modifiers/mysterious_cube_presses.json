@@ -1,0 +1,13 @@
+{
+  "type": "sakuramemorial:add_items",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "ae2:blocks/mysterious_cube"
+    }
+  ],
+  "items": [
+    "sakuramemorial:sakura_memorial_press",
+    "sakuramemorial:enlightened_astral_press"
+  ]
+}

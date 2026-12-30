@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:looking_glass_crystal_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "sakuramemorial:looking_glass_crystal"
+  }
+}

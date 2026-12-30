@@ -1,0 +1,37 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 500,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:book"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/sakura_pearl"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "machine": "sakura_dreamweaver",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 120
+}

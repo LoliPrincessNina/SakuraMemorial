@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_energy_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_energy_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

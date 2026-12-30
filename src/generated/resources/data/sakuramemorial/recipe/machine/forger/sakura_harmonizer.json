@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 24000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:frost_sakura_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:amethyst_block"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:bookshelf"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:note_block"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_harmonizer"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

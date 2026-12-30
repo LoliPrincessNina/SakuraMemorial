@@ -1,0 +1,34 @@
+{
+  "parent": "sakuramemorial:permafrost_pantheon",
+  "criteria": {
+    "has_sakura_wonderland_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_wonderland_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.sakura_wonderland.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.sakura_wonderland.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sakura_wonderland_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

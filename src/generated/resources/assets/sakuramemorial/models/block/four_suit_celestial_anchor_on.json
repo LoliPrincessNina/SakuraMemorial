@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/four_suit_celestial_anchor_bottom",
+    "side": "sakuramemorial:block/four_suit_celestial_anchor_side_on",
+    "top": "sakuramemorial:block/four_suit_celestial_anchor_top_on"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/astral_convergence_spire_link_unit"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/astral_convergence_spire_link_unit_on"
+    }
+  }
+}

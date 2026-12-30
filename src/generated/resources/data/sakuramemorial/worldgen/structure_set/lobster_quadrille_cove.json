@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260509,
+    "separation": 8,
+    "spacing": 20
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:lobster_quadrille_cove",
+      "weight": 1
+    }
+  ]
+}

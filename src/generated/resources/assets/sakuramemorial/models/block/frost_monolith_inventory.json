@@ -1,0 +1,9 @@
+{
+  "parent": "sakuramemorial:block/monolith_item_base",
+  "textures": {
+    "base": "sakuramemorial:block/glacial_prism_block",
+    "core": "sakuramemorial:block/frost_monolith_core_on",
+    "side": "sakuramemorial:block/ctm/glacial_prism_pillar_side_middle",
+    "top": "sakuramemorial:block/glacial_prism_pillar_top"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 6,
+      "item": "sakuramemorial:sakura_pearl_block"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:book"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:mnemosyne_athenaeum_bookshelf"
+    }
+  ],
+  "order": 118
+}

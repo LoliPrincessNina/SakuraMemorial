@@ -1,0 +1,8 @@
+{
+  "loader": "neoforge:obj",
+  "model": "sakuramemorial:models/special/permafrost_pantheon_forge_prism.obj",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "flip_v": true,
+  "render_type": "minecraft:translucent"
+}

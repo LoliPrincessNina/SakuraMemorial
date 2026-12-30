@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_parallel_card"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:miracle_parallel_card"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 167
+}

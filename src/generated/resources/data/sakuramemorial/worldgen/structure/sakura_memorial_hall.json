@@ -1,0 +1,10 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/sakura_memorial_hall",
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:sakura_memorial_hall",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:sakura_memorial_hall",
+  "terrain_adaptation": "beard_thin"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sakuramemorial:block/glacial_prism_pillar_top",
+    "side": "sakuramemorial:block/glacial_prism_pillar_side"
+  }
+}

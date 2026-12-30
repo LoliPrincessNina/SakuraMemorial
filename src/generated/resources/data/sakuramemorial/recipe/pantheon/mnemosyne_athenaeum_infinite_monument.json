@@ -1,0 +1,50 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.62144E8,
+  "fluid_input": {
+    "amount": 64000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_sakura_memorial"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_voltaic_surge"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_cosmic_reverie"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:infinite_cell_mortal_devotion"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_infinite_monument"
+    }
+  ],
+  "order": 157,
+  "requirement": "fathomless_strict"
+}

@@ -1,0 +1,73 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "data_energistics"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 262144000.0,
+  "order": 14,
+  "requirement": "fathomless_strict",
+  "fluid_input": {
+    "amount": 32000,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "generic_key_inputs": [
+    {
+      "#t": "data_energistics:manifest_binary",
+      "#": 1024
+    },
+    {
+      "#t": "data_energistics:digitalization",
+      "resource": "data_energistics:data_flow",
+      "#": 4096000
+    },
+    {
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "cosmic_reverie",
+      "#": 64000
+    },
+    {
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "mortal_devotion",
+      "#": 64000
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:permafrost_pantheon_blank_unit"
+    },
+    {
+      "count": 1,
+      "item": "data_energistics:multiplication_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:memorial_folio"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_multiplication_unit"
+    }
+  ]
+}

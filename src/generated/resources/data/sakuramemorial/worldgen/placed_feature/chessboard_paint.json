@@ -1,0 +1,8 @@
+{
+  "feature": "sakuramemorial:chessboard_paint",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

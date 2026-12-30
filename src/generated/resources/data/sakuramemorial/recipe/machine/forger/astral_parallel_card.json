@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_parallel_card"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_pearl_block"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_parallel_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

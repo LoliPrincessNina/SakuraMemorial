@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:obj",
+  "model": "sakuramemorial:models/special/mnemosyne_athenaeum_lectern_desk.obj",
+  "render_type": "minecraft:cutout",
+  "flip_v": true,
+  "automatic_culling": false,
+  "shade_quads": true,
+  "emissive_ambient": false
+}

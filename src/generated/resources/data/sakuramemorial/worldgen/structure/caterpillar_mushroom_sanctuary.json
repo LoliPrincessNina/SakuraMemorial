@@ -1,0 +1,11 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/caterpillar_mushroom_sanctuary",
+  "ground_level_delta": 2,
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:caterpillar_mushroom_sanctuary",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:caterpillar_mushroom_sanctuary",
+  "terrain_adaptation": "beard_thin"
+}

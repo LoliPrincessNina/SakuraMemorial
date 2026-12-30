@@ -1,0 +1,54 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_inputs": [
+    {
+      "amount": 4320,
+      "fluid": "sakuramemorial:molten_sakura"
+    },
+    {
+      "amount": 8000,
+      "fluid": "sakuramemorial:glacial_aether"
+    }
+  ],
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:permafrost_pantheon_blank_unit"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:galvanized_sakura_pearl_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "ae2:64k_crafting_storage"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_thread_unit_sakura"
+    }
+  ],
+  "order": 4
+}

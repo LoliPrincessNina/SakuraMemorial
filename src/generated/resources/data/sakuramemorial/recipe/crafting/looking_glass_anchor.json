@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:looking_glass_block"
+    },
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "CBC",
+    "GCG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:looking_glass_anchor"
+  }
+}

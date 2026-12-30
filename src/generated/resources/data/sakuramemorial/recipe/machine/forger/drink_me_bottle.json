@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 3000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sugar"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_blue_mushroom"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:looking_glass_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:drink_me_bottle"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "D": {
+      "item": "sakuramemorial:jabberwock_scale"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "O": {
+      "item": "sakuramemorial:onyx_chess_tile"
+    }
+  },
+  "pattern": [
+    "DCD",
+    "OEO",
+    "DCD"
+  ],
+  "result": {
+    "count": 2,
+    "id": "sakuramemorial:cheshire_phase_connector"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "velvet": "sakuramemorial:block/queen_trophy_velvet",
+    "gold": "sakuramemorial:block/queen_trophy_gold",
+    "particle": "sakuramemorial:block/queen_trophy_velvet"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "north": {"texture": "#gold"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#velvet"},
+        "down": {"texture": "#gold"}
+      }
+    },
+    {
+      "name": "cushion",
+      "from": [4, 2, 4],
+      "to": [12, 5, 12],
+      "faces": {
+        "north": {"texture": "#velvet"},
+        "south": {"texture": "#velvet"},
+        "east": {"texture": "#velvet"},
+        "west": {"texture": "#velvet"},
+        "up": {"texture": "#velvet"},
+        "down": {"texture": "#velvet"}
+      }
+    },
+    {
+      "name": "crown_band",
+      "from": [5, 5, 5],
+      "to": [11, 7, 11],
+      "faces": {
+        "north": {"texture": "#gold"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#gold"},
+        "down": {"texture": "#gold"}
+      }
+    },
+    {
+      "name": "crown_front_peak",
+      "from": [7, 7, 5],
+      "to": [9, 10, 6],
+      "faces": {
+        "north": {"texture": "#velvet"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#gold"},
+        "down": {"texture": "#gold"}
+      }
+    },
+    {
+      "name": "crown_back_peak",
+      "from": [7, 7, 10],
+      "to": [9, 9, 11],
+      "faces": {
+        "north": {"texture": "#gold"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#gold"},
+        "down": {"texture": "#gold"}
+      }
+    },
+    {
+      "name": "crown_left_peak",
+      "from": [5, 7, 7],
+      "to": [6, 9, 9],
+      "faces": {
+        "north": {"texture": "#gold"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#gold"},
+        "down": {"texture": "#gold"}
+      }
+    },
+    {
+      "name": "crown_right_peak",
+      "from": [10, 7, 7],
+      "to": [11, 9, 9],
+      "faces": {
+        "north": {"texture": "#gold"},
+        "south": {"texture": "#gold"},
+        "east": {"texture": "#gold"},
+        "west": {"texture": "#gold"},
+        "up": {"texture": "#gold"},
+        "down": {"texture": "#gold"}
+      }
+    }
+  ]
+}

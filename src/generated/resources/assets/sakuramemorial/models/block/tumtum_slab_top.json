@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/tumtum_planks",
+    "side": "sakuramemorial:block/tumtum_planks",
+    "top": "sakuramemorial:block/tumtum_planks"
+  }
+}

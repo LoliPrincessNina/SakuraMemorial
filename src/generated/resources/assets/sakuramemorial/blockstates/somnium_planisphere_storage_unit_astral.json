@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/somnium_planisphere_storage_unit_astral"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/somnium_planisphere_storage_unit_astral_on"
+    }
+  }
+}

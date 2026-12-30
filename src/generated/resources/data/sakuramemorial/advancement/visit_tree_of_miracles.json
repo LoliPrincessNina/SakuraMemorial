@@ -1,0 +1,40 @@
+{
+  "parent": "sakuramemorial:visit_lost_astral_ship",
+  "criteria": {
+    "in_tree_of_miracles": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:tree_of_miracles"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.visit_tree_of_miracles.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_riuri"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.visit_tree_of_miracles.title"
+    }
+  },
+  "requirements": [
+    [
+      "in_tree_of_miracles"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

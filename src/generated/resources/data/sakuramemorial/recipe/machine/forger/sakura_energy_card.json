@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "ae2:energy_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:galvanized_sakura_ingot"
+    },
+    {
+      "count": 1,
+      "item": "ae2:dense_energy_cell"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_energy_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

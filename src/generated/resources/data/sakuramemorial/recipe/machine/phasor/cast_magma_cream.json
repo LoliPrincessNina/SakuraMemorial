@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "fluid_input": {
+    "amount": 250,
+    "fluid": "sakuramemorial:magma"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:magma_cream"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "recipe_group": "sakuramemorial:ball_mold",
+  "time": 60
+}

@@ -1,0 +1,42 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "fluid_input": {
+    "amount": 2000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    },
+    {
+      "#": 500,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:acolyte_relic"
+    }
+  ],
+  "machine": "sakura_dreamweaver",
+  "recipe_group": "sakuramemorial:blank_module"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 512000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:powder_snow"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 16,
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 32,
+      "id": "sakuramemorial:glacial_prism_block"
+    }
+  ],
+  "min_tier": "glacial",
+  "order": 18
+}

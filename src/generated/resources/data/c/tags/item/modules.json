@@ -1,0 +1,14 @@
+{
+  "values": [
+    "sakuramemorial:blank_module",
+    "sakuramemorial:filled_module",
+    {
+      "id": "ae2:tiny_tnt",
+      "required": false
+    },
+    {
+      "id": "ae2lt:overload_tnt",
+      "required": false
+    }
+  ]
+}

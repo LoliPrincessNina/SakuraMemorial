@@ -1,0 +1,10 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/jabberwock_tumtum_lair",
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:jabberwock_tumtum_lair",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:jabberwock_tumtum_lair",
+  "terrain_adaptation": "beard_thin"
+}

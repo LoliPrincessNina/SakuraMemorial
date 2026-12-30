@@ -1,0 +1,42 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 48000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:enlightened_astral_press"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_press"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:sticky_piston"
+    },
+    {
+      "count": 2,
+      "item": "ae2:inscriber"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_synthesizer"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 140
+}

@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:somnium_planisphere_casing"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:somnium_planisphere_blank_unit"
+    }
+  ],
+  "order": 70
+}

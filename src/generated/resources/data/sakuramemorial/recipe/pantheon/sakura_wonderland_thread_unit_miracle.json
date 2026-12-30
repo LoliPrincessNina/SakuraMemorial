@@ -1,0 +1,50 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.62144E8,
+  "fluid_input": {
+    "amount": 32000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_wonderland_thread_unit_memorial"
+    },
+    {
+      "count": 48,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 128,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_thread_unit_miracle"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 108
+}

@@ -1,0 +1,79 @@
+{
+  "carvers": {},
+  "downfall": 0.7,
+  "effects": {
+    "fog_color": 16756432,
+    "foliage_color": 5422720,
+    "grass_color": 5822093,
+    "music": {
+      "max_delay": 14000,
+      "min_delay": 6000,
+      "replace_current_music": false,
+      "sound": "sakuramemorial:music.alice_in_wonderland"
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.002
+    },
+    "sky_color": 16749758,
+    "water_color": 8837365,
+    "water_fog_color": 3505369
+  },
+  "features": [
+    [],
+    [],
+    [
+      "sakuramemorial:liquid_memory_spring"
+    ],
+    [],
+    [
+      "sakuramemorial:rose_parterre"
+    ],
+    [],
+    [
+      "sakuramemorial:looking_glass_ore",
+      "sakuramemorial:sakura_ore",
+      "sakuramemorial:glacial_ore",
+      "sakuramemorial:astral_ore"
+    ],
+    [],
+    [],
+    [
+      "sakuramemorial:wonderland_roses"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "sakuramemorial:card_soldier",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 10
+      },
+      {
+        "type": "sakuramemorial:white_rabbit",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "sakuramemorial:croquet_hedgehog",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 6
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.8
+}

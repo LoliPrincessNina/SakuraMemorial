@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "minecraft:sand"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:emerald"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 16,
+      "id": "minecraft:suspicious_sand"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

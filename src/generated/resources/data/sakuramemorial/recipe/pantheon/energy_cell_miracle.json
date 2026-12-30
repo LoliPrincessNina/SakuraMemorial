@@ -1,0 +1,34 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:energy_cell_miracle"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 159
+}

@@ -1,0 +1,102 @@
+{
+  "carvers": {},
+  "downfall": 0.45,
+  "effects": {
+    "fog_color": 16766184,
+    "foliage_color": 16752340,
+    "grass_color": 9234586,
+    "music": {
+      "max_delay": 14000,
+      "min_delay": 6000,
+      "replace_current_music": false,
+      "sound": "sakuramemorial:music.alice_in_wonderland"
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:cherry_leaves"
+      },
+      "probability": 0.006
+    },
+    "sky_color": 16761564,
+    "water_color": 10416360,
+    "water_fog_color": 4565216
+  },
+  "features": [
+    [],
+    [],
+    [
+      "sakuramemorial:liquid_memory_spring"
+    ],
+    [],
+    [],
+    [],
+    [
+      "sakuramemorial:looking_glass_ore",
+      "sakuramemorial:sakura_ore",
+      "sakuramemorial:glacial_ore",
+      "sakuramemorial:astral_ore"
+    ],
+    [],
+    [],
+    [
+      "sakuramemorial:tea_blossom_grove",
+      "sakuramemorial:wonderland_roses"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "sakuramemorial:march_hare",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 7
+      },
+      {
+        "type": "sakuramemorial:mad_hatter",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "sakuramemorial:white_rabbit",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 4
+      },
+      {
+        "type": "sakuramemorial:dormouse",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 6
+      },
+      {
+        "type": "sakuramemorial:tweedle_twin",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 4
+      },
+      {
+        "type": "sakuramemorial:mock_turtle",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 4
+      },
+      {
+        "type": "sakuramemorial:gryphon",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 3
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.85
+}

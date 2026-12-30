@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_machine_core",
+  "criteria": {
+    "has_sakura_generator": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.sakura_generator.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_generator"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.sakura_generator.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sakura_generator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

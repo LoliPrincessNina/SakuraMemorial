@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sakuramemorial:item/chrono_weather_staff_offline"
+  }
+}

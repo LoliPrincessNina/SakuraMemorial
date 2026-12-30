@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sakuramemorial:block/ivory_chess_pillar_top",
+    "side": "sakuramemorial:block/ivory_chess_pillar_side"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sakuramemorial:block/royal_rose_teaset",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/royal_rose_teaset"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/royal_rose_teaset",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/royal_rose_teaset",
+      "y": 270
+    }
+  }
+}

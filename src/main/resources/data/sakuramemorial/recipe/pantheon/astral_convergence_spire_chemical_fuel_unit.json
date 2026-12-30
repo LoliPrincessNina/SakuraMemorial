@@ -1,0 +1,66 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "order": 49,
+  "min_tier": "none",
+  "fluid_inputs": [
+    {
+      "amount": 8000,
+      "fluid": "minecraft:milk"
+    },
+    {
+      "amount": 8000,
+      "fluid": "sakuramemorial:glacial_aether"
+    },
+    {
+      "amount": 4320,
+      "fluid": "sakuramemorial:molten_astral"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_convergence_spire_blank_unit"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_phasor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_chemical_fuel_unit"
+    }
+  ]
+}

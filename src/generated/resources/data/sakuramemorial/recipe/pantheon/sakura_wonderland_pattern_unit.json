@@ -1,0 +1,47 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 512000.0,
+  "fluid_inputs": [
+    {
+      "amount": 1440,
+      "fluid": "sakuramemorial:molten_sakura"
+    },
+    {
+      "amount": 2000,
+      "fluid": "sakuramemorial:glacial_aether"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_wonderland_blank_unit"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_pattern_provider"
+    },
+    {
+      "count": 4,
+      "item": "ae2:molecular_assembler"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_pattern_unit"
+    }
+  ],
+  "order": 92
+}

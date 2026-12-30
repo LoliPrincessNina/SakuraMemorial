@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/caterpillar_mushroom_sanctuary",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

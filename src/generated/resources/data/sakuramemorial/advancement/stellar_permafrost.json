@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:astral_convergence_spire",
+  "criteria": {
+    "has_stellar_permafrost_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:stellar_permafrost_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.stellar_permafrost.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:stellar_permafrost_bucket"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.stellar_permafrost.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_stellar_permafrost_bucket"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

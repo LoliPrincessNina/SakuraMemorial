@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "ae2:quartz_block"
+    },
+    "G": {
+      "item": "sakuramemorial:sakura_riuri"
+    },
+    "I": {
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "GCG",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:sakura_machine_core"
+  }
+}

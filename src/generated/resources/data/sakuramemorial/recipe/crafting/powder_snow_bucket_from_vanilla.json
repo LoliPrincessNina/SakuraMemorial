@@ -1,0 +1,13 @@
+{
+  "type": "sakuramemorial:no_remainder_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:powder_snow_bucket"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:powder_snow_bucket"
+  }
+}

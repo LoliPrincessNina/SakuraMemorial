@@ -1,0 +1,31 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "tag": "c:seeds",
+      "count": 64
+    },
+    {
+      "tag": "minecraft:flowers",
+      "count": 64
+    },
+    {
+      "tag": "minecraft:saplings",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "sakuramemorial:planting"
+      }
+    }
+  ]
+}

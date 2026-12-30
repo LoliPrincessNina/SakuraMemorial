@@ -1,0 +1,47 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 512000.0,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "fluid": "sakuramemorial:liquid_memory"
+    },
+    {
+      "amount": 2000,
+      "fluid": "sakuramemorial:glacial_aether"
+    }
+  ],
+  "generic_key_inputs": [
+    {
+      "#": 500,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "mortal_devotion"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/astral"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/sakura_memorial"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:blank_module"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 25
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/sakura_memorial_interface"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/sakura_memorial_interface_on"
+    }
+  }
+}

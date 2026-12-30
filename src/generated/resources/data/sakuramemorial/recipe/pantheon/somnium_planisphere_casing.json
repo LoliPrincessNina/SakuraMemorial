@@ -1,0 +1,33 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_pearl_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_riuri"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:somnium_planisphere_casing"
+    }
+  ],
+  "order": 70
+}

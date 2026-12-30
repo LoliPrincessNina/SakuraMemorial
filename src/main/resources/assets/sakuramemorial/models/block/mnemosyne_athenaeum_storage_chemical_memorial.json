@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sakuramemorial:block/mnemosyne_athenaeum_storage_chemical_memorial"
+  }
+}

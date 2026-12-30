@@ -1,0 +1,34 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:smooth_quartz"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:permafrost_pantheon_casing"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

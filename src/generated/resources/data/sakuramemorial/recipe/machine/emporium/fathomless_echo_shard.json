@@ -1,0 +1,22 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:fathomless_coin"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:sculk"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 16,
+      "id": "minecraft:echo_shard"
+    }
+  ],
+  "machine": "sakura_emporium",
+  "recipe_group": "sakuramemorial:fathomless_sigil",
+  "time": 100
+}

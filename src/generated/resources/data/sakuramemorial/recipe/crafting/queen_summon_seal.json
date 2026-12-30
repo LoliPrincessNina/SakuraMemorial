@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "G": {
+      "item": "minecraft:golden_apple"
+    },
+    "H": {
+      "item": "sakuramemorial:card_suit_heart_block"
+    },
+    "I": {
+      "item": "sakuramemorial:ivory_chess_tile"
+    },
+    "O": {
+      "item": "sakuramemorial:onyx_chess_tile"
+    },
+    "R": {
+      "item": "sakuramemorial:wonderland_red_rose"
+    },
+    "S": {
+      "item": "sakuramemorial:sakura_crystal"
+    }
+  },
+  "pattern": [
+    "RGR",
+    "CHC",
+    "ISO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:queen_summon_seal"
+  }
+}

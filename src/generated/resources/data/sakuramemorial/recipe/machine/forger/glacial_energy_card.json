@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_energy_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:stardust_shard"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_energy_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 100
+}

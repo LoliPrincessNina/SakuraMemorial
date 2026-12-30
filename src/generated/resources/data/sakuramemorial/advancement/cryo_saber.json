@@ -1,0 +1,34 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_processor",
+  "criteria": {
+    "has_cryo_saber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:cryo_saber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.cryo_saber.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:cryo_saber"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.cryo_saber.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_cryo_saber"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

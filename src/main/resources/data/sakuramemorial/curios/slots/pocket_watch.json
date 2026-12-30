@@ -1,0 +1,9 @@
+{
+  "order": 212,
+  "size": 1,
+  "add_cosmetic": false,
+  "icon": "sakuramemorial:slot/empty_pocket_watch_slot",
+  "validators": [
+    "sakuramemorial:strict_tag"
+  ]
+}

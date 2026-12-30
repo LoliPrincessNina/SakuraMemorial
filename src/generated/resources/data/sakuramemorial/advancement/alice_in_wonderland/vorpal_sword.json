@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_vorpal_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:vorpal_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.vorpal_sword.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:vorpal_sword"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.vorpal_sword.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_vorpal_sword"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  },
+  "sends_telemetry_event": true
+}

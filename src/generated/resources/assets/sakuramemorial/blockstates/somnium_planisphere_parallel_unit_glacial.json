@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/somnium_planisphere_parallel_unit_glacial"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/somnium_planisphere_parallel_unit_glacial_on"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1024000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_wonderland_blank_unit"
+    },
+    {
+      "count": 1,
+      "item": "ae2:quantum_link"
+    },
+    {
+      "count": 8,
+      "item": "ae2:quantum_ring"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_link_unit"
+    }
+  ],
+  "order": 90
+}

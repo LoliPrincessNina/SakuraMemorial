@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/queen_trial_altar_side",
+    "side": "sakuramemorial:block/queen_trial_altar_side",
+    "top": "sakuramemorial:block/queen_trial_altar_top"
+  }
+}

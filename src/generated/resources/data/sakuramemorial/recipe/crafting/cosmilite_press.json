@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    "C": {
+      "item": "ae2:calculation_processor_press"
+    },
+    "E": {
+      "item": "ae2:engineering_processor_press"
+    },
+    "G": {
+      "item": "sakuramemorial:enlightened_astral_press"
+    },
+    "I": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    "L": {
+      "item": "ae2:logic_processor_press"
+    },
+    "M": {
+      "item": "sakuramemorial:sakura_memorial_press"
+    },
+    "S": {
+      "item": "ae2:silicon_press"
+    }
+  },
+  "pattern": [
+    "LGC",
+    "IBI",
+    "EMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:cosmilite_press"
+  }
+}

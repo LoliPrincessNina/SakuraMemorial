@@ -1,0 +1,27 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "ae2:inscriber",
+      "count": 16
+    },
+    {
+      "item": "ae2:certus_quartz_dust",
+      "count": 64
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "ae2:crushing"
+      }
+    }
+  ]
+}

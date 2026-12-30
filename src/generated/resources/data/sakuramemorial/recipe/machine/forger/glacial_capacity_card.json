@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_capacity_card"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:shulker_shell"
+    },
+    {
+      "count": 1,
+      "item": "ae2:cell_component_64k"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_capacity_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 100
+}

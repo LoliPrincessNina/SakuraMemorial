@@ -1,0 +1,49 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 4096000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_wonderland_speed_unit_sakura"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:glacial_prism_block"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:frost_sakura_core"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_relic"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_speed_unit_glacial"
+    }
+  ],
+  "min_tier": "glacial",
+  "order": 97
+}

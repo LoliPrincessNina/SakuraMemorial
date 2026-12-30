@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:item/cell/infinite_cell_base",
+    "layer1": "sakuramemorial:item/cell/infinite_cell_overlay"
+  }
+}

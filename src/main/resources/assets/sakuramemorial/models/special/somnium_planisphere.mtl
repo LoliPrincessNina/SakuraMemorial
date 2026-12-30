@@ -1,0 +1,105 @@
+# Somnium Planisphere (47x44x47) Wavefront MTL
+
+newmtl nebula_stone
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_nebula_stone
+
+newmtl astral_tile
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_astral_tile
+
+newmtl star_gold
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_star_gold
+
+newmtl star_gold_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_star_gold_glow
+
+newmtl moon_lavender
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_moon_lavender
+
+newmtl sakura_crystal
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.88
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_sakura_crystal
+
+newmtl sakura_crystal_solid
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_sakura_crystal_solid
+
+newmtl nebula_pool_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_nebula_pool_glow
+
+newmtl nebula_pool_glass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.36
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_nebula_pool_glass
+
+newmtl niche_slate
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_niche_slate
+
+newmtl niche_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_niche_glow
+
+newmtl console_dial
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_console_dial
+
+newmtl link_crest
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/somnium_obj_link_crest

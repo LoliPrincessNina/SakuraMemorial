@@ -1,0 +1,11 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/pool_of_tears",
+  "ground_level_delta": 5,
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:pool_of_tears",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:pool_of_tears",
+  "terrain_adaptation": "beard_thin"
+}

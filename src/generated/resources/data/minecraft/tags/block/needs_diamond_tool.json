@@ -1,0 +1,28 @@
+{
+  "values": [
+    "sakuramemorial:sakura_block",
+    "sakuramemorial:galvanized_sakura_block",
+    "sakuramemorial:sakura_tiles",
+    "sakuramemorial:cracked_sakura_tiles",
+    "sakuramemorial:sakura_pillar",
+    "sakuramemorial:chiseled_sakura_block",
+    "sakuramemorial:sakura_stairs",
+    "sakuramemorial:sakura_slab",
+    "sakuramemorial:sakura_wall",
+    "sakuramemorial:sakura_trapdoor",
+    "sakuramemorial:sakura_door",
+    "sakuramemorial:sakura_machine_core",
+    "sakuramemorial:frost_sakura_core",
+    "sakuramemorial:sakura_generator",
+    "sakuramemorial:sakura_forger",
+    "sakuramemorial:sakura_vacuum_station",
+    "sakuramemorial:sakura_bottling_station",
+    "sakuramemorial:sakura_mixer",
+    "sakuramemorial:sakura_tideveil",
+    "sakuramemorial:sakura_harmonizer",
+    "sakuramemorial:sakura_emporium",
+    "sakuramemorial:sakura_polymerizer",
+    "sakuramemorial:sakura_refluentor",
+    "sakuramemorial:astral_ore"
+  ]
+}

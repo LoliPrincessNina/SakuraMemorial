@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "appmek"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 8192000.0,
+  "order": 132,
+  "min_tier": "glacial",
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:mnemosyne_athenaeum_storage_chemical_sakura"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:brewing_stand"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_chemical_glacial"
+    }
+  ]
+}

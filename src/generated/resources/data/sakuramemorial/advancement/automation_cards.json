@@ -1,0 +1,44 @@
+{
+  "parent": "sakuramemorial:filled_module",
+  "criteria": {
+    "has_ae_output_card": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:ae_output_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_memory_card": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_memorial_card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.automation_cards.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_card"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.automation_cards.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_memory_card",
+      "has_ae_output_card"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

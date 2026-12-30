@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 16384,
+      "item": "sakuramemorial:astral_dust"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_astral_dust"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 148
+}

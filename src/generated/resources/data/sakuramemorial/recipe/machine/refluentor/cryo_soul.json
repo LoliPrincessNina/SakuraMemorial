@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "curios"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:glacial_aether"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:shield"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_riuri"
+    },
+    {
+      "count": 64,
+      "tag": "c:dusts/sakura_crystal"
+    },
+    {
+      "count": 64,
+      "tag": "c:dusts/sakura_pearl"
+    },
+    {
+      "count": 64,
+      "tag": "c:dusts/sakura"
+    },
+    {
+      "count": 16,
+      "tag": "c:dusts/sakura_memorial"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:energy_cell_astral"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:cryo_soul"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:blank_module"
+}

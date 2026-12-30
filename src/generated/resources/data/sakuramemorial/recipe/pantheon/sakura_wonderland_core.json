@@ -1,0 +1,70 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:molten_sakura_memorial"
+  },
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_wonderland_border_barrier"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:sakura_wonderland_blank_unit"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 8,
+      "item": "ae2:controller"
+    },
+    {
+      "count": 2,
+      "item": "ae2:quantum_link"
+    },
+    {
+      "count": 32,
+      "item": "ae2:molecular_assembler"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_core"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 91
+}

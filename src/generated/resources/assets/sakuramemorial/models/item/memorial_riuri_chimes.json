@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "sakuramemorial:item/memorial_riuri_chimes_offline",
+      "predicate": {
+        "sakuramemorial:offline": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "sakuramemorial:item/memorial_riuri_chimes"
+  }
+}

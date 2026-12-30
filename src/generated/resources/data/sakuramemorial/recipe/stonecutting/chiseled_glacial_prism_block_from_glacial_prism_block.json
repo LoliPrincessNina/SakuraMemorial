@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "sakuramemorial:glacial_prism_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:chiseled_glacial_prism_block"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "tag": "c:dyes/sakura"
+    },
+    {
+      "count": 1,
+      "item": "ae2:certus_quartz_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_crystal"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "sakuramemorial:dyeing",
+  "time": 80
+}

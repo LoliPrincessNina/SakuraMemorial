@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sakuramemorial:item/biome_card",
+    "layer1": "sakuramemorial:item/biome_card_overlay"
+  }
+}

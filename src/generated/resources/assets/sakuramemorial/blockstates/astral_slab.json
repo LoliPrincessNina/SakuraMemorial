@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sakuramemorial:block/astral_slab"
+    },
+    "type=double": {
+      "model": "sakuramemorial:block/astral_slab_double"
+    },
+    "type=top": {
+      "model": "sakuramemorial:block/astral_slab_top"
+    }
+  }
+}

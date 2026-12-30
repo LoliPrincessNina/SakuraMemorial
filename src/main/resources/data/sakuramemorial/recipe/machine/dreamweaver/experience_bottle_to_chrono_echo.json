@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "generic_key_outputs": [
+    {
+      "#": 10,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:experience_bottle"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:glass_bottle"
+    }
+  ],
+  "machine": "sakura_dreamweaver",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 20
+}

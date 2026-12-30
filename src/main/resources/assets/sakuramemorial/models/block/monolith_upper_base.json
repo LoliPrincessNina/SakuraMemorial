@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#side"
+  },
+  "elements": [
+    {
+      "name": "upper_shaft",
+      "from": [4, 0, 4],
+      "to": [12, 7, 12],
+      "faces": {
+        "north": { "uv": [2, 2, 14, 11], "texture": "#side" },
+        "south": { "uv": [2, 2, 14, 11], "texture": "#side" },
+        "west":  { "uv": [2, 2, 14, 11], "texture": "#side" },
+        "east":  { "uv": [2, 2, 14, 11], "texture": "#side" }
+      }
+    },
+    {
+      "name": "crown_capital",
+      "from": [3, 7, 3],
+      "to": [13, 10, 13],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "north": { "uv": [3, 0, 13, 3], "texture": "#base" },
+        "south": { "uv": [3, 0, 13, 3], "texture": "#base" },
+        "west":  { "uv": [3, 0, 13, 3], "texture": "#base" },
+        "east":  { "uv": [3, 0, 13, 3], "texture": "#base" }
+      }
+    },
+    {
+      "name": "emitter_core",
+      "from": [5, 10, 5],
+      "to": [11, 15, 11],
+      "faces": {
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#core" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#core" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#core" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#core" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#core" }
+      }
+    }
+  ]
+}

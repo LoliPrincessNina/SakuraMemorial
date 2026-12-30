@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "sakuramemorial:block/glacial_prism_lamp_off"
+    },
+    "lit=true": {
+      "model": "sakuramemorial:block/glacial_prism_lamp_on"
+    }
+  }
+}

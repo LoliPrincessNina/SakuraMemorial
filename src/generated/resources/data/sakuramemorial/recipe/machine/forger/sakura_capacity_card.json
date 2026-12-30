@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "ae2:capacity_card"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:shulker_shell"
+    },
+    {
+      "count": 1,
+      "item": "ae2:cell_component_16k"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_capacity_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

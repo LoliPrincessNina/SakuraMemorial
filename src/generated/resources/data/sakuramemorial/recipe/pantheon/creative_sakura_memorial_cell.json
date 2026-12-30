@@ -1,0 +1,96 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 4.194304E9,
+  "generic_key_inputs": [
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "sakura_memorial"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "voltaic_surge"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "cosmic_reverie"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "mortal_devotion"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "ethereal_haze"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "abyssal_dread"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "blight_ichor"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    },
+    {
+      "#": 65536,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "genesis_quintessence"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_infinite_essence"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_infinite_monument"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:genesis_codex"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:creative_sakura_memorial_cell"
+    }
+  ],
+  "order": 190,
+  "requirement": "genesis_strict"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side_tall",
+  "textures": {
+    "wall": "sakuramemorial:block/wonderland_stone_bricks"
+  }
+}

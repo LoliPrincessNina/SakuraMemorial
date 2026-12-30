@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "chest_loot": "sakuramemorial:chests/pool_of_tears",
+      "processor_type": "sakuramemorial:alice_wonderland"
+    }
+  ]
+}

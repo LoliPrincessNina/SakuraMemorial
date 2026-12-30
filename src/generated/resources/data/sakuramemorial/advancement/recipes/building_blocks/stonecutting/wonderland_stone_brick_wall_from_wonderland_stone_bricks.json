@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:stonecutting/wonderland_stone_brick_wall_from_wonderland_stone_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wonderland_stone_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:wonderland_stone_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wonderland_stone_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:stonecutting/wonderland_stone_brick_wall_from_wonderland_stone_bricks"
+    ]
+  }
+}

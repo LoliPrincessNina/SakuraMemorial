@@ -1,0 +1,49 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.048576E9,
+  "fluid_input": {
+    "amount": 64000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 2048000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "weeping_rime"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_wonderland_parallel_unit_miracle"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_wonderland_border_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 192,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:fathomless_sigil"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_parallel_unit_fathomless"
+    }
+  ],
+  "min_tier": "fathomless",
+  "order": 110
+}

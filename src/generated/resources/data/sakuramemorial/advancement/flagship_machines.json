@@ -1,0 +1,45 @@
+{
+  "parent": "sakuramemorial:memorial_machine_core",
+  "criteria": {
+    "has_dreamweaver": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_dreamweaver"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fabricator": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_fabricator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.flagship_machines.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_dreamweaver"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.flagship_machines.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_dreamweaver",
+      "has_fabricator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

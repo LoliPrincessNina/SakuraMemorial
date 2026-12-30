@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2wtlib"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_lectern"
+    },
+    {
+      "count": 1,
+      "item": "ae2:wireless_terminal"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:wireless_mnemosyne_terminal"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 160
+}

@@ -1,0 +1,42 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 48000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:flint_and_steel"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:magma_block"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:blast_furnace"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_calciner"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 140
+}

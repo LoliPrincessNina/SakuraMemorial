@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sakuramemorial:block/queen_of_hearts_trophy",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sakuramemorial:block/queen_of_hearts_trophy"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/queen_of_hearts_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/queen_of_hearts_trophy",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/mad_tea_party_pavilion",
+  "ground_level_delta": 2,
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:mad_tea_party_pavilion",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:mad_tea_party_pavilion",
+  "terrain_adaptation": "beard_thin"
+}

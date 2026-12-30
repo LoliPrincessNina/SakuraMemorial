@@ -1,0 +1,37 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 512000.0,
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 500,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "radiant_gleam"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_wafer"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:stardust_shard"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:miracle_processor"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 27
+}

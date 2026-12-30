@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "count": 16,
+      "item": "minecraft:bone_block"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:skeleton_skull"
+    }
+  ],
+  "machine": "sakura_refluentor",
+  "recipe_group": "ae2:tiny_tnt",
+  "time": 120
+}

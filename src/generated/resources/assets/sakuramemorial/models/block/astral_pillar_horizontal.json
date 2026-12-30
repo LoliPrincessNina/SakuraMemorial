@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "sakuramemorial:block/astral_pillar_top",
+    "side": "sakuramemorial:block/astral_pillar_side"
+  }
+}

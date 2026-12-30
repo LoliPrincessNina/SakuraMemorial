@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_astral_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:astral_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:blasting/astral_ingot_from_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_astral_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:blasting/astral_ingot_from_ore"
+    ]
+  }
+}

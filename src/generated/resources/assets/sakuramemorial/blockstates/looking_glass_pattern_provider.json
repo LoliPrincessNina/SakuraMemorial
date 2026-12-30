@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "online=false,push_direction=down": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir",
+      "x": 90
+    },
+    "online=false,push_direction=east": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir",
+      "y": 90
+    },
+    "online=false,push_direction=none": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider"
+    },
+    "online=false,push_direction=north": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir"
+    },
+    "online=false,push_direction=south": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir",
+      "y": 180
+    },
+    "online=false,push_direction=up": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir",
+      "x": -90
+    },
+    "online=false,push_direction=west": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir",
+      "y": 270
+    },
+    "online=true,push_direction=down": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on",
+      "x": 90
+    },
+    "online=true,push_direction=east": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on",
+      "y": 90
+    },
+    "online=true,push_direction=none": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_on"
+    },
+    "online=true,push_direction=north": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on"
+    },
+    "online=true,push_direction=south": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on",
+      "y": 180
+    },
+    "online=true,push_direction=up": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on",
+      "x": -90
+    },
+    "online=true,push_direction=west": {
+      "model": "sakuramemorial:block/looking_glass_pattern_provider_dir_on",
+      "y": 270
+    }
+  }
+}

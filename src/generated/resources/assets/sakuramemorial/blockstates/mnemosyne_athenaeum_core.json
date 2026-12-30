@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,formed=false,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 90
+    },
+    "facing=east,formed=false,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 90
+    },
+    "facing=east,formed=true,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 90
+    },
+    "facing=east,formed=true,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 90
+    },
+    "facing=north,formed=false,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core"
+    },
+    "facing=north,formed=false,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core"
+    },
+    "facing=north,formed=true,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core"
+    },
+    "facing=north,formed=true,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core"
+    },
+    "facing=south,formed=false,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 180
+    },
+    "facing=south,formed=false,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 180
+    },
+    "facing=south,formed=true,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 180
+    },
+    "facing=south,formed=true,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 180
+    },
+    "facing=west,formed=false,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 270
+    },
+    "facing=west,formed=false,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 270
+    },
+    "facing=west,formed=true,online=false": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 270
+    },
+    "facing=west,formed=true,online=true": {
+      "model": "sakuramemorial:block/mnemosyne_athenaeum_core",
+      "y": 270
+    }
+  }
+}

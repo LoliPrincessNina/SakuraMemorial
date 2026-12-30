@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "sakuramemorial:looking_glass_block"
+    },
+    "P": {
+      "item": "sakuramemorial:sakura_memorial_pattern_provider"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "GPG",
+    "CLC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:looking_glass_pattern_provider"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/somnium_planisphere_anchor_unit"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/somnium_planisphere_anchor_unit_on"
+    }
+  }
+}

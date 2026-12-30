@@ -1,0 +1,33 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:lime_concrete"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:smooth_quartz"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_alloy"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:sakura_wonderland_border_block"
+    }
+  ],
+  "order": 90
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_machine_core",
+  "criteria": {
+    "has_sakura_forger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_forger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.sakura_forger.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_forger"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.sakura_forger.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sakura_forger"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

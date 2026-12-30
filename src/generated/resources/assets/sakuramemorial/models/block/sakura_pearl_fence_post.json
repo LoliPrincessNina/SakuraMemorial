@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "sakuramemorial:block/sakura_pearl_block"
+  }
+}

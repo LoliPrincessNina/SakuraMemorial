@@ -1,0 +1,27 @@
+AE2: Sakura Memorial (繁櫻幻憶)
+Copyright (C) 2026 Sakura-Rina
+
+This project is licensed under the GNU General Public License v3.0 (GPLv3).
+See the LICENSE file in the repository root for the full license text.
+
+License Transition Notice:
+- Earlier revisions of AE2: Sakura Memorial were licensed under the MIT License.
+- Starting from this commit, the project is relicensed under GPLv3 in order to
+  comply with GPLv3 obligations when referencing or adapting design and logic
+  from Neo ECO AE Extension (ECO).
+
+Third-Party Attributions & References:
+- Neo ECO AE Extension (ECO)
+  Repository: https://github.com/DancingSnow0517/NeoECOAEExtension
+  Author: DancingSnow0517 and contributors
+  License: GNU General Public License v3.0 (GPLv3)
+  Usage: Referenced for crafting GUI sizing conventions (330x260 confirm-order
+  and 427x226 CPU status layouts) and circular/recursive crafting design
+  concepts (while retaining Sakura Memorial's own clean-room logic).
+  Specific files documenting this reference:
+  - src/main/java/com/sakurarina/sakuramemorial/ae2/crafting/SomniumCyclicPlan.java
+  - src/main/java/com/sakurarina/sakuramemorial/ae2/crafting/SomniumCyclePlanner.java
+  - src/main/java/com/sakurarina/sakuramemorial/menu/SomniumPlanisphereControllerMenu.java
+  - src/main/java/com/sakurarina/sakuramemorial/menu/SomniumCraftConfirmMenu.java
+  - src/main/java/com/sakurarina/sakuramemorial/client/screen/SomniumPlanisphereControllerScreen.java
+  - src/main/java/com/sakurarina/sakuramemorial/client/screen/SomniumCraftConfirmScreen.java

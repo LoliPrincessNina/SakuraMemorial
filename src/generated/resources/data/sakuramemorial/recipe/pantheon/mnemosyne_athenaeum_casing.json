@@ -1,0 +1,25 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "minecraft:smooth_quartz"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:glacial_prism_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:mnemosyne_athenaeum_casing"
+    }
+  ],
+  "order": 118
+}

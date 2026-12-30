@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 256000.0,
+  "fluid_input": {
+    "amount": 4000,
+    "fluid": "minecraft:lava"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "sakura_memorial"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 32,
+      "id": "sakuramemorial:sakura_block"
+    }
+  ],
+  "min_tier": "sakura",
+  "order": 17
+}

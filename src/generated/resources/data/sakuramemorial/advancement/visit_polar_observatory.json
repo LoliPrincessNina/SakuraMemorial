@@ -1,0 +1,39 @@
+{
+  "parent": "sakuramemorial:visit_sakura_memorial_hall",
+  "criteria": {
+    "in_polar_observatory": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "sakuramemorial:polar_observatory"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.visit_polar_observatory.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:glacial_prism"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.visit_polar_observatory.title"
+    }
+  },
+  "requirements": [
+    [
+      "in_polar_observatory"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

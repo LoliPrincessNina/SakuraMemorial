@@ -1,0 +1,23 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 8000.0,
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "minecraft:gravel"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:diamond"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 16,
+      "id": "minecraft:suspicious_gravel"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

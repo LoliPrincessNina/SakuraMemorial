@@ -1,0 +1,78 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.6384E7,
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:stellar_permafrost"
+  },
+  "item_inputs": [
+    {
+      "count": 32,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:astral_convergence_spire_blank_unit"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_generator"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:enlightened_astral_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_crystal_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_pearl_block"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 8,
+      "item": "ae2:controller"
+    },
+    {
+      "count": 2,
+      "item": "ae2:quantum_link"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_core"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 48
+}

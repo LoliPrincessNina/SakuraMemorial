@@ -1,0 +1,54 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2.62144E8,
+  "fluid_input": {
+    "amount": 24000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:mnemosyne_athenaeum_storage_fluid_memorial"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:bucket"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256m"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:miracle_relic"
+    },
+    {
+      "count": 48,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 160,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:fathomless_sigil"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_storage_fluid_miracle"
+    }
+  ],
+  "min_tier": "miracle",
+  "order": 135
+}

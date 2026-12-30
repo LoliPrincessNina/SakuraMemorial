@@ -1,0 +1,59 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 2048000.0,
+  "fluid_inputs": [
+    {
+      "amount": 8000,
+      "fluid": "minecraft:lava"
+    },
+    {
+      "amount": 8000,
+      "fluid": "sakuramemorial:slime"
+    },
+    {
+      "amount": 8000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_convergence_spire_blank_unit"
+    },
+    {
+      "count": 12,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_vacuum_station"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_pearl_block"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_fluid_fuel_unit"
+    }
+  ],
+  "order": 49
+}

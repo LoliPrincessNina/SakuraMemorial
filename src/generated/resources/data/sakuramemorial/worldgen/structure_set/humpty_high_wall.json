@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260507,
+    "separation": 7,
+    "spacing": 18
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:humpty_high_wall",
+      "weight": 1
+    }
+  ]
+}

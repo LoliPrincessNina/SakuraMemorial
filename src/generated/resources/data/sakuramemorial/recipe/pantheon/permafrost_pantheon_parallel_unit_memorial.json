@@ -1,0 +1,57 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "fluid_input": {
+    "amount": 11520,
+    "fluid": "sakuramemorial:molten_sakura_memorial"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "chrono_echo"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:permafrost_pantheon_parallel_unit_astral"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:permafrost_pantheon_casing"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:permafrost_pantheon_iridescent_glass"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:sakura_memorial_block"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:permafrost_pantheon_parallel_unit_memorial"
+    }
+  ],
+  "min_tier": "astral",
+  "order": 21
+}

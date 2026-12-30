@@ -1,0 +1,10 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/polar_observatory",
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:polar_observatory",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:polar_observatory",
+  "terrain_adaptation": "beard_thin"
+}

@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "energy": 16000.0,
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "minecraft:clay"
+    },
+    {
+      "count": 8,
+      "item": "allthemodium:allthemodium_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "allthemodium:suspicious_clay"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 150
+}

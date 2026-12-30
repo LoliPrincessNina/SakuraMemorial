@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:cooked_wonderland_hare"
+    },
+    {
+      "item": "sakuramemorial:wonderland_tea"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:mad_tea_glazed_hare"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_processor",
+  "criteria": {
+    "has_chimes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:memorial_riuri_chimes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plume": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:memorial_riuri_plume"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_silks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:memorial_riuri_silks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_veil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:memorial_riuri_veil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.memorial_riuri_armor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:memorial_riuri_plume"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.memorial_riuri_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_veil"
+    ],
+    [
+      "has_plume"
+    ],
+    [
+      "has_silks"
+    ],
+    [
+      "has_chimes"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  },
+  "sends_telemetry_event": true
+}

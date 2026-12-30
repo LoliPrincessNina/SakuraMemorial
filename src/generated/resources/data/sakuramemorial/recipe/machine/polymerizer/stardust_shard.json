@@ -1,0 +1,35 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "fluid_input": {
+    "amount": 500,
+    "fluid": "minecraft:water"
+  },
+  "item_inputs": [
+    {
+      "count": 2,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/sakura_crystal"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:quartz"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 4,
+      "id": "sakuramemorial:stardust_shard"
+    }
+  ],
+  "machine": "sakura_polymerizer",
+  "recipe_group": "sakuramemorial:blank_module",
+  "time": 120
+}

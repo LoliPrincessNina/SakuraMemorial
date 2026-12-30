@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260504,
+    "separation": 16,
+    "spacing": 36,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:queen_croquet_palace",
+      "weight": 1
+    }
+  ]
+}

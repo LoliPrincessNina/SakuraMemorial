@@ -1,0 +1,72 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apothic_enchanting"
+    }
+  ],
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 16384000.0,
+  "order": 126,
+  "min_tier": "none",
+  "fluid_input": {
+    "amount": 16000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:enchanting_table"
+    },
+    {
+      "count": 24,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 32,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 4,
+      "item": "apothic_enchanting:draconic_endshelf"
+    },
+    {
+      "count": 4,
+      "item": "apothic_enchanting:echoing_sculkshelf"
+    },
+    {
+      "count": 4,
+      "item": "apothic_enchanting:soul_touched_sculkshelf"
+    },
+    {
+      "count": 2,
+      "item": "apothic_enchanting:sightshelf_t2"
+    },
+    {
+      "count": 2,
+      "item": "apothic_enchanting:treasure_shelf"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_apothic_unit"
+    }
+  ]
+}

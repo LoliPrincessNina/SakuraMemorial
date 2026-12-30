@@ -1,0 +1,92 @@
+{
+  "carvers": {},
+  "downfall": 0.25,
+  "effects": {
+    "fog_color": 15259903,
+    "foliage_color": 13161727,
+    "grass_color": 13940991,
+    "music": {
+      "max_delay": 14000,
+      "min_delay": 6000,
+      "replace_current_music": false,
+      "sound": "sakuramemorial:music.alice_in_wonderland"
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.003
+    },
+    "sky_color": 14203135,
+    "water_color": 12118271,
+    "water_fog_color": 6990064
+  },
+  "features": [
+    [],
+    [],
+    [
+      "sakuramemorial:glacial_prism_spire"
+    ],
+    [],
+    [
+      "sakuramemorial:card_obelisk"
+    ],
+    [],
+    [
+      "sakuramemorial:looking_glass_ore",
+      "sakuramemorial:sakura_ore",
+      "sakuramemorial:glacial_ore",
+      "sakuramemorial:astral_ore"
+    ],
+    [],
+    [],
+    [],
+    [
+      "sakuramemorial:chessboard_paint"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "sakuramemorial:card_soldier",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 10
+      },
+      {
+        "type": "sakuramemorial:cheshire_cat",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "sakuramemorial:chess_piece",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 5
+      },
+      {
+        "type": "sakuramemorial:white_queen",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      },
+      {
+        "type": "sakuramemorial:red_queen",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

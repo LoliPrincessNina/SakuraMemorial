@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_wonderland_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_wonderland_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "sakuramemorial:textures/block/wonderland_stone_bricks.png",
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_wonderland_core"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_wonderland_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

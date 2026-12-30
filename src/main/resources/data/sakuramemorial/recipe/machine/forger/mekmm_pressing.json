@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekmm"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "mekmm:ultimate_pressing_factory",
+      "count": 4
+    },
+    {
+      "item": "mekanism:ultimate_bin",
+      "count": 4
+    },
+    {
+      "item": "mekanism:upgrade_energy",
+      "count": 8
+    },
+    {
+      "item": "mekanism:upgrade_speed",
+      "count": 8
+    },
+    {
+      "item": "mekanism:upgrade_muffling",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "mekmm:pressing"
+      }
+    }
+  ]
+}

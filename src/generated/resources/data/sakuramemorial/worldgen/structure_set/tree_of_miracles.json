@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20260404,
+    "separation": 16,
+    "spacing": 34,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "sakuramemorial:tree_of_miracles",
+      "weight": 1
+    }
+  ]
+}

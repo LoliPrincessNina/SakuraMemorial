@@ -1,0 +1,59 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 4096000.0,
+  "fluid_inputs": [
+    {
+      "amount": 8000,
+      "fluid": "minecraft:lava"
+    },
+    {
+      "amount": 8000,
+      "fluid": "sakuramemorial:magma"
+    },
+    {
+      "amount": 4000,
+      "fluid": "minecraft:milk"
+    }
+  ],
+  "generic_key_inputs": [
+    {
+      "#": 1000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:astral_convergence_spire_blank_unit"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:astral_convergence_spire_casing"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:energy_cell_sakura"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:galvanized_sakura_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_memorial_processor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_convergence_spire_fe_cell_sakura"
+    }
+  ],
+  "min_tier": "sakura",
+  "order": 49
+}

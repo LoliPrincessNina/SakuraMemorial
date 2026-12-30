@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 4000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:egg"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:clock"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:white_rabbit_egg"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 80
+}

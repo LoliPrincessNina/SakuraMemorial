@@ -1,0 +1,45 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 8192000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:liquid_memory"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_athenaeum_blank_unit"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:mnemosyne_athenaeum_casing"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:sakura_memorial_machine_core"
+    },
+    {
+      "count": 8,
+      "item": "ae2:wireless_access_point"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:memorial_folio"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_matter"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:mnemosyne_athenaeum_wireless_unit"
+    }
+  ],
+  "order": 121
+}

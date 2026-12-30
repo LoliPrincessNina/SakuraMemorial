@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sakuramemorial:block/astral_convergence_spire_core_on",
+    "side": "sakuramemorial:block/astral_convergence_spire_blank_unit_on",
+    "top": "sakuramemorial:block/astral_convergence_spire_blank_unit_on"
+  }
+}

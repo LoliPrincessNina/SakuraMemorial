@@ -1,0 +1,44 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 256000.0,
+  "fluid_input": {
+    "amount": 8000,
+    "fluid": "sakuramemorial:molten_sakura"
+  },
+  "generic_key_inputs": [
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "vitality_prima"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:acolyte_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_ingot"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_crystal"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:galvanized_sakura_pearl"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_coin"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:sakura_relic"
+    }
+  ],
+  "order": 3
+}

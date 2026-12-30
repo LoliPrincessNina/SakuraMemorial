@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sakuramemorial:block/tumtum_slab"
+    },
+    "type=double": {
+      "model": "sakuramemorial:block/tumtum_slab_double"
+    },
+    "type=top": {
+      "model": "sakuramemorial:block/tumtum_slab_top"
+    }
+  }
+}

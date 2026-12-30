@@ -1,0 +1,529 @@
+{
+  "parent": "sakuramemorial:permafrost_pantheon",
+  "criteria": {
+    "has_inf_infinite_cell_abyssal_dread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_abyssal_dread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_andesite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_andesite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_astral_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_astral_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_blackstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_blackstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_blank_pattern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_blank_pattern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_blight_ichor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_blight_ichor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cherry_leaves": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cherry_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cherry_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cherry_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cherry_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cherry_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_chrono_echo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_chrono_echo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_clay_ball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_clay_ball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cobbled_deepslate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cobbled_deepslate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cobblestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cobblestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_concrete": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_concrete"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_cosmic_reverie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_cosmic_reverie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_diorite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_diorite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_dirt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_dirt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_dyes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_dyes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_end_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_end_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_ethereal_haze": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_ethereal_haze"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_glacial_aether": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_glacial_aether"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_granite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_granite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_gravel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_gravel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_ice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_ice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_lava": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_lava"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_liquid_memory": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_liquid_memory"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_matter_ball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_matter_ball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_milk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_mortal_devotion": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_mortal_devotion"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_mud": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_mud"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_netherrack": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_netherrack"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_obsidian": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_obsidian"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_pink_petals": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_pink_petals"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_powder_snow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_powder_snow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_radiant_gleam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_radiant_gleam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_sakura_memorial": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_sakura_memorial"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_sand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_sand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_singularity": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_singularity"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_sky_stone_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_sky_stone_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_snowball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_snowball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_tuff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_tuff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_vitality_prima": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_vitality_prima"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_voltaic_surge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_voltaic_surge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_water": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_water"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inf_infinite_cell_weeping_rime": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:infinite_cell_weeping_rime"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.infinite_cell.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_water"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.infinite_cell.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_inf_infinite_cell_water",
+      "has_inf_infinite_cell_lava",
+      "has_inf_infinite_cell_milk",
+      "has_inf_infinite_cell_powder_snow",
+      "has_inf_infinite_cell_gravel",
+      "has_inf_infinite_cell_dirt",
+      "has_inf_infinite_cell_sand",
+      "has_inf_infinite_cell_clay_ball",
+      "has_inf_infinite_cell_mud",
+      "has_inf_infinite_cell_cobblestone",
+      "has_inf_infinite_cell_cobbled_deepslate",
+      "has_inf_infinite_cell_andesite",
+      "has_inf_infinite_cell_diorite",
+      "has_inf_infinite_cell_granite",
+      "has_inf_infinite_cell_tuff",
+      "has_inf_infinite_cell_calcite",
+      "has_inf_infinite_cell_netherrack",
+      "has_inf_infinite_cell_blackstone",
+      "has_inf_infinite_cell_obsidian",
+      "has_inf_infinite_cell_end_stone",
+      "has_inf_infinite_cell_ice",
+      "has_inf_infinite_cell_snowball",
+      "has_inf_infinite_cell_glacial_aether",
+      "has_inf_infinite_cell_liquid_memory",
+      "has_inf_infinite_cell_dyes",
+      "has_inf_infinite_cell_concrete",
+      "has_inf_infinite_cell_cherry_log",
+      "has_inf_infinite_cell_cherry_leaves",
+      "has_inf_infinite_cell_cherry_sapling",
+      "has_inf_infinite_cell_pink_petals",
+      "has_inf_infinite_cell_sky_stone_dust",
+      "has_inf_infinite_cell_matter_ball",
+      "has_inf_infinite_cell_singularity",
+      "has_inf_infinite_cell_blank_pattern",
+      "has_inf_infinite_cell_sakura_memorial",
+      "has_inf_infinite_cell_voltaic_surge",
+      "has_inf_infinite_cell_cosmic_reverie",
+      "has_inf_infinite_cell_mortal_devotion",
+      "has_inf_infinite_cell_astral_dust",
+      "has_inf_infinite_cell_chrono_echo",
+      "has_inf_infinite_cell_ethereal_haze",
+      "has_inf_infinite_cell_weeping_rime",
+      "has_inf_infinite_cell_abyssal_dread",
+      "has_inf_infinite_cell_vitality_prima",
+      "has_inf_infinite_cell_blight_ichor",
+      "has_inf_infinite_cell_radiant_gleam"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

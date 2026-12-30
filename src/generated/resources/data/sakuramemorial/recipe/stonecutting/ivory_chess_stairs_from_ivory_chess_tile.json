@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "sakuramemorial:ivory_chess_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:ivory_chess_stairs"
+  }
+}

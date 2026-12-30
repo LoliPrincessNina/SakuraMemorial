@@ -1,0 +1,29 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_parallel_card"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:glacial_prism_block"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:stardust_shard"
+    },
+    {
+      "count": 4,
+      "item": "ae2:crafting_accelerator"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:glacial_parallel_card"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 100
+}

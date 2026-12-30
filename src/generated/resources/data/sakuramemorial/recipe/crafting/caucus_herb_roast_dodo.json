@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sakuramemorial:cooked_dodo_meat"
+    },
+    {
+      "item": "sakuramemorial:cooked_wonderland_morsel"
+    },
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "item": "sakuramemorial:wonderland_painted_rose"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:caucus_herb_roast_dodo"
+  }
+}

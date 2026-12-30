@@ -1,0 +1,14 @@
+{
+  "primaryColor": "#B98EFF",
+  "secondaryColor": "#EAD8FF",
+  "particleColor": "#9A66FF",
+  "flowerBlock": "sakuramemorial:astral_block",
+  "size": 0.6,
+  "renderer": "default_crystal",
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}

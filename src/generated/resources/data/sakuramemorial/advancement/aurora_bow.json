@@ -1,0 +1,34 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_processor",
+  "criteria": {
+    "has_aurora_bow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:aurora_bow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.aurora_bow.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:aurora_bow"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.aurora_bow.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_aurora_bow"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

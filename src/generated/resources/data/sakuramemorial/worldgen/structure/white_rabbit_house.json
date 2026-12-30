@@ -1,0 +1,11 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/white_rabbit_house",
+  "ground_level_delta": 2,
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:white_rabbit_house",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:white_rabbit_house",
+  "terrain_adaptation": "beard_thin"
+}

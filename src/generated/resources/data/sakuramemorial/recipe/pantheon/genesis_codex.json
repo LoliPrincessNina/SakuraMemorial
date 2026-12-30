@@ -1,0 +1,45 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.048576E9,
+  "generic_key_inputs": [
+    {
+      "#": 9223372036854775807,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "genesis_quintessence"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1073741824,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 16777216,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 262144,
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    },
+    {
+      "count": 65536,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 8192,
+      "item": "sakuramemorial:fathomless_sigil"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:heart_sovereign_core"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:genesis_codex"
+    }
+  ],
+  "order": 43,
+  "requirement": "fathomless_strict"
+}

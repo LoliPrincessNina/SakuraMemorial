@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "sakuramemorial:block/onyx_chess_tile"
+  }
+}

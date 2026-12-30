@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "online=false": {
+      "model": "sakuramemorial:block/somnium_planisphere_parallel_unit_miracle"
+    },
+    "online=true": {
+      "model": "sakuramemorial:block/somnium_planisphere_parallel_unit_miracle_on"
+    }
+  }
+}

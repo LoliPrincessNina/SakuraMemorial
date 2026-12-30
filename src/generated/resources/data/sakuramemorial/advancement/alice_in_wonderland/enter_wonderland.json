@@ -1,0 +1,32 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/white_rabbit_egg",
+  "criteria": {
+    "entered_wonderland": {
+      "conditions": {
+        "to": "sakuramemorial:alice_in_wonderland"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.enter_wonderland.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:looking_glass_anchor"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.enter_wonderland.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered_wonderland"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

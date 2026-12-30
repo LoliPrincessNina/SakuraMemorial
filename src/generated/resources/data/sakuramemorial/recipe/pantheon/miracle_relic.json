@@ -1,0 +1,62 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 8192000.0,
+  "fluid_inputs": [
+    {
+      "amount": 16000,
+      "fluid": "sakuramemorial:liquid_memory"
+    },
+    {
+      "amount": 16000,
+      "fluid": "sakuramemorial:stellar_permafrost"
+    }
+  ],
+  "generic_key_inputs": [
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "sakura_memorial"
+    },
+    {
+      "#": 4000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "mortal_devotion"
+    },
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "voltaic_surge"
+    },
+    {
+      "#": 2000,
+      "#t": "sakuramemorial:memorial_key",
+      "aspect": "cosmic_reverie"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_relic"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:miracle_matter"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:miracle_processor"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:energy_cell_memorial"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:miracle_relic"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 28
+}

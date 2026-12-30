@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pneumaticcraft"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:pressure_chamber_valve",
+      "count": 1
+    },
+    {
+      "item": "pneumaticcraft:pressure_chamber_interface",
+      "count": 2
+    },
+    {
+      "item": "pneumaticcraft:pressure_chamber_wall",
+      "count": 95
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "pneumaticcraft:pressure_chamber"
+      }
+    }
+  ]
+}

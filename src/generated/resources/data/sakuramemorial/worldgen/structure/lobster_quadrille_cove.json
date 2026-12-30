@@ -1,0 +1,11 @@
+{
+  "type": "sakuramemorial:sakura_template",
+  "biomes": "#sakuramemorial:has_structure/lobster_quadrille_cove",
+  "ground_level_delta": 4,
+  "placement_mode": "overworld_surface",
+  "processors": "sakuramemorial:lobster_quadrille_cove",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "template": "sakuramemorial:lobster_quadrille_cove",
+  "terrain_adaptation": "beard_thin"
+}

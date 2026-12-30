@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "type": "sakuramemorial:machine_processing",
+  "machine": "sakura_forger",
+  "item_inputs": [
+    {
+      "item": "sakuramemorial:blank_module",
+      "count": 1
+    },
+    {
+      "item": "forbidden_arcanus:hephaestus_forge_tier_1",
+      "count": 1
+    },
+    {
+      "item": "forbidden_arcanus:polished_darkstone",
+      "count": 48
+    },
+    {
+      "item": "forbidden_arcanus:arcane_polished_darkstone",
+      "count": 9
+    },
+    {
+      "item": "forbidden_arcanus:chiseled_arcane_polished_darkstone",
+      "count": 4
+    },
+    {
+      "item": "forbidden_arcanus:darkstone_pedestal",
+      "count": 8
+    },
+    {
+      "item": "forbidden_arcanus:artisan_relic",
+      "count": 1
+    },
+    {
+      "item": "forbidden_arcanus:elementarium",
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "sakuramemorial:filled_module",
+      "count": 1,
+      "components": {
+        "sakuramemorial:recipe_group": "forbidden_arcanus:hephaestus_forge_tier_1"
+      }
+    }
+  ]
+}

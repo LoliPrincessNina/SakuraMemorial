@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/root",
+  "criteria": {
+    "has_white_rabbit_egg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:white_rabbit_egg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.white_rabbit_egg.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:white_rabbit_egg"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.white_rabbit_egg.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_white_rabbit_egg"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

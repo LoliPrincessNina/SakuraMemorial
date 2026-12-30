@@ -1,0 +1,17 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 1000.0,
+  "fluid_input": {
+    "amount": 810,
+    "fluid": "sakuramemorial:molten_astral"
+  },
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:astral_block"
+    }
+  ],
+  "machine": "sakura_phasor",
+  "recipe_group": "sakuramemorial:block_mold",
+  "time": 60
+}

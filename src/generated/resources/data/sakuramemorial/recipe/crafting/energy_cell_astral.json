@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sakuramemorial:energy_cell_glacial"
+    },
+    "L": {
+      "item": "sakuramemorial:enlightened_astral_ingot"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:energy_cell_astral"
+  }
+}

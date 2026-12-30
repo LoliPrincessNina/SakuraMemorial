@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:tea_blossom_leaves"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sugar"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:looking_glass_crystal"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:wonderland_tea"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 40
+}

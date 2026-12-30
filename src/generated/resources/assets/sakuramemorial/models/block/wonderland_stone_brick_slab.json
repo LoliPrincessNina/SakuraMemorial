@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "sakuramemorial:block/wonderland_stone_bricks",
+    "side": "sakuramemorial:block/wonderland_stone_bricks",
+    "top": "sakuramemorial:block/wonderland_stone_bricks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "sakuramemorial:block/ctm/glacial_prism_block_full",
+    "side": "sakuramemorial:block/ctm/glacial_prism_block_full",
+    "top": "sakuramemorial:block/ctm/glacial_prism_block_full"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:glacial_ore"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:glacial_prism"
+    }
+  ],
+  "machine": "sakura_disintegrator",
+  "recipe_group": "ae2:crushing",
+  "time": 150
+}

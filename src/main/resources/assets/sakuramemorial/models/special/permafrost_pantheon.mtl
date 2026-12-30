@@ -1,0 +1,113 @@
+# Permafrost Pantheon (47x46x47) Wavefront MTL
+
+newmtl frost_quartz
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_frost_quartz
+
+newmtl glacial_tile
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_glacial_tile
+
+newmtl blue_ice
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_blue_ice
+
+newmtl packed_ice
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_packed_ice
+
+newmtl silver_gold
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_silver_gold
+
+newmtl silver_gold_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_silver_gold_glow
+
+newmtl aurora_glass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.66
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_aurora_glass
+
+newmtl cryo_pool_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_cryo_pool_glow
+
+newmtl cryo_pool_glass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.42
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_cryo_pool_glass
+
+newmtl prism_crystal
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 0.84
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_prism_crystal
+
+newmtl shrine_slate
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_shrine_slate
+
+newmtl shrine_glow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_shrine_glow
+
+newmtl io_crest
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_io_crest
+
+newmtl console_dial
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1.00
+illum 1
+map_Kd sakuramemorial:block/permafrost_obj_console_dial

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sakura_memorial_riuri": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_memorial_riuri"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sakuramemorial:stonecutting/sakura_memorial_riuri_door_from_sakura_memorial_riuri"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sakura_memorial_riuri"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sakuramemorial:stonecutting/sakura_memorial_riuri_door_from_sakura_memorial_riuri"
+    ]
+  }
+}

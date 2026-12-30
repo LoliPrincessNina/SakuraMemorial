@@ -1,0 +1,21 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 32000.0,
+  "item_inputs": [
+    {
+      "count": 8,
+      "item": "minecraft:white_stained_glass"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_dye"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 8,
+      "id": "sakuramemorial:mnemosyne_athenaeum_stained_glass"
+    }
+  ],
+  "order": 118
+}

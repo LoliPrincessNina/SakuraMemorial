@@ -1,0 +1,37 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_processor",
+  "criteria": {
+    "has_cosmilite_omni_tool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:cosmilite_omni_tool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.cosmilite_omni_tool.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:cosmilite_omni_tool"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.cosmilite_omni_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_cosmilite_omni_tool"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

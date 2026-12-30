@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "sakuramemorial:sakura_memorial_cell_housing" },
+    { "item": "sakuramemorial:sakura_memorial_storage_component_16k" }
+  ],
+  "result": {
+    "id": "sakuramemorial:sakura_memorial_storage_cell_16k",
+    "count": 1
+  }
+}

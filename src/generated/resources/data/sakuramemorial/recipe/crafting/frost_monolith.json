@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:glacial_prism"
+    },
+    "P": {
+      "item": "sakuramemorial:glacial_prism_pillar"
+    }
+  },
+  "pattern": [
+    " C ",
+    " P ",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:frost_monolith"
+  }
+}

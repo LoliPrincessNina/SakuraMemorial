@@ -1,0 +1,44 @@
+{
+  "parent": "sakuramemorial:alice_in_wonderland/enter_wonderland",
+  "criteria": {
+    "has_drink_me": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:drink_me_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_eat_me": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:eat_me_cake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.size_magic.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:drink_me_bottle"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.alice_in_wonderland.size_magic.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_eat_me",
+      "has_drink_me"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

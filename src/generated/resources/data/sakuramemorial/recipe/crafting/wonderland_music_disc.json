@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "sakuramemorial:looking_glass_crystal"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "R": {
+      "item": "sakuramemorial:wonderland_red_rose"
+    }
+  },
+  "pattern": [
+    " C ",
+    "RNR",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sakuramemorial:wonderland_music_disc"
+  }
+}

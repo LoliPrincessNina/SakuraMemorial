@@ -1,0 +1,45 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_cell_housing"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_storage_component_256k"
+    },
+    {
+      "count": 256,
+      "item": "ae2:blank_pattern"
+    },
+    {
+      "count": 8,
+      "item": "ae2:printed_logic_processor"
+    },
+    {
+      "count": 8,
+      "item": "ae2:printed_calculation_processor"
+    },
+    {
+      "count": 8,
+      "item": "ae2:printed_engineering_processor"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:printed_enlightened_astral_circuit"
+    },
+    {
+      "count": 8,
+      "item": "sakuramemorial:printed_sakura_memorial_circuit"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:infinite_cell_blank_pattern"
+    }
+  ],
+  "machine": "sakura_forger"
+}

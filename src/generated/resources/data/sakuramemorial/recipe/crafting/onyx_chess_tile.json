@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:black_dye"
+    },
+    "S": {
+      "item": "sakuramemorial:wonderland_stone"
+    }
+  },
+  "pattern": [
+    "SD",
+    "DS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "sakuramemorial:onyx_chess_tile"
+  }
+}

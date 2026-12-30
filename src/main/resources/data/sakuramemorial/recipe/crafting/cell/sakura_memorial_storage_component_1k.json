@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DCD",
+    "CPC",
+    "DCD"
+  ],
+  "key": {
+    "D": { "item": "sakuramemorial:astral_dust" },
+    "C": { "item": "sakuramemorial:sakura_crystal" },
+    "P": { "item": "sakuramemorial:sakura_memorial_processor" }
+  },
+  "result": {
+    "id": "sakuramemorial:sakura_memorial_storage_component_1k",
+    "count": 1
+  }
+}

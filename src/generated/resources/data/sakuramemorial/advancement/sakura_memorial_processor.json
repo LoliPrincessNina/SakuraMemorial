@@ -1,0 +1,33 @@
+{
+  "parent": "sakuramemorial:sakura_memorial_alloy",
+  "criteria": {
+    "has_sakura_memorial_processor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sakuramemorial:sakura_memorial_processor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.sakuramemorial.sakura_memorial_processor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "sakuramemorial:sakura_memorial_processor"
+    },
+    "title": {
+      "translate": "advancement.sakuramemorial.sakura_memorial_processor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sakura_memorial_processor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
