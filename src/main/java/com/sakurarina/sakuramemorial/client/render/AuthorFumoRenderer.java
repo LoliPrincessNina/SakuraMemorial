@@ -41,6 +41,8 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
 
     public static final ResourceLocation FALLBACK_SKIN =
             ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "textures/entity/author_fumo_fallback.png");
+    public static final ResourceLocation VIVIAN_WITCH_HAT_TEX =
+            ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "textures/entity/vivian_witch_hat.png");
 
     private static final AtomicBoolean FETCH_STARTED = new AtomicBoolean(false);
     @Nullable
@@ -49,6 +51,8 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
     private static volatile ModelPart wideRoot = null;
     @Nullable
     private static volatile ModelPart slimRoot = null;
+    @Nullable
+    private static volatile ModelPart witchHatRoot = null;
     @Nullable
     private static volatile BlockEntityWithoutLevelRenderer itemRenderer = null;
 
@@ -64,7 +68,14 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
                 @Override
                 public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack poseStack,
                                          MultiBufferSource buffer, int packedLight, int packedOverlay) {
-                    renderFumo(poseStack, buffer, packedLight, packedOverlay, 0.0F, 0.0F);
+                    ResourceLocation fixedSkin = null;
+                    boolean witchHat = false;
+                    if (stack.getItem() instanceof net.minecraft.world.item.BlockItem bi
+                            && bi.getBlock() instanceof AuthorFumoBlock fb) {
+                        fixedSkin = fb.getFixedSkinTexture();
+                        witchHat = fb.hasWitchHat();
+                    }
+                    renderFumo(poseStack, buffer, packedLight, packedOverlay, 0.0F, 0.0F, fixedSkin, witchHat);
                 }
             };
             itemRenderer = local;
@@ -79,6 +90,37 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
         if (slimRoot == null) {
             slimRoot = createFumoMesh(true).bakeRoot();
         }
+        if (witchHatRoot == null) {
+            witchHatRoot = createWitchHatMesh().bakeRoot();
+        }
+    }
+
+    private static LayerDefinition createWitchHatMesh() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        // Wide brim seated atop the chibi head (model Y is down; head top is at y=-8)
+        PartDefinition brim = root.addOrReplaceChild("brim",
+                CubeListBuilder.create().texOffs(0, 0).addBox(-7.5F, -8.8F, -7.5F, 15.0F, 1.3F, 15.0F),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.05F, 0.0F, 0.04F));
+        // Band & lower crown
+        brim.addOrReplaceChild("crown_base",
+                CubeListBuilder.create().texOffs(0, 14).addBox(-4.6F, -12.6F, -4.6F, 9.2F, 4.0F, 9.2F),
+                PartPose.ZERO);
+        // Silver front buckle + red/blue flower accent on hat band
+        brim.addOrReplaceChild("buckle",
+                CubeListBuilder.create().texOffs(48, 0).addBox(-1.4F, -10.8F, -5.0F, 2.8F, 2.2F, 0.6F),
+                PartPose.ZERO);
+        brim.addOrReplaceChild("flower",
+                CubeListBuilder.create().texOffs(56, 0).addBox(1.8F, -11.4F, -4.9F, 2.2F, 2.2F, 0.7F),
+                PartPose.ZERO);
+        // Tilted mid & upper pointed cone
+        PartDefinition mid = brim.addOrReplaceChild("cone_mid",
+                CubeListBuilder.create().texOffs(0, 20).addBox(-3.3F, -3.8F, -3.3F, 6.6F, 4.0F, 6.6F),
+                PartPose.offsetAndRotation(0.2F, -12.3F, 0.3F, -0.14F, 0.0F, 0.10F));
+        mid.addOrReplaceChild("cone_tip",
+                CubeListBuilder.create().texOffs(26, 22).addBox(-1.7F, -3.6F, -1.7F, 3.4F, 3.8F, 3.4F),
+                PartPose.offsetAndRotation(0.3F, -3.4F, 0.5F, -0.26F, 0.0F, 0.14F));
+        return LayerDefinition.create(mesh, 64, 32);
     }
 
     private static LayerDefinition createFumoMesh(boolean slim) {
@@ -145,23 +187,41 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
         };
         float spinDeg = be.isSpinning() ? be.getRenderYRot(partialTick) : 0.0F;
         float bouncePhase = be.getBouncePhase(partialTick);
-        renderFumo(poseStack, buffer, packedLight, packedOverlay, baseYaw + spinDeg, bouncePhase);
+        ResourceLocation fixedSkin = null;
+        boolean witchHat = false;
+        if (be.getBlockState().getBlock() instanceof AuthorFumoBlock fb) {
+            fixedSkin = fb.getFixedSkinTexture();
+            witchHat = fb.hasWitchHat();
+        }
+        renderFumo(poseStack, buffer, packedLight, packedOverlay, baseYaw + spinDeg, bouncePhase, fixedSkin, witchHat);
     }
 
     public static void renderFumo(PoseStack poseStack, MultiBufferSource buffer,
                                   int packedLight, int packedOverlay,
                                   float yRotDeg, float bouncePhase) {
+        renderFumo(poseStack, buffer, packedLight, packedOverlay, yRotDeg, bouncePhase, null, false);
+    }
+
+    public static void renderFumo(PoseStack poseStack, MultiBufferSource buffer,
+                                  int packedLight, int packedOverlay,
+                                  float yRotDeg, float bouncePhase,
+                                  @Nullable ResourceLocation fixedSkinTexture,
+                                  boolean hasWitchHat) {
         ensureModels();
-        ensureSkinLookupStarted();
 
         ResourceLocation skinTex = FALLBACK_SKIN;
         boolean slim = true;
-        GameProfile profile = cachedProfile;
-        if (profile != null) {
-            PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
-            if (skin != null && skin.texture() != null) {
-                skinTex = skin.texture();
-                slim = skin.model() == PlayerSkin.Model.SLIM;
+        if (fixedSkinTexture != null) {
+            skinTex = fixedSkinTexture;
+        } else {
+            ensureSkinLookupStarted();
+            GameProfile profile = cachedProfile;
+            if (profile != null) {
+                PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
+                if (skin != null && skin.texture() != null) {
+                    skinTex = skin.texture();
+                    slim = skin.model() == PlayerSkin.Model.SLIM;
+                }
             }
         }
 
@@ -183,6 +243,16 @@ public class AuthorFumoRenderer implements BlockEntityRenderer<AuthorFumoBlockEn
 
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucent(skinTex));
         root.render(poseStack, vc, packedLight, packedOverlay);
+
+        if (hasWitchHat && witchHatRoot != null) {
+            poseStack.pushPose();
+            // Match body offset (0, 0, 1.5/16) and head offset (0, -12/16, 0) + 1.55x chibi head scale
+            poseStack.translate(0.0D, -12.0D / 16.0D, 1.5D / 16.0D);
+            poseStack.scale(1.55F, 1.55F, 1.55F);
+            VertexConsumer hatVc = buffer.getBuffer(RenderType.entityCutoutNoCull(VIVIAN_WITCH_HAT_TEX));
+            witchHatRoot.render(poseStack, hatVc, packedLight, packedOverlay);
+            poseStack.popPose();
+        }
         poseStack.popPose();
     }
 }

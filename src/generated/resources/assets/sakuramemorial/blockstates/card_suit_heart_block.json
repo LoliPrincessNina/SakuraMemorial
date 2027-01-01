@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "sakuramemorial:block/card_suit_heart_block",
+      "y": 90
+    },
+    "facing=north": {
       "model": "sakuramemorial:block/card_suit_heart_block"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/card_suit_heart_block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/card_suit_heart_block",
+      "y": 270
     }
   }
 }

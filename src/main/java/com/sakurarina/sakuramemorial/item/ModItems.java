@@ -734,6 +734,11 @@ public class ModItems {
                 return toReturn;
         }
 
+        // ==================== Independent Curios Accessories ====================
+        public static final DeferredItem<FloriaCurioItem> LIFE_RING = registerItem("life_ring", () -> new FloriaCurioItem("life_ring"));
+        public static final DeferredItem<FloriaCurioItem> WATER_REPELLING_PEARL = registerItem("water_repelling_pearl", () -> new FloriaCurioItem("water_repelling_pearl"));
+        public static final DeferredItem<FloriaCurioItem> THERMAL_TRACKER = registerItem("thermal_tracker", () -> new FloriaCurioItem("thermal_tracker"));
+
         private static <T extends Item> DeferredItem<T> registerItem(String name, Supplier<T> sup) {
                 DeferredItem<T> toReturn = ITEMS.register(name, sup);
                 ALL_ITEMS.add(toReturn);

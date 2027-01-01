@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 16000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:heart_of_the_sea"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:nautilus_shell"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:glacial_prism"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:water_repelling_pearl"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

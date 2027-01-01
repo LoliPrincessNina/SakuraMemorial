@@ -6,6 +6,7 @@ import com.sakurarina.sakuramemorial.block.entity.SakuraWonderlandCoreBlockEntit
 import com.sakurarina.sakuramemorial.entity.WhiteRabbitEntity;
 import com.sakurarina.sakuramemorial.multiblock.SakuraWonderlandTier;
 import com.sakurarina.sakuramemorial.sound.ModSounds;
+import com.sakurarina.sakuramemorial.worlddata.WonderlandCastleSavedData;
 import com.sakurarina.sakuramemorial.worldgen.ModWorldgen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -36,6 +37,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -236,9 +238,20 @@ public final class AliceWonderlandDreamEvents {
 
     @SubscribeEvent
     public static void onPlayerSetSpawn(PlayerSetSpawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp
-                && ALLOW_DAY_DREAM_SLEEP.contains(sp.getUUID())) {
-            event.setCanceled(true);
+        if (event.getEntity() instanceof ServerPlayer sp) {
+            if (ALLOW_DAY_DREAM_SLEEP.contains(sp.getUUID())
+                    || event.getSpawnLevel().equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)) {
+                // Never overwrite real-world spawn with a dream bed or trap player's respawn inside Wonderland!
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.getOriginal().getPersistentData().contains(RETURN_TAG)) {
+            event.getEntity().getPersistentData().put(RETURN_TAG,
+                    event.getOriginal().getPersistentData().getCompound(RETURN_TAG).copy());
         }
     }
 
@@ -344,6 +357,10 @@ public final class AliceWonderlandDreamEvents {
             }
         }
         player.getPersistentData().put(RETURN_TAG, ret);
+        // Also persist in Overworld SavedData so death/respawn/End transitions NEVER lose the exact dream entry point!
+        if (!returnDim.equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)) {
+            WonderlandCastleSavedData.get(server.overworld()).setDreamReturn(player.getUUID(), ret);
+        }
 
         player.changeDimension(new DimensionTransition(
                 target,
@@ -368,17 +385,31 @@ public final class AliceWonderlandDreamEvents {
         if (server == null) {
             return false;
         }
-        ResourceKey<Level> targetDim = player.getRespawnDimension();
+        ResourceKey<Level> targetDim = Level.OVERWORLD;
         BlockPos targetPos = null;
         BlockPos anchorPos = null;
         UUID guideRabbitId = null;
+
+        // 1. Read saved dream-entry point from player PersistentData OR Overworld SavedData fallback
+        CompoundTag ret = null;
         if (player.getPersistentData().contains(RETURN_TAG)) {
-            CompoundTag ret = player.getPersistentData().getCompound(RETURN_TAG);
+            ret = player.getPersistentData().getCompound(RETURN_TAG);
+        } else {
+            ret = WonderlandCastleSavedData.get(server.overworld()).getDreamReturn(player.getUUID());
+            if (ret != null) {
+                player.getPersistentData().put(RETURN_TAG, ret.copy());
+            }
+        }
+
+        if (ret != null) {
             ResourceLocation dimId = ResourceLocation.tryParse(ret.getString("Dim"));
             if (dimId != null) {
-                targetDim = ResourceKey.create(Registries.DIMENSION, dimId);
+                ResourceKey<Level> parsed = ResourceKey.create(Registries.DIMENSION, dimId);
+                if (!parsed.equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)) {
+                    targetDim = parsed;
+                    targetPos = new BlockPos(ret.getInt("X"), ret.getInt("Y"), ret.getInt("Z"));
+                }
             }
-            targetPos = new BlockPos(ret.getInt("X"), ret.getInt("Y"), ret.getInt("Z"));
             if (ret.contains("AnchorX")) {
                 anchorPos = new BlockPos(ret.getInt("AnchorX"), ret.getInt("AnchorY"), ret.getInt("AnchorZ"));
             }
@@ -386,18 +417,32 @@ public final class AliceWonderlandDreamEvents {
                 guideRabbitId = ret.getUUID("GuideRabbit");
             }
         }
+
+        // 2. Hard anti-trap guard: NEVER bounce the player back into Alice in Wonderland!
+        if (targetDim == null || targetDim.equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)) {
+            targetDim = Level.OVERWORLD;
+            targetPos = null;
+        }
         ServerLevel target = server.getLevel(targetDim);
         if (target == null) {
             target = server.overworld();
-            targetPos = target.getSharedSpawnPos();
+            targetPos = null;
         }
         if (targetPos == null) {
-            targetPos = player.getRespawnPosition();
+            if (!player.getRespawnDimension().equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)
+                    && player.getRespawnPosition() != null) {
+                ServerLevel respawnLvl = server.getLevel(player.getRespawnDimension());
+                if (respawnLvl != null) {
+                    target = respawnLvl;
+                    targetPos = player.getRespawnPosition();
+                }
+            }
             if (targetPos == null) {
                 targetPos = target.getSharedSpawnPos();
             }
         }
-        Vec3 dest = new Vec3(targetPos.getX() + 0.5, targetPos.getY() + 0.1, targetPos.getZ() + 0.5);
+        target.getChunk(targetPos.getX() >> 4, targetPos.getZ() >> 4);
+        Vec3 dest = new Vec3(targetPos.getX() + 0.5, targetPos.getY() + 0.2, targetPos.getZ() + 0.5);
 
         // Return the guiding White Rabbit home if the destination doesn't already have one nearby
         if (anchorPos != null && player.serverLevel().dimension().equals(ModWorldgen.ALICE_IN_WONDERLAND_LEVEL)) {

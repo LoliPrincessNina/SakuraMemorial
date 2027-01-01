@@ -118,6 +118,16 @@ public class CheshireCatEntity extends PathfinderMob {
     }
 
     @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    public boolean isInvulnerableTo(DamageSource source) {
+        return source.is(DamageTypeTags.IS_FALL) || super.isInvulnerableTo(source);
+    }
+
+    @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean isHeavy = source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
         float actual = isHeavy ? amount : Math.max(1.0F, amount * 0.5F);

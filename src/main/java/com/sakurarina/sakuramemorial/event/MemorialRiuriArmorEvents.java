@@ -298,7 +298,13 @@ public final class MemorialRiuriArmorEvents {
         }
         DamageSource source = event.getSource();
         // Highest priority: never interfere with Bypass damage (Void, /kill, etc.)
+        // Exception: allow post-totem invulnerability to also protect against
+        // Queen of Hearts' Royal Guillotine Execution.
         if (isBypassDamage(source)) {
+            if (source.is(com.sakurarina.sakuramemorial.entity.QueenOfHeartsEntity.ROYAL_EXECUTION)
+                    && isInTotemInvulnerability(player)) {
+                event.setCanceled(true);
+            }
             return;
         }
         // Post-totem 5-second invulnerability
@@ -456,7 +462,11 @@ public final class MemorialRiuriArmorEvents {
             return;
         }
         // Highest priority: NEVER trigger on Bypass damage (Void, /kill, etc.)
-        if (isBypassDamage(event.getSource())) {
+        // Exception: Queen of Hearts' Royal Guillotine Execution is explicitly allowed
+        // to be caught by Phantom of the Past.
+        DamageSource source = event.getSource();
+        if (isBypassDamage(source)
+                && !source.is(com.sakurarina.sakuramemorial.entity.QueenOfHeartsEntity.ROYAL_EXECUTION)) {
             return;
         }
         if (!MemorialRiuriArmorItem.isFullSetActive(player)) {

@@ -42,14 +42,7 @@ repo/
 !**/src/**/repo/
 
 ### Local Agent Rules (contains secrets) ###
-.agents/rules/discord-notification.md
-.agents/rules/lang.md
+.agents/rules/local-rules.md
 
-### Local Launch Scripts ###
-launch_mc.bat
-launch_mc_silent.vbs
-kill_mc.ps1
-kill_mc_silent.vbs
-
-### Local Procedural Model Tools (not synced) ###
+### Local Tools & Launch Scripts (not synced) ###
 /tools/

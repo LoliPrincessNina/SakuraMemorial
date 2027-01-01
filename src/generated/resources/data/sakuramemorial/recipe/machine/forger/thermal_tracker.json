@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 16000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:spyglass"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "count": 2,
+      "item": "ae2:calculation_processor"
+    },
+    {
+      "count": 2,
+      "item": "sakuramemorial:astral_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:thermal_tracker"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

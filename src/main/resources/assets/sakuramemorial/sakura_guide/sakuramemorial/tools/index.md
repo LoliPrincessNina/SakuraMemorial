@@ -19,3 +19,5 @@ navigation:
 | [Sakura Memorial Storage Cells](storage_cells.md) | Dedicated ME cells for storing special materials (AE keys) |
 | [Infinite Storage Cells](infinite_cells.md) | Zero-power infinite ME cells for common resources, fusible into Mnemosyne Athenaeum Infinite Units |
 | [Creative Sakura Memorial Cell](creative_cell.md) | Creative-only cell with an endless supply of special materials |
+| [Twin-Star Quantum Bridge & Fumos](twin_star_quantum_bridge.md) | Cross-dimension paired AE2 quantum bridge and bouncy collectible character Fumo plushies |
+| [Accessories & Sakura Pearl](curios_accessories.md) | Life Ring, Water-Repelling Pearl, Thermal Tracker Curios accessories, and zero-damage Sakura Pearl teleportation |

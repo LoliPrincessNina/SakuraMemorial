@@ -1,0 +1,38 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 64000.0,
+  "item_inputs": [
+    {
+      "count": 16,
+      "item": "ae2:quantum_ring"
+    },
+    {
+      "count": 2,
+      "item": "ae2:quantum_link"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:riuri_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:shiori_fumo"
+    },
+    {
+      "count": 16,
+      "item": "sakuramemorial:sakura_pearl"
+    },
+    {
+      "count": 16,
+      "item": "ae2:singularity"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 2,
+      "id": "sakuramemorial:twin_star_quantum_bridge"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 200
+}

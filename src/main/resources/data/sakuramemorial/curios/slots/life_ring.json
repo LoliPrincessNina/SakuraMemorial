@@ -1,0 +1,9 @@
+{
+  "order": 220,
+  "size": 1,
+  "add_cosmetic": false,
+  "icon": "sakuramemorial:slot/empty_life_ring_slot",
+  "validators": [
+    "sakuramemorial:strict_tag"
+  ]
+}

@@ -19,3 +19,5 @@ navigation:
 | [繁樱幻忆存储元件](storage_cells.md) | 存放特殊材料（AE 键）的专用磁盘 |
 | [无限磁盘](infinite_cells.md) | 零耗电无限供应常见基础资源的 ME 磁盘，可进一步融合为幻忆秘阁无限单元 |
 | [创造繁樱幻忆磁盘](creative_cell.md) | 创造模式专用、无限供应特殊材料 |
+| [双星之虹量子桥与角色玩偶](twin_star_quantum_bridge.md) | 跨维度成对 AE2 量子桥，以及可摆放、可戴头上的软绵绵角色 Fumo |
+| [专属饰品与繁樱珍珠](curios_accessories.md) | 生命指环、避水珠、热感应追踪器三款独立饰品，以及繁樱珍珠无伤传送 |

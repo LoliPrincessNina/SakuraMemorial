@@ -173,8 +173,20 @@ public class WonderlandCastleSavedData extends SavedData {
     }
 
     private final Map<UUID, CastleRecord> castles = new LinkedHashMap<>();
+    private final Map<UUID, CompoundTag> dreamReturns = new HashMap<>();
 
     public WonderlandCastleSavedData() {
+    }
+
+    public void setDreamReturn(UUID playerId, CompoundTag returnTag) {
+        this.dreamReturns.put(playerId, returnTag.copy());
+        setDirty();
+    }
+
+    @Nullable
+    public CompoundTag getDreamReturn(UUID playerId) {
+        CompoundTag tag = this.dreamReturns.get(playerId);
+        return tag != null ? tag.copy() : null;
     }
 
     public static WonderlandCastleSavedData get(ServerLevel level) {
@@ -191,6 +203,15 @@ public class WonderlandCastleSavedData extends SavedData {
             CastleRecord rec = CastleRecord.load(list.getCompound(i));
             data.castles.put(rec.castleId, rec);
         }
+        if (tag.contains("DreamReturns", Tag.TAG_COMPOUND)) {
+            CompoundTag dr = tag.getCompound("DreamReturns");
+            for (String key : dr.getAllKeys()) {
+                try {
+                    data.dreamReturns.put(UUID.fromString(key), dr.getCompound(key).copy());
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+        }
         return data;
     }
 
@@ -201,6 +222,11 @@ public class WonderlandCastleSavedData extends SavedData {
             list.add(rec.save());
         }
         tag.put("Castles", list);
+        CompoundTag dr = new CompoundTag();
+        for (Map.Entry<UUID, CompoundTag> e : dreamReturns.entrySet()) {
+            dr.put(e.getKey().toString(), e.getValue().copy());
+        }
+        tag.put("DreamReturns", dr);
         return tag;
     }
 
@@ -427,26 +453,67 @@ public class WonderlandCastleSavedData extends SavedData {
             rewardCont.clearContent();
         }
 
-        // Wipe any player-placed blocks/fluids above the floor plinth before restoring template
+        // Diff-only castle repair:
+        // - Keep blocks whose current BlockState already matches the template (no redundant re-placement)
+        // - Only clear non-air/fluid blocks in positions expected to be air
+        // - Only place missing or altered blocks from the template
         // Use UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE (18) so carpets/torches don't pop off as drops!
         int silentFlags = net.minecraft.world.level.block.Block.UPDATE_CLIENTS
                 | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
-        for (BlockPos p : BlockPos.betweenClosed(
-                castle.castleBox.minX(), castle.castleBox.minY() + 3, castle.castleBox.minZ(),
-                castle.castleBox.maxX(), castle.castleBox.maxY(), castle.castleBox.maxZ())) {
-            if (!level.getBlockState(p).isAir() || !level.getFluidState(p).isEmpty()) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), silentFlags);
-            }
-        }
 
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setRotation(castle.rotation)
                 .setMirror(Mirror.NONE)
-                .setIgnoreEntities(true);
-        if (!castle.chestsLootedOnce) {
-            settings.addProcessor(new com.sakurarina.sakuramemorial.worldgen.processor.AliceWonderlandStructureProcessor(
-                    com.sakurarina.sakuramemorial.worldgen.ModLootTables.QUEEN_CROQUET_PALACE_CHEST));
-        }
+                .setIgnoreEntities(true)
+                .addProcessor(new com.sakurarina.sakuramemorial.worldgen.processor.AliceWonderlandStructureProcessor(
+                        com.sakurarina.sakuramemorial.worldgen.ModLootTables.QUEEN_CROQUET_PALACE_CHEST));
+        settings.addProcessor(new net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor() {
+            @Override
+            protected net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType<?> getType() {
+                return net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType.NOP;
+            }
+
+            @Override
+            public List<StructureTemplate.StructureBlockInfo> finalizeProcessing(
+                    net.minecraft.world.level.ServerLevelAccessor serverLevel,
+                    BlockPos offset,
+                    BlockPos pos,
+                    List<StructureTemplate.StructureBlockInfo> originalBlockInfos,
+                    List<StructureTemplate.StructureBlockInfo> processedBlockInfos,
+                    StructurePlaceSettings placeSettings
+            ) {
+                Set<BlockPos> expectedNonAir = new HashSet<>(processedBlockInfos.size());
+                List<StructureTemplate.StructureBlockInfo> toPlace = new ArrayList<>();
+
+                for (StructureTemplate.StructureBlockInfo info : processedBlockInfos) {
+                    if (info.state().isAir()) {
+                        continue;
+                    }
+                    BlockPos worldPos = info.pos().immutable();
+                    expectedNonAir.add(worldPos);
+                    if (!level.getBlockState(worldPos).equals(info.state())) {
+                        if (castle.chestsLootedOnce && info.state().is(Blocks.CHEST) && info.nbt() != null) {
+                            toPlace.add(new StructureTemplate.StructureBlockInfo(info.pos(), info.state(), null));
+                        } else {
+                            toPlace.add(info);
+                        }
+                    }
+                }
+
+                // Clear any player-placed blocks/fluids in positions that should be air
+                for (BlockPos p : BlockPos.betweenClosed(
+                        castle.castleBox.minX(), castle.castleBox.minY() + 3, castle.castleBox.minZ(),
+                        castle.castleBox.maxX(), castle.castleBox.maxY(), castle.castleBox.maxZ())) {
+                    if (!expectedNonAir.contains(p)) {
+                        if (!level.getBlockState(p).isAir() || !level.getFluidState(p).isEmpty()) {
+                            level.setBlock(p, Blocks.AIR.defaultBlockState(), silentFlags);
+                        }
+                    }
+                }
+
+                return toPlace;
+            }
+        });
         template.placeInWorld(level, castle.templateOrigin, castle.templateOrigin, settings, level.random, silentFlags);
 
         if (castle.chestsLootedOnce) {

@@ -25,14 +25,21 @@ public class AuthorFumoBlockItem extends SakuraNameStyle.StyledBlockItem impleme
         return EquipmentSlot.HEAD;
     }
 
+    private Component resolveRawName() {
+        if (this.getBlock() instanceof AuthorFumoBlock fumo && fumo.getFixedSkinTexture() != null) {
+            return fumo.getName();
+        }
+        return AuthorFumoBlock.resolveRawFumoName();
+    }
+
     @Override
     public Component getStaticGradientName(ItemStack stack) {
-        return SakuraNameStyle.WONDERLAND_CORE.apply(AuthorFumoBlock.resolveRawFumoName());
+        return SakuraNameStyle.WONDERLAND_CORE.apply(resolveRawName());
     }
 
     @Override
     public Component getDynamicTooltipName(ItemStack stack, Component base, boolean italic) {
-        return SakuraNameStyle.WONDERLAND_CORE.applyDynamic(AuthorFumoBlock.resolveRawFumoName(), italic);
+        return SakuraNameStyle.WONDERLAND_CORE.applyDynamic(resolveRawName(), italic);
     }
 
     @Override

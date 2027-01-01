@@ -550,7 +550,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addRecipes(MultiblocksJeiCategory.RECIPE_TYPE, MultiblocksJeiCategory.collectEntries());
         registration.addRecipes(AnnihilationHarvestJeiCategory.RECIPE_TYPE, AnnihilationHarvestJeiCategory.collectEntries());
         registration.addRecipes(VanillaToolRightClickJeiCategory.RECIPE_TYPE,
-                com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.buildAllJeiEntries());
+                com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.buildAllJeiEntries(level));
         registration.addRecipes(InfiniteResourceJeiCategory.RECIPE_TYPE, InfiniteResourceJeiCategory.collectEntries(level));
         registration.addIngredientInfo(
                 List.of(
@@ -560,6 +560,31 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
                 ),
                 VanillaTypes.ITEM_STACK,
                 Component.translatable("jei.sakuramemorial.info.environment_cards")
+        );
+        registration.addIngredientInfo(
+                new ItemStack(ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.sakuramemorial.info.twin_star_quantum_bridge")
+        );
+        registration.addIngredientInfo(
+                new ItemStack(ModItems.LIFE_RING.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.sakuramemorial.info.life_ring")
+        );
+        registration.addIngredientInfo(
+                new ItemStack(ModItems.WATER_REPELLING_PEARL.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.sakuramemorial.info.water_repelling_pearl")
+        );
+        registration.addIngredientInfo(
+                new ItemStack(ModItems.THERMAL_TRACKER.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.sakuramemorial.info.thermal_tracker")
+        );
+        registration.addIngredientInfo(
+                new ItemStack(ModItems.SAKURA_PEARL.get()),
+                VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.sakuramemorial.info.sakura_pearl_throw")
         );
     }
 

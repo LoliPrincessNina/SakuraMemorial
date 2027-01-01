@@ -1,0 +1,9 @@
+{
+  "order": 223,
+  "size": 1,
+  "add_cosmetic": false,
+  "icon": "sakuramemorial:slot/empty_thermal_tracker_slot",
+  "validators": [
+    "sakuramemorial:strict_tag"
+  ]
+}

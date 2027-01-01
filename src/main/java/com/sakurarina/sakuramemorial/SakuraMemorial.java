@@ -1040,7 +1040,11 @@ public class SakuraMemorial {
                 public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                     return com.sakurarina.sakuramemorial.client.render.AuthorFumoRenderer.getItemRenderer();
                 }
-            }, ModBlocks.AUTHOR_FUMO.asItem());
+            }, ModBlocks.AUTHOR_FUMO.asItem(),
+                    ModBlocks.RIURI_FUMO.asItem(),
+                    ModBlocks.SHIORI_FUMO.asItem(),
+                    ModBlocks.VIVIAN_FUMO.asItem(),
+                    ModBlocks.FROSTELLA_FUMO.asItem());
 
             for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
                 event.registerFluidType(new IClientFluidTypeExtensions() {

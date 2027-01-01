@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "sakuramemorial:block/queen_trial_altar",
+      "y": 90
+    },
+    "facing=north": {
       "model": "sakuramemorial:block/queen_trial_altar"
+    },
+    "facing=south": {
+      "model": "sakuramemorial:block/queen_trial_altar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakuramemorial:block/queen_trial_altar",
+      "y": 270
     }
   }
 }

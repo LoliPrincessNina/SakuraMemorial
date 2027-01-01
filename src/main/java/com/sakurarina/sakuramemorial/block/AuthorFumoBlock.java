@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -51,19 +52,46 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE = Block.box(3.5, 0.0, 3.5, 12.5, 13.8, 13.0);
 
+    @Nullable
+    private final ResourceLocation fixedSkinTexture;
+    private final boolean hasWitchHat;
+
     public AuthorFumoBlock() {
+        this((ResourceLocation) null, false);
+    }
+
+    public AuthorFumoBlock(@Nullable ResourceLocation fixedSkinTexture) {
+        this(fixedSkinTexture, false);
+    }
+
+    public AuthorFumoBlock(@Nullable ResourceLocation fixedSkinTexture, boolean hasWitchHat) {
         this(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.COLOR_PINK)
                 .strength(0.75F, 6.0F)
                 .sound(SoundType.WOOL)
-                .noOcclusion());
+                .noOcclusion(), fixedSkinTexture, hasWitchHat);
     }
 
     public AuthorFumoBlock(Properties properties) {
+        this(properties, null, false);
+    }
+
+    public AuthorFumoBlock(Properties properties, @Nullable ResourceLocation fixedSkinTexture, boolean hasWitchHat) {
         super(properties);
+        this.fixedSkinTexture = fixedSkinTexture;
+        this.hasWitchHat = hasWitchHat;
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(WATERLOGGED, false));
+    }
+
+    @Nullable
+    public ResourceLocation getFixedSkinTexture() {
+        return this.fixedSkinTexture;
+    }
+
+    public boolean hasWitchHat() {
+        return this.hasWitchHat;
     }
 
     @Override
@@ -82,8 +110,10 @@ public class AuthorFumoBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     public MutableComponent getName() {
-        if (AuthorFumoProfile.isConfigured()) {
-            return Component.literal(AuthorFumoProfile.AUTHOR_MINECRAFT_ID.trim() + " Fumo");
+        if (this.fixedSkinTexture == null && AuthorFumoProfile.isConfigured()) {
+            return Component.translatable(
+                    "block.sakuramemorial.author_fumo.named",
+                    AuthorFumoProfile.AUTHOR_MINECRAFT_ID.trim());
         }
         return super.getName();
     }

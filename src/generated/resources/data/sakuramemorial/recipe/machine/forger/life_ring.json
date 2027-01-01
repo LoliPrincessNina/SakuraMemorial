@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 16000.0,
+  "item_inputs": [
+    {
+      "count": 4,
+      "item": "sakuramemorial:astral_ingot"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_pearl"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:life_ring"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 120
+}

@@ -2,6 +2,10 @@ package com.sakurarina.sakuramemorial.block;
 
 import com.sakurarina.sakuramemorial.block.entity.FourSuitCelestialAnchorBlockEntity;
 import com.sakurarina.sakuramemorial.block.entity.ModBlockEntities;
+import com.sakurarina.sakuramemorial.item.CosmiliteOmniToolItem;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -74,6 +78,22 @@ public class FourSuitCelestialAnchorBlock extends BaseEntityBlock {
                 && level.getBlockEntity(pos) instanceof FourSuitCelestialAnchorBlockEntity be) {
             be.getMainNode().setOwningPlayer(player);
         }
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(
+            ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hitResult) {
+        boolean wrenchActive = !stack.isEmpty() && stack.is(SakuraMemorialPatternProviderBlock.WRENCH_TAG)
+                && (!(stack.getItem() instanceof CosmiliteOmniToolItem) || CosmiliteOmniToolItem.getData(stack).wrench());
+        if (wrenchActive && player.isShiftKeyDown()) {
+            if (!level.isClientSide) {
+                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(this));
+                level.removeBlock(pos, false);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

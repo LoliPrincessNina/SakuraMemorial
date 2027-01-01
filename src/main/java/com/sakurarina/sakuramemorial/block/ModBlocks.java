@@ -1206,12 +1206,12 @@ public class ModBlocks {
 
         public static final DeferredBlock<Block> CARD_SUIT_HEART_BLOCK = registerBlock(
                         "card_suit_heart_block",
-                        () -> new Block(chessTileProperties(MapColor.COLOR_RED)),
+                        () -> new CardSuitEmblemBlock(chessTileProperties(MapColor.COLOR_RED)),
                         SakuraNameStyle.TIER_SUPREME, false);
 
         public static final DeferredBlock<Block> CARD_SUIT_SPADE_BLOCK = registerBlock(
                         "card_suit_spade_block",
-                        () -> new Block(chessTileProperties(MapColor.COLOR_BLACK)),
+                        () -> new CardSuitEmblemBlock(chessTileProperties(MapColor.COLOR_BLACK)),
                         SakuraNameStyle.RELIC_MEMORIAL, false);
 
         public static final DeferredBlock<Block> CARD_SUIT_DIAMOND_BLOCK = registerBlock(
@@ -1221,7 +1221,7 @@ public class ModBlocks {
 
         public static final DeferredBlock<Block> CARD_SUIT_CLUB_BLOCK = registerBlock(
                         "card_suit_club_block",
-                        () -> new Block(chessTileProperties(MapColor.COLOR_BLACK)),
+                        () -> new CardSuitEmblemBlock(chessTileProperties(MapColor.COLOR_BLACK)),
                         SakuraNameStyle.RELIC_MEMORIAL, false);
 
         public static final DeferredBlock<Block> HEART_PALACE_LAMP = registerBlock(
@@ -1287,7 +1287,32 @@ public class ModBlocks {
                         RoyalRoseTeasetBlock::new,
                         SakuraNameStyle.WONDERLAND_CORE, true);
 
-        public static final DeferredBlock<AuthorFumoBlock> AUTHOR_FUMO = registerAuthorFumoBlock();
+        public static final DeferredBlock<AuthorFumoBlock> AUTHOR_FUMO = registerAuthorFumoBlock("author_fumo", null, false);
+        public static final DeferredBlock<AuthorFumoBlock> RIURI_FUMO = registerAuthorFumoBlock(
+                        "riuri_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/riuri_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> SHIORI_FUMO = registerAuthorFumoBlock(
+                        "shiori_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/shiori_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> VIVIAN_FUMO = registerAuthorFumoBlock(
+                        "vivian_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/vivian_fumo.png"),
+                        true);
+        public static final DeferredBlock<AuthorFumoBlock> FROSTELLA_FUMO = registerAuthorFumoBlock(
+                        "frostella_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/frostella_fumo.png"),
+                        false);
+
+        public static final DeferredBlock<TwinStarQuantumBridgeBlock> TWIN_STAR_QUANTUM_BRIDGE = registerBlock(
+                        "twin_star_quantum_bridge",
+                        TwinStarQuantumBridgeBlock::new,
+                        SakuraNameStyle.WONDERLAND_CORE, true);
 
         // Phase 6: Wonderland x AE2 Devices
         public static final DeferredBlock<LookingGlassPatternProviderBlock> LOOKING_GLASS_PATTERN_PROVIDER = registerBlock(
@@ -1566,10 +1591,14 @@ public class ModBlocks {
                 return block;
         }
 
-        private static DeferredBlock<AuthorFumoBlock> registerAuthorFumoBlock() {
-                DeferredBlock<AuthorFumoBlock> block = BLOCKS.register("author_fumo", () -> new AuthorFumoBlock());
+        private static DeferredBlock<AuthorFumoBlock> registerAuthorFumoBlock(
+                        String name,
+                        @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation fixedSkinTexture,
+                        boolean hasWitchHat) {
+                DeferredBlock<AuthorFumoBlock> block = BLOCKS.register(name,
+                                () -> new AuthorFumoBlock(fixedSkinTexture, hasWitchHat));
                 ALL_BLOCKS.add(block);
-                BLOCK_ITEMS.register("author_fumo", () -> new com.sakurarina.sakuramemorial.item.AuthorFumoBlockItem(
+                BLOCK_ITEMS.register(name, () -> new com.sakurarina.sakuramemorial.item.AuthorFumoBlockItem(
                                 block.get(),
                                 SakuraNameStyle.WONDERLAND_CORE.applyTo(new Item.Properties().fireResistant().stacksTo(1))));
                 return block;

@@ -9,8 +9,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -82,7 +86,7 @@ public final class WonderlandKeyholeVaultEvents {
         event.getAffectedBlocks().removeIf(pos -> sd.findLockedVaultContaining(pos) != null);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getLevel() instanceof ServerLevel sl) || !(event.getEntity() instanceof ServerPlayer sp)) {
             return;
@@ -92,10 +96,38 @@ public final class WonderlandKeyholeVaultEvents {
         if (vault == null) {
             return;
         }
-        if (sp.noPhysics && !sp.isCreative() && !sp.isSpectator()) {
-            event.setCanceled(true);
-            ejectFromLockedVault(sl, sp, vault);
-            return;
+        if (!sp.isCreative() && !sp.isSpectator()) {
+            if (sp.noPhysics) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.FAIL);
+                ejectFromLockedVault(sl, sp, vault);
+                return;
+            }
+            // Anti-exploit: block instant-mine + right-click through locked vault walls.
+            // Player must physically be inside the vault AND have unobstructed server-side line of sight to the chest.
+            boolean insideVault = vault.vaultBox.isInside(sp.blockPosition());
+            boolean clearLineOfSight = false;
+            if (insideVault) {
+                BlockHitResult clip = sl.clip(new ClipContext(
+                        sp.getEyePosition(),
+                        Vec3.atCenterOf(vault.chestPos),
+                        ClipContext.Block.COLLIDER,
+                        ClipContext.Fluid.NONE,
+                        sp
+                ));
+                clearLineOfSight = clip.getType() == HitResult.Type.BLOCK
+                        && clip.getBlockPos().equals(vault.chestPos);
+            }
+            if (!insideVault || !clearLineOfSight) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.FAIL);
+                sl.playSound(null, event.getPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.75F, 1.4F);
+                sp.displayClientMessage(
+                        Component.translatable("message.sakuramemorial.wonderland.vault_locked")
+                                .withStyle(ChatFormatting.GOLD),
+                        true);
+                return;
+            }
         }
         vault.unlocked = true;
         sd.setDirty();

@@ -248,6 +248,12 @@ public class ModBlockEntities {
                     ModBlocks.MNEMOSYNE_NODE.get()
             ).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TwinStarQuantumBridgeBlockEntity>> TWIN_STAR_QUANTUM_BRIDGE =
+            BLOCK_ENTITIES.register("twin_star_quantum_bridge", () -> BlockEntityType.Builder.of(
+                    TwinStarQuantumBridgeBlockEntity::new,
+                    ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get()
+            ).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MnemosyneWirelessAccessUnitBlockEntity>> MNEMOSYNE_WIRELESS_ACCESS_UNIT =
             BLOCK_ENTITIES.register("mnemosyne_athenaeum_wireless_unit", () -> BlockEntityType.Builder.of(
                     MnemosyneWirelessAccessUnitBlockEntity::new,
@@ -282,7 +288,11 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AuthorFumoBlockEntity>> AUTHOR_FUMO =
             BLOCK_ENTITIES.register("author_fumo", () -> BlockEntityType.Builder.of(
                     AuthorFumoBlockEntity::new,
-                    ModBlocks.AUTHOR_FUMO.get()
+                    ModBlocks.AUTHOR_FUMO.get(),
+                    ModBlocks.RIURI_FUMO.get(),
+                    ModBlocks.SHIORI_FUMO.get(),
+                    ModBlocks.VIVIAN_FUMO.get(),
+                    ModBlocks.FROSTELLA_FUMO.get()
             ).build(null));
 
     private static final Map<com.sakurarina.sakuramemorial.multiblock.MnemosyneUnitKind, DeferredHolder<BlockEntityType<?>, BlockEntityType<MnemosyneAthenaeumUnitBlockEntity>>> MNEMOSYNE_UNIT_BE_TYPES =

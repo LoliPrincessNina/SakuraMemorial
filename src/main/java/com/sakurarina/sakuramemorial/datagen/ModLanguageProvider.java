@@ -61,6 +61,9 @@ public class ModLanguageProvider extends LanguageProvider {
                     || path.equals("miracle_relic")
                     || path.equals("white_rabbit_egg")
                     || path.equals("looking_glass_crystal")
+                    || path.equals("life_ring")
+                    || path.equals("water_repelling_pearl")
+                    || path.equals("thermal_tracker")
                     || isAliceWonderlandItemPath(path)) {
                 return;
             }
@@ -7460,6 +7463,72 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Author Fumo Plushie", "作者玩偶", "作者玩偶");
         addTri("block.sakuramemorial.author_fumo.named", zhCn, zhTw,
                 "%s Fumo", "%s 玩偶", "%s 玩偶");
+        addTri("block.sakuramemorial.riuri_fumo", zhCn, zhTw,
+                "Riuri Fumo", "琉璃玩偶", "琉璃玩偶");
+        addTri("block.sakuramemorial.shiori_fumo", zhCn, zhTw,
+                "Shiori Fumo", "璃汐玩偶", "璃汐玩偶");
+        addTri("block.sakuramemorial.vivian_fumo", zhCn, zhTw,
+                "Vivian Fumo", "薇薇安玩偶", "薇薇安玩偶");
+        addTri("block.sakuramemorial.frostella_fumo", zhCn, zhTw,
+                "Frostella Fumo", "霜星玩偶", "霜星玩偶");
+
+        // ==================== Twin-Star Quantum Bridge & Independent Curios ====================
+        addTri("block.sakuramemorial.twin_star_quantum_bridge", zhCn, zhTw,
+                "Twin-Star Quantum Bridge", "雙星之虹量子橋", "双星之虹量子桥");
+        addTri("tooltip.sakuramemorial.twin_star_quantum_bridge.1", zhCn, zhTw,
+                "Crafted in linked pairs sharing a unique Pair ID.",
+                "成對合成的量子橋，共享同一組配對編號。",
+                "成对合成的量子桥，共享同一组配对编号。");
+        addTri("tooltip.sakuramemorial.twin_star_quantum_bridge.2", zhCn, zhTw,
+                "Links two AE2 ME networks ONLY when placed in DIFFERENT dimensions.",
+                "僅在分別放置於「不同維度」時建立跨維度 AE2 網路連線。",
+                "仅在分别放置于「不同维度」时建立跨维度 AE2 网络连接。");
+        addTri("tooltip.sakuramemorial.twin_star_quantum_bridge.pair", zhCn, zhTw,
+                "Pair ID: %s", "配對編號：%s", "配对编号：%s");
+        addTri("message.sakuramemorial.twin_star_quantum_bridge.linked", zhCn, zhTw,
+                "Twin-Star Quantum Bridge [%s]: Connected across dimensions!",
+                "雙星之虹量子橋 [%s]：跨維度連線中！",
+                "双星之虹量子桥 [%s]：跨维度连接中！");
+        addTri("message.sakuramemorial.twin_star_quantum_bridge.same_dim", zhCn, zhTw,
+                "Twin-Star Quantum Bridge [%s]: Partner is in the SAME dimension! Place them in different dimensions.",
+                "雙星之虹量子橋 [%s]：配對橋位於相同維度！請放置於不同維度以啟動連線。",
+                "双星之虹量子桥 [%s]：配对桥位于相同维度！请放置于不同维度以启动连接。");
+        addTri("message.sakuramemorial.twin_star_quantum_bridge.waiting", zhCn, zhTw,
+                "Twin-Star Quantum Bridge [%s]: Waiting for partner in another dimension...",
+                "雙星之虹量子橋 [%s]：等待另一維度的配對端點...",
+                "双星之虹量子桥 [%s]：等待另一维度的配对端点...");
+
+        addTri("item.sakuramemorial.life_ring", zhCn, zhTw, "Life Ring", "生命指環", "生命指环");
+        addTri("item.sakuramemorial.water_repelling_pearl", zhCn, zhTw, "Water-Repelling Pearl", "避水珠", "避水珠");
+        addTri("item.sakuramemorial.thermal_tracker", zhCn, zhTw, "Thermal Tracker", "熱感應追蹤器", "热感应追踪器");
+
+        addTri("curios.identifier.life_ring", zhCn, zhTw, "Life Ring", "生命指環", "生命指环");
+        addTri("curios.identifier.water_repelling_pearl", zhCn, zhTw, "Water-Repelling Pearl", "避水珠", "避水珠");
+        addTri("curios.identifier.thermal_tracker", zhCn, zhTw, "Thermal Tracker", "熱感應追蹤器", "热感应追踪器");
+
+        addTri("tooltip.sakuramemorial.floria_curio.life_ring", zhCn, zhTw, "Curio (Life Ring): +50% Max Health across all dimensions.", "飾品（生命指環欄）：全維度提升 50% 生命上限。", "饰品（生命指环栏）：全维度提升 50% 生命上限。");
+        addTri("tooltip.sakuramemorial.floria_curio.water_repelling_pearl", zhCn, zhTw, "Curio (Water-Repelling Pearl): Grants permanent Conduit Power.", "飾品（避水珠欄）：裝備時全維度常駐海靈祝福效果。", "饰品（避水珠栏）：装备时全维度常驻海灵祝福效果。");
+        addTri("tooltip.sakuramemorial.floria_curio.thermal_tracker", zhCn, zhTw, "Curio (Thermal Tracker): Reveals mobs within 5 chunks (Red=Hostile, Green=Ally, Yellow=Neutral).", "飾品（熱感應追蹤器欄）：僅自身畫面透視 5 區塊內生物（紅敵對／綠友軍／黃中立）。", "饰品（热感应追踪器栏）：仅自身画面透视 5 区块内生物（红敌对／绿友军／黄中立）。");
+        addTri("jei.sakuramemorial.info.twin_star_quantum_bridge", zhCn, zhTw,
+                "Crafted in pairs inside the Sakura Forger. Both blocks share a unique Pair ID and link two AE2 ME networks automatically ONLY when placed in different dimensions. Shift+Right-Click with a wrench to pick up while keeping its Pair ID.",
+                "在繁櫻匠作站一次成對合成 2 個，兩者共享同一組配對編號。只需將兩個量子橋分別放置在「不同維度」並接上 ME 線纜，就會自動建立跨維度 AE2 網路連線；潛行右鍵使用扳手可保留配對編號無損拆下。",
+                "在繁樱匠作站一次成对合成 2 个，两者共享同一组配对编号。只需将两个量子桥分别放置在「不同维度」并接上 ME 线缆，就会自动建立跨维度 AE2 网络连接；潜行右键使用扳手可保留配对编号无损拆下。");
+        addTri("jei.sakuramemorial.info.life_ring", zhCn, zhTw,
+                "Equip in the dedicated Life Ring Curio slot to increase your Maximum Health by 50% (respects your attribute cap, default 1024).",
+                "配戴於專屬「生命指環」飾品欄時，可提升 50% 最大生命上限（遵循生命上限設定，預設最高 1024）。",
+                "佩戴于专属「生命指环」饰品栏时，可提升 50% 最大生命上限（遵循生命上限设定，默认最高 1024）。");
+        addTri("jei.sakuramemorial.info.water_repelling_pearl", zhCn, zhTw,
+                "Equip in the dedicated Water-Repelling Pearl Curio slot to gain permanent Conduit Power (underwater breathing, night vision, and mining speed).",
+                "配戴於專屬「避水珠」飾品欄時，常駐海靈祝福效果，水下無限呼吸、夜視並大幅加速水下挖掘。",
+                "佩戴于专属「避水珠」饰品栏时，常驻潮涌能量效果，水下无限呼吸、夜视并大幅加速水下挖掘。");
+        addTri("jei.sakuramemorial.info.thermal_tracker", zhCn, zhTw,
+                "Equip in the dedicated Thermal Tracker Curio slot to highlight nearby creatures within 5 chunks on your screen only: Red for hostile, Green for allies, and Yellow for neutral mobs.",
+                "配戴於專屬「熱感應追蹤器」飾品欄時，僅在自身畫面中透視顯示半徑 5 區塊內的所有生物輪廓：紅色為敵對、綠色為友軍、黃色為中立。",
+                "佩戴于专属「热感应追踪器」饰品栏时，仅在自身画面中透视显示半径 5 区块内的所有生物轮廓：红色为敌对、绿色为友军、黄色为中立。");
+        addTri("jei.sakuramemorial.info.sakura_pearl_throw", zhCn, zhTw,
+                "Right-click to throw like an Ender Pearl with zero teleport damage and cherry-blossom arrival particles.",
+                "手持右鍵可像終界珍珠一樣投擲傳送，不會造成任何摔落／傳送傷害，並附帶櫻花瓣落地特效。",
+                "手持右键可像末影珍珠一样投掷传送，不会造成任何摔落／传送伤害，并附带樱花瓣落地特效。");
         addTri("recipe_group.sakuramemorial.sakuramemorial.vanilla_tool_right_click", zhCn, zhTw,
                 "Vanilla Tool Right-Click", "原版工具右鍵", "原版工具右键");
         addTri("recipe_group.sakuramemorial.sakuramemorial.waxing", zhCn, zhTw,
@@ -7654,6 +7723,8 @@ public class ModLanguageProvider extends LanguageProvider {
             "queen_trial_altar", "queen_of_hearts_trophy", "chess_promotion_pedestal",
             "wonderland_keyhole_door",
             "white_rabbit_plush", "royal_rose_teaset", "author_fumo",
+            "riuri_fumo", "shiori_fumo", "vivian_fumo", "frostella_fumo",
+            "twin_star_quantum_bridge",
             "looking_glass_pattern_provider", "cheshire_phase_connector",
             "chrono_watch_accelerator", "four_suit_celestial_anchor"
     );

@@ -393,7 +393,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 if (machineType == SakuraMachineType.SAKURA_STARBREAKER) {
                     ItemStack fn = functionSlot.getStackInSlot(0);
                     if (ModuleRecipeGroups.hasRecipeGroup(fn, ModuleRecipeGroups.VANILLA_TOOL_RIGHT_CLICK)) {
-                        return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.isAllowedInput(stack);
+                        return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.isAllowedInput(level, stack);
                     }
                     if (ModuleRecipeGroups.hasRecipeGroup(fn, ModuleRecipeGroups.WAXING)) {
                         return com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.isAllowedWaxingInput(stack);
@@ -3552,7 +3552,7 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 starbreakerLastItem[s] = null;
                 continue;
             }
-            var outcomes = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.resolveOutcomes(inStack);
+            var outcomes = com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.resolveOutcomes(level, inStack);
             if (outcomes.isEmpty()) {
                 starbreakerProgress[s] = 0;
                 starbreakerMaxProgress[s] = 0;
@@ -7341,7 +7341,26 @@ public class SakuraMachineBlockEntity extends BlockEntity
                 ? grid.getStorageService().getInventory()
                 : null;
 
-        for (ItemStack stack : itemsToAdd) {
+        List<ItemStack> expandedItems = new ArrayList<>(itemsToAdd.size());
+        for (ItemStack raw : itemsToAdd) {
+            if (raw.isEmpty()) {
+                continue;
+            }
+            if (raw.is(com.sakurarina.sakuramemorial.block.ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get().asItem())
+                    && !raw.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) {
+                int left = raw.getCount();
+                while (left > 0) {
+                    int chunk = Math.min(2, left);
+                    expandedItems.add(com.sakurarina.sakuramemorial.block.TwinStarQuantumBridgeBlock.createPairedStack(
+                            com.sakurarina.sakuramemorial.block.TwinStarQuantumBridgeBlock.newPairId(), chunk));
+                    left -= chunk;
+                }
+            } else {
+                expandedItems.add(raw);
+            }
+        }
+
+        for (ItemStack stack : expandedItems) {
             if (stack.isEmpty()) {
                 continue;
             }

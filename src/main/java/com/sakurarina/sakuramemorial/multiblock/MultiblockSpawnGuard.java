@@ -89,9 +89,11 @@ public final class MultiblockSpawnGuard {
     }
 
     private static boolean isBlockedMob(Mob mob) {
+        MobCategory cat = mob.getType().getCategory();
         return mob instanceof Enemy
                 || mob instanceof NeutralMob
-                || mob.getType().getCategory() == MobCategory.MONSTER;
+                || cat == MobCategory.MONSTER
+                || cat == MobCategory.AMBIENT; // Prevents vanilla Bats inside dark multiblock interiors (e.g. Permafrost Pantheon)
     }
 
     @SubscribeEvent

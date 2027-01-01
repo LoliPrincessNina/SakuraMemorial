@@ -342,10 +342,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerWall(ModBlocks.ONYX_CHESS_WALL.get(), "onyx_chess_wall", "onyx_chess_tile");
         registerPillar(ModBlocks.ONYX_CHESS_PILLAR.get(), "onyx_chess_pillar");
 
-        registerCube(ModBlocks.CARD_SUIT_HEART_BLOCK.get());
-        registerCube(ModBlocks.CARD_SUIT_SPADE_BLOCK.get());
+        registerHorizontalCube(ModBlocks.CARD_SUIT_HEART_BLOCK.get());
+        registerHorizontalCube(ModBlocks.CARD_SUIT_SPADE_BLOCK.get());
         registerCube(ModBlocks.CARD_SUIT_DIAMOND_BLOCK.get());
-        registerCube(ModBlocks.CARD_SUIT_CLUB_BLOCK.get());
+        registerHorizontalCube(ModBlocks.CARD_SUIT_CLUB_BLOCK.get());
         registerCube(ModBlocks.HEART_PALACE_LAMP.get());
         simpleBlockWithItem(
                 ModBlocks.LOOKING_GLASS_BLOCK.get(),
@@ -357,13 +357,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 com.sakurarina.sakuramemorial.block.StructureProtectedBlock.FROM_STRUCTURE
         );
         simpleBlockItem(ModBlocks.LOOKING_GLASS_ANCHOR.get(), lgAnchorModel);
-        ModelFile altarModel = models().cubeBottomTop(
-                "queen_trial_altar",
-                modLoc("block/queen_trial_altar_side"),
-                modLoc("block/queen_trial_altar_side"),
-                modLoc("block/queen_trial_altar_top")
-        );
-        simpleBlockWithItem(ModBlocks.QUEEN_TRIAL_ALTAR.get(), altarModel);
+        ModelFile altarModel = models().getExistingFile(modLoc("block/queen_trial_altar"));
+        horizontalBlock(ModBlocks.QUEEN_TRIAL_ALTAR.get(), altarModel);
+        simpleBlockItem(ModBlocks.QUEEN_TRIAL_ALTAR.get(), altarModel);
         ModelFile trophyModel = models().getExistingFile(modLoc("block/queen_of_hearts_trophy"));
         horizontalBlock(ModBlocks.QUEEN_OF_HEARTS_TROPHY.get(), trophyModel);
         simpleBlockItem(ModBlocks.QUEEN_OF_HEARTS_TROPHY.get(), trophyModel);
@@ -528,6 +524,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         } else {
             simpleBlockWithItem(block, cube);
         }
+    }
+
+    private void registerHorizontalCube(Block block) {
+        String name = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
+        ModelFile cube = models().cubeAll(name, modLoc("block/" + name));
+        horizontalBlock(block, cube);
+        simpleBlockItem(block, cube);
     }
 
     private void registerGlacialLamp() {
