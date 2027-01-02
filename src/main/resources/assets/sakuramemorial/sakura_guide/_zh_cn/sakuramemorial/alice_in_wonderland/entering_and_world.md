@@ -40,6 +40,17 @@ item_ids:
   - sakuramemorial:tumtum_trapdoor
   - sakuramemorial:tumtum_leaves
   - sakuramemorial:tumtum_sapling
+  - sakuramemorial:tea_blossom_log
+  - sakuramemorial:tea_blossom_wood
+  - sakuramemorial:stripped_tea_blossom_log
+  - sakuramemorial:stripped_tea_blossom_wood
+  - sakuramemorial:tea_blossom_planks
+  - sakuramemorial:tea_blossom_stairs
+  - sakuramemorial:tea_blossom_slab
+  - sakuramemorial:tea_blossom_fence
+  - sakuramemorial:tea_blossom_fence_gate
+  - sakuramemorial:tea_blossom_door
+  - sakuramemorial:tea_blossom_trapdoor
   - sakuramemorial:tea_blossom_leaves
   - sakuramemorial:tea_blossom_sapling
   - sakuramemorial:wonderland_blue_mushroom

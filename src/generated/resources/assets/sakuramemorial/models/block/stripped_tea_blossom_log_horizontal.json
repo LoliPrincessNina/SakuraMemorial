@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "sakuramemorial:block/stripped_tea_blossom_log_top",
+    "side": "sakuramemorial:block/stripped_tea_blossom_log"
+  }
+}

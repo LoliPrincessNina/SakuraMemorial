@@ -58,16 +58,30 @@ public final class ModDataComponents {
         );
     }
 
-    public record LookingGlassBindData(net.minecraft.core.GlobalPos pos, int partSideIndex, String targetName) {
+    public record LookingGlassBindData(
+            net.minecraft.core.GlobalPos pos,
+            int partSideIndex,
+            String targetName,
+            boolean areaMode,
+            java.util.Optional<net.minecraft.core.BlockPos> corner1
+    ) {
+        public LookingGlassBindData(net.minecraft.core.GlobalPos pos, int partSideIndex, String targetName) {
+            this(pos, partSideIndex, targetName, false, java.util.Optional.empty());
+        }
+
         public static final Codec<LookingGlassBindData> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 net.minecraft.core.GlobalPos.CODEC.fieldOf("pos").forGetter(LookingGlassBindData::pos),
                 Codec.INT.optionalFieldOf("part_side", -1).forGetter(LookingGlassBindData::partSideIndex),
-                Codec.STRING.optionalFieldOf("target_name", "").forGetter(LookingGlassBindData::targetName)
+                Codec.STRING.optionalFieldOf("target_name", "").forGetter(LookingGlassBindData::targetName),
+                Codec.BOOL.optionalFieldOf("area_mode", false).forGetter(LookingGlassBindData::areaMode),
+                net.minecraft.core.BlockPos.CODEC.optionalFieldOf("corner1").forGetter(LookingGlassBindData::corner1)
         ).apply(inst, LookingGlassBindData::new));
         public static final StreamCodec<FriendlyByteBuf, LookingGlassBindData> STREAM_CODEC = StreamCodec.composite(
                 net.minecraft.core.GlobalPos.STREAM_CODEC, LookingGlassBindData::pos,
                 ByteBufCodecs.VAR_INT, LookingGlassBindData::partSideIndex,
                 ByteBufCodecs.STRING_UTF8, LookingGlassBindData::targetName,
+                ByteBufCodecs.BOOL, LookingGlassBindData::areaMode,
+                ByteBufCodecs.optional(net.minecraft.core.BlockPos.STREAM_CODEC), LookingGlassBindData::corner1,
                 LookingGlassBindData::new
         );
     }

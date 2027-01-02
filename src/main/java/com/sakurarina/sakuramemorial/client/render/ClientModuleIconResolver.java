@@ -112,7 +112,7 @@ public final class ClientModuleIconResolver {
         icon(ModuleRecipeGroups.LARGE_CRYSTAL_BUD, "sakuramemorial:large_sakura_crystal_bud");
         icon(ModuleRecipeGroups.MEDIUM_CRYSTAL_BUD, "sakuramemorial:medium_sakura_crystal_bud");
         icon(ModuleRecipeGroups.SMALL_CRYSTAL_BUD, "sakuramemorial:small_sakura_crystal_bud");
-        icon(ModuleRecipeGroups.PLANTING, "minecraft:oak_sapling");
+        icon(ModuleRecipeGroups.PLANTING, "minecraft:cherry_sapling");
 
         // ==================== Sakura Collapsor ====================
         icon(ModuleRecipeGroups.MATTER_BALL, "ae2:matter_ball", "ae2:condenser");

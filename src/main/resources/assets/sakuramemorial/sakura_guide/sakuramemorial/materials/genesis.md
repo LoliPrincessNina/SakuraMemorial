@@ -125,7 +125,7 @@ The final nature relic required for the Genesis Codex is the **<ItemLink id="sak
 
 ### 6. Celestial Wood
 - **Item**: <ItemLink id="sakuramemorial:celestial_wood" /> *(Memorial-tier+ Permafrost Pantheon, `65,536,000 AE`)*
-- **Ingredients** (**29** logs, giant mushrooms, bio-lights, and sculk blocks, `×1` each): all 8 vanilla logs, Crimson & Warped Stems, Block of Bamboo, Mangrove Roots, Tumtum Log, Royal Hedge, Red & Brown Mushroom Blocks, Mushroom Stem, Nether & Warped Wart Blocks, Wonderland Blue & Pink Mushroom Blocks, Wonderland Mushroom Stem, Wonderland Spore Lantern, Shroomlight, Ochre / Verdant / Pearlescent Froglights, Sculk Sensor, and Sculk Shrieker.
+- **Ingredients** (**30** logs, giant mushrooms, bio-lights, and sculk blocks, `×1` each): all 8 vanilla logs, Crimson & Warped Stems, Block of Bamboo, Mangrove Roots, Tumtum Log, Tea-Blossom Log, Royal Hedge, Red & Brown Mushroom Blocks, Mushroom Stem, Nether & Warped Wart Blocks, Wonderland Blue & Pink Mushroom Blocks, Wonderland Mushroom Stem, Wonderland Spore Lantern, Shroomlight, Ochre / Verdant / Pearlescent Froglights, Sculk Sensor, and Sculk Shrieker.
 
 ### 7. Calabash Vine
 - **Item**: <ItemLink id="sakuramemorial:calabash_vine" /> *(Memorial-tier+ Permafrost Pantheon, `65,536,000 AE`)*

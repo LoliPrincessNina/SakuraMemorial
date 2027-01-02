@@ -338,13 +338,7 @@ public class PermafrostPantheonUnitScreen extends AbstractContainerScreen<Permaf
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         int maxTitleW = imageWidth - 16;
         String raw = title.getString();
-        if (font.width(raw) <= maxTitleW) {
-            g.drawString(font, title, titleLabelX, titleLabelY, THEME.textDark(), false);
-        } else {
-            float sc = Math.max(0.70F, (float) maxTitleW / Math.max(1, font.width(raw)));
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, raw, Math.round(maxTitleW / sc)),
-                    titleLabelX, titleLabelY + 1, sc, THEME.textDark(), false);
-        }
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, raw, maxTitleW), titleLabelX, titleLabelY, THEME.textDark(), false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, THEME.textDark(), false);
     }
 

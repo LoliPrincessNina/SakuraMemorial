@@ -365,9 +365,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.TUMTUM_LOG.get())
                 .add(ModBlocks.STRIPPED_TUMTUM_LOG.get())
                 .add(ModBlocks.TUMTUM_WOOD.get())
-                .add(ModBlocks.STRIPPED_TUMTUM_WOOD.get());
+                .add(ModBlocks.STRIPPED_TUMTUM_WOOD.get())
+                .add(ModBlocks.TEA_BLOSSOM_LOG.get())
+                .add(ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get())
+                .add(ModBlocks.TEA_BLOSSOM_WOOD.get())
+                .add(ModBlocks.STRIPPED_TEA_BLOSSOM_WOOD.get());
 
-        tag(BlockTags.PLANKS).add(ModBlocks.TUMTUM_PLANKS.get());
+        tag(BlockTags.PLANKS)
+                .add(ModBlocks.TUMTUM_PLANKS.get())
+                .add(ModBlocks.TEA_BLOSSOM_PLANKS.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.TUMTUM_LOG.get())
@@ -381,6 +387,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.TUMTUM_FENCE_GATE.get())
                 .add(ModBlocks.TUMTUM_DOOR.get())
                 .add(ModBlocks.TUMTUM_TRAPDOOR.get())
+                .add(ModBlocks.TEA_BLOSSOM_LOG.get())
+                .add(ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get())
+                .add(ModBlocks.TEA_BLOSSOM_WOOD.get())
+                .add(ModBlocks.STRIPPED_TEA_BLOSSOM_WOOD.get())
+                .add(ModBlocks.TEA_BLOSSOM_PLANKS.get())
+                .add(ModBlocks.TEA_BLOSSOM_STAIRS.get())
+                .add(ModBlocks.TEA_BLOSSOM_SLAB.get())
+                .add(ModBlocks.TEA_BLOSSOM_FENCE.get())
+                .add(ModBlocks.TEA_BLOSSOM_FENCE_GATE.get())
+                .add(ModBlocks.TEA_BLOSSOM_DOOR.get())
+                .add(ModBlocks.TEA_BLOSSOM_TRAPDOOR.get())
                 .add(ModBlocks.WONDERLAND_BLUE_MUSHROOM_BLOCK.get())
                 .add(ModBlocks.WONDERLAND_PINK_MUSHROOM_BLOCK.get())
                 .add(ModBlocks.WONDERLAND_MUSHROOM_STEM.get());
@@ -435,25 +452,27 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.STAIRS)
                 .add(ModBlocks.WONDERLAND_STONE_BRICK_STAIRS.get())
                 .add(ModBlocks.TUMTUM_STAIRS.get())
+                .add(ModBlocks.TEA_BLOSSOM_STAIRS.get())
                 .add(ModBlocks.IVORY_CHESS_STAIRS.get())
                 .add(ModBlocks.ONYX_CHESS_STAIRS.get());
         tag(BlockTags.SLABS)
                 .add(ModBlocks.WONDERLAND_STONE_BRICK_SLAB.get())
                 .add(ModBlocks.TUMTUM_SLAB.get())
+                .add(ModBlocks.TEA_BLOSSOM_SLAB.get())
                 .add(ModBlocks.IVORY_CHESS_SLAB.get())
                 .add(ModBlocks.ONYX_CHESS_SLAB.get());
         tag(BlockTags.WALLS)
                 .add(ModBlocks.WONDERLAND_STONE_BRICK_WALL.get())
                 .add(ModBlocks.IVORY_CHESS_WALL.get())
                 .add(ModBlocks.ONYX_CHESS_WALL.get());
-        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.TUMTUM_FENCE.get());
-        tag(BlockTags.FENCES).add(ModBlocks.TUMTUM_FENCE.get());
-        tag(BlockTags.FENCE_GATES).add(ModBlocks.TUMTUM_FENCE_GATE.get());
-        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.TUMTUM_DOOR.get());
-        tag(BlockTags.DOORS).add(ModBlocks.TUMTUM_DOOR.get());
-        tag(BlockTags.MOB_INTERACTABLE_DOORS).add(ModBlocks.TUMTUM_DOOR.get());
-        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get());
-        tag(BlockTags.TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.TUMTUM_FENCE.get()).add(ModBlocks.TEA_BLOSSOM_FENCE.get());
+        tag(BlockTags.FENCES).add(ModBlocks.TUMTUM_FENCE.get()).add(ModBlocks.TEA_BLOSSOM_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(ModBlocks.TUMTUM_FENCE_GATE.get()).add(ModBlocks.TEA_BLOSSOM_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.TUMTUM_DOOR.get()).add(ModBlocks.TEA_BLOSSOM_DOOR.get());
+        tag(BlockTags.DOORS).add(ModBlocks.TUMTUM_DOOR.get()).add(ModBlocks.TEA_BLOSSOM_DOOR.get());
+        tag(BlockTags.MOB_INTERACTABLE_DOORS).add(ModBlocks.TUMTUM_DOOR.get()).add(ModBlocks.TEA_BLOSSOM_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get()).add(ModBlocks.TEA_BLOSSOM_TRAPDOOR.get());
+        tag(BlockTags.TRAPDOORS).add(ModBlocks.TUMTUM_TRAPDOOR.get()).add(ModBlocks.TEA_BLOSSOM_TRAPDOOR.get());
         tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.LOOKING_GLASS_BLOCK.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.LOOKING_GLASS_BLOCK.get());
         tag(BlockTags.WITHER_IMMUNE)

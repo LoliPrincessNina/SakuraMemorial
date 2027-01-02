@@ -311,8 +311,8 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
 
         String cycHdr = Component.translatable("gui.sakuramemorial.planisphere.confirm.cycles_title",
                 s != null ? s.cycleRows().size() : 0).getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, cycHdr, Math.round(102 / 0.76F)),
-                leftPos + CYCLE_X + 2, topPos + SEARCH_Y + 3, 0.76F, TEXT_DARK, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, cycHdr, 102),
+                leftPos + CYCLE_X + 2, topPos + SEARCH_Y + 3, TEXT_DARK, false);
 
         // Main left viewport (Report or Picker)
         int rh = getReportH();
@@ -335,8 +335,8 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
         boolean targetFluid = isTargetFluid(s);
         MultiblockGuiDraw.drawScreenWell(g, leftPos + 8, amtTop, 340, AMOUNT_WELL_H, theme);
         String qtyLabel = Component.translatable("gui.sakuramemorial.planisphere.confirm.qty_label").getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, qtyLabel, Math.round(35 / 0.76F)),
-                leftPos + 13, amtTop + 6, 0.76F, 0xFFFFD8F0, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, qtyLabel, 35),
+                leftPos + 13, amtTop + 6, 0xFFFFD8F0, true);
         MultiblockGuiDraw.drawDarkButton(g, font, leftPos + 147, amtTop + 3, 21, 14, "×2",
                 MultiblockGuiDraw.isInside(mouseX, mouseY, leftPos + 147, amtTop + 3, 21, 14), false, 0xFF72A8E8, 0xFFD8F0FF);
         MultiblockGuiDraw.drawDarkButton(g, font, leftPos + 170, amtTop + 3, 21, 14, "÷2",
@@ -344,13 +344,12 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
         if (hasTarget) {
             drawIcon(g, s.targetIcon(), leftPos + 195, amtTop + 2);
             String tgt = MultiblockGuiDraw.truncPx(font,
-                    s.targetName() + " ×" + fmtBigStr(s.deliveredAmountBig(), s.deliveredAmount()),
-                    Math.round(130 / 0.74F));
-            MultiblockGuiDraw.drawScaled(g, font, tgt, leftPos + 214, amtTop + 6, 0.74F, 0xFFFFEAF9, false);
+                    s.targetName() + " ×" + fmtBigStr(s.deliveredAmountBig(), s.deliveredAmount()), 130);
+            g.drawString(font, tgt, leftPos + 214, amtTop + 6, 0xFFFFEAF9, false);
         } else {
-            MultiblockGuiDraw.drawScaled(g, font,
-                    Component.translatable("gui.sakuramemorial.planisphere.confirm.no_plan").getString(),
-                    leftPos + 196, amtTop + 6, 0.72F, 0xFFA48BB8, false);
+            g.drawString(font,
+                    MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.planisphere.confirm.no_plan").getString(), 146),
+                    leftPos + 196, amtTop + 6, 0xFFA48BB8, false);
         }
 
         // Step buttons: +1..+1000 (top row) and -1..-1000 (bottom row)
@@ -381,18 +380,18 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
                             : SomniumPlanisphereTier.formatBytes(s.availBytes(), false));
             String cpuLine = Component.translatable("gui.sakuramemorial.planisphere.confirm.cpu_line",
                     parTxt, byteTxt).getString();
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, cpuLine, Math.round(326 / 0.70F)),
-                    leftPos + 14, infoY + 15, 0.70F, 0xFFD9C2FF, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, cpuLine, 326),
+                    leftPos + 14, infoY + 15, 0xFFD9C2FF, false);
 
             String planLine = Component.translatable("gui.sakuramemorial.planisphere.confirm.bytes_line",
                     formatPlanBytesStr(s.planBytesBig(), s.planBytes())).getString();
             int planMaxW = s.statusMessage().isEmpty() ? 326 : 150;
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, planLine, Math.round(planMaxW / 0.74F)),
-                    leftPos + 14, infoY + 4, 0.74F,
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, planLine, planMaxW),
+                    leftPos + 14, infoY + 4,
                     s.cyclicPlan() ? 0xFFFFDE72 : 0xFF9EFFC6, true);
             if (!s.statusMessage().isEmpty()) {
-                String st = MultiblockGuiDraw.truncPx(font, s.statusMessage(), Math.round(170 / 0.68F));
-                MultiblockGuiDraw.drawScaled(g, font, st, leftPos + 170, infoY + 4, 0.68F, 0xFFFF829A, true);
+                String st = MultiblockGuiDraw.truncPx(font, s.statusMessage(), 170);
+                g.drawString(font, st, leftPos + 170, infoY + 4, 0xFFFF829A, true);
             }
         }
 
@@ -431,12 +430,12 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
         int x = leftPos + REPORT_X;
         int y = topPos + REPORT_Y;
         String hdr = Component.translatable("gui.sakuramemorial.planisphere.confirm.picker_hint").getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, hdr, Math.round(220 / 0.72F)),
-                x + 6, y + 4, 0.72F, 0xFFFFCCEE, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, hdr, 220),
+                x + 6, y + 4, 0xFFFFCCEE, true);
         if (s == null || s.craftables().isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
+            g.drawString(font,
                     Component.translatable("gui.sakuramemorial.planisphere.confirm.no_craftables").getString(),
-                    x + 8, y + 36, 0.76F, 0xFFA48BB8, false);
+                    x + 8, y + 36, 0xFFA48BB8, false);
             return;
         }
         int visRows = getReportVisibleRows();
@@ -457,8 +456,8 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
             } else {
                 drawIcon(g, item.icon(), x + 6, ry + 2);
             }
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, item.name(), Math.round(188 / 0.74F)),
-                    x + 26, ry + 6, 0.74F, 0xFFFFF4FC, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, item.name(), 188),
+                    x + 26, ry + 6, 0xFFFFF4FC, false);
         }
         MultiblockGuiDraw.drawScrollbar(g, reportBarX(), reportBarY(), reportBarH(),
                 list.size(), visRows, reportScroll, 0xFF120A20, 0xFFFFA8E2, 0xFFB068E8);
@@ -469,14 +468,14 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
         int y = topPos + REPORT_Y;
         String hdr = Component.translatable("gui.sakuramemorial.planisphere.confirm.report_hdr",
                 s.reportRows().size()).getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, hdr, Math.round(220 / 0.72F)),
-                x + 6, y + 4, 0.72F, 0xFFFFCCEE, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, hdr, 220),
+                x + 6, y + 4, 0xFFFFCCEE, true);
 
         var rows = s.reportRows();
         if (rows.isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
+            g.drawString(font,
                     Component.translatable("gui.sakuramemorial.planisphere.confirm.no_plan").getString(),
-                    x + 8, y + 36, 0.76F, 0xFFA48BB8, false);
+                    x + 8, y + 36, 0xFFA48BB8, false);
             return;
         }
         int visRows = getReportVisibleRows();
@@ -503,13 +502,13 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
                 } else {
                     drawIcon(g, r.icon(), cx + 3, ry + 2);
                 }
-                MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, r.name(), Math.round(82 / 0.68F)),
-                        cx + 21, ry + 2, 0.68F, 0xFFFFF4FC, false);
+                g.drawString(font, MultiblockGuiDraw.truncPx(font, r.name(), 82),
+                        cx + 21, ry + 2, 0xFFFFF4FC, false);
 
                 String stat = r.missing() > 0L ? ("! " + fmtBigStr(r.missingBig(), r.missing()))
                         : (r.craft() > 0L ? ("⚙ " + fmtBigStr(r.craftBig(), r.craft())) : ("✔ " + fmtBigStr(r.storedBig(), r.stored())));
-                MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, stat, Math.round(82 / 0.62F)),
-                        cx + 21, ry + 11, 0.62F,
+                g.drawString(font, MultiblockGuiDraw.truncPx(font, stat, 82),
+                        cx + 21, ry + 11,
                         r.missing() > 0L ? 0xFFFF829C : (r.craft() > 0L ? 0xFF98E8FF : 0xFFC6FFBA), false);
             }
         }
@@ -545,17 +544,16 @@ public class SomniumCraftConfirmScreen extends AbstractContainerScreen<SomniumCr
                 drawIcon(g, c.anchorIcon(), x + 6, cy + 4);
             }
             String modeLbl = (c.zeroDelta() ? "Δ=0" : ("Δ+" + fmt(c.netDelta()))) + " ×" + fmt(c.loopCount());
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, modeLbl, Math.round(66 / 0.64F)),
-                    x + 24, cy + 5, 0.64F, c.zeroDelta() ? 0xFF8CF6FF : 0xFFFFE680, true);
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font,
-                    Component.translatable("gui.sakuramemorial.somnium.seed", fmt(c.seedRequired())).getString(),
-                    Math.round(66 / 0.60F)),
-                    x + 24, cy + 13, 0.60F, 0xFFFFC8EC, false);
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, c.chainSummary(), Math.round(86 / 0.58F)),
-                    x + 6, cy + 25, 0.58F, 0xFFE6D4FF, false);
-            MultiblockGuiDraw.drawScaled(g, font,
-                    Component.translatable("gui.sakuramemorial.somnium.steps", c.stepCount()).getString(),
-                    x + 6, cy + 34, 0.58F, 0xFFB8A2D4, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, modeLbl, 66),
+                    x + 24, cy + 4, c.zeroDelta() ? 0xFF8CF6FF : 0xFFFFE680, true);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font,
+                    Component.translatable("gui.sakuramemorial.somnium.seed", fmt(c.seedRequired())).getString(), 66),
+                    x + 24, cy + 13, 0xFFFFC8EC, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, c.chainSummary(), 86),
+                    x + 6, cy + 24, 0xFFE6D4FF, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font,
+                    Component.translatable("gui.sakuramemorial.somnium.steps", c.stepCount()).getString(), 86),
+                    x + 6, cy + 33, 0xFFB8A2D4, false);
         }
         MultiblockGuiDraw.drawScrollbar(g, cycleBarX(), cycleBarY(), cycleBarH(),
                 list.size(), visible, cycleScroll, 0xFF120A20, 0xFFFFD86B, 0xFFB068E8);

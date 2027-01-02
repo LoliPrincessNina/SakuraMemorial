@@ -130,6 +130,7 @@ public class TwinStarQuantumBridgeBlock extends Block implements EntityBlock {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && !player.isCreative()
+                && player.hasCorrectToolForDrops(state, level, pos)
                 && level.getBlockEntity(pos) instanceof TwinStarQuantumBridgeBlockEntity bridge) {
             ItemStack drop = createPairedStack(bridge.getPairId(), 1);
             level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop));

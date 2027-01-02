@@ -506,25 +506,17 @@ public class CosmiliteOmniToolScreen extends Screen {
         g.fill(leftCardX + 6, prioBoxY + 1, leftCardX + leftCardW - 6, prioBoxY + 36, 0xFF1D152E);
         g.fill(leftCardX + 6, prioBoxY + 1, leftCardX + 8, prioBoxY + 36, THEME.cornerMain());
         Component prioComp = Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.priority_hint");
-        float prioScale = 0.72f;
-        int maxWrapPx = Math.round((leftCardW - 20) / prioScale);
-        List<FormattedCharSequence> prioLines = font.split(prioComp, maxWrapPx);
-        g.pose().pushPose();
-        g.pose().scale(prioScale, prioScale, 1.0f);
+        List<FormattedCharSequence> prioLines = font.split(prioComp, leftCardW - 20);
         for (int i = 0; i < Math.min(3, prioLines.size()); i++) {
-            g.drawString(font, prioLines.get(i),
-                    Math.round((leftCardX + 12) / prioScale),
-                    Math.round((prioBoxY + 4 + i * 10) / prioScale),
-                    0xFFD8CBE8, false);
+            g.drawString(font, prioLines.get(i), leftCardX + 12, prioBoxY + 4 + i * 10, 0xFFD8CBE8, false);
         }
-        g.pose().popPose();
 
         // ---- Left Column Card 2: Built-in Enchantment Mode ----
         MultiblockGuiDraw.drawScreenWell(g, leftCardX, panelTop + 172, leftCardW, 68, THEME);
         String enchTitle = MultiblockGuiDraw.truncPx(font,
                 Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.enchant_mode_label").getString(),
-                Math.round((leftCardW - 12) / 0.78f));
-        MultiblockGuiDraw.drawScaled(g, font, enchTitle, leftCardX + 6, panelTop + 177, 0.78f, 0xFFF5DE9A, true);
+                leftCardW - 12);
+        g.drawString(font, enchTitle, leftCardX + 6, panelTop + 177, 0xFFF5DE9A, true);
 
         // ---- Right Column Card 1: Mining Speed ----
         int rightCardX = panelLeft + 242;
@@ -536,20 +528,20 @@ public class CosmiliteOmniToolScreen extends Screen {
                         CosmiliteOmniToolItem.formatSpeed(CosmiliteOmniToolData.MIN_MINING_SPEED),
                         CosmiliteOmniToolItem.formatSpeed(CosmiliteOmniToolData.MAX_MINING_SPEED)
                 ).getString(),
-                Math.round((rightCardW - 12) / 0.78f));
-        MultiblockGuiDraw.drawScaled(g, font, speedTitle, rightCardX + 6, panelTop + 34, 0.78f, 0xFF8CE8FF, true);
+                rightCardW - 12);
+        g.drawString(font, speedTitle, rightCardX + 6, panelTop + 34, 0xFF8CE8FF, true);
 
         // ---- Right Column Card 2: Chain Mining ----
         MultiblockGuiDraw.drawScreenWell(g, rightCardX, panelTop + 80, rightCardW, 160, THEME);
-        MultiblockGuiDraw.drawScaled(g, font,
-                Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.chain_section_label").getString(),
-                rightCardX + 6, panelTop + 85, 0.80f, 0xFF8CE8FF, true);
+        g.drawString(font,
+                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.chain_section_label").getString(), rightCardW - 12),
+                rightCardX + 6, panelTop + 85, 0xFF8CE8FF, true);
 
         // ---- Bottom Full-Width Card: Extra Abilities ----
         MultiblockGuiDraw.drawScreenWell(g, panelLeft + 10, panelTop + 244, PANEL_WIDTH - 20, 64, THEME);
-        MultiblockGuiDraw.drawScaled(g, font,
-                Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.extra_section_label").getString(),
-                panelLeft + 16, panelTop + 248, 0.78f, 0xFFF5DE9A, true);
+        g.drawString(font,
+                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.extra_section_label").getString(), PANEL_WIDTH - 32),
+                panelLeft + 16, panelTop + 248, 0xFFF5DE9A, true);
 
         String limitTitle = MultiblockGuiDraw.truncPx(font,
                 Component.translatable(
@@ -557,21 +549,15 @@ public class CosmiliteOmniToolScreen extends Screen {
                         CosmiliteOmniToolData.MIN_CHAIN_LIMIT,
                         com.sakurarina.sakuramemorial.config.SakuraServerConfig.getToolMaxChainLimit()
                 ).getString(),
-                Math.round((rightCardW - 12) / 0.78f));
-        MultiblockGuiDraw.drawScaled(g, font, limitTitle, rightCardX + 6, panelTop + 155, 0.78f, 0xFFE6D6FA, true);
+                rightCardW - 12);
+        g.drawString(font, limitTitle, rightCardX + 6, panelTop + 155, 0xFFE6D6FA, true);
 
         // Wrapped Ctrl hint inside Card 2
         Component ctrlComp = Component.translatable("gui.sakuramemorial.cosmilite_omni_tool.chain_ctrl_hint");
-        List<FormattedCharSequence> ctrlLines = font.split(ctrlComp, Math.round((rightCardW - 14) / 0.74f));
-        g.pose().pushPose();
-        g.pose().scale(0.74f, 0.74f, 1.0f);
-        for (int i = 0; i < Math.min(3, ctrlLines.size()); i++) {
-            g.drawString(font, ctrlLines.get(i),
-                    Math.round((rightCardX + 7) / 0.74f),
-                    Math.round((panelTop + 196 + i * 10) / 0.74f),
-                    0xFFB9A8CC, false);
+        List<FormattedCharSequence> ctrlLines = font.split(ctrlComp, rightCardW - 14);
+        for (int i = 0; i < Math.min(4, ctrlLines.size()); i++) {
+            g.drawString(font, ctrlLines.get(i), rightCardX + 7, panelTop + 196 + i * 10, 0xFFB9A8CC, false);
         }
-        g.pose().popPose();
     }
 
     @Override

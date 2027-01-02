@@ -893,12 +893,8 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
         if (tw <= maxTextW) {
             guiGraphics.drawString(font, btnLabel, bx + (WHITELIST_MATCH_BTN_W - tw) / 2, by + 3, textCol, false);
         } else {
-            float scale = (float) maxTextW / (float) tw;
-            guiGraphics.pose().pushPose();
-            guiGraphics.pose().translate(bx + WHITELIST_MATCH_BTN_W / 2.0F, by + WHITELIST_MATCH_BTN_H / 2.0F, 0.0F);
-            guiGraphics.pose().scale(scale, scale, 1.0F);
-            guiGraphics.drawString(font, btnLabel, -tw / 2, -4, textCol, false);
-            guiGraphics.pose().popPose();
+            MultiblockGuiDraw.drawCenteredScaled(guiGraphics, font, btnLabel.getString(),
+                    bx, by, WHITELIST_MATCH_BTN_W, WHITELIST_MATCH_BTN_H, 1.0F, textCol, false);
         }
     }
 
@@ -965,14 +961,13 @@ public class SakuraMachineScreen extends AbstractContainerScreen<SakuraMachineMe
                 }
             }
 
-            // Corner relative direction tag (T/D/F/B/L/R)
+            // Corner relative direction tag (T/D/F/B/L/R or CJK) at crisp 1.0F
+            String sideTag = Component.translatable("gui.sakuramemorial.side.short." + rel.key).getString();
+            int tagW = font.width(sideTag);
             guiGraphics.pose().pushPose();
             guiGraphics.pose().translate(0.0F, 0.0F, 210.0F);
-            float scale = 0.55F;
-            guiGraphics.pose().scale(scale, scale, 1.0F);
-            guiGraphics.drawString(font,
-                    Component.translatable("gui.sakuramemorial.side.short." + rel.key).getString(),
-                    Math.round((sx + 2) / scale), Math.round((sy + 2) / scale), 0xFFFFFF, true);
+            guiGraphics.fill(sx + 1, sy + 1, sx + 3 + tagW, sy + 10, 0x99140E1A);
+            guiGraphics.drawString(font, sideTag, sx + 2, sy + 2, 0xFFFFFF, true);
             guiGraphics.pose().popPose();
 
             if (hovered) {

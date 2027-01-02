@@ -220,8 +220,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerCube(ModBlocks.MNEMOSYNE_ATHENAEUM_CASING.get());
         registerCube(ModBlocks.MNEMOSYNE_ATHENAEUM_BOOKSHELF.get());
         registerTranslucentCube(ModBlocks.MNEMOSYNE_ATHENAEUM_STAINED_GLASS.get(), "mnemosyne_athenaeum_stained_glass");
-        simpleBlockWithItem(ModBlocks.MNEMOSYNE_ATHENAEUM_CHANDELIER.get(),
-                models().cross("mnemosyne_athenaeum_chandelier", modLoc("block/mnemosyne_athenaeum_chandelier")).renderType("cutout"));
+        simpleBlock(ModBlocks.MNEMOSYNE_ATHENAEUM_CHANDELIER.get(),
+                models().getExistingFile(modLoc("block/mnemosyne_athenaeum_chandelier")));
         registerCube(ModBlocks.MNEMOSYNE_NODE.get());
         {
             ModelFile coreModel = models().cubeAll("mnemosyne_athenaeum_core", modLoc("block/mnemosyne_athenaeum_core"));
@@ -307,6 +307,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.TUMTUM_FENCE_GATE.get(), models().getExistingFile(modLoc("block/tumtum_fence_gate")));
         registerDoor(ModBlocks.TUMTUM_DOOR.get(), "tumtum_door", "cutout");
         registerTrapdoor(ModBlocks.TUMTUM_TRAPDOOR.get(), "tumtum_trapdoor", "cutout");
+
+        registerLog(ModBlocks.TEA_BLOSSOM_LOG.get(), "tea_blossom_log", "tea_blossom_log", "tea_blossom_log_top");
+        registerLog(ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get(), "stripped_tea_blossom_log", "stripped_tea_blossom_log", "stripped_tea_blossom_log_top");
+        registerLog(ModBlocks.TEA_BLOSSOM_WOOD.get(), "tea_blossom_wood", "tea_blossom_log", "tea_blossom_log");
+        registerLog(ModBlocks.STRIPPED_TEA_BLOSSOM_WOOD.get(), "stripped_tea_blossom_wood", "stripped_tea_blossom_log", "stripped_tea_blossom_log");
+        registerCube(ModBlocks.TEA_BLOSSOM_PLANKS.get());
+
+        ResourceLocation teaPlanksTex = modLoc("block/tea_blossom_planks");
+        stairsBlock(ModBlocks.TEA_BLOSSOM_STAIRS.get(), teaPlanksTex);
+        simpleBlockItem(ModBlocks.TEA_BLOSSOM_STAIRS.get(), models().getExistingFile(modLoc("block/tea_blossom_stairs")));
+        ModelFile teaDoubleSlab = models().cubeAll("tea_blossom_slab_double", teaPlanksTex);
+        slabBlock(ModBlocks.TEA_BLOSSOM_SLAB.get(), teaDoubleSlab.getLocation(), teaPlanksTex);
+        simpleBlockItem(ModBlocks.TEA_BLOSSOM_SLAB.get(), models().getExistingFile(modLoc("block/tea_blossom_slab")));
+        fenceBlock(ModBlocks.TEA_BLOSSOM_FENCE.get(), teaPlanksTex);
+        itemModels().fenceInventory("tea_blossom_fence", teaPlanksTex);
+        fenceGateBlock(ModBlocks.TEA_BLOSSOM_FENCE_GATE.get(), teaPlanksTex);
+        simpleBlockItem(ModBlocks.TEA_BLOSSOM_FENCE_GATE.get(), models().getExistingFile(modLoc("block/tea_blossom_fence_gate")));
+        registerDoor(ModBlocks.TEA_BLOSSOM_DOOR.get(), "tea_blossom_door", "cutout");
+        registerTrapdoor(ModBlocks.TEA_BLOSSOM_TRAPDOOR.get(), "tea_blossom_trapdoor", "cutout");
 
         simpleBlockWithItem(ModBlocks.TUMTUM_LEAVES.get(),
                 models().withExistingParent("tumtum_leaves", "block/leaves")

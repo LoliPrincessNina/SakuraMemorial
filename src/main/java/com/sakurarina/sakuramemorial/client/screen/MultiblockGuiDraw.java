@@ -286,6 +286,46 @@ public final class MultiblockGuiDraw {
         }
     }
 
+    /** Returns true if the string contains any CJK / full-width ideograph or punctuation character. */
+    public static boolean containsCjk(String text) {
+        if (text == null || text.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c >= '\u2E80' && c <= '\u9FFF')
+                    || (c >= '\uAC00' && c <= '\uD7AF')
+                    || (c >= '\uF900' && c <= '\uFAFF')
+                    || (c >= '\uFF00' && c <= '\uFFEF')
+                    || (c >= '\u3000' && c <= '\u303F')) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Normalizes GUI text scale to prevent fractional nearest-neighbor downscaling (0.60F–0.90F)
+     * that breaks bitmap font strokes (especially CJK Unifont). Preserves intentional AE2-style
+     * micro-scales (&lt; 0.60F) for non-CJK slot quantity overlays.
+     */
+    public static float crispScale(String text, float requestedScale) {
+        if (requestedScale >= 0.60F || containsCjk(text)) {
+            return 1.0F;
+        }
+        return requestedScale;
+    }
+
+    /** Returns the actual rendered pixel width of {@code text} under {@link #crispScale}. */
+    public static int textWidth(Font font, String text, float requestedScale) {
+        return Math.round(font.width(text) * crispScale(text, requestedScale));
+    }
+
+    /** Returns the total pill width rendered by {@link #drawStatusPill} for right-alignment math. */
+    public static int statusPillWidth(Font font, String label, float requestedScale) {
+        return textWidth(font, label, requestedScale) + 12;
+    }
+
     /** Draws a sculpted dark-mode button with crisp bevel, hover lift, and active accent. */
     public static void drawDarkButton(
             GuiGraphics g, Font font, int x, int y, int w, int h,
@@ -297,7 +337,7 @@ public final class MultiblockGuiDraw {
         g.fill(x, y, x + w, y + h, border);
         g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, bgTop, bgBot);
         g.fill(x + 1, y + 1, x + w - 1, y + 2, hovered ? 0x55FFFFFF : 0x28FFFFFF);
-        drawCenteredScaled(g, font, label, x, y, w, h, 0.74F, textColor, true);
+        drawCenteredScaled(g, font, label, x, y, w, h, 1.0F, textColor, true);
     }
 
     /** Draws a sculpted calm light-mode button (for Mnemosyne sky-slate UI). */
@@ -314,7 +354,7 @@ public final class MultiblockGuiDraw {
         if (active) {
             g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, accentColor);
         }
-        drawCenteredScaled(g, font, label, x, y, w, h, 0.76F, textColor, false);
+        drawCenteredScaled(g, font, label, x, y, w, h, 1.0F, textColor, false);
     }
 
     /** Draws a crisp status pill badge with left indicator dot/bar. */
@@ -322,12 +362,15 @@ public final class MultiblockGuiDraw {
             GuiGraphics g, Font font, int x, int y, int h,
             String label, int border, int bg, int dotColor, int textColor, float scale
     ) {
-        int tw = Math.round(font.width(label) * scale);
+        float eff = crispScale(label, scale);
+        int tw = Math.round(font.width(label) * eff);
         int w = tw + 12;
         g.fill(x, y, x + w, y + h, border);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, bg);
         g.fill(x + 3, y + (h - 3) / 2, x + 6, y + (h - 3) / 2 + 3, dotColor);
-        drawScaled(g, font, label, x + 8, y + (h - Math.round(font.lineHeight * scale)) / 2 + 1, scale, textColor, true);
+        int glyphH = Math.round(8 * eff);
+        int ty = y + Math.max(1, (h - glyphH) / 2);
+        drawScaled(g, font, label, x + 8, ty, eff, textColor, true);
     }
 
     /** Draws a high-contrast glossy progress/energy bar with subtle sheen and drop-shadowed label. */
@@ -345,9 +388,11 @@ public final class MultiblockGuiDraw {
             g.fill(x + 1, y + 1, x + 1 + fillW, y + 2, 0x55FFFFFF);
         }
         if (label != null && !label.isEmpty()) {
-            String clipped = truncPx(font, label, Math.round((w - 8) / textScale));
-            int ty = y + Math.max(1, (h - Math.round(font.lineHeight * textScale)) / 2 + 1);
-            drawScaled(g, font, clipped, x + 4, ty, textScale, 0xFFFFFFFF, true);
+            float eff = crispScale(label, textScale);
+            String clipped = truncPx(font, label, Math.max(8, Math.round((w - 8) / eff)));
+            int glyphH = Math.round(8 * eff);
+            int ty = y + Math.max(1, (h - glyphH) / 2);
+            drawScaled(g, font, clipped, x + 4, ty, eff, 0xFFFFFFFF, true);
         }
     }
 
@@ -395,9 +440,18 @@ public final class MultiblockGuiDraw {
     }
 
     public static void drawScaled(GuiGraphics g, Font font, String text, int x, int y, float scale, int color, boolean shadow) {
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        float eff = crispScale(text, scale);
+        if (eff >= 0.99F) {
+            g.drawString(font, text, x, y, color, shadow);
+            return;
+        }
         g.pose().pushPose();
-        g.pose().scale(scale, scale, 1.0F);
-        g.drawString(font, text, Math.round(x / scale), Math.round(y / scale), color, shadow);
+        g.pose().translate(x, y, 0.0F);
+        g.pose().scale(eff, eff, 1.0F);
+        g.drawString(font, text, 0, 0, color, shadow);
         g.pose().popPose();
     }
 
@@ -405,11 +459,35 @@ public final class MultiblockGuiDraw {
             GuiGraphics g, Font font, String text, int x, int y, int w, int h,
             float maxScale, int color, boolean shadow
     ) {
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        int innerW = Math.max(4, w - 2);
         int rawW = Math.max(1, font.width(text));
-        float scale = Math.min(maxScale, (w - 4.0F) / rawW);
+        if (rawW <= innerW) {
+            int dy = y + Math.max(1, (h - 8) / 2);
+            g.drawString(font, text, x + (w - rawW) / 2, dy, color, shadow);
+            return;
+        }
+        // Never sub-pixel blur CJK text; clip cleanly at crisp 1.0F
+        if (containsCjk(text)) {
+            String clipped = truncPx(font, text, Math.max(4, w - 4));
+            int cw = font.width(clipped);
+            int dy = y + Math.max(1, (h - 8) / 2);
+            g.drawString(font, clipped, x + (w - cw) / 2, dy, color, shadow);
+            return;
+        }
+        // Narrow ASCII labels (e.g. "+1000" inside a 30px button): fit cleanly without ellipsis
+        float scale = Math.min(1.0F, (w - 2.0F) / rawW);
         int tw = Math.round(rawW * scale);
-        int th = Math.round(font.lineHeight * scale);
-        drawScaled(g, font, text, x + (w - tw) / 2, y + (h - th) / 2 + 1, scale, color, shadow);
+        int th = Math.round(8 * scale);
+        int dx = x + (w - tw) / 2;
+        int dy = y + Math.max(1, (h - th) / 2);
+        g.pose().pushPose();
+        g.pose().translate(dx, dy, 0.0F);
+        g.pose().scale(scale, scale, 1.0F);
+        g.drawString(font, text, 0, 0, color, shadow);
+        g.pose().popPose();
     }
 
     public static String truncPx(Font font, String text, int maxWidthPx) {

@@ -324,13 +324,13 @@ public class DreamwandScreen extends Screen {
             previewInfo = Component.translatable("tooltip.sakuramemorial.dreamwand.preview_none");
             previewColor = 0xFFC2B4CC;
         }
-        String clippedPreview = MultiblockGuiDraw.truncPx(font, previewInfo.getString(), Math.round(186 / 0.78f));
-        MultiblockGuiDraw.drawScaled(g, font, clippedPreview, panelLeft + 15, panelTop + 201, 0.78f, previewColor, true);
+        String clippedPreview = MultiblockGuiDraw.truncPx(font, previewInfo.getString(), 186);
+        g.drawString(font, clippedPreview, panelLeft + 15, panelTop + 201, previewColor, true);
 
         String hint = MultiblockGuiDraw.truncPx(font,
                 Component.translatable("gui.sakuramemorial.dreamwand.dismantle_hint").getString(),
-                Math.round((PANEL_WIDTH - 30) / 0.70f));
-        MultiblockGuiDraw.drawScaled(g, font, hint, panelLeft + 15, panelTop + 221, 0.70f, 0xFFC9B6D1, false);
+                PANEL_WIDTH - 30);
+        g.drawString(font, hint, panelLeft + 15, panelTop + 221, 0xFFC9B6D1, false);
     }
 
     @Override

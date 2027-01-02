@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -30,8 +31,34 @@ public final class FloriaCurioEvents {
 
     private static final ResourceLocation LIFE_RING_MOD_ID =
             ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "life_ring_max_health");
+    private static final ResourceLocation LEGACY_FLORIA_HP_MOD_ID =
+            ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "floria_haven_100hp");
 
     private FloriaCurioEvents() {
+    }
+
+    private static void stripLegacyFloriaMaxHealth(ServerPlayer player) {
+        AttributeInstance maxHp = player.getAttribute(Attributes.MAX_HEALTH);
+        if (maxHp != null && maxHp.hasModifier(LEGACY_FLORIA_HP_MOD_ID)) {
+            maxHp.removeModifier(LEGACY_FLORIA_HP_MOD_ID);
+            if (player.getHealth() > player.getMaxHealth()) {
+                player.setHealth(player.getMaxHealth());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            stripLegacyFloriaMaxHealth(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            stripLegacyFloriaMaxHealth(player);
+        }
     }
 
     @SubscribeEvent
@@ -42,6 +69,9 @@ public final class FloriaCurioEvents {
         if (player.tickCount % 10 != 0) {
             return;
         }
+
+        // 0. Strip any leftover permanent +80 max-HP modifier from archived Floria Haven dimension saves
+        stripLegacyFloriaMaxHealth(player);
 
         // 1. Life Ring: +50% max health (clamped to current MAX_HEALTH attribute ceiling, default 1024)
         boolean hasLifeRing = CuriosBridge.hasEquippedCurio(player, ModItems.LIFE_RING.get());

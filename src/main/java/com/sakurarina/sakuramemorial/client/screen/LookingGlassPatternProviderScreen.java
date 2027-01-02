@@ -43,11 +43,11 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
     public LookingGlassPatternProviderScreen(LookingGlassPatternProviderMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         this.imageWidth = 184;
-        this.imageHeight = 178;
+        this.imageHeight = 190;
         this.titleLabelX = 8;
         this.titleLabelY = 6;
         this.inventoryLabelX = 12;
-        this.inventoryLabelY = 84;
+        this.inventoryLabelY = 96;
     }
 
     public boolean isPriorityPanelOpen() {
@@ -55,7 +55,7 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
     }
 
     public int getWingHeight() {
-        int buttonCount = GuideMeBridge.isLoaded() ? 5 : 4;
+        int buttonCount = GuideMeBridge.isLoaded() ? 6 : 5;
         return 6 + buttonCount * 22;
     }
 
@@ -192,8 +192,8 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
         MultiblockGuiDraw.drawLeftWing(g, x, y, getWingHeight(), THEME);
         MultiblockGuiDraw.drawThemedPanel(g, x, y, this.imageWidth, this.imageHeight, THEME);
         MultiblockGuiDraw.drawHeaderDivider(g, x, y + 16, this.imageWidth, THEME);
-        MultiblockGuiDraw.drawScreenWell(g, x + 11, y + 20, 162, 58, THEME);
-        MultiblockGuiDraw.drawPlayerInventorySlots(g, x + 11, y + 95, THEME);
+        MultiblockGuiDraw.drawScreenWell(g, x + 11, y + 20, 162, 70, THEME);
+        MultiblockGuiDraw.drawPlayerInventorySlots(g, x + 11, y + 107, THEME);
 
         // Framed 10x6 AE2-Sakura status LED
         boolean active = menu.isOnline() && menu.isBound() && menu.isMasterValid();
@@ -217,6 +217,10 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
                 menu.isBound() ? MultiblockGuiDraw.IC_CLEAR_ON_R : MultiblockGuiDraw.IC_CLEAR_OFF_R,
                 menu.isBound(), mouseX, mouseY);
         drawWingIcon(g, 2,
+                menu.isFollowMasterSettings() ? MultiblockGuiDraw.IC_AUTO_RETURN_ON_C : MultiblockGuiDraw.IC_AUTO_RETURN_OFF_C,
+                menu.isFollowMasterSettings() ? MultiblockGuiDraw.IC_AUTO_RETURN_ON_R : MultiblockGuiDraw.IC_AUTO_RETURN_OFF_R,
+                menu.isFollowMasterSettings(), mouseX, mouseY);
+        drawWingIcon(g, 3,
                 menu.isBlocking() ? MultiblockGuiDraw.IC_BLOCKING_ON_C : MultiblockGuiDraw.IC_BLOCKING_OFF_C,
                 menu.isBlocking() ? MultiblockGuiDraw.IC_BLOCKING_ON_R : MultiblockGuiDraw.IC_BLOCKING_OFF_R,
                 menu.isBlocking(), mouseX, mouseY);
@@ -227,8 +231,8 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
             case UNTIL_REDSTONE_LOW -> new int[]{MultiblockGuiDraw.IC_LOCK_RS_LOW_C, MultiblockGuiDraw.IC_LOCK_RS_LOW_R};
             default -> new int[]{MultiblockGuiDraw.IC_LOCK_OFF_C, MultiblockGuiDraw.IC_LOCK_OFF_R};
         };
-        drawWingIcon(g, 3, lockIc[0], lockIc[1], lm != LockMode.NONE, mouseX, mouseY);
-        drawWingIcon(g, 4, MultiblockGuiDraw.IC_PRIORITY_C, MultiblockGuiDraw.IC_PRIORITY_R, priorityPanelOpen, mouseX, mouseY);
+        drawWingIcon(g, 4, lockIc[0], lockIc[1], lm != LockMode.NONE, mouseX, mouseY);
+        drawWingIcon(g, 5, MultiblockGuiDraw.IC_PRIORITY_C, MultiblockGuiDraw.IC_PRIORITY_R, priorityPanelOpen, mouseX, mouseY);
 
         if (priorityPanelOpen) {
             renderPriorityPanel(g, mouseX, mouseY);
@@ -289,17 +293,33 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
             status = Component.translatable("gui.sakuramemorial.mirror.active", menu.getMirroredCount());
             col = 0xFF7AF0DC;
         }
-        g.drawString(font, MultiblockGuiDraw.truncPx(font, status.getString(), 150), 17, 25, col, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, status.getString(), 152), 16, 25, col, false);
 
+        // Master target name & coordinates (synced via BlockEntity update packet)
+        String masterInfo;
+        var be = menu.getBlockEntity();
+        if (menu.isBound() && be != null && be.getMasterPos() != null) {
+            var p = be.getMasterPos().pos();
+            String name = be.getMasterCachedName().isEmpty() ? "Master" : be.getMasterCachedName();
+            masterInfo = Component.translatable("gui.sakuramemorial.mirror.master_info",
+                    name, p.getX(), p.getY(), p.getZ()).getString();
+        } else {
+            masterInfo = Component.translatable("gui.sakuramemorial.mirror.master_none").getString();
+        }
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, masterInfo, 152), 16, 37, 0xFF9EE8FF, false);
+
+        String syncSuffix = menu.isFollowMasterSettings()
+                ? " " + Component.translatable("gui.sakuramemorial.mirror.follow_tag").getString()
+                : "";
         Component blkText = Component.translatable(menu.isBlocking()
                 ? "gui.sakuramemorial.wonderland.blocking_on"
                 : "gui.sakuramemorial.wonderland.blocking_off");
         Component lockText = Component.translatable(lockKey(LockMode.byOrdinal(menu.getLockModeOrd())));
         Component prioText = Component.translatable("gui.sakuramemorial.wonderland.prio", menu.getPriority());
 
-        g.drawString(font, MultiblockGuiDraw.truncPx(font, blkText.getString(), 150), 17, 38, 0xFFE6C8DA, false);
-        g.drawString(font, MultiblockGuiDraw.truncPx(font, lockText.getString(), 150), 17, 51, 0xFFD8B0CC, false);
-        g.drawString(font, MultiblockGuiDraw.truncPx(font, prioText.getString(), 150), 17, 64, 0xFFFFE09A, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, blkText.getString() + syncSuffix, 152), 16, 49, 0xFFE6C8DA, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, lockText.getString(), 152), 16, 61, 0xFFD8B0CC, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, prioText.getString() + syncSuffix, 152), 16, 73, 0xFFFFE09A, false);
 
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, THEME.textDark(), false);
     }
@@ -347,14 +367,18 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
                 return true;
             }
             if (inside(mouseX, mouseY, wx, tabY(2), BTN_SIZE, BTN_SIZE)) {
-                sendBtn(LookingGlassPatternProviderMenu.BTN_BLOCKING);
+                sendBtn(LookingGlassPatternProviderMenu.BTN_FOLLOW_MASTER);
                 return true;
             }
             if (inside(mouseX, mouseY, wx, tabY(3), BTN_SIZE, BTN_SIZE)) {
-                sendBtn(LookingGlassPatternProviderMenu.BTN_LOCK);
+                sendBtn(LookingGlassPatternProviderMenu.BTN_BLOCKING);
                 return true;
             }
             if (inside(mouseX, mouseY, wx, tabY(4), BTN_SIZE, BTN_SIZE)) {
+                sendBtn(LookingGlassPatternProviderMenu.BTN_LOCK);
+                return true;
+            }
+            if (inside(mouseX, mouseY, wx, tabY(5), BTN_SIZE, BTN_SIZE)) {
                 playClick();
                 togglePriorityPanel();
                 return true;
@@ -389,17 +413,24 @@ public class LookingGlassPatternProviderScreen extends AbstractContainerScreen<L
             ), Optional.empty(), mouseX, mouseY);
         } else if (inside(mouseX, mouseY, wx, tabY(2), BTN_SIZE, BTN_SIZE)) {
             g.renderTooltip(font, List.of(
+                    Component.translatable("gui.sakuramemorial.mirror.follow_master").withStyle(ChatFormatting.LIGHT_PURPLE),
+                    Component.translatable(menu.isFollowMasterSettings()
+                            ? "gui.sakuramemorial.mirror.follow_master.on"
+                            : "gui.sakuramemorial.mirror.follow_master.off").withStyle(ChatFormatting.GRAY)
+            ), Optional.empty(), mouseX, mouseY);
+        } else if (inside(mouseX, mouseY, wx, tabY(3), BTN_SIZE, BTN_SIZE)) {
+            g.renderTooltip(font, List.of(
                     Component.translatable("gui.sakuramemorial.mirror.blocking").withStyle(ChatFormatting.LIGHT_PURPLE),
                     Component.translatable(menu.isBlocking()
                             ? "gui.sakuramemorial.wonderland.blocking_on"
                             : "gui.sakuramemorial.wonderland.blocking_off").withStyle(ChatFormatting.GRAY)
             ), Optional.empty(), mouseX, mouseY);
-        } else if (inside(mouseX, mouseY, wx, tabY(3), BTN_SIZE, BTN_SIZE)) {
+        } else if (inside(mouseX, mouseY, wx, tabY(4), BTN_SIZE, BTN_SIZE)) {
             g.renderTooltip(font, List.of(
                     Component.translatable("gui.sakuramemorial.mirror.lock").withStyle(ChatFormatting.LIGHT_PURPLE),
                     Component.translatable(lockKey(LockMode.byOrdinal(menu.getLockModeOrd()))).withStyle(ChatFormatting.GRAY)
             ), Optional.empty(), mouseX, mouseY);
-        } else if (inside(mouseX, mouseY, wx, tabY(4), BTN_SIZE, BTN_SIZE)) {
+        } else if (inside(mouseX, mouseY, wx, tabY(5), BTN_SIZE, BTN_SIZE)) {
             g.renderTooltip(font, Component.translatable("gui.sakuramemorial.priority")
                     .append(": " + menu.getPriority()), mouseX, mouseY);
         } else {

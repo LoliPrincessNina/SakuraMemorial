@@ -17,8 +17,8 @@ import java.util.function.Consumer;
  */
 public final class ReserveEnergyPopup {
 
-    public static final int PANEL_W = 112;
-    public static final int PANEL_H = 74;
+    public static final int PANEL_W = 124;
+    public static final int PANEL_H = 82;
 
     public static final String[] PRESET_LABELS = {"0", "1M", "1G", "1T", "1P", "1E", "8E"};
     public static final BigInteger[] PRESET_VALUES = {
@@ -60,7 +60,7 @@ public final class ReserveEnergyPopup {
     public EditBox createEditBox(Font font, int x, int y, BigInteger currentValue) {
         this.panelX = x;
         this.panelY = y;
-        this.inputBox = new EditBox(font, x + 6, y + 15, PANEL_W - 36, 13,
+        this.inputBox = new EditBox(font, x + 6, y + 18, PANEL_W - 38, 14,
                 Component.translatable("gui.sakuramemorial.reserve.input"));
         this.inputBox.setMaxLength(32);
         this.inputBox.setValue(currentValue.toString());
@@ -73,7 +73,7 @@ public final class ReserveEnergyPopup {
         this.panelX = x;
         this.panelY = y;
         if (this.inputBox != null) {
-            this.inputBox.setPosition(x + 6, y + 15);
+            this.inputBox.setPosition(x + 6, y + 18);
         }
     }
 
@@ -149,59 +149,44 @@ public final class ReserveEnergyPopup {
         g.fill(x + 2, y + PANEL_H - 2, x + PANEL_W - 2, y + PANEL_H - 1, panelSh);
         g.fill(x + PANEL_W - 2, y + 2, x + PANEL_W - 1, y + PANEL_H - 2, panelSh);
         // Header divider accent
-        g.fill(x + 5, y + 12, x + PANEL_W - 5, y + 13, panelSh);
+        g.fill(x + 5, y + 15, x + PANEL_W - 5, y + 16, panelSh);
 
-        String title = Component.translatable("gui.sakuramemorial.reserve.title").getString();
-        g.pose().pushPose();
-        g.pose().scale(0.75F, 0.75F, 1.0F);
-        g.drawString(font, title, Math.round((x + 6) / 0.75F), Math.round((y + 5) / 0.75F), textDark, false);
-        g.pose().popPose();
+        String title = MultiblockGuiDraw.truncPx(font,
+                Component.translatable("gui.sakuramemorial.reserve.title").getString(), PANEL_W - 12);
+        g.drawString(font, title, x + 6, y + 4, textDark, false);
 
         // Apply button (OK) right of EditBox
-        int okX = x + PANEL_W - 28;
-        int okY = y + 15;
-        int okW = 22;
-        int okH = 13;
+        int okX = x + PANEL_W - 30;
+        int okY = y + 18;
+        int okW = 24;
+        int okH = 14;
         boolean hovOk = mouseX >= okX && mouseX < okX + okW && mouseY >= okY && mouseY < okY + okH;
         g.fill(okX, okY, okX + okW, okY + okH, borderDark);
         g.fill(okX + 1, okY + 1, okX + okW - 1, okY + okH - 1, hovOk ? accent : panelSh);
         String ok = Component.translatable("gui.sakuramemorial.ok").getString();
-        g.pose().pushPose();
-        g.pose().scale(0.75F, 0.75F, 1.0F);
-        g.drawString(font, ok,
-                Math.round((okX + (okW - font.width(ok) * 0.75F) / 2.0F) / 0.75F),
-                Math.round((okY + 4) / 0.75F), textDark, false);
-        g.pose().popPose();
+        MultiblockGuiDraw.drawCenteredScaled(g, font, ok, okX, okY, okW, okH, 1.0F, textDark, false);
 
         // Quick preset buttons (2 rows: 4 + 3)
-        int btnW = 23;
-        int btnH = 13;
+        int btnW = 26;
+        int btnH = 14;
         int gap = 2;
         for (int i = 0; i < PRESET_LABELS.length; i++) {
             int row = i < 4 ? 0 : 1;
             int col = i < 4 ? i : (i - 4);
             int bx = x + 6 + col * (btnW + gap);
-            int by = y + 34 + row * (btnH + 3);
+            int by = y + 36 + row * (btnH + 3);
             boolean hov = mouseX >= bx && mouseX < bx + btnW && mouseY >= by && mouseY < by + btnH;
             boolean active = PRESET_VALUES[i].equals(currentValue);
             g.fill(bx, by, bx + btnW, by + btnH, active ? accent : borderDark);
             g.fill(bx + 1, by + 1, bx + btnW - 1, by + btnH - 1, active ? 0xFF33264A : (hov ? panelHi : panelSh));
-            String lbl = PRESET_LABELS[i];
-            int tw = Math.round(font.width(lbl) * 0.72F);
-            g.pose().pushPose();
-            g.pose().scale(0.72F, 0.72F, 1.0F);
-            g.drawString(font, lbl,
-                    Math.round((bx + (btnW - tw) / 2.0F) / 0.72F),
-                    Math.round((by + 4) / 0.72F), active ? 0xFFFFFFFF : textDark, false);
-            g.pose().popPose();
+            MultiblockGuiDraw.drawCenteredScaled(g, font, PRESET_LABELS[i], bx, by, btnW, btnH, 1.0F,
+                    active ? 0xFFFFFFFF : textDark, false);
         }
 
         // Current formatted value footer
-        String cur = AstralSpireEnergyFormat.format(currentValue) + " AE";
-        g.pose().pushPose();
-        g.pose().scale(0.68F, 0.68F, 1.0F);
-        g.drawString(font, cur, Math.round((x + 6) / 0.68F), Math.round((y + 65) / 0.68F), textDark, false);
-        g.pose().popPose();
+        String cur = MultiblockGuiDraw.truncPx(font,
+                AstralSpireEnergyFormat.format(currentValue) + " AE", PANEL_W - 12);
+        g.drawString(font, cur, x + 6, y + 70, textDark, false);
     }
 
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -214,20 +199,20 @@ public final class ReserveEnergyPopup {
         }
         int x = panelX;
         int y = panelY;
-        int okX = x + PANEL_W - 28;
-        int okY = y + 15;
-        if (mouseX >= okX && mouseX < okX + 22 && mouseY >= okY && mouseY < okY + 13) {
+        int okX = x + PANEL_W - 30;
+        int okY = y + 18;
+        if (mouseX >= okX && mouseX < okX + 24 && mouseY >= okY && mouseY < okY + 14) {
             applyFromInput();
             return true;
         }
-        int btnW = 23;
-        int btnH = 13;
+        int btnW = 26;
+        int btnH = 14;
         int gap = 2;
         for (int i = 0; i < PRESET_LABELS.length; i++) {
             int row = i < 4 ? 0 : 1;
             int col = i < 4 ? i : (i - 4);
             int bx = x + 6 + col * (btnW + gap);
-            int by = y + 34 + row * (btnH + 3);
+            int by = y + 36 + row * (btnH + 3);
             if (mouseX >= bx && mouseX < bx + btnW && mouseY >= by && mouseY < by + btnH) {
                 BigInteger val = PRESET_VALUES[i];
                 if (inputBox != null) {

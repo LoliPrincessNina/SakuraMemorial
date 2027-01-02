@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sakuramemorial:block/tea_blossom_slab"
+    },
+    "type=double": {
+      "model": "sakuramemorial:block/tea_blossom_slab_double"
+    },
+    "type=top": {
+      "model": "sakuramemorial:block/tea_blossom_slab_top"
+    }
+  }
+}

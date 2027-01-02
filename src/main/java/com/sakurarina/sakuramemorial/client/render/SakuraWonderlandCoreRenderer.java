@@ -128,16 +128,17 @@ public final class SakuraWonderlandCoreRenderer implements BlockEntityRenderer<S
             int packedOverlay
     ) {
         boolean dismantling = DreamwandAnimationRenderer.isDismantling(be.getBlockPos());
-        boolean customModel = !dismantling && be.isFormed() && be.isShowCustomModel();
-        if (customModel) {
-            ClientMultiblockShellRegistry.markActive(
+        boolean wantsCustomModel = !dismantling && be.isFormed() && be.isShowCustomModel();
+        boolean customModel = false;
+        if (wantsCustomModel) {
+            customModel = ClientMultiblockShellRegistry.markActiveAndCheckReady(
                     be.getLevel(), be.getBlockPos(), be.getFacing(),
                     ClientMultiblockShellRegistry.StructureKind.SAKURA_WONDERLAND);
         } else {
             ClientMultiblockShellRegistry.markInactive(be.getBlockPos());
         }
 
-        boolean showVfx = !dismantling && be.isFormed() && be.isShowVfx();
+        boolean showVfx = !dismantling && be.isFormed() && be.isShowVfx() && (!wantsCustomModel || customModel);
         if (!customModel && !showVfx) {
             return;
         }

@@ -257,8 +257,8 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
 
         String railHdr = Component.translatable("gui.sakuramemorial.planisphere.rail.title",
                 menu.getActiveSubCpuCount()).getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, railHdr, Math.round(106 / 0.72F)),
-                x + 5, y + 4, 0.72F, 0xFFFFC8EC, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, railHdr, 106),
+                x + 5, y + 4, 0xFFFFC8EC, true);
 
         // Main CPU selector entry
         UUID selId = menu.getSelectedSubId();
@@ -267,13 +267,13 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         boolean hovMain = MultiblockGuiDraw.isInside(mouseX, mouseY, x + 3, my, RAIL_W - 6, CPU_ROW_H);
         g.fill(x + 3, my, x + RAIL_W - 3, my + CPU_ROW_H, mainSel ? ROW_SELECTED : (hovMain ? 0xFF341E56 : ROW_EVEN));
         g.fill(x + 3, my, x + 5, my + CPU_ROW_H, mainSel ? 0xFFFF98DC : 0xFF6B3E8C);
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.planisphere.rail.main").getString(), Math.round(100 / 0.72F)),
-                x + 8, my + 3, 0.72F, 0xFFFFF4FC, true);
+        g.drawString(font,
+                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.planisphere.rail.main").getString(), 100),
+                x + 8, my + 2, 0xFFFFF4FC, true);
         String mainPar = SomniumPlanisphereTier.formatTierParallel(menu.getParallelTier());
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, "|| " + mainPar, Math.round(100 / 0.62F)),
-                x + 8, my + 13, 0.62F, tierColor(menu.getParallelTier()), false);
+        g.drawString(font,
+                MultiblockGuiDraw.truncPx(font, "|| " + mainPar, 100),
+                x + 8, my + 12, tierColor(menu.getParallelTier()), false);
 
         // Split sub-CPUs
         var list = menu.getSubCpus();
@@ -282,11 +282,11 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         cpuScroll = Mth.clamp(cpuScroll, 0, maxScroll);
 
         if (list.isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
+            g.drawString(font,
                     MultiblockGuiDraw.truncPx(font,
                             Component.translatable("gui.sakuramemorial.planisphere.rail.empty").getString(),
-                            Math.round((RAIL_W - 14) / 0.68F)),
-                    x + 7, top + 20, 0.68F, 0xFF9C84B4, false);
+                            RAIL_W - 14),
+                    x + 7, top + 20, 0xFF9C84B4, false);
             return;
         }
         for (int row = 0; row < cpuVisible; row++) {
@@ -308,10 +308,10 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
             }
             drawIcon(g, e.displayIcon(), x + 5, ry + 3);
             String nm = (e.cyclic() ? "⟳ " : "") + e.displayName();
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, nm, Math.round(80 / 0.66F)),
-                    x + 23, ry + 3, 0.66F, 0xFFFFF4FC, false);
-            MultiblockGuiDraw.drawScaled(g, font, Math.round(e.progress() * 100.0F) + "%" + (e.suspended() ? " ❚❚" : ""),
-                    x + 23, ry + 13, 0.62F, e.suspended() ? 0xFFFFDC7A : 0xFFDAB8FF, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, nm, 80),
+                    x + 23, ry + 2, 0xFFFFF4FC, false);
+            g.drawString(font, Math.round(e.progress() * 100.0F) + "%" + (e.suspended() ? " ❚❚" : ""),
+                    x + 23, ry + 12, e.suspended() ? 0xFFFFDC7A : 0xFFDAB8FF, false);
         }
 
         MultiblockGuiDraw.drawScrollbar(g, cpuBarX(), cpuBarY(), cpuBarH(),
@@ -327,24 +327,24 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         String netTxt = Component.translatable(online
                 ? "gui.sakuramemorial.spire.net.online"
                 : "gui.sakuramemorial.spire.net.offline").getString();
-        int netW = Math.round(font.width(netTxt) * 0.72F) + 12;
+        int netW = MultiblockGuiDraw.statusPillWidth(font, netTxt, 1.0F);
 
         String rawFormTxt = Component.translatable(formed
                 ? "gui.sakuramemorial.planisphere.status.formed"
                 : "gui.sakuramemorial.planisphere.status.unformed").getString();
-        int maxFormTextW = Math.max(30, Math.round((mainW - netW - 26) / 0.72F));
+        int maxFormTextW = Math.max(30, mainW - netW - 26);
         String formTxt = MultiblockGuiDraw.truncPx(font, rawFormTxt, maxFormTextW);
         MultiblockGuiDraw.drawStatusPill(g, font, x + 5, y + 3, 12, formTxt,
                 formed ? 0xFF3E9470 : 0xFFA64660,
                 formed ? 0xFF143026 : 0xFF381422,
                 formed ? 0xFF8CFFBE : 0xFFFF7A92,
-                formed ? 0xFFB8FFD8 : 0xFFFFB2C2, 0.72F);
+                formed ? 0xFFB8FFD8 : 0xFFFFB2C2, 1.0F);
 
         MultiblockGuiDraw.drawStatusPill(g, font, x + mainW - 5 - netW, y + 3, 12, netTxt,
                 online ? 0xFFB866B8 : 0xFF5D4E6E,
                 online ? 0xFF32183E : 0xFF21172B,
                 online ? 0xFFFFA8E2 : 0xFF867596,
-                online ? 0xFFFFDCF6 : 0xFFB5A4C4, 0.72F);
+                online ? 0xFFFFDCF6 : 0xFFB5A4C4, 1.0F);
 
         if (!formed) {
             String msg = menu.getFailureMessage().isEmpty()
@@ -362,22 +362,22 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         String parStr = Component.translatable("gui.sakuramemorial.planisphere.stat.parallel",
                 Component.translatable(par.translationKey()),
                 SomniumPlanisphereTier.formatTierParallel(par)).getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, parStr, Math.round((mainW - 12) / 0.74F)),
-                x + 6, y + 18, 0.74F, tierColor(par), true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, parStr, mainW - 12),
+                x + 6, y + 18, tierColor(par), true);
 
         long powerLong = Math.round(menu.getPowerUsageAePerTick());
         String powerStr = Component.translatable("gui.sakuramemorial.planisphere.stat.power",
                 String.format(Locale.ROOT, "%,d", powerLong)).getString();
-        String powerClip = MultiblockGuiDraw.truncPx(font, powerStr, Math.round((mainW / 2.0F - 8) / 0.72F));
-        int pw = Math.round(font.width(powerClip) * 0.72F);
+        String powerClip = MultiblockGuiDraw.truncPx(font, powerStr, Math.round(mainW / 2.0F - 8));
+        int pw = font.width(powerClip);
 
         String thrMax = menu.hasUnlimitedThreads() ? "∞" : String.valueOf(SomniumPlanisphereControllerBlockEntity.BASE_MAX_THREADS);
         String thrStr = Component.translatable("gui.sakuramemorial.planisphere.stat.threads",
                 menu.getActiveSubCpuCount(), thrMax).getString();
-        String thrClip = MultiblockGuiDraw.truncPx(font, thrStr, Math.max(24, Math.round((mainW - pw - 18) / 0.72F)));
-        MultiblockGuiDraw.drawScaled(g, font, thrClip, x + 6, y + 30, 0.72F,
+        String thrClip = MultiblockGuiDraw.truncPx(font, thrStr, Math.max(24, mainW - pw - 18));
+        g.drawString(font, thrClip, x + 6, y + 30,
                 menu.hasUnlimitedThreads() ? 0xFFFFE48A : 0xFFE6C8FF, false);
-        MultiblockGuiDraw.drawScaled(g, font, powerClip, x + mainW - 6 - pw, y + 30, 0.72F,
+        g.drawString(font, powerClip, x + mainW - 6 - pw, y + 30,
                 menu.getActiveSubCpuCount() > 0 ? 0xFFFFCE72 : 0xFFB8E8FF, false);
     }
 
@@ -414,8 +414,8 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         String unitTxt = Component.translatable("gui.sakuramemorial.planisphere.stat.storage_units",
                 menu.getStorageUnitCount(),
                 Component.translatable(menu.getHighestStorageTier().translationKey())).getString();
-        String unitClip = MultiblockGuiDraw.truncPx(font, unitTxt, Math.round((mainW * 0.52F - 8) / 0.72F));
-        int uw = Math.round(font.width(unitClip) * 0.72F);
+        String unitClip = MultiblockGuiDraw.truncPx(font, unitTxt, Math.round(mainW * 0.52F - 8));
+        int uw = font.width(unitClip);
 
         String modeKey = switch (menu.getSelectionMode()) {
             case PLAYER_ONLY -> "gui.sakuramemorial.planisphere.mode.player";
@@ -424,11 +424,11 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         };
         String modeTxt = Component.translatable("gui.sakuramemorial.planisphere.mode.label",
                 Component.translatable(modeKey)).getString();
-        String modeClip = MultiblockGuiDraw.truncPx(font, modeTxt, Math.max(24, Math.round((mainW - uw - 18) / 0.72F)));
-        MultiblockGuiDraw.drawScaled(g, font, modeClip, x + 6, y + 23, 0.72F, 0xFFDAB8FF, false);
-        MultiblockGuiDraw.drawScaled(g, font, unitClip, x + mainW - 6 - uw, y + 23, 0.72F, tierColor(menu.getHighestStorageTier()), false);
+        String modeClip = MultiblockGuiDraw.truncPx(font, modeTxt, Math.max(24, mainW - uw - 18));
+        g.drawString(font, modeClip, x + 6, y + 21, 0xFFDAB8FF, false);
+        g.drawString(font, unitClip, x + mainW - 6 - uw, y + 21, tierColor(menu.getHighestStorageTier()), false);
 
-        // Cosmic Reverie byproduct progress bar (y+32..y+42, cleanly inside poolWellH=46)
+        // Cosmic Reverie byproduct progress bar (y+32..y+43, cleanly inside poolWellH=46)
         long bpAmt = com.sakurarina.sakuramemorial.config.SakuraServerConfig.getSomniumByproductCosmicAmount();
         if (bpAmt > 0L) {
             int bpInt = Math.max(1, menu.getByproductDispatchInterval());
@@ -438,8 +438,8 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
                     com.sakurarina.sakuramemorial.multiblock.AstralSpireEnergyFormat.format(menu.getByproductDispatchAccum()),
                     bpInt,
                     com.sakurarina.sakuramemorial.multiblock.AstralSpireEnergyFormat.formatLong(bpAmt)).getString();
-            MultiblockGuiDraw.drawGlossyBar(g, font, x + 6, y + 32, mainW - 12, 10,
-                    bpRatio, 0xFF6B4EA0, 0xFF140B22, 0xFFA982FF, 0xFF5A33A8, bpTxt, 0.62F);
+            MultiblockGuiDraw.drawGlossyBar(g, font, x + 6, y + 32, mainW - 12, 12,
+                    bpRatio, 0xFF6B4EA0, 0xFF140B22, 0xFFA982FF, 0xFF5A33A8, bpTxt, 1.0F);
         }
     }
 
@@ -459,17 +459,17 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
 
     private void renderOverviewRows(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
         var list = menu.getSubCpus();
-        MultiblockGuiDraw.drawScaled(g, font,
+        g.drawString(font,
                 MultiblockGuiDraw.truncPx(font,
                         Component.translatable("gui.sakuramemorial.planisphere.subcpus.header", menu.getActiveSubCpuCount()).getString(),
-                        Math.round((mainW - 12) / 0.76F)),
-                x + 6, y + 4, 0.76F, 0xFFFFCCEE, true);
+                        mainW - 12),
+                x + 6, y + 4, 0xFFFFCCEE, true);
 
         int top = y + 18;
         if (list.isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
+            g.drawString(font,
                     Component.translatable("gui.sakuramemorial.planisphere.subcpus.idle").getString(),
-                    x + 10, top + 28, 0.76F, 0xFFA48BB8, false);
+                    x + 10, top + 28, 0xFFA48BB8, false);
             return;
         }
         int maxScroll = Math.max(0, list.size() - itemVisible);
@@ -489,13 +489,13 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
             }
             drawIcon(g, e.displayIcon(), x + 6, ry);
             String nm = (e.cyclic() ? "[⟳] " : "") + e.displayName() + " ×" + fmtSubTarget(e);
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, nm, Math.round(nameMaxPx / 0.70F)),
-                    x + 25, ry + 2, 0.70F, 0xFFFFF4FC, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, nm, nameMaxPx),
+                    x + 25, ry + 1, 0xFFFFF4FC, false);
             String subLine = fmtSubBytes(e)
                     + " · " + Math.round(e.progress() * 100.0F) + "%"
                     + (e.suspended() ? " ❚❚" : "");
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, subLine, Math.round(nameMaxPx / 0.60F)),
-                    x + 25, ry + 10, 0.60F, e.suspended() ? 0xFFFFDC7A : 0xFFDAB8FF, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, subLine, nameMaxPx),
+                    x + 25, ry + 10, e.suspended() ? 0xFFFFDC7A : 0xFFDAB8FF, false);
 
             int pX = x + mainW - 48;
             int cX = x + mainW - 29;
@@ -519,8 +519,8 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         String hdr = active != null
                 ? ((active.cyclic() ? "⟳ " : "") + active.displayName() + "  (" + Math.round(active.progress() * 100.0F) + "%)")
                 : "";
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, hdr, Math.round((mainW - 72) / 0.72F)),
-                x + 6, y + 4, 0.72F, active != null && active.cyclic() ? 0xFFFFE680 : 0xFFFFCCEE, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, hdr, mainW - 72),
+                x + 6, y + 4, active != null && active.cyclic() ? 0xFFFFE680 : 0xFFFFCCEE, true);
 
         if (active != null) {
             MultiblockGuiDraw.drawDarkButton(g, font, x + mainW - 58, y + 2, 26, 11, active.suspended() ? "▶" : "❚❚",
@@ -534,9 +534,9 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
         var items = menu.getSelectedStatusItems();
         int top = y + 18;
         if (items.isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
+            g.drawString(font,
                     Component.translatable("gui.sakuramemorial.planisphere.draining").getString(),
-                    x + 10, top + 28, 0.74F, 0xFFA48BB8, false);
+                    x + 10, top + 28, 0xFFA48BB8, false);
             return;
         }
         int maxScroll = Math.max(0, items.size() - itemVisible);
@@ -552,16 +552,16 @@ public class SomniumPlanisphereControllerScreen extends AbstractContainerScreen<
             int baseBg = it.active() > 0L ? 0xFF28204C : (it.pending() > 0L ? 0xFF341E44 : (row % 2 == 0 ? ROW_EVEN : ROW_ODD));
             g.fill(x + 4, ry, x + mainW - 10, ry + ITEM_ROW_H, hov ? 0xFF3D2566 : baseBg);
             drawIcon(g, it.displayIcon(), x + 6, ry);
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, it.displayName(), Math.round(nameColPx / 0.70F)),
-                    x + 25, ry + 5, 0.70F, 0xFFFFF4FC, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, it.displayName(), nameColPx),
+                    x + 25, ry + 5, 0xFFFFF4FC, false);
 
             StringBuilder st = new StringBuilder();
             if (it.active() > 0L) st.append("⚙ ").append(fmtBigStatus(it.activeBig(), it.active())).append("  ");
             if (it.pending() > 0L) st.append("⏳ ").append(fmtBigStatus(it.pendingBig(), it.pending())).append("  ");
             if (it.stored() > 0L) st.append("✔ ").append(fmtBigStatus(it.storedBig(), it.stored()));
-            String statStr = MultiblockGuiDraw.truncPx(font, st.toString().trim(), Math.round(statColPx / 0.66F));
-            int sw = Math.round(font.width(statStr) * 0.66F);
-            MultiblockGuiDraw.drawScaled(g, font, statStr, x + mainW - 14 - sw, ry + 5, 0.66F,
+            String statStr = MultiblockGuiDraw.truncPx(font, st.toString().trim(), statColPx);
+            int sw = font.width(statStr);
+            g.drawString(font, statStr, x + mainW - 14 - sw, ry + 5,
                     it.active() > 0L ? 0xFF8CF6FF : (it.pending() > 0L ? 0xFFFFDC7A : 0xFFC6FFBA), true);
         }
         MultiblockGuiDraw.drawScrollbar(g, itemBarX(), itemBarY(), itemBarH(),

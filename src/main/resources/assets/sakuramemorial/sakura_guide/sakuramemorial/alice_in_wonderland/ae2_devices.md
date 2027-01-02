@@ -28,7 +28,7 @@ Harness the magic of Looking-Glass mirrors, Cheshire phasing, and the White Rabb
   <RecipeFor id="sakuramemorial:cheshire_phase_linker" />
 </Row>
 
-- **Looking-Glass Pattern Provider & Binding Mirror**: Sneak + Right-Click any master Pattern Provider *(Sakura Memorial, vanilla AE2 block/part, or compatible addon providers)* with the **Looking-Glass Binding Mirror** to record it, then Right-Click a **Looking-Glass Pattern Provider** to mirror every pattern on the same loaded ME network without placing duplicate patterns!
+- **Looking-Glass Pattern Provider & Binding Mirror**: Sneak + Right-Click any master Pattern Provider *(Sakura Memorial, vanilla AE2 block/part, or compatible addon providers)* with the **Looking-Glass Binding Mirror** to select it, then Right-Click a **Looking-Glass Pattern Provider** to bind *(or Right-Click again to unbind)*. Right-Click air to toggle **Area Batch Binding Mode** and click two corners to link an entire array at once! By default, mirrors automatically inherit the master's patterns, Blocking Mode, Lock Mode, and Priority *(toggleable to local overrides in the sidebar)*, and automatically unbind if the master is broken.
 - **Cheshire Phase Connector & Phase Linker**: Pair two connectors in the same dimension using the **Cheshire Phase Linker** to pass dense ME channels and power right through walls without cables *(default max distance: 32 blocks)*.
 
 ---

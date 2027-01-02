@@ -436,6 +436,7 @@ public final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         private static void bootstrapConfiguredFeatures(
                         BootstrapContext<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> context) {
                 var logState = com.sakurarina.sakuramemorial.block.ModBlocks.TUMTUM_LOG.get().defaultBlockState();
+                var teaLogState = com.sakurarina.sakuramemorial.block.ModBlocks.TEA_BLOSSOM_LOG.get().defaultBlockState();
                 var tumtumLeaves = com.sakurarina.sakuramemorial.block.ModBlocks.TUMTUM_LEAVES.get()
                                 .defaultBlockState();
                 var teaLeaves = com.sakurarina.sakuramemorial.block.ModBlocks.TEA_BLOSSOM_LEAVES.get()
@@ -475,7 +476,7 @@ public final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                                                 net.minecraft.world.level.levelgen.feature.Feature.TREE,
                                                 new net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration.TreeConfigurationBuilder(
                                                                 net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
-                                                                                .simple(logState),
+                                                                                .simple(teaLogState),
                                                                 new net.minecraft.world.level.levelgen.feature.trunkplacers.CherryTrunkPlacer(
                                                                                 6, 2, 1,
                                                                                 net.minecraft.util.valueproviders.UniformInt

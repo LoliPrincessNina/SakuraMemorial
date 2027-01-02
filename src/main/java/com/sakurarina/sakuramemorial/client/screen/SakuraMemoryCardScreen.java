@@ -249,23 +249,23 @@ public class SakuraMemoryCardScreen extends Screen {
                         SakuraMemoryCardItem.resolveSourceMachineName(initialData.sourceMachineId())
                 )
                 : Component.translatable("tooltip.sakuramemorial.memory_card.empty");
-        String clippedStatus = MultiblockGuiDraw.truncPx(font, statusComp.getString(), Math.round((PANEL_WIDTH - 36) / 0.80f));
+        String clippedStatus = MultiblockGuiDraw.truncPx(font, statusComp.getString(), PANEL_WIDTH - 36);
         MultiblockGuiDraw.drawScreenWell(g, panelLeft + 10, panelTop + 29, PANEL_WIDTH - 20, 16, THEME);
         MultiblockGuiDraw.drawCenteredScaled(g, font, clippedStatus, panelLeft + 12, panelTop + 30, PANEL_WIDTH - 24, 14,
-                0.80f, initialData.hasConfig() ? 0xFFF0B4FF : 0xFFB0A8B8, true);
+                1.0f, initialData.hasConfig() ? 0xFFF0B4FF : 0xFFB0A8B8, true);
 
         // Card 1: Sync Options
         MultiblockGuiDraw.drawScreenWell(g, panelLeft + 10, panelTop + 49, PANEL_WIDTH - 20, 84, THEME);
-        MultiblockGuiDraw.drawScaled(g, font,
+        g.drawString(font,
                 Component.translatable("gui.sakuramemorial.memory_card.section_sync").getString(),
-                panelLeft + 16, panelTop + 53, 0.80f, 0xFFFFD6EC, true);
+                panelLeft + 16, panelTop + 53, 0xFFFFD6EC, true);
 
         // Card 2: Paste Mode & Chain Paste
         MultiblockGuiDraw.drawScreenWell(g, panelLeft + 10, panelTop + 137, PANEL_WIDTH - 20, 110, THEME);
         String hint = MultiblockGuiDraw.truncPx(font,
                 Component.translatable("gui.sakuramemorial.memory_card.chain_hint").getString(),
-                Math.round((PANEL_WIDTH - 34) / 0.76f));
-        MultiblockGuiDraw.drawScaled(g, font, hint, panelLeft + 16, panelTop + 193, 0.76f, 0xFFC2B2CC, false);
+                PANEL_WIDTH - 34);
+        g.drawString(font, hint, panelLeft + 16, panelTop + 193, 0xFFC2B2CC, false);
 
         String limitLbl = MultiblockGuiDraw.truncPx(font,
                 Component.translatable(
@@ -273,8 +273,8 @@ public class SakuraMemoryCardScreen extends Screen {
                         SakuraMemoryCardData.MIN_CHAIN_LIMIT,
                         com.sakurarina.sakuramemorial.config.SakuraServerConfig.getToolMaxChainLimit()
                 ).getString(),
-                Math.round((PANEL_WIDTH - 34) / 0.78f));
-        MultiblockGuiDraw.drawScaled(g, font, limitLbl, panelLeft + 16, panelTop + 207, 0.78f, 0xFFFFD6EC, true);
+                PANEL_WIDTH - 34);
+        g.drawString(font, limitLbl, panelLeft + 16, panelTop + 207, 0xFFFFD6EC, true);
     }
 
     @Override

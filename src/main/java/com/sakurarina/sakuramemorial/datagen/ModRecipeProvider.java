@@ -2575,6 +2575,7 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .input(Items.BAMBOO_BLOCK, 1)
                                 .input(Items.MANGROVE_ROOTS, 1)
                                 .input(ModBlocks.TUMTUM_LOG.get(), 1)
+                                .input(ModBlocks.TEA_BLOSSOM_LOG.get(), 1)
                                 .input(ModBlocks.ROYAL_HEDGE.get(), 1)
                                 .input(Items.RED_MUSHROOM_BLOCK, 1)
                                 .input(Items.BROWN_MUSHROOM_BLOCK, 1)
@@ -6029,6 +6030,60 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .pattern("PPP").pattern("PPP").define('P', ModBlocks.TUMTUM_PLANKS.get())
                                 .unlockedBy("has_tumtum_planks", has(ModBlocks.TUMTUM_PLANKS.get()))
                                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tumtum_trapdoor"));
+
+                // 5b. Tea-Blossom Wood Set
+                net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(
+                                net.minecraft.data.recipes.RecipeCategory.BUILDING_BLOCKS,
+                                ModBlocks.TEA_BLOSSOM_PLANKS.get(), 4)
+                                .requires(net.minecraft.world.item.crafting.Ingredient.of(
+                                        ModBlocks.TEA_BLOSSOM_LOG.get(),
+                                        ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get(),
+                                        ModBlocks.TEA_BLOSSOM_WOOD.get(),
+                                        ModBlocks.STRIPPED_TEA_BLOSSOM_WOOD.get()))
+                                .unlockedBy("has_tea_blossom_log", has(ModBlocks.TEA_BLOSSOM_LOG.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_planks"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.BUILDING_BLOCKS, ModBlocks.TEA_BLOSSOM_WOOD.get(), 3)
+                                .pattern("LL").pattern("LL").define('L', ModBlocks.TEA_BLOSSOM_LOG.get())
+                                .unlockedBy("has_tea_blossom_log", has(ModBlocks.TEA_BLOSSOM_LOG.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_wood"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.BUILDING_BLOCKS, ModBlocks.STRIPPED_TEA_BLOSSOM_WOOD.get(), 3)
+                                .pattern("LL").pattern("LL").define('L', ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get())
+                                .unlockedBy("has_stripped_tea_blossom_log", has(ModBlocks.STRIPPED_TEA_BLOSSOM_LOG.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/stripped_tea_blossom_wood"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.BUILDING_BLOCKS, ModBlocks.TEA_BLOSSOM_STAIRS.get(), 4)
+                                .pattern("P  ").pattern("PP ").pattern("PPP").define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get())
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_stairs"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.BUILDING_BLOCKS, ModBlocks.TEA_BLOSSOM_SLAB.get(), 6)
+                                .pattern("PPP").define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get())
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_slab"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.DECORATIONS, ModBlocks.TEA_BLOSSOM_FENCE.get(), 3)
+                                .pattern("PSP").pattern("PSP")
+                                .define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get()).define('S', Items.STICK)
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_fence"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.REDSTONE, ModBlocks.TEA_BLOSSOM_FENCE_GATE.get(), 1)
+                                .pattern("SPS").pattern("SPS")
+                                .define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get()).define('S', Items.STICK)
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_fence_gate"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.REDSTONE, ModBlocks.TEA_BLOSSOM_DOOR.get(), 3)
+                                .pattern("PP").pattern("PP").pattern("PP").define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get())
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_door"));
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.REDSTONE, ModBlocks.TEA_BLOSSOM_TRAPDOOR.get(), 2)
+                                .pattern("PPP").pattern("PPP").define('P', ModBlocks.TEA_BLOSSOM_PLANKS.get())
+                                .unlockedBy("has_tea_blossom_planks", has(ModBlocks.TEA_BLOSSOM_PLANKS.get()))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/tea_blossom_trapdoor"));
 
                 // 6. Chessboard Tiles & Card-Suit Emblem Blocks (Stonecutting)
                 addStonecut(output, ModBlocks.IVORY_CHESS_TILE.get(), ModBlocks.IVORY_CHESS_STAIRS.get(), 1);

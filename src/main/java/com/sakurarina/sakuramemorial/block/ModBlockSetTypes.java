@@ -88,6 +88,31 @@ public final class ModBlockSetTypes {
                     )
             );
 
+    public static final BlockSetType TEA_BLOSSOM = BlockSetType.register(new BlockSetType(
+            SakuraMemorial.MOD_ID + ":tea_blossom",
+            true,
+            true,
+            true,
+            BlockSetType.PressurePlateSensitivity.EVERYTHING,
+            SoundType.WOOD,
+            SoundEvents.CHERRY_WOOD_DOOR_CLOSE,
+            SoundEvents.CHERRY_WOOD_DOOR_OPEN,
+            SoundEvents.CHERRY_WOOD_TRAPDOOR_CLOSE,
+            SoundEvents.CHERRY_WOOD_TRAPDOOR_OPEN,
+            SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_OFF,
+            SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_ON,
+            SoundEvents.CHERRY_WOOD_BUTTON_CLICK_OFF,
+            SoundEvents.CHERRY_WOOD_BUTTON_CLICK_ON
+    ));
+
+    public static final net.minecraft.world.level.block.state.properties.WoodType TEA_BLOSSOM_WOOD =
+            net.minecraft.world.level.block.state.properties.WoodType.register(
+                    new net.minecraft.world.level.block.state.properties.WoodType(
+                            SakuraMemorial.MOD_ID + ":tea_blossom",
+                            TEA_BLOSSOM
+                    )
+            );
+
     private ModBlockSetTypes() {
     }
 }

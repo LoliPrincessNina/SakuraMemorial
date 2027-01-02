@@ -552,110 +552,6 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
         registration.addRecipes(VanillaToolRightClickJeiCategory.RECIPE_TYPE,
                 com.sakurarina.sakuramemorial.recipe.SakuraStarbreakerRightClickHelper.buildAllJeiEntries(level));
         registration.addRecipes(InfiniteResourceJeiCategory.RECIPE_TYPE, InfiniteResourceJeiCategory.collectEntries(level));
-        registration.addIngredientInfo(
-                List.of(
-                        new ItemStack(ModItems.BIOME_CARD.get()),
-                        new ItemStack(ModItems.DIMENSION_CARD.get()),
-                        new ItemStack(ModItems.HEIGHT_CARD.get())
-                ),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.environment_cards")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.twin_star_quantum_bridge")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.LIFE_RING.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.life_ring")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.WATER_REPELLING_PEARL.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.water_repelling_pearl")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.THERMAL_TRACKER.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.thermal_tracker")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.SAKURA_PEARL.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.sakura_pearl_throw")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.THE_COMMUNITY.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.the_community")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.HIZAKURA_INGOT.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.hizakura_ingot")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.DREAM_ASHES.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.dream_ashes")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.EXO_PRISM.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.exo_prism")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.YUZAKURA_INGOT.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.yuzakura_ingot")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.MYRIAD_FEAST.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.myriad_feast")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.HYAKKA_CROWN.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.hyakka_crown")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.BANBOKU_HEART.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.banboku_heart")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.BOUNTIFUL_SHEAF.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.bountiful_sheaf")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.EVERGROWING_SOIL.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.evergrowing_soil")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.CELESTIAL_WOOD.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.celestial_wood")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.CALABASH_VINE.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.calabash_vine")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.ELEMENTAL_CORE.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.elemental_core")
-        );
-        registration.addIngredientInfo(
-                new ItemStack(ModItems.SHINRA_ESSENCE.get()),
-                VanillaTypes.ITEM_STACK,
-                Component.translatable("jei.sakuramemorial.info.shinra_essence")
-        );
     }
 
     private static int getCustomJeiOrderPriority(ResourceLocation recipeId) {
@@ -904,49 +800,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         jeiRuntimeRef = jeiRuntime;
-        // Enforce strict JEI ordering: Blocks -> Items -> Fluid Buckets -> Fluids -> AEKey
-        List<ItemStack> orderedModItems = new ArrayList<>();
-        List<ItemStack> allModItems = new ArrayList<>();
-        java.util.Set<Item> bucketItems = new java.util.HashSet<>();
-        for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
-            bucketItems.add(entry.bucket().get());
-        }
-        // 1. Blocks (canonical progression & category display order shared with Creative Tab 1)
-        for (var deferredBlock : com.sakurarina.sakuramemorial.item.ModCreativeModeTabs.getOrderedBlocksForDisplay()) {
-            Item blockItem = deferredBlock.asItem();
-            if (blockItem != Items.AIR) {
-                ItemStack stack = new ItemStack(blockItem);
-                allModItems.add(stack);
-                if (ModItems.isCompatModuleAvailable(blockItem)) {
-                    orderedModItems.add(stack);
-                }
-            }
-        }
-        // 2. Non-bucket Items (canonical progression & category display order shared with Creative Tab 1)
-        for (var deferredItem : com.sakurarina.sakuramemorial.item.ModCreativeModeTabs.getOrderedItemsForDisplay()) {
-            Item item = deferredItem.get();
-            if (bucketItems.contains(item)) {
-                continue;
-            }
-            ItemStack stack = new ItemStack(item);
-            allModItems.add(stack);
-            if (ModItems.isCompatModuleAvailable(item)) {
-                orderedModItems.add(stack);
-            }
-        }
-        // 3. Fluid Buckets (strict registration order)
-        for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
-            ItemStack bucket = new ItemStack(entry.bucket().get());
-            allModItems.add(bucket);
-            orderedModItems.add(bucket);
-        }
-        if (!allModItems.isEmpty()) {
-            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, allModItems);
-        }
-        if (!orderedModItems.isEmpty()) {
-            jeiRuntime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, orderedModItems);
-        }
-
+        // JEI 19.x sorts ItemStacks strictly by CreativeModeTab order (see ModCreativeModeTabs).
         // Hide mod item variants with custom DataComponents / non-empty NBT (e.g. configured filled_module)
         // from the JEI sidebar while keeping base items visible and preserving Creative Tab & R/U lookups.
         var ingredientManager = jeiRuntime.getIngredientManager();
@@ -971,7 +825,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             );
         }
 
-        // 4. Fluids (strict registration order)
+        // Fluids (strict registration order)
         List<FluidStack> modFluids = new ArrayList<>();
         for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
             modFluids.add(new FluidStack(entry.source().get(), 1000));
@@ -981,7 +835,7 @@ public class SakuraMemorialJeiPlugin implements IModPlugin {
             jeiRuntime.getIngredientManager().addIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, modFluids);
         }
 
-        // 5. AEKeys (strict registration order)
+        // AEKeys (strict registration order)
         if (!SakuraMemorialKeyJeiIngredients.INGREDIENTS.isEmpty()) {
             jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(
                     SakuraMemorialKeyJeiIngredients.TYPE, SakuraMemorialKeyJeiIngredients.INGREDIENTS);

@@ -184,8 +184,8 @@ public class MemorialStaffScreen extends Screen {
 
         String hint = MultiblockGuiDraw.truncPx(font,
                 Component.translatable("gui.sakuramemorial.memorial_staff.chain_hint").getString(),
-                Math.round((PANEL_WIDTH - 34) / 0.76f));
-        MultiblockGuiDraw.drawScaled(g, font, hint, panelLeft + 16, panelTop + 62, 0.76f, 0xFFC5B4D8, false);
+                PANEL_WIDTH - 34);
+        g.drawString(font, hint, panelLeft + 16, panelTop + 62, 0xFFC5B4D8, false);
 
         String limitLbl = MultiblockGuiDraw.truncPx(font,
                 Component.translatable(
@@ -193,8 +193,8 @@ public class MemorialStaffScreen extends Screen {
                         MemorialStaffData.MIN_CHAIN_LIMIT,
                         com.sakurarina.sakuramemorial.config.SakuraServerConfig.getToolMaxChainLimit()
                 ).getString(),
-                Math.round((PANEL_WIDTH - 34) / 0.80f));
-        MultiblockGuiDraw.drawScaled(g, font, limitLbl, panelLeft + 16, panelTop + 80, 0.80f, 0xFFF2DE9E, true);
+                PANEL_WIDTH - 34);
+        g.drawString(font, limitLbl, panelLeft + 16, panelTop + 80, 0xFFF2DE9E, true);
     }
 
     @Override

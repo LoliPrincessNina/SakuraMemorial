@@ -66,8 +66,8 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         return reservePopup != null ? reservePopup.getBoundsRect() : null;
     }
 
-    private static final int TRANSFER_PANEL_W = 152;
-    private static final int TRANSFER_PANEL_H = 82;
+    private static final int TRANSFER_PANEL_W = 168;
+    private static final int TRANSFER_PANEL_H = 84;
     private boolean transferPopupOpen = false;
     private int transferPopupX;
     private int transferPopupY;
@@ -144,8 +144,8 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
             transferWhitelistBox.setY(transferPopupY + 20);
         }
         if (transferRateBox != null) {
-            transferRateBox.setX(transferPopupX + 86);
-            transferRateBox.setY(transferPopupY + 39);
+            transferRateBox.setX(transferPopupX + 96);
+            transferRateBox.setY(transferPopupY + 40);
         }
     }
 
@@ -223,7 +223,7 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         addRenderableWidget(transferWhitelistBox);
 
         transferRateBox = new net.minecraft.client.gui.components.EditBox(
-                font, transferPopupX + 86, transferPopupY + 39, TRANSFER_PANEL_W - 92, 14,
+                font, transferPopupX + 96, transferPopupY + 40, TRANSFER_PANEL_W - 102, 14,
                 Component.translatable("gui.sakuramemorial.wonderland.transfer.rate_label"));
         transferRateBox.setMaxLength(5);
         transferRateBox.setFilter(s -> s.isEmpty() || s.chars().allMatch(Character::isDigit));
@@ -328,16 +328,16 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         g.fill(px + 1, py + 1, px + TRANSFER_PANEL_W - 1, py + TRANSFER_PANEL_H - 1, t.panelBgBot());
         g.fill(px + 1, py + 1, px + TRANSFER_PANEL_W - 1, py + 2, t.panelHi());
         g.fill(px + 1, py + TRANSFER_PANEL_H - 2, px + TRANSFER_PANEL_W - 1, py + TRANSFER_PANEL_H - 1, t.panelSh());
-        MultiblockGuiDraw.drawScaled(g, font,
-                Component.translatable("gui.sakuramemorial.wonderland.transfer.title").getString(),
-                px + 6, py + 6, 0.76F, TEXT_DARK, false);
-        MultiblockGuiDraw.drawScaled(g, font,
-                Component.translatable("gui.sakuramemorial.wonderland.transfer.rate_label").getString(),
-                px + 6, py + 43, 0.72F, TEXT_DARK, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font,
+                Component.translatable("gui.sakuramemorial.wonderland.transfer.title").getString(), TRANSFER_PANEL_W - 12),
+                px + 6, py + 6, TEXT_DARK, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font,
+                Component.translatable("gui.sakuramemorial.wonderland.transfer.rate_label").getString(), 88),
+                px + 6, py + 43, TEXT_DARK, false);
         int bx = px + 6;
-        int by = py + 61;
+        int by = py + 62;
         int bw = TRANSFER_PANEL_W - 12;
-        int bh = 15;
+        int bh = 16;
         boolean hov = MultiblockGuiDraw.isInside(mouseX, mouseY, bx, by, bw, bh);
         MultiblockGuiDraw.drawLightButton(g, font, bx, by, bw, bh,
                 Component.translatable("gui.sakuramemorial.wonderland.transfer.btn").getString(),
@@ -353,45 +353,41 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         String formTxt = Component.translatable(formed
                 ? "gui.sakuramemorial.wonderland.status.formed"
                 : "gui.sakuramemorial.wonderland.status.unformed").getString();
-        MultiblockGuiDraw.drawStatusPill(g, font, x + 5, y + 3, 11, formTxt,
+        MultiblockGuiDraw.drawStatusPill(g, font, x + 5, y + 3, 12, formTxt,
                 formed ? 0xFF569E5E : 0xFFA64660,
                 formed ? 0xFF1A3320 : 0xFF381622,
                 formed ? 0xFFB8FF78 : 0xFFFF88A4,
-                formed ? 0xFFD6FFB0 : 0xFFFFB8C8, 0.70F);
+                formed ? 0xFFD6FFB0 : 0xFFFFB8C8, 1.0F);
 
         String netTxt = Component.translatable(online
                 ? "gui.sakuramemorial.spire.net.online"
                 : "gui.sakuramemorial.spire.net.offline").getString();
-        int netW = Math.round(font.width(netTxt) * 0.70F) + 12;
-        MultiblockGuiDraw.drawStatusPill(g, font, x + BODY_W - 5 - netW, y + 3, 11, netTxt,
+        int netW = MultiblockGuiDraw.statusPillWidth(font, netTxt, 1.0F);
+        MultiblockGuiDraw.drawStatusPill(g, font, x + BODY_W - 5 - netW, y + 3, 12, netTxt,
                 online ? 0xFFB05A8A : 0xFF695866,
                 online ? 0xFF381A2C : 0xFF261C24,
                 online ? 0xFFFFA8DC : 0xFF8C7E8A,
-                online ? 0xFFFFD8F0 : 0xFFB5A8B2, 0.70F);
+                online ? 0xFFFFD8F0 : 0xFFB5A8B2, 1.0F);
 
         if (!formed) {
             String msg = menu.getFailureMessage().isEmpty()
                     ? Component.translatable("gui.sakuramemorial.wonderland.unformed_hint").getString()
                     : menu.getFailureMessage();
-            var lines = font.split(Component.literal(msg), Math.round((BODY_W - 14) / 0.74F));
-            g.pose().pushPose();
-            g.pose().scale(0.74F, 0.74F, 1.0F);
+            var lines = font.split(Component.literal(msg), BODY_W - 14);
             for (int i = 0; i < Math.min(2, lines.size()); i++) {
-                g.drawString(font, lines.get(i), Math.round((x + 7) / 0.74F), Math.round((y + 17 + i * 9) / 0.74F), 0xFFFFA6BC, false);
+                g.drawString(font, lines.get(i), x + 7, y + 18 + i * 10, 0xFFFFA6BC, false);
             }
-            g.pose().popPose();
             return;
         }
 
         // Patterns count dynamically bounded between form pill and net pill
-        int formW = Math.round(font.width(formTxt) * 0.70F) + 12;
+        int formW = MultiblockGuiDraw.statusPillWidth(font, formTxt, 1.0F);
         int patLeft = x + 5 + formW + 4;
         int patAvail = Math.max(36, (x + BODY_W - 5 - netW - 4) - patLeft);
         String patStr = Component.translatable("gui.sakuramemorial.wonderland.stat.patterns",
                 menu.getValidPatternCount(), menu.getTotalPatternCapacity(), menu.getPatternUnitCount()).getString();
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, patStr, Math.round(patAvail / 0.68F)),
-                patLeft, y + 5, 0.68F, 0xFFE4FFBA, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, patStr, patAvail),
+                patLeft, y + 5, 0xFFE4FFBA, false);
 
         // 3 Non-Overlapping Tier Pills + Upload Badge
         boolean catActive = menu.isCatalysisActive();
@@ -426,8 +422,8 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF331D2E, 0xFF271523);
         g.fill(x + 1, y + 1, x + 3, y + h - 1, accent);
         MultiblockGuiDraw.drawCenteredScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, txt, Math.round((w - 8) / 0.68F)),
-                x + 3, y, w - 4, h, 0.68F, accent, true);
+                MultiblockGuiDraw.truncPx(font, txt, w - 8),
+                x + 3, y, w - 4, h, 1.0F, accent, true);
     }
 
     private void renderMiddleBand(GuiGraphics g) {
@@ -464,21 +460,21 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
                 : (catOn
                 ? "gui.sakuramemorial.wonderland.catalysis.on"
                 : "gui.sakuramemorial.wonderland.catalysis.off")).getString();
-        MultiblockGuiDraw.drawStatusPill(g, font, x + 6, y + 20, 12,
-                MultiblockGuiDraw.truncPx(font, catState, Math.round(98 / 0.68F)),
+        MultiblockGuiDraw.drawStatusPill(g, font, x + 6, y + 19, 13,
+                MultiblockGuiDraw.truncPx(font, catState, 94),
                 catOn ? 0xFF4CA8C8 : (catDisabled ? 0xFF44363F : 0xFF5D4655),
                 catOn ? 0xFF162D3B : (catDisabled ? 0xFF1E141B : 0xFF281A24),
                 catOn ? 0xFF88F2FF : (catDisabled ? 0xFF6E5E68 : 0xFF8A7A85),
-                catOn ? 0xFFBFF8FF : (catDisabled ? 0xFF968590 : 0xFFC4B2BE), 0.68F);
+                catOn ? 0xFFBFF8FF : (catDisabled ? 0xFF968590 : 0xFFC4B2BE), 1.0F);
 
         String illegalTxt = Component.translatable("gui.sakuramemorial.wonderland.clear_illegal",
                 menu.getIllegalPatternCount()).getString();
         int illColor = menu.getIllegalPatternCount() > 0 ? 0xFFFF7A94 : 0xFFD4C2D0;
-        MultiblockGuiDraw.drawStatusPill(g, font, x + 116, y + 20, 12,
-                MultiblockGuiDraw.truncPx(font, illegalTxt, Math.round(98 / 0.68F)),
+        MultiblockGuiDraw.drawStatusPill(g, font, x + 116, y + 19, 13,
+                MultiblockGuiDraw.truncPx(font, illegalTxt, 94),
                 menu.getIllegalPatternCount() > 0 ? 0xFFCC4A66 : 0xFF5D4655,
                 menu.getIllegalPatternCount() > 0 ? 0xFF3B1520 : 0xFF281A24,
-                illColor, illColor, 0.68F);
+                illColor, illColor, 1.0F);
 
         // 3. Sakura Memorial Byproduct Progress Bar (hidden when configured amount <= 0)
         long bypAmt = com.sakurarina.sakuramemorial.config.SakuraServerConfig.getWonderlandByproductSakuraAmount();
@@ -490,8 +486,8 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
                     menu.getCraftAccumulator(),
                     bypInterval,
                     AstralSpireEnergyFormat.formatLong(bypAmt)).getString();
-            MultiblockGuiDraw.drawGlossyBar(g, font, x + 6, y + 35, ENERGY_BAR_W, 12,
-                    bypRatio, 0xFF7D4B68, 0xFF1A0F18, 0xFFFFB2DE, 0xFF9C4B86, byproductTxt, 0.68F);
+            MultiblockGuiDraw.drawGlossyBar(g, font, x + 6, y + 35, ENERGY_BAR_W, 13,
+                    bypRatio, 0xFF7D4B68, 0xFF1A0F18, 0xFFFFB2DE, 0xFF9C4B86, byproductTxt, 1.0F);
         }
 
         // 4. Quick-Deposit Pattern Shrine header & "+" prompt inside empty slot
@@ -511,25 +507,21 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
         List<SyncSakuraWonderlandGuiPayload.TaskEntry> tasks = menu.getActiveTasks();
         String header = Component.translatable("gui.sakuramemorial.wonderland.tasks.header",
                 menu.getActiveThreadCount()).getString();
-        MultiblockGuiDraw.drawScaled(g, font, header, x + 6, y + 3, 0.74F, 0xFFD8FF9E, true);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, header, BODY_W - 12), x + 6, y + 3, 0xFFD8FF9E, true);
         if (menu.isTransferInProgress()) {
             int done = menu.getTransferDone();
             int total = Math.max(1, menu.getTransferTotal());
             String pct = String.format(Locale.ROOT, "%.2f", Math.min(100.0, done * 100.0 / total));
             String prog = Component.translatable("gui.sakuramemorial.wonderland.transfer.progress",
                     done, total, pct).getString();
-            int pw = Math.round(font.width(prog) * 0.68F);
-            MultiblockGuiDraw.drawScaled(g, font, prog, x + BODY_W - 6 - pw, y + 3, 0.68F, 0xFFFFB2E0, true);
+            int pw = font.width(prog);
+            g.drawString(font, prog, x + BODY_W - 6 - pw, y + 3, 0xFFFFB2E0, true);
         }
 
         int listTop = topPos + LIST_TOP_Y;
         if (tasks.isEmpty()) {
             Component idle = Component.translatable("gui.sakuramemorial.wonderland.tasks.idle");
-            g.pose().pushPose();
-            g.pose().scale(0.74F, 0.74F, 1.0F);
-            g.drawWordWrap(font, idle, Math.round((x + 10) / 0.74F), Math.round((listTop + 10) / 0.74F),
-                    Math.round((BODY_W - 20) / 0.74F), 0xFFB8A2B2);
-            g.pose().popPose();
+            g.drawWordWrap(font, idle, x + 10, listTop + 8, BODY_W - 20, 0xFFB8A2B2);
             return;
         }
 
@@ -562,14 +554,14 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
             String rightTxt = task.waitingOutput()
                     ? Component.translatable("gui.sakuramemorial.pantheon.tasks.blocked_ae").getString()
                     : ((task.catalyzed() ? "❄ " : "") + Math.round(frac * 100.0F) + "%");
-            int rw = Math.round(font.width(rightTxt) * 0.72F);
-            MultiblockGuiDraw.drawScaled(g, font, rightTxt, x + BODY_W - 14 - rw, ry + 5, 0.72F,
+            int rw = font.width(rightTxt);
+            g.drawString(font, rightTxt, x + BODY_W - 14 - rw, ry + 5,
                     task.waitingOutput() ? 0xFFFF7A94 : (task.catalyzed() ? 0xFF88F2FF : 0xFFD2FF9A), true);
 
             String label = task.displayName() + " ×" + task.parallelCountStr();
-            int maxPx = Math.max(40, Math.round(((x + BODY_W - 20 - rw) - (x + 25)) / 0.74F));
-            MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, label, maxPx),
-                    x + 25, ry + 5, 0.74F, 0xFFFFF8FC, false);
+            int maxPx = Math.max(40, (x + BODY_W - 20 - rw) - (x + 25));
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, label, maxPx),
+                    x + 25, ry + 5, 0xFFFFF8FC, false);
         }
 
         MultiblockGuiDraw.drawScrollbar(g, leftPos + 280, listTop, visibleRows * (ROW_H + 1) - 1,
@@ -739,8 +731,7 @@ public class SakuraWonderlandCoreScreen extends AbstractContainerScreen<SakuraWo
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, titleLabelX, titleLabelY, TEXT_DARK, false);
-        MultiblockGuiDraw.drawScaled(g, font, playerInventoryTitle.getString(),
-                inventoryLabelX, playerInvY - 7, 0.72F, TEXT_DARK, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, playerInvY - 9, TEXT_DARK, false);
     }
 
     @Override

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "sakuramemorial:block/mnemosyne_athenaeum_chandelier"
-  }
-}

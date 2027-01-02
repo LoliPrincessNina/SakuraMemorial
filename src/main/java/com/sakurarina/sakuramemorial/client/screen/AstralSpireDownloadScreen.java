@@ -319,11 +319,11 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
                 + " / " + Component.translatable("gui.sakuramemorial.spire.download.chem").getString();
 
         MultiblockGuiDraw.drawDarkButton(g, font, leftPos + TAB0_X, topPos + TAB0_Y, TAB0_W, TAB_H,
-                MultiblockGuiDraw.truncPx(font, coolTabLbl, Math.round((TAB0_W - 8) / 0.72F)),
+                MultiblockGuiDraw.truncPx(font, coolTabLbl, TAB0_W - 8),
                 MultiblockGuiDraw.isInside(mouseX, mouseY, leftPos + TAB0_X, topPos + TAB0_Y, TAB0_W, TAB_H),
                 activeTab == TAB_COOLANT, 0xFF6EE4FF, activeTab == TAB_COOLANT ? 0xFFB8F8FF : 0xFFC8BEDB);
         MultiblockGuiDraw.drawDarkButton(g, font, leftPos + TAB1_X, topPos + TAB1_Y, TAB1_W, TAB_H,
-                MultiblockGuiDraw.truncPx(font, fuelTabLbl, Math.round((TAB1_W - 8) / 0.72F)),
+                MultiblockGuiDraw.truncPx(font, fuelTabLbl, TAB1_W - 8),
                 MultiblockGuiDraw.isInside(mouseX, mouseY, leftPos + TAB1_X, topPos + TAB1_Y, TAB1_W, TAB_H),
                 activeTab == TAB_FUEL, 0xFFFFB266, activeTab == TAB_FUEL ? 0xFFFFE4B5 : 0xFFC8BEDB);
 
@@ -434,9 +434,8 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
         }
         int rightEdge = canSelect ? (selX + selW - 8) : (leftPos + 165);
         int maxTextPx = Math.max(36, rightEdge - textStartX);
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, displayName, Math.round(maxTextPx / 0.68F)),
-                textStartX, y + 5, 0.68F, effectiveOn ? 0xFFF2EEFF : 0xFF9890AC, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, displayName, maxTextPx),
+                textStartX, y + 5, effectiveOn ? 0xFFF2EEFF : 0xFF9890AC, false);
         if (canSelect) {
             MultiblockGuiDraw.drawScaled(g, font, "▾", selX + selW - 7, y + 5, 0.70F, hovSel ? accent : 0xFFAFA4C8, false);
         }
@@ -506,9 +505,9 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
                 }
             }
         }
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.spire.download.fluid_hint").getString(), Math.round(48 / 0.62F)),
-                leftPos + 212, topPos + FUEL_FLUID_Y + 12, 0.62F, 0xFF9FB8D4, false);
+        g.drawString(font,
+                MultiblockGuiDraw.truncPx(font, Component.translatable("gui.sakuramemorial.spire.download.fluid_hint").getString(), 48),
+                leftPos + 212, topPos + FUEL_FLUID_Y + 12, 0xFF9FB8D4, false);
 
         // 3. Chemical Fuel Card
         boolean chemReady = menu.isMekLoaded() && menu.isAppMekLoaded();
@@ -526,8 +525,8 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
         String chemHint = Component.translatable(chemReady
                 ? "gui.sakuramemorial.spire.download.chem_hint"
                 : "gui.sakuramemorial.spire.download.chem_missing").getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, chemHint, Math.round(48 / 0.62F)),
-                leftPos + 212, topPos + FUEL_CHEM_Y + 12, 0.62F, chemReady ? 0xFFC2A8D8 : 0xFFFF8894, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, chemHint, 48),
+                leftPos + 212, topPos + FUEL_CHEM_Y + 12, chemReady ? 0xFFC2A8D8 : 0xFFFF8894, false);
     }
 
     private void drawFuelCardShell(GuiGraphics g, int relY, String label, boolean on, int accent, String unit) {
@@ -574,8 +573,7 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         String clippedTitle = MultiblockGuiDraw.truncPx(font, title.getString(), 170);
         g.drawString(font, clippedTitle, titleLabelX, titleLabelY, AE_TEXT_COLOR, false);
-        MultiblockGuiDraw.drawScaled(g, font, playerInventoryTitle.getString(),
-                inventoryLabelX, AstralSpireDownloadMenu.PLAYER_INV_Y - 7, 0.72F, AE_TEXT_COLOR, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, AstralSpireDownloadMenu.PLAYER_INV_Y - 9, AE_TEXT_COLOR, false);
     }
 
     @Override
@@ -872,9 +870,8 @@ public class AstralSpireDownloadScreen extends AbstractContainerScreen<AstralSpi
                 }
                 String rowText = (isSel ? "▶ " : "") + spName + " " + sp.multiplierLabel();
                 int maxPx = Math.max(40, (popX + popW - 4) - tx);
-                MultiblockGuiDraw.drawScaled(g, font,
-                        MultiblockGuiDraw.truncPx(font, rowText, Math.round(maxPx / 0.68F)),
-                        tx, ry + 4, 0.68F,
+                g.drawString(font, MultiblockGuiDraw.truncPx(font, rowText, maxPx),
+                        tx, ry + 4,
                         isSel ? 0xFF72FFAA : (sp.isChemical() ? 0xFFE2B8FF : 0xFFF2EEFF), false);
             }
         }

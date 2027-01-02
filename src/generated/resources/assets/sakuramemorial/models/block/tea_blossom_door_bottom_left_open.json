@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "sakuramemorial:block/tea_blossom_door_bottom",
+    "top": "sakuramemorial:block/tea_blossom_door_top"
+  }
+}

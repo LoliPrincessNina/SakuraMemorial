@@ -1012,6 +1012,87 @@ public class ModBlocks {
                         () -> new TrapDoorBlock(ModBlockSetTypes.TUMTUM, tumtumWoodProperties().noOcclusion()),
                         SakuraNameStyle.WONDERLAND_BARRIER, false);
 
+        public static final DeferredBlock<RotatedPillarBlock> STRIPPED_TEA_BLOSSOM_LOG = registerBlock(
+                        "stripped_tea_blossom_log",
+                        () -> new RotatedPillarBlock(teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<RotatedPillarBlock> STRIPPED_TEA_BLOSSOM_WOOD = registerBlock(
+                        "stripped_tea_blossom_wood",
+                        () -> new RotatedPillarBlock(teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<RotatedPillarBlock> TEA_BLOSSOM_LOG = registerBlock(
+                        "tea_blossom_log",
+                        () -> new RotatedPillarBlock(teaBlossomWoodProperties()) {
+                                @Override
+                                public net.minecraft.world.level.block.state.BlockState getToolModifiedState(
+                                                net.minecraft.world.level.block.state.BlockState state,
+                                                net.minecraft.world.item.context.UseOnContext context,
+                                                net.neoforged.neoforge.common.ItemAbility itemAbility,
+                                                boolean simulate) {
+                                        if (itemAbility == net.neoforged.neoforge.common.ItemAbilities.AXE_STRIP) {
+                                                return STRIPPED_TEA_BLOSSOM_LOG.get().defaultBlockState()
+                                                                .setValue(AXIS, state.getValue(AXIS));
+                                        }
+                                        return super.getToolModifiedState(state, context, itemAbility, simulate);
+                                }
+                        },
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<RotatedPillarBlock> TEA_BLOSSOM_WOOD = registerBlock(
+                        "tea_blossom_wood",
+                        () -> new RotatedPillarBlock(teaBlossomWoodProperties()) {
+                                @Override
+                                public net.minecraft.world.level.block.state.BlockState getToolModifiedState(
+                                                net.minecraft.world.level.block.state.BlockState state,
+                                                net.minecraft.world.item.context.UseOnContext context,
+                                                net.neoforged.neoforge.common.ItemAbility itemAbility,
+                                                boolean simulate) {
+                                        if (itemAbility == net.neoforged.neoforge.common.ItemAbilities.AXE_STRIP) {
+                                                return STRIPPED_TEA_BLOSSOM_WOOD.get().defaultBlockState()
+                                                                .setValue(AXIS, state.getValue(AXIS));
+                                        }
+                                        return super.getToolModifiedState(state, context, itemAbility, simulate);
+                                }
+                        },
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<Block> TEA_BLOSSOM_PLANKS = registerBlock(
+                        "tea_blossom_planks",
+                        () -> new Block(teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<StairBlock> TEA_BLOSSOM_STAIRS = registerBlock(
+                        "tea_blossom_stairs",
+                        () -> new StairBlock(TEA_BLOSSOM_PLANKS.get().defaultBlockState(), teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<SlabBlock> TEA_BLOSSOM_SLAB = registerBlock(
+                        "tea_blossom_slab",
+                        () -> new SlabBlock(teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<FenceBlock> TEA_BLOSSOM_FENCE = registerBlock(
+                        "tea_blossom_fence",
+                        () -> new FenceBlock(teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<FenceGateBlock> TEA_BLOSSOM_FENCE_GATE = registerBlock(
+                        "tea_blossom_fence_gate",
+                        () -> new FenceGateBlock(ModBlockSetTypes.TEA_BLOSSOM_WOOD, teaBlossomWoodProperties()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<DoorBlock> TEA_BLOSSOM_DOOR = registerBlock(
+                        "tea_blossom_door",
+                        () -> new DoorBlock(ModBlockSetTypes.TEA_BLOSSOM, teaBlossomWoodProperties().noOcclusion()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
+        public static final DeferredBlock<TrapDoorBlock> TEA_BLOSSOM_TRAPDOOR = registerBlock(
+                        "tea_blossom_trapdoor",
+                        () -> new TrapDoorBlock(ModBlockSetTypes.TEA_BLOSSOM, teaBlossomWoodProperties().noOcclusion()),
+                        SakuraNameStyle.WONDERLAND_CORE, false);
+
         public static final DeferredBlock<net.minecraft.world.level.block.LeavesBlock> TUMTUM_LEAVES = registerBlock(
                         "tumtum_leaves",
                         () -> new net.minecraft.world.level.block.LeavesBlock(BlockBehaviour.Properties.of()
@@ -1403,6 +1484,13 @@ public class ModBlocks {
                                 .strength(2.0F, 3.0F)
                                 .sound(SoundType.WOOD)
                                 .mapColor(MapColor.COLOR_PURPLE);
+        }
+
+        private static BlockBehaviour.Properties teaBlossomWoodProperties() {
+                return BlockBehaviour.Properties.of()
+                                .strength(2.0F, 3.0F)
+                                .sound(SoundType.WOOD)
+                                .mapColor(MapColor.TERRACOTTA_PINK);
         }
 
         private static BlockBehaviour.Properties chessTileProperties(MapColor color) {

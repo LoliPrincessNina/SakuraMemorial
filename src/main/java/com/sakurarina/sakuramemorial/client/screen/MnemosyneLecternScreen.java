@@ -701,9 +701,8 @@ public class MnemosyneLecternScreen extends MEStorageScreen<MnemosyneLecternMenu
                     : patAmtKey.formatAmount(val, AmountFormat.FULL));
             prevColor = 0xFF1F6E43;
         }
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, preview, Math.round((PAT_POPUP_W - 14) / 0.68F)),
-                px + 6, py + 58, 0.68F, prevColor, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, preview, PAT_POPUP_W - 14),
+                px + 6, py + 58, prevColor, false);
 
         // Bottom negative step row (-1, -10, -16, -32, -64, -100, -1000)
         int negY = py + 69;
@@ -1121,9 +1120,8 @@ public class MnemosyneLecternScreen extends MEStorageScreen<MnemosyneLecternMenu
         int searchLeftRel = aeSearchField != null ? (aeSearchField.getX() - offsetX)
                 : (activeWidth.cols() >= 12 ? 96 : 80);
         int maxTitlePx = Math.max(40, searchLeftRel - 14);
-        float titleScale = 0.82f;
-        String fitTitle = MultiblockGuiDraw.truncPx(font, rawTitle, Math.round(maxTitlePx / titleScale));
-        MultiblockGuiDraw.drawScaled(g, font, fitTitle, offsetX + 8, offsetY + 6, titleScale, THEME.textDark(), false);
+        String fitTitle = MultiblockGuiDraw.truncPx(font, rawTitle, maxTitlePx);
+        g.drawString(font, fitTitle, offsetX + 8, offsetY + 6, THEME.textDark(), false);
 
         // 3. Top 14-Tab Mode Ribbon
         drawTabRibbon(g, offsetX, offsetY, mouseX, mouseY);
@@ -3787,9 +3785,8 @@ public class MnemosyneLecternScreen extends MEStorageScreen<MnemosyneLecternMenu
         Component hint = Component.translatable(isAdvAe
                 ? "gui.sakuramemorial.lectern.conv.popup.adv_ae_hint"
                 : "gui.sakuramemorial.lectern.conv.popup.ae2lt_hint");
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, hint.getString(), Math.round((ADDON_POPUP_W - 12) / 0.72F)),
-                px + 6, py + 17, 0.72F, 0xFFC8B0DE, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, hint.getString(), ADDON_POPUP_W - 12),
+                px + 6, py + 17, 0xFFC8B0DE, false);
 
         // Input grid (max 18 visible: 9x2)
         int inY = py + 30;

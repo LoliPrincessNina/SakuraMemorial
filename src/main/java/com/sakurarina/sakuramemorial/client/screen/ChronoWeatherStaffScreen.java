@@ -160,30 +160,14 @@ public class ChronoWeatherStaffScreen extends Screen {
                 ? Component.translatable("message.sakuramemorial.wonderland.celestial_fixed_time")
                 : Component.translatable("gui.sakuramemorial.celestial.hint");
         int footerCol = fixedTime ? 0xFFFFD860 : 0xFFE6C8DA;
-        int maxTextW = PANEL_W - 32;
+        int maxTextW = PANEL_W - 28;
         List<FormattedCharSequence> lines = font.split(footer, maxTextW);
-        if (lines.size() <= 2) {
-            int lineH = 10;
-            int startY = y + 126 + (30 - lines.size() * lineH) / 2 + 1;
-            for (int i = 0; i < lines.size(); i++) {
-                int lw = font.width(lines.get(i));
-                g.drawString(font, lines.get(i), x + (PANEL_W - lw) / 2, startY + i * lineH, footerCol, false);
-            }
-        } else {
-            float scale = 0.85F;
-            List<FormattedCharSequence> scaledLines = font.split(footer, Math.round(maxTextW / scale));
-            int show = Math.min(2, scaledLines.size());
-            int lineH = Math.round(10 * scale);
-            int startY = y + 126 + (30 - show * lineH) / 2 + 1;
-            g.pose().pushPose();
-            g.pose().scale(scale, scale, 1.0F);
-            for (int i = 0; i < show; i++) {
-                int lw = font.width(scaledLines.get(i));
-                int dx = Math.round((x + PANEL_W / 2.0F) / scale) - lw / 2;
-                int dy = Math.round((startY + i * lineH) / scale);
-                g.drawString(font, scaledLines.get(i), dx, dy, footerCol, false);
-            }
-            g.pose().popPose();
+        int show = Math.min(3, lines.size());
+        int lineH = show <= 2 ? 10 : 9;
+        int startY = y + 126 + Math.max(1, (30 - show * lineH) / 2);
+        for (int i = 0; i < show; i++) {
+            int lw = font.width(lines.get(i));
+            g.drawString(font, lines.get(i), x + (PANEL_W - lw) / 2, startY + i * lineH, footerCol, false);
         }
 
         if (tooltip != null) {

@@ -1,6 +1,8 @@
 package com.sakurarina.sakuramemorial.block.entity;
 
 import appeng.api.config.Actionable;
+import appeng.api.config.LockCraftingMode;
+import appeng.api.config.Settings;
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.inventories.InternalInventory;
@@ -39,6 +41,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -109,6 +114,7 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
     private int masterPartSide = -1;
     private String masterCachedName = "";
 
+    private boolean followMasterSettings = true;
     private boolean blockingMode = false;
     private LockMode lockMode = LockMode.NONE;
     private int priority = 0;
@@ -131,6 +137,7 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
                 case 5 -> lockMode.ordinal();
                 case 6 -> priority & 0xFFFF;
                 case 7 -> (priority >>> 16) & 0xFFFF;
+                case 8 -> followMasterSettings ? 1 : 0;
                 default -> 0;
             };
         }
@@ -142,13 +149,14 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
                 case 5 -> lockMode = LockMode.byOrdinal(value);
                 case 6 -> priority = (priority & 0xFFFF0000) | (value & 0xFFFF);
                 case 7 -> priority = ((value & 0xFFFF) << 16) | (priority & 0xFFFF);
+                case 8 -> followMasterSettings = value != 0;
                 default -> {}
             }
         }
 
         @Override
         public int getCount() {
-            return 8;
+            return 9;
         }
     };
 
@@ -193,6 +201,14 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         return masterCachedName;
     }
 
+    public boolean isFollowMasterSettings() {
+        return followMasterSettings;
+    }
+
+    public boolean isBoundTo(GlobalPos pos, int partSide) {
+        return this.masterPos != null && this.masterPos.equals(pos) && this.masterPartSide == partSide;
+    }
+
     public boolean isMasterValid() {
         return masterValid;
     }
@@ -208,6 +224,7 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         this.lastFingerprint = 0;
         syncMirroredPatterns();
         setChanged();
+        syncToClients();
     }
 
     public void unbindMaster() {
@@ -218,15 +235,27 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         this.cachedPatterns = List.of();
         this.lastFingerprint = 0;
         ICraftingProvider.requestUpdate(mainNode);
+        updateOnlineState();
+        setChanged();
+        syncToClients();
+    }
+
+    public void toggleFollowMasterSettings() {
+        this.followMasterSettings = !this.followMasterSettings;
+        if (this.followMasterSettings) {
+            syncMirroredPatterns();
+        }
         setChanged();
     }
 
     public void toggleBlockingMode() {
+        this.followMasterSettings = false;
         this.blockingMode = !this.blockingMode;
         setChanged();
     }
 
     public void cycleLockMode() {
+        this.followMasterSettings = false;
         this.lockMode = this.lockMode.next();
         if (this.lockMode != LockMode.UNTIL_RETURNED) {
             this.expectedOutputs.clear();
@@ -235,16 +264,24 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
     }
 
     public void setPriority(int priority) {
+        this.followMasterSettings = false;
         this.priority = priority;
         ICraftingProvider.requestUpdate(mainNode);
         setChanged();
     }
 
     public void adjustPriority(int delta) {
+        this.followMasterSettings = false;
         long next = (long) this.priority + (long) delta;
         this.priority = (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, next));
         ICraftingProvider.requestUpdate(mainNode);
         setChanged();
+    }
+
+    private void syncToClients() {
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
     }
 
     public boolean isNetworkOnline() {
@@ -287,45 +324,62 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         }
     }
 
-    @Nullable
-    private PatternContainer resolveValidMaster() {
+    private enum MasterLookupStatus {
+        VALID,
+        PAUSED,
+        DESTROYED
+    }
+
+    private record MasterLookup(MasterLookupStatus status, @Nullable PatternContainer container) {}
+
+    private MasterLookup lookupMaster() {
         if (!(level instanceof ServerLevel sl) || masterPos == null || !isNetworkOnline()) {
-            return null;
+            return new MasterLookup(MasterLookupStatus.PAUSED, null);
         }
         IGrid myGrid = mainNode.getGrid();
         if (myGrid == null) {
-            return null;
+            return new MasterLookup(MasterLookupStatus.PAUSED, null);
         }
         ServerLevel targetLevel = sl.getServer().getLevel(masterPos.dimension());
         BlockPos tPos = masterPos.pos();
-        // Strict loaded-chunk check (never force-load chunks)
+        // Strict loaded-chunk check (never force-load chunks — pause syncing when master chunk is unloaded)
         if (targetLevel == null
                 || !targetLevel.isInWorldBounds(tPos)
                 || !targetLevel.isLoaded(tPos)
                 || !targetLevel.shouldTickBlocksAt(tPos)) {
-            return null;
+            return new MasterLookup(MasterLookupStatus.PAUSED, null);
         }
         BlockEntity be = targetLevel.getBlockEntity(tPos);
         if (be == null || be.isRemoved() || be instanceof LookingGlassPatternProviderBlockEntity) {
-            return null;
+            // Master chunk is loaded & ticking, yet master block is gone -> auto-unbind (EAE Plus behavior)
+            return new MasterLookup(MasterLookupStatus.DESTROYED, null);
         }
         if (masterPartSide >= 0 && be instanceof IPartHost partHost) {
             Direction side = Direction.from3DDataValue(masterPartSide);
             IPart part = partHost.getPart(side);
-            if (part instanceof PatternContainer pc && pc.getGrid() == myGrid) {
-                return pc;
+            if (!(part instanceof PatternContainer pc)) {
+                return new MasterLookup(MasterLookupStatus.DESTROYED, null);
             }
-            return null;
+            return pc.getGrid() == myGrid
+                    ? new MasterLookup(MasterLookupStatus.VALID, pc)
+                    : new MasterLookup(MasterLookupStatus.PAUSED, null);
         }
-        if (be instanceof PatternContainer pc && pc.getGrid() == myGrid) {
-            return pc;
+        if (be instanceof PatternContainer pc) {
+            return pc.getGrid() == myGrid
+                    ? new MasterLookup(MasterLookupStatus.VALID, pc)
+                    : new MasterLookup(MasterLookupStatus.PAUSED, null);
         }
-        return null;
+        return new MasterLookup(MasterLookupStatus.DESTROYED, null);
     }
 
     private void syncMirroredPatterns() {
         if (level == null || level.isClientSide) return;
-        PatternContainer master = resolveValidMaster();
+        MasterLookup lookup = lookupMaster();
+        if (lookup.status() == MasterLookupStatus.DESTROYED) {
+            unbindMaster();
+            return;
+        }
+        PatternContainer master = lookup.container();
         if (master == null) {
             if (masterValid || !cachedPatterns.isEmpty()) {
                 masterValid = false;
@@ -336,9 +390,15 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
             }
             return;
         }
+
+        boolean priorityChanged = false;
+        if (followMasterSettings) {
+            priorityChanged = syncSettingsFromMaster(master);
+        }
+
         List<IPatternDetails> fetched = extractPatternsFromMaster(master);
         int fp = computeFingerprint(fetched);
-        boolean changed = !masterValid || fp != lastFingerprint;
+        boolean changed = !masterValid || fp != lastFingerprint || priorityChanged;
         masterValid = true;
         if (changed) {
             cachedPatterns = List.copyOf(fetched);
@@ -346,6 +406,41 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
             ICraftingProvider.requestUpdate(mainNode);
             updateOnlineState();
         }
+    }
+
+    private boolean syncSettingsFromMaster(PatternContainer master) {
+        boolean nextBlocking = this.blockingMode;
+        LockMode nextLock = this.lockMode;
+        int nextPriority = this.priority;
+
+        if (master instanceof SakuraMemorialPatternProviderBlockEntity sm) {
+            nextBlocking = sm.isBlockingMode();
+            nextLock = sm.getLockMode();
+            nextPriority = sm.getPriority();
+        } else if (master instanceof PatternProviderLogicHost lh) {
+            var logic = lh.getLogic();
+            nextBlocking = logic.isBlocking();
+            nextPriority = logic.getPriority();
+            LockCraftingMode aeLock = logic.getConfigManager().getSetting(Settings.LOCK_CRAFTING_MODE);
+            nextLock = switch (aeLock) {
+                case LOCK_UNTIL_RESULT -> LockMode.UNTIL_RETURNED;
+                case LOCK_WHILE_LOW, LOCK_UNTIL_PULSE -> LockMode.UNTIL_REDSTONE_HIGH;
+                case LOCK_WHILE_HIGH -> LockMode.UNTIL_REDSTONE_LOW;
+                default -> LockMode.NONE;
+            };
+        }
+
+        boolean prioChanged = nextPriority != this.priority;
+        if (nextBlocking != this.blockingMode || nextLock != this.lockMode || prioChanged) {
+            this.blockingMode = nextBlocking;
+            this.lockMode = nextLock;
+            if (this.lockMode != LockMode.UNTIL_RETURNED) {
+                this.expectedOutputs.clear();
+            }
+            this.priority = nextPriority;
+            setChanged();
+        }
+        return prioChanged;
     }
 
     private List<IPatternDetails> extractPatternsFromMaster(PatternContainer master) {
@@ -582,6 +677,7 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
             tag.putInt("MasterSide", masterPartSide);
             tag.putString("MasterName", masterCachedName);
         }
+        tag.putBoolean("FollowMaster", followMasterSettings);
         tag.putBoolean("BlockingMode", blockingMode);
         tag.putInt("LockMode", lockMode.ordinal());
         tag.putInt("Priority", priority);
@@ -614,6 +710,7 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
             masterPartSide = -1;
             masterCachedName = "";
         }
+        followMasterSettings = !tag.contains("FollowMaster") || tag.getBoolean("FollowMaster");
         blockingMode = tag.getBoolean("BlockingMode");
         lockMode = LockMode.byOrdinal(tag.getInt("LockMode"));
         priority = tag.getInt("Priority");
@@ -629,6 +726,25 @@ public class LookingGlassPatternProviderBlockEntity extends BlockEntity
         if (tag.contains("ReturnInv")) {
             returnInv.readFromChildTag(tag, "ReturnInv", registries);
         }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        if (masterPos != null) {
+            tag.putString("MasterDim", masterPos.dimension().location().toString());
+            tag.putLong("MasterPos", masterPos.pos().asLong());
+            tag.putInt("MasterSide", masterPartSide);
+            tag.putString("MasterName", masterCachedName);
+        }
+        tag.putBoolean("FollowMaster", followMasterSettings);
+        return tag;
+    }
+
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     private final class ReturnMeStorage implements MEStorage {

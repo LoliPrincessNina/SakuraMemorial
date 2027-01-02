@@ -681,9 +681,8 @@ public class SakuraMemorialInterfaceScreen extends AbstractContainerScreen<Sakur
                     : String.format(Locale.ROOT, "%,d", val) + (isFluid ? " mB" : ""));
             prevColor = 0xFF1F6E43;
         }
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, preview, Math.round((POPUP_W - 14) / 0.68F)),
-                px + 6, py + 58, 0.68F, prevColor, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, preview, POPUP_W - 14),
+                px + 6, py + 58, prevColor, false);
 
         int negY = py + 69;
         for (int i = 0; i < stepLabels.length; i++) {

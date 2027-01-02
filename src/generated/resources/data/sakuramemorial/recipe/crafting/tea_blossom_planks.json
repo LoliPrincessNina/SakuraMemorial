@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "sakuramemorial:tea_blossom_log"
+      },
+      {
+        "item": "sakuramemorial:stripped_tea_blossom_log"
+      },
+      {
+        "item": "sakuramemorial:tea_blossom_wood"
+      },
+      {
+        "item": "sakuramemorial:stripped_tea_blossom_wood"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "sakuramemorial:tea_blossom_planks"
+  }
+}

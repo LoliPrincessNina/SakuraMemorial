@@ -6491,10 +6491,6 @@ public class ModLanguageProvider extends LanguageProvider {
                 "The Nether", "地獄", "下界");
         addTri("tooltip.sakuramemorial.env_card.dim.the_end", zhCn, zhTw,
                 "The End", "終界", "末地");
-        addTri("jei.sakuramemorial.info.environment_cards", zhCn, zhTw,
-                "Hold and Right-Click anywhere to sample the current Biome, Dimension, or Y-level (Sneak + Right-Click to clear). Place sampled cards inside the Sakura Starbreaker's 4×4 input grid (unconsumed) to satisfy ME Annihilation Plane and Star Sea Calculation Mainframe environmental conditions remotely.",
-                "手持右鍵即可讀取目前位置的群系、維度或 Y 軸高度（潛行右鍵清除記錄）。將已讀取的卡片放入繁櫻碎星儀的 4×4 輸入區（不消耗），即可就地視為滿足 ME 破壞面板與星海解算主樓的對應環境條件！",
-                "手持右键即可读取当前位置的群系、维度或 Y 轴高度（潜行右键清除记录）。将已读取的卡片放入繁樱碎星仪的 4×4 输入区（不消耗），即可就地视为满足 ME 破坏面板与星海解算主楼的对应环境条件！");
         addTri("gui.sakuramemorial.jei.annihilation.env_card_hint", zhCn, zhTw,
                 "Sakura Starbreaker: place sampled Biome / Height / Dimension Cards in input grid to satisfy remotely",
                 "繁櫻碎星儀：可於輸入區放入已讀取的群系卡／高度卡／維度卡替代環境條件",
@@ -6691,6 +6687,17 @@ public class ModLanguageProvider extends LanguageProvider {
         addTri("block.sakuramemorial.tumtum_fence_gate", zhCn, zhTw, "Tumtum Fence Gate", "奇想木柵欄門", "奇想木栅栏门");
         addTri("block.sakuramemorial.tumtum_door", zhCn, zhTw, "Tumtum Door", "奇想木門", "奇想木门");
         addTri("block.sakuramemorial.tumtum_trapdoor", zhCn, zhTw, "Tumtum Trapdoor", "奇想木地板門", "奇想木活板门");
+        addTri("block.sakuramemorial.tea_blossom_log", zhCn, zhTw, "Tea-Blossom Log", "茶香木原木", "茶香木原木");
+        addTri("block.sakuramemorial.stripped_tea_blossom_log", zhCn, zhTw, "Stripped Tea-Blossom Log", "去皮茶香木原木", "去皮茶香木原木");
+        addTri("block.sakuramemorial.tea_blossom_wood", zhCn, zhTw, "Tea-Blossom Wood", "茶香木", "茶香木");
+        addTri("block.sakuramemorial.stripped_tea_blossom_wood", zhCn, zhTw, "Stripped Tea-Blossom Wood", "去皮茶香木", "去皮茶香木");
+        addTri("block.sakuramemorial.tea_blossom_planks", zhCn, zhTw, "Tea-Blossom Planks", "茶香木材", "茶香木板");
+        addTri("block.sakuramemorial.tea_blossom_stairs", zhCn, zhTw, "Tea-Blossom Stairs", "茶香木階梯", "茶香木楼梯");
+        addTri("block.sakuramemorial.tea_blossom_slab", zhCn, zhTw, "Tea-Blossom Slab", "茶香木半磚", "茶香木台阶");
+        addTri("block.sakuramemorial.tea_blossom_fence", zhCn, zhTw, "Tea-Blossom Fence", "茶香木柵欄", "茶香木栅栏");
+        addTri("block.sakuramemorial.tea_blossom_fence_gate", zhCn, zhTw, "Tea-Blossom Fence Gate", "茶香木柵欄門", "茶香木栅栏门");
+        addTri("block.sakuramemorial.tea_blossom_door", zhCn, zhTw, "Tea-Blossom Door", "茶香木門", "茶香木门");
+        addTri("block.sakuramemorial.tea_blossom_trapdoor", zhCn, zhTw, "Tea-Blossom Trapdoor", "茶香木地板門", "茶香木活板门");
         addTri("block.sakuramemorial.tumtum_leaves", zhCn, zhTw, "Tumtum Leaves", "奇想木樹葉", "奇想木树叶");
         addTri("block.sakuramemorial.tea_blossom_leaves", zhCn, zhTw, "Tea-Blossom Leaves", "茶香花葉", "茶香花叶");
         addTri("block.sakuramemorial.tumtum_sapling", zhCn, zhTw, "Tumtum Sapling", "奇想木樹苗", "奇想木树苗");
@@ -7280,11 +7287,23 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Chrono-Weather Watch Staff", "白兔天象懷錶杖", "白兔天象怀表杖");
 
         addTri("tooltip.sakuramemorial.looking_glass_binding_mirror", zhCn, zhTw,
-                "Shift + Right-Click any Pattern Provider to record; Right-Click a Looking-Glass Pattern Provider to mirror it.",
-                "潛行右鍵任意樣板供應器記錄目標；右鍵鏡像樣板供應器進行綁定。",
-                "潜行右键任意样板供应器记录目标；右键镜像样板供应器进行绑定。");
+                "Shift+R-Click master Pattern Provider to select; R-Click mirror to bind/unbind; R-Click air to toggle Area Mode (32x32x32).",
+                "潛行右鍵母體樣板供應器記錄目標；右鍵鏡像進行綁定／解綁；右鍵空氣切換區域批次綁定（32×32×32）。",
+                "潜行右键母体样板供应器记录目标；右键镜像进行绑定／解绑；右键空气切换区域批量绑定（32×32×32）。");
         addTri("tooltip.sakuramemorial.looking_glass_binding_mirror.target", zhCn, zhTw,
                 "Recorded: %s (%s, %s, %s)", "已記錄：%s (%s, %s, %s)", "已记录：%s (%s, %s, %s)");
+        addTri("tooltip.sakuramemorial.looking_glass_binding_mirror.mode_single", zhCn, zhTw,
+                "Mode: Single Bind (Right-click air for Area Mode)",
+                "模式：單個綁定（右鍵空氣切換為區域批次模式）",
+                "模式：单个绑定（右键空气切换为区域批量模式）");
+        addTri("tooltip.sakuramemorial.looking_glass_binding_mirror.mode_area", zhCn, zhTw,
+                "Mode: Area Batch Bind (Right-click 2 corners)",
+                "模式：區域批次綁定（依序右鍵兩個對角點）",
+                "模式：区域批量绑定（依次右键两个对角点）");
+        addTri("tooltip.sakuramemorial.looking_glass_binding_mirror.corner1", zhCn, zhTw,
+                "Corner 1: (%s, %s, %s) — Right-click second corner",
+                "起點角：(%s, %s, %s) — 請右鍵第二個對角點",
+                "起点角：(%s, %s, %s) — 请右键第二个对角点");
         addTri("tooltip.sakuramemorial.cheshire_phase_linker", zhCn, zhTw,
                 "Links two Cheshire Phase Connectors in the same dimension (max %s blocks).",
                 "配對同維度的兩座柴郡貓相位橋接器（最遠 %s 格）。",
@@ -7301,6 +7320,21 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Linked WAP: (%s, %s, %s)", "已綁定無線存取點：(%s, %s, %s)", "已绑定无线访问点：(%s, %s, %s)");
 
         addTri("gui.sakuramemorial.mirror.unbind", zhCn, zhTw, "Unbind", "解除綁定", "解除绑定");
+        addTri("gui.sakuramemorial.mirror.follow_master", zhCn, zhTw,
+                "Sync Master Settings", "同步母體設定", "同步母体设置");
+        addTri("gui.sakuramemorial.mirror.follow_master.on", zhCn, zhTw,
+                "Following master's Blocking / Lock / Priority",
+                "已開啟：自動同步母體的阻擋、鎖定與優先級",
+                "已开启：自动同步母体的阻挡、锁定与优先级");
+        addTri("gui.sakuramemorial.mirror.follow_master.off", zhCn, zhTw,
+                "Independent local settings",
+                "已關閉：使用此鏡像的獨立設定",
+                "已关闭：使用此镜像的独立设置");
+        addTri("gui.sakuramemorial.mirror.follow_tag", zhCn, zhTw, "(Sync)", "（同步）", "（同步）");
+        addTri("gui.sakuramemorial.mirror.master_info", zhCn, zhTw,
+                "Master: %s (%s, %s, %s)", "母體：%s (%s, %s, %s)", "母体：%s (%s, %s, %s)");
+        addTri("gui.sakuramemorial.mirror.master_none", zhCn, zhTw,
+                "Master: None", "母體：未綁定", "母体：未绑定");
         addTri("gui.sakuramemorial.mirror.blocking", zhCn, zhTw, "Blocking", "阻擋模式", "阻挡模式");
         addTri("gui.sakuramemorial.mirror.lock", zhCn, zhTw, "Lock Mode", "鎖定模式", "锁定模式");
         addTri("gui.sakuramemorial.mirror.unbound", zhCn, zhTw, "Unbound", "未綁定母體", "未绑定母体");
@@ -7333,6 +7367,24 @@ public class ModLanguageProvider extends LanguageProvider {
         addTri("message.sakuramemorial.wonderland.mirror_no_target", zhCn, zhTw,
                 "Shift + Right-Click a master Pattern Provider first!", "請先潛行右鍵記錄一個母體樣板供應器！", "请先潜行右键记录一个母体样板供应器！");
         addTri("message.sakuramemorial.wonderland.mirror_cleared", zhCn, zhTw, "Binding mirror cleared.", "已清除綁定鏡記憶。", "已清除绑定镜记忆。");
+        addTri("message.sakuramemorial.wonderland.mirror_mode_single", zhCn, zhTw,
+                "Binding Mirror: Single Mode.", "綁定鏡已切換為：單個綁定模式。", "绑定镜已切换为：单个绑定模式。");
+        addTri("message.sakuramemorial.wonderland.mirror_mode_area", zhCn, zhTw,
+                "Binding Mirror: Area Batch Mode (Right-click 2 corners).",
+                "綁定鏡已切換為：區域批次綁定模式（右鍵選擇兩個對角點）。",
+                "绑定镜已切换为：区域批量绑定模式（右键选择两个对角点）。");
+        addTri("message.sakuramemorial.wonderland.mirror_area_pos1", zhCn, zhTw,
+                "Area Corner 1 set: (%s, %s, %s). Right-click Corner 2 to bind all mirrors.",
+                "已設定區域起點：(%s, %s, %s)，請右鍵第二個對角點批次綁定。",
+                "已设置区域起点：(%s, %s, %s)，请右键第二个对角点批量绑定。");
+        addTri("message.sakuramemorial.wonderland.mirror_area_too_large", zhCn, zhTw,
+                "Selected area too large! Maximum span is %s blocks per axis.",
+                "選取範圍過大！單軸最大長度為 %s 格。",
+                "选取范围过大！单轴最大长度为 %s 格。");
+        addTri("message.sakuramemorial.wonderland.mirror_area_bound", zhCn, zhTw,
+                "Batch-bound %s Looking-Glass Pattern Provider(s) to %s!",
+                "已將選區內 %s 座鏡像樣板供應器批次綁定至「%s」！",
+                "已将选区内 %s 座镜像样板供应器批量绑定至「%s」！");
 
         addTri("message.sakuramemorial.wonderland.cheshire_recorded", zhCn, zhTw,
                 "Recorded Phase Source: (%s, %s, %s)", "已記錄相位起點：(%s, %s, %s)", "已记录相位起点：(%s, %s, %s)");
@@ -7476,88 +7528,32 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Icy Fumo", "冰兒玩偶", "冰儿玩偶");
         addTri("item.sakuramemorial.the_community", zhCn, zhTw,
                 "The Community", "同心之契", "同心之契");
-        addTri("jei.sakuramemorial.info.the_community", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon using 1 of every Fumo plushie in Sakura Memorial. Required to craft the Genesis Codex.",
-                "於「幻憶級」及以上的永凍聖殿中，放入本模組所有角色玩偶（Fumo）各 1 個合成，是終局「創世原典」的必備材料。",
-                "于「幻忆级」及以上的永冻圣殿中，放入本模组所有角色玩偶（Fumo）各 1 个合成，是终局「创世原典」的必备材料。");
         addTri("item.sakuramemorial.hizakura_ingot", zhCn, zhTw,
                 "Hizakura Ingot", "緋櫻錠", "绯樱锭");
-        addTri("jei.sakuramemorial.info.hizakura_ingot", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 64 of 24 vanilla & AE2 ingots, crystals, dusts, and Silicon plus 1 Heart Sovereign Core. Combined with Ashes of Dream and Nexus Prism to create the Yuzakura Ingot.",
-                "於「幻憶級」及以上的永凍聖殿中，放入 24 種原版與 AE2 晶體、錠、粉末與矽各 64 個及 1 個紅心皇權核心合成；與幻夢餘燼、星樞稜晶共同合鑄「幽櫻錠」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入 24 种原版与 AE2 晶体、锭、粉末与硅各 64 个及 1 个红心皇权核心合成；与幻梦余烬、星枢棱晶共同合铸「幽樱锭」。");
         addTri("item.sakuramemorial.dream_ashes", zhCn, zhTw,
                 "Ashes of Dream", "幻夢餘燼", "幻梦余烬");
-        addTri("jei.sakuramemorial.info.dream_ashes", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from all 18 Sakura Memorial & Wonderland weapons, armor pieces, tools, and relics. Combined with Hizakura Ingot and Nexus Prism to create the Yuzakura Ingot.",
-                "於「幻憶級」及以上的永凍聖殿中，放入本模組全部 18 件武器、防具、工具與愛麗絲仙境遺物各 1 個合成；與緋櫻錠、星樞稜晶共同合鑄「幽櫻錠」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入本模组全部 18 件武器、防具、工具与爱丽丝仙境遗物各 1 个合成；与绯樱锭、星枢棱晶共同合铸「幽樱锭」。");
         addTri("item.sakuramemorial.exo_prism", zhCn, zhTw,
                 "Nexus Prism", "星樞稜晶", "星枢棱晶");
-        addTri("jei.sakuramemorial.info.exo_prism", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon using all 20 single-block Sakura machines and 10 ME devices (including 64 Sakura Memorial Cables, Memorial Energy Cell, Mnemosyne Node, and all 4 Wonderland ME devices). Combined with Hizakura Ingot and Ashes of Dream to create the Yuzakura Ingot.",
-                "於「幻憶級」及以上的永凍聖殿中，放入本模組全部 20 台單方塊機器與 10 種 ME 裝置（含繁櫻幻憶線纜 ×64、幻憶能量單元、幻憶節點及 4 種仙境 ME 裝置）合成；與緋櫻錠、幻夢餘燼共同合鑄「幽櫻錠」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入本模组全部 20 台单方块机器与 10 种 ME 装置（含繁樱幻忆线缆 ×64、幻忆能量单元、幻忆节点及 4 种仙境 ME 装置）合成；与绯樱锭、幻梦余烬共同合铸「幽樱锭」。");
         addTri("item.sakuramemorial.yuzakura_ingot", zhCn, zhTw,
                 "Yuzakura Ingot", "幽櫻錠", "幽樱锭");
-        addTri("jei.sakuramemorial.info.yuzakura_ingot", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 1 Hizakura Ingot, 1 Ashes of Dream, and 1 Nexus Prism. Together with The Community and Essence of Shinra, forms the crowning relics required for the Genesis Codex.",
-                "於「幻憶級」及以上的永凍聖殿中，以 1 個緋櫻錠、1 個幻夢餘燼與 1 個星樞稜晶合鑄而成；與「同心之契」、「森羅之息」並列為終局「創世原典」的核心遺物材料。",
-                "于「幻忆级」及以上的永冻圣殿中，以 1 个绯樱锭、1 个幻梦余烬与 1 个星枢棱晶合铸而成；与「同心之契」、「森罗之息」并列为终局「创世原典」的核心遗物材料。");
         addTri("item.sakuramemorial.myriad_feast", zhCn, zhTw,
                 "Myriad Feast", "百獸饗宴", "百兽飨宴");
-        addTri("jei.sakuramemorial.info.myriad_feast", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 28 vanilla & Wonderland animal drops (×1 each). Can be eaten for Regeneration II, Absorption III, Strength II & Water Breathing, or combined with the other 7 nature relics into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入 28 種原版與愛麗絲仙境動物掉落物各 1 個合成。可直接食用獲得回復、吸收、力量與水下呼吸增益，或與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入 28 种原版与爱丽丝仙境动物掉落物各 1 个合成。可直接食用获得恢复、吸收、力量与水下呼吸增益，或与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.hyakka_crown", zhCn, zhTw,
                 "Hyakka Crown", "百花之冠", "百花之冠");
-        addTri("jei.sakuramemorial.info.hyakka_crown", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 24 vanilla & Wonderland flowers (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入原版與愛麗絲仙境全部 24 種花朵各 1 個合成；與其餘 7 項自然信物共同合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入原版与爱丽丝仙境全部 24 种花朵各 1 个合成；与其余 7 项自然信物共同合铸为「森罗之息」。");
         addTri("item.sakuramemorial.banboku_heart", zhCn, zhTw,
                 "Banboku Heart", "萬木之芯", "万木之芯");
-        addTri("jei.sakuramemorial.info.banboku_heart", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 30 vanilla & Wonderland saplings, mushrooms, fungi, and leaves (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入原版與愛麗絲仙境全部 30 種樹苗、蘑菇、蕈菇與樹葉各 1 個合成；與其餘 7 項自然信物共同合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入原版与爱丽丝仙境全部 30 种树苗、蘑菇、菌菇与树叶各 1 个合成；与其余 7 项自然信物共同合铸为「森罗之息」。");
         addTri("item.sakuramemorial.bountiful_sheaf", zhCn, zhTw,
                 "Bountiful Sheaf", "豐饒穀穗", "丰饶谷穗");
-        addTri("jei.sakuramemorial.info.bountiful_sheaf", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 30 crops, aquatic plants, 5 coral fans, and their seed/planting forms (×1 each). Edible for Saturation, Haste II, Speed II & Luck II, or combined with the other 7 nature relics into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入全部 30 種農作物、水生植物、五種珊瑚扇與對應種子各 1 個合成。可直接食用獲得飽食、急迫、速度與幸運增益，或與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入全部 30 种农作物、水生植物、五种珊瑚扇与对应种子各 1 个合成。可直接食用获得饱食、急迫、速度与幸运增益，或与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.evergrowing_soil", zhCn, zhTw,
                 "Evergrowing Soil", "息壤", "息壤");
-        addTri("jei.sakuramemorial.info.evergrowing_soil", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 31 natural soils, terrains, sands, ice blocks, and sculk strata (×1 each; Dirt Path & Farmland can be made in a Sakura Starbreaker with the Vanilla Tool Right-Click Module). Combined into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入 31 種原版與愛麗絲仙境土壤、地貌、冰雪與伏聆方塊各 1 個合成（草徑與耕地可在繁櫻碎星儀裝入原版工具右鍵模塊製作）；與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入 31 种原版与爱丽丝仙境土壤、地貌、冰雪与幽匿方块各 1 个合成（土径与耕地可在繁樱碎星仪装入原版工具右键模块制作）；与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.celestial_wood", zhCn, zhTw,
                 "Celestial Wood", "建木", "建木");
-        addTri("jei.sakuramemorial.info.celestial_wood", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 29 logs, stems, giant mushroom blocks, shroomlight, froglights, and sculk sensors/shriekers (×1 each; Froglights can be traded 1:1 from Magma Cream with Frogspawn in a Sakura Emporium). Combined into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入 29 種原木、菌柄、巨型蘑菇方塊、蕈光體、三色蛙明燈與伏聆感測器／尖嘯器各 1 個合成（蛙明燈可用青蛙蛋在繁櫻百匯儀以岩漿膏 1:1 轉換）；與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入 29 种原木、菌柄、巨型蘑菇方块、菌光体、三色蛙明灯与幽匿感测体／尖啸体各 1 个合成（蛙明灯可用青蛙卵在繁樱百汇仪以岩浆膏 1:1 转换）；与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.calabash_vine", zhCn, zhTw,
                 "Calabash Vine", "葫蘆藤", "葫芦藤");
-        addTri("jei.sakuramemorial.info.calabash_vine", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 18 wild grasses, ferns, vines, hanging flora, dripleaves, and nether roots (×1 each; all cultivable in a Sakura Germinator). Combined into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入全部 18 種野草、蕨類、藤蔓、懸葉草與地獄蕈根各 1 個合成（所有植物皆可在繁櫻培育儀中培育）；與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入全部 18 种野草、蕨类、藤蔓、垂滴叶与下界菌索各 1 个合成（所有植物皆可在繁樱培育仪中培育）；与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.elemental_core", zhCn, zhTw,
                 "Elemental Core", "元素晶核", "元素晶核");
-        addTri("jei.sakuramemorial.info.elemental_core", zhCn, zhTw,
-                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 28 natural stones, cobblestone variants, geodes, nether/ocean rocks, AE2 Sky Stone, and Wonderland stones (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
-                "於「幻憶級」及以上的永凍聖殿中，放入 28 種原版岩石、圓石、晶洞、地獄與海洋天然石、AE2 隕石及仙境岩石各 1 個合成；與其餘 7 項自然信物合鑄為「森羅之息」。",
-                "于「幻忆级」及以上的永冻圣殿中，放入 28 种原版岩石、圆石、晶洞、下界与海洋天然石、AE2 陨石及仙境岩石各 1 个合成；与其余 7 项自然信物合铸为「森罗之息」。");
         addTri("item.sakuramemorial.shinra_essence", zhCn, zhTw,
                 "Essence of Shinra", "森羅之息", "森罗之息");
-        addTri("jei.sakuramemorial.info.shinra_essence", zhCn, zhTw,
-                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 1 each of all 8 nature relics: Myriad Feast, Hyakka Crown, Banboku Heart, Bountiful Sheaf, Evergrowing Soil, Celestial Wood, Calabash Vine, and Elemental Core. Required as the final relic ingredient for the Genesis Codex.",
-                "於「幻憶級」及以上的永凍聖殿中，以百獸饗宴、百花之冠、萬木之芯、豐饒穀穗、息壤、建木、葫蘆藤與元素晶核各 1 個合鑄而成，是終局「創世原典」的必備材料之一。",
-                "于「幻忆级」及以上的永冻圣殿中，以百兽飨宴、百花之冠、万木之芯、丰饶谷穗、息壤、建木、葫芦藤与元素晶核各 1 个合铸而成，是终局「创世原典」的必备材料之一。");
 
         // ==================== Twin-Star Quantum Bridge & Independent Curios ====================
         addTri("block.sakuramemorial.twin_star_quantum_bridge", zhCn, zhTw,
@@ -7596,26 +7592,10 @@ public class ModLanguageProvider extends LanguageProvider {
         addTri("tooltip.sakuramemorial.floria_curio.life_ring", zhCn, zhTw, "+50% Max Health across all dimensions.", "全維度提升 50% 生命上限。", "全维度提升 50% 生命上限。");
         addTri("tooltip.sakuramemorial.floria_curio.water_repelling_pearl", zhCn, zhTw, "Grants permanent Conduit Power across all dimensions.", "裝備時全維度常駐海靈祝福效果。", "装备时全维度常驻潮涌能量效果。");
         addTri("tooltip.sakuramemorial.floria_curio.thermal_tracker", zhCn, zhTw, "Reveals mobs within 5 chunks (Red=Hostile, Green=Ally, Yellow=Neutral).", "僅自身畫面透視 5 區塊內生物（紅敵對／綠友軍／黃中立）。", "仅自身画面透视 5 区块内生物（红敌对／绿友军／黄中立）。");
-        addTri("jei.sakuramemorial.info.twin_star_quantum_bridge", zhCn, zhTw,
-                "Crafted in pairs inside the Sakura Forger. Both blocks share a unique Pair ID and link two AE2 ME networks automatically ONLY when placed in different dimensions. Shift+Right-Click with a wrench to pick up while keeping its Pair ID.",
-                "在繁櫻匠作站一次成對合成 2 個，兩者共享同一組配對編號。只需將兩個量子橋分別放置在「不同維度」並接上 ME 線纜，就會自動建立跨維度 AE2 網路連線；潛行右鍵使用扳手可保留配對編號無損拆下。",
-                "在繁樱匠作站一次成对合成 2 个，两者共享同一组配对编号。只需将两个量子桥分别放置在「不同维度」并接上 ME 线缆，就会自动建立跨维度 AE2 网络连接；潜行右键使用扳手可保留配对编号无损拆下。");
-        addTri("jei.sakuramemorial.info.life_ring", zhCn, zhTw,
-                "Equip in the dedicated Life Ring Curio slot to increase your Maximum Health by 50% (respects your attribute cap, default 1024).",
-                "配戴於專屬「生命指環」飾品欄時，可提升 50% 最大生命上限（遵循生命上限設定，預設最高 1024）。",
-                "佩戴于专属「生命指环」饰品栏时，可提升 50% 最大生命上限（遵循生命上限设定，默认最高 1024）。");
-        addTri("jei.sakuramemorial.info.water_repelling_pearl", zhCn, zhTw,
-                "Equip in the dedicated Water-Repelling Pearl Curio slot to gain permanent Conduit Power (underwater breathing, night vision, and mining speed).",
-                "配戴於專屬「避水珠」飾品欄時，常駐海靈祝福效果，水下無限呼吸、夜視並大幅加速水下挖掘。",
-                "佩戴于专属「避水珠」饰品栏时，常驻潮涌能量效果，水下无限呼吸、夜视并大幅加速水下挖掘。");
-        addTri("jei.sakuramemorial.info.thermal_tracker", zhCn, zhTw,
-                "Equip in the dedicated Thermal Tracker Curio slot to highlight nearby creatures within 5 chunks on your screen only: Red for hostile, Green for allies, and Yellow for neutral mobs.",
-                "配戴於專屬「熱感應追蹤器」飾品欄時，僅在自身畫面中透視顯示半徑 5 區塊內的所有生物輪廓：紅色為敵對、綠色為友軍、黃色為中立。",
-                "佩戴于专属「热感应追踪器」饰品栏时，仅在自身画面中透视显示半径 5 区块内的所有生物轮廓：红色为敌对、绿色为友军、黄色为中立。");
-        addTri("jei.sakuramemorial.info.sakura_pearl_throw", zhCn, zhTw,
-                "Right-click to throw like an Ender Pearl with zero teleport damage and cherry-blossom arrival particles.",
-                "手持右鍵可像終界珍珠一樣投擲傳送，不會造成任何摔落／傳送傷害，並附帶櫻花瓣落地特效。",
-                "手持右键可像末影珍珠一样投掷传送，不会造成任何摔落／传送伤害，并附带樱花瓣落地特效。");
+        addTri("tooltip.sakuramemorial.sakura_pearl", zhCn, zhTw,
+                "Right-click to throw like an Ender Pearl to teleport without taking damage.",
+                "右鍵可如終界珍珠般投擲傳送，且不會受到傷害。",
+                "右键可如末影珍珠般投掷传送，且不会受到伤害。");
         addTri("recipe_group.sakuramemorial.sakuramemorial.vanilla_tool_right_click", zhCn, zhTw,
                 "Vanilla Tool Right-Click", "原版工具右鍵", "原版工具右键");
         addTri("recipe_group.sakuramemorial.sakuramemorial.waxing", zhCn, zhTw,
@@ -7807,6 +7787,8 @@ public class ModLanguageProvider extends LanguageProvider {
             "looking_glass_ore", "sakura_ore", "glacial_ore", "astral_ore", "looking_glass_crystal_block",
             "tumtum_log", "stripped_tumtum_log", "tumtum_wood", "stripped_tumtum_wood",
             "tumtum_planks", "tumtum_stairs", "tumtum_slab", "tumtum_fence", "tumtum_fence_gate", "tumtum_door", "tumtum_trapdoor",
+            "tea_blossom_log", "stripped_tea_blossom_log", "tea_blossom_wood", "stripped_tea_blossom_wood",
+            "tea_blossom_planks", "tea_blossom_stairs", "tea_blossom_slab", "tea_blossom_fence", "tea_blossom_fence_gate", "tea_blossom_door", "tea_blossom_trapdoor",
             "tumtum_leaves", "tea_blossom_leaves", "tumtum_sapling", "tea_blossom_sapling",
             "wonderland_blue_mushroom_block", "wonderland_pink_mushroom_block", "wonderland_mushroom_stem", "wonderland_spore_lantern",
             "wonderland_blue_mushroom", "wonderland_pink_mushroom", "royal_hedge",

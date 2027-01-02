@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "textures": {
+    "texture": "sakuramemorial:block/tea_blossom_planks"
+  }
+}

@@ -194,9 +194,8 @@ public class MnemosyneIoPortScreen extends AbstractContainerScreen<MnemosyneIoPo
         String throttleText = menu.isThrottled()
                 ? Component.translatable("gui.sakuramemorial.mnemosyne.io_throttled", effStr).getString()
                 : Component.translatable("gui.sakuramemorial.mnemosyne.io_ok", effStr).getString();
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, throttleText, Math.round(198 / 0.72F)),
-                leftPos + 18, topPos + 104, 0.72F,
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, throttleText, 198),
+                leftPos + 18, topPos + 104,
                 menu.isThrottled() ? 0xFFC23E78 : 0xFF288462, false);
     }
 

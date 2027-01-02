@@ -270,11 +270,11 @@ public class MnemosyneUnitConfigScreen extends AbstractContainerScreen<Mnemosyne
             boolean linked = st == MultiblockQuantumLinkManager.Status.LINKED;
             String stTxt = Component.translatable("gui.sakuramemorial.mnemosyne.cabin_status",
                     Component.translatable("gui.sakuramemorial.mnemosyne.link_state." + st.name().toLowerCase(java.util.Locale.ROOT)).getString()).getString();
-            int sw = Math.round(font.width(stTxt) * 0.74F) + 12;
+            int sw = MultiblockGuiDraw.statusPillWidth(font, stTxt, 1.0F);
             MultiblockGuiDraw.drawStatusPill(g, font, leftPos + (imageWidth - sw) / 2, topPos + 78, 14, stTxt,
                     linked ? 0xFF3CC88C : MnemosyneCoreScreen.ACCENT_PINK,
                     linked ? 0xFF1A4B3C : 0xFF5A2A48,
-                    linked ? 0xFF72FFB4 : 0xFFFF98C8, 0xFFFFFFFF, 0.74F);
+                    linked ? 0xFF72FFB4 : 0xFFFF98C8, 0xFFFFFFFF, 1.0F);
             MultiblockGuiDraw.drawCenteredScaled(g, font,
                     Component.translatable("gui.sakuramemorial.mnemosyne.cabin_power_info").getString(),
                     leftPos + 12, topPos + 104, 240, 12, 0.72F, 0xFF5A7299, false);
@@ -610,14 +610,16 @@ public class MnemosyneUnitConfigScreen extends AbstractContainerScreen<Mnemosyne
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        String clipped = MultiblockGuiDraw.truncPx(font, title.getString(), 160);
-        g.drawString(font, clipped, titleLabelX, titleLabelY, MnemosyneCoreScreen.TEXT_DARK, false);
+        int maxTitleW = imageWidth - 20;
         if (menu.getKind().isStorageUnit() && !menu.getKind().isInfiniteUnit()
                 && menu.getKind() != MnemosyneUnitKind.STORAGE_EVERYTHING) {
             String types = Component.translatable("gui.sakuramemorial.mnemosyne.types_stored", menu.getData4()).getString();
-            int tw = Math.round(font.width(types) * 0.72F);
-            MultiblockGuiDraw.drawScaled(g, font, types, imageWidth - 10 - tw, 7, 0.72F, 0xFF4B6FA8, false);
+            int tw = font.width(types);
+            g.drawString(font, types, imageWidth - 10 - tw, 6, 0xFF4B6FA8, false);
+            maxTitleW = Math.max(60, imageWidth - 24 - tw);
         }
+        String clipped = MultiblockGuiDraw.truncPx(font, title.getString(), maxTitleW);
+        g.drawString(font, clipped, titleLabelX, titleLabelY, MnemosyneCoreScreen.TEXT_DARK, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MnemosyneCoreScreen.TEXT_DARK, false);
     }
 

@@ -1378,8 +1378,10 @@ public final class PermafrostPantheonBlueprint {
                             }
                             putState.accept(new int[]{cx, 12, cz}, slabBot);
                         } else {
-                            putBlock.accept(new int[]{cx, 1, cz}, casing);
-                            putBlock.accept(new int[]{cx, 11, cz}, casing);
+                            // Solid wall core (ty = 1..11) so ZERO pitch-black hollow cavities remain for bats to spawn inside
+                            for (int ty = 1; ty <= 11; ty++) {
+                                putBlock.accept(new int[]{cx, ty, cz}, casing);
+                            }
                             putState.accept(new int[]{cx, 12, cz}, slabBot);
                         }
                     }

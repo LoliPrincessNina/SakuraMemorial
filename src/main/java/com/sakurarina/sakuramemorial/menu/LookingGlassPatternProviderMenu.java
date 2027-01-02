@@ -22,6 +22,7 @@ public class LookingGlassPatternProviderMenu extends AbstractContainerMenu {
     public static final int BTN_PRIO_M1 = 4;
     public static final int BTN_PRIO_P1 = 5;
     public static final int BTN_PRIO_P10 = 6;
+    public static final int BTN_FOLLOW_MASTER = 7;
 
     @Nullable
     private final LookingGlassPatternProviderBlockEntity be;
@@ -36,17 +37,17 @@ public class LookingGlassPatternProviderMenu extends AbstractContainerMenu {
         super(ModMenus.LOOKING_GLASS_PATTERN_PROVIDER.get(), id);
         this.be = be;
         this.pos = be != null ? be.getBlockPos() : BlockPos.ZERO;
-        this.data = be != null ? be.data : new SimpleContainerData(8);
+        this.data = be != null ? be.data : new SimpleContainerData(9);
         addDataSlots(this.data);
 
         // Player inventory (no physical pattern slots — read-only mirror)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, 12 + col * 18, 96 + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, 12 + col * 18, 108 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, 12 + col * 18, 154));
+            addSlot(new Slot(playerInv, col, 12 + col * 18, 166));
         }
     }
 
@@ -71,6 +72,7 @@ public class LookingGlassPatternProviderMenu extends AbstractContainerMenu {
     public boolean isBlocking() { return data.get(4) != 0; }
     public int getLockModeOrd() { return data.get(5); }
     public int getPriority() { return (data.get(7) << 16) | (data.get(6) & 0xFFFF); }
+    public boolean isFollowMasterSettings() { return data.get(8) != 0; }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
@@ -83,6 +85,7 @@ public class LookingGlassPatternProviderMenu extends AbstractContainerMenu {
             case BTN_PRIO_M1 -> be.adjustPriority(-1);
             case BTN_PRIO_P1 -> be.adjustPriority(1);
             case BTN_PRIO_P10 -> be.adjustPriority(10);
+            case BTN_FOLLOW_MASTER -> be.toggleFollowMasterSettings();
             default -> { return false; }
         }
         return true;

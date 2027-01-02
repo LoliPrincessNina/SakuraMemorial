@@ -150,10 +150,10 @@ public class MnemosyneCoreScreen extends AbstractContainerScreen<MnemosyneCoreMe
         String offTxt = Component.translatable("gui.sakuramemorial.state.off").getString();
         String apothTxt = Component.translatable("gui.sakuramemorial.mnemosyne.apothic_state",
                 menu.hasApothic() ? onTxt : offTxt).getString();
-        int aw = Math.round(font.width(apothTxt) * 0.64F) + 10;
+        int aw = MultiblockGuiDraw.statusPillWidth(font, apothTxt, 1.0F);
         String ancTxt = Component.translatable("gui.sakuramemorial.mnemosyne.anchor_state",
                 menu.hasAnchor() ? onTxt : offTxt).getString();
-        int anw = Math.round(font.width(ancTxt) * 0.64F) + 10;
+        int anw = MultiblockGuiDraw.statusPillWidth(font, ancTxt, 1.0F);
         int rightBadgesLeft = 281 - aw - anw - 4;
         int maxStatusTextPx = Math.max(48, rightBadgesLeft - 18 - 14);
 
@@ -163,43 +163,42 @@ public class MnemosyneCoreScreen extends AbstractContainerScreen<MnemosyneCoreMe
                         : Component.translatable("gui.sakuramemorial.mnemosyne.status.no_power"))
                 : Component.translatable("gui.sakuramemorial.mnemosyne.status.unformed");
         MultiblockGuiDraw.drawStatusPill(g, font, leftPos + 18, topPos + 28, 13,
-                MultiblockGuiDraw.truncPx(font, st.getString(), Math.round(maxStatusTextPx / 0.72F)),
+                MultiblockGuiDraw.truncPx(font, st.getString(), maxStatusTextPx),
                 statusAccent, menu.isOnline() ? 0xFF1A4B3C : 0xFF33476A,
                 menu.isOnline() ? 0xFF72FFB4 : (menu.isFormed() ? 0xFF7CEBFF : 0xFFFF88B8),
-                0xFFFFFFFF, 0.72F);
+                0xFFFFFFFF, 1.0F);
 
         MultiblockGuiDraw.drawStatusPill(g, font, leftPos + 281 - aw, topPos + 28, 13, apothTxt,
                 menu.hasApothic() ? ACCENT_LAV : 0xFF9EB5D6,
                 menu.hasApothic() ? 0xFF47307A : 0xFF6B7F9E,
-                menu.hasApothic() ? 0xFFDAB8FF : 0xFFCBD8EB, 0xFFFFFFFF, 0.64F);
+                menu.hasApothic() ? 0xFFDAB8FF : 0xFFCBD8EB, 0xFFFFFFFF, 1.0F);
 
         MultiblockGuiDraw.drawStatusPill(g, font, leftPos + rightBadgesLeft, topPos + 28, 13, ancTxt,
                 menu.hasAnchor() ? ACCENT_BLUE : 0xFF9EB5D6,
                 menu.hasAnchor() ? 0xFF1F4E75 : 0xFF6B7F9E,
-                menu.hasAnchor() ? 0xFF88ECFF : 0xFFCBD8EB, 0xFFFFFFFF, 0.64F);
+                menu.hasAnchor() ? 0xFF88ECFF : 0xFFCBD8EB, 0xFFFFFFFF, 1.0F);
 
         String fail = menu.getFailureReason();
         if (!menu.isFormed() && !fail.isEmpty()) {
-            MultiblockGuiDraw.drawScaled(g, font,
-                    MultiblockGuiDraw.truncPx(font, fail, Math.round(260 / 0.72F)),
-                    leftPos + 18, topPos + 47, 0.72F, 0xFFC23E78, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, fail, 260),
+                    leftPos + 18, topPos + 47, 0xFFC23E78, false);
         } else {
             String summary = Component.translatable("gui.sakuramemorial.mnemosyne.energy_reserve",
                     AstralSpireEnergyFormat.format(menu.getMinReservedAe()),
                     String.format("%.0f", menu.getPowerAe())).getString();
-            MultiblockGuiDraw.drawScaled(g, font,
-                    MultiblockGuiDraw.truncPx(font, summary, Math.round(260 / 0.72F)),
-                    leftPos + 18, topPos + 47, 0.72F, 0xFF476999, false);
+            g.drawString(font, MultiblockGuiDraw.truncPx(font, summary, 260),
+                    leftPos + 18, topPos + 47, 0xFF476999, false);
         }
 
         // 2. Network Energy Card with Glossy Fill Gauge
+        String pwrBadge = String.format("⚡ %.0f AE/t", menu.getPowerAe());
+        int pw = font.width(pwrBadge);
+        g.drawString(font, pwrBadge, leftPos + 278 - pw, topPos + 73, 0xFF4B75B0, false);
+
         String energyHdr = Component.translatable("gui.sakuramemorial.mnemosyne.energy_stored",
                 AstralSpireEnergyFormat.format(menu.getStoredAe())).getString();
-        MultiblockGuiDraw.drawScaled(g, font, energyHdr, leftPos + 18, topPos + 73, 0.76F, TEXT_DARK, false);
-
-        String pwrBadge = String.format("⚡ %.0f AE/t", menu.getPowerAe());
-        int pw = Math.round(font.width(pwrBadge) * 0.72F);
-        MultiblockGuiDraw.drawScaled(g, font, pwrBadge, leftPos + 278 - pw, topPos + 73, 0.72F, 0xFF4B75B0, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, energyHdr, Math.max(40, 254 - pw)),
+                leftPos + 18, topPos + 73, TEXT_DARK, false);
 
         BigInteger stored = menu.getStoredAe();
         BigInteger max = menu.getMaxAe();
@@ -209,7 +208,7 @@ public class MnemosyneCoreScreen extends AbstractContainerScreen<MnemosyneCoreMe
                         + " AE (" + AstralSpireEnergyFormat.formatPercent(stored, max) + ")")
                 : (AstralSpireEnergyFormat.format(stored) + " AE");
         MultiblockGuiDraw.drawGlossyBar(g, font, leftPos + ENERGY_BAR_X, topPos + ENERGY_BAR_Y, ENERGY_BAR_W, ENERGY_BAR_H,
-                eRatio, 0xFF6A94C9, 0xFF283B5C, 0xFF66D8FF, 0xFFE979BA, barTxt, 0.72F);
+                eRatio, 0xFF6A94C9, 0xFF283B5C, 0xFF66D8FF, 0xFFE979BA, barTxt, 1.0F);
         if (max.signum() > 0 && menu.getMinReservedAe().signum() > 0) {
             MultiblockGuiDraw.drawReserveMarker(g, leftPos + ENERGY_BAR_X, topPos + ENERGY_BAR_Y, ENERGY_BAR_W, ENERGY_BAR_H,
                     AstralSpireEnergyFormat.ratio(menu.getMinReservedAe(), max));
@@ -217,7 +216,7 @@ public class MnemosyneCoreScreen extends AbstractContainerScreen<MnemosyneCoreMe
 
         String resLine = Component.translatable("gui.sakuramemorial.pantheon.energy.reserve_label",
                 AstralSpireEnergyFormat.format(menu.getMinReservedAe())).getString();
-        MultiblockGuiDraw.drawScaled(g, font, resLine, leftPos + 18, topPos + 102, 0.68F, 0xFF7560A6, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, resLine, 260), leftPos + 18, topPos + 101, 0xFF7560A6, false);
 
         // 3. Bottom Athenaeum Modules Ledger: 5 Visual Capacity Mini-Gauges (2-column grid)
         int colL = leftPos + 18;
@@ -251,15 +250,14 @@ public class MnemosyneCoreScreen extends AbstractContainerScreen<MnemosyneCoreMe
 
         // Wireless bind hint footer
         String hint = Component.translatable("gui.sakuramemorial.mnemosyne.bind_hint").getString();
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, hint, Math.round(260 / 0.70F)),
-                leftPos + 18, topPos + 213, 0.70F, 0xFF5D488F, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, hint, 260),
+                leftPos + 18, topPos + 213, 0xFF5D488F, false);
     }
 
     private void drawModuleGauge(GuiGraphics g, int x, int y, int w, String label, double ratio, int fillTop, int fillBot) {
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, label, Math.round(w / 0.70F)),
-                x, y, 0.70F, TEXT_DARK, false);
-        MultiblockGuiDraw.drawGlossyBar(g, font, x, y + 9, w, 9, ratio,
-                0xFF9CB8DF, 0xFFDCE7F7, fillTop, fillBot, "", 0.65F);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, label, w), x, y, TEXT_DARK, false);
+        MultiblockGuiDraw.drawGlossyBar(g, font, x, y + 10, w, 9, ratio,
+                0xFF9CB8DF, 0xFFDCE7F7, fillTop, fillBot, "", 1.0F);
     }
 
     @Override

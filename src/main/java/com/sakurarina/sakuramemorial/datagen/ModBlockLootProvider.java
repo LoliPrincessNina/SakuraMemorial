@@ -78,8 +78,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             } else if (block == ModBlocks.QUEEN_TRIAL_ALTAR.get()
                     || block == ModBlocks.CHESS_PROMOTION_PEDESTAL.get()) {
                 // Uses .noLootTable() / Bedrock properties since these blocks are permanently unbreakable
-            } else if (block == ModBlocks.MNEMOSYNE_NODE.get()) {
-                // Handled by MnemosyneNodeBlock#playerWillDestroy to preserve NBT custom data cleanly
+            } else if (block == ModBlocks.MNEMOSYNE_NODE.get()
+                    || block == ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get()) {
+                // Handled by Block#playerWillDestroy to preserve NBT custom data / PairId cleanly without duplicate drops
                 add(block, LootTable.lootTable());
             } else if (block == ModBlocks.WONDERLAND_GRASS_BLOCK.get()) {
                 add(block, createSingleItemTableWithSilkTouch(block, ModBlocks.WONDERLAND_SOIL.get()));

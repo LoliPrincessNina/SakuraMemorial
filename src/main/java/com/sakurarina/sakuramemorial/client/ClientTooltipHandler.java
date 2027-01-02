@@ -173,6 +173,11 @@ public final class ClientTooltipHandler {
             return;
         }
 
+        if (stack.is(com.sakurarina.sakuramemorial.item.ModItems.SAKURA_PEARL.get())) {
+            event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.sakura_pearl")
+                    .withStyle(ChatFormatting.GRAY));
+        }
+
         // 1. Upgrade Cards: dynamically list every machine where isUpgradeAllowed(stack) is true
         if (MachineUpgradeStats.isAeOutputCard(stack) || MachineUpgradeStats.isGeneralUpgradeCard(stack)) {
             List<SakuraMachineType> supported = new ArrayList<>();

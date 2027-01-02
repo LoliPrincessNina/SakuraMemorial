@@ -121,24 +121,24 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
         String netTxt = Component.translatable(online
                 ? "gui.sakuramemorial.spire.net.online"
                 : "gui.sakuramemorial.spire.net.offline").getString();
-        int netW = Math.round(font.width(netTxt) * 0.72F) + 12;
+        int netW = MultiblockGuiDraw.statusPillWidth(font, netTxt, 1.0F);
 
         String formTxt = Component.translatable(formed
                 ? "gui.sakuramemorial.spire.status.formed"
                 : "gui.sakuramemorial.spire.status.unformed").getString();
-        int maxFormPx = Math.max(40, Math.round((DASH_W - 26 - netW) / 0.72F));
+        int maxFormPx = Math.max(40, DASH_W - 26 - netW);
         MultiblockGuiDraw.drawStatusPill(g, font, dx + 5, dy + 4, 12,
                 MultiblockGuiDraw.truncPx(font, formTxt, maxFormPx),
                 formed ? 0xFF3E8C68 : 0xFF8C3E50,
                 formed ? 0xFF153027 : 0xFF33141E,
                 formed ? 0xFF66FFA6 : 0xFFFF6B7A,
-                formed ? 0xFF9EFFC8 : 0xFFFFA8B6, 0.72F);
+                formed ? 0xFF9EFFC8 : 0xFFFFA8B6, 1.0F);
 
         MultiblockGuiDraw.drawStatusPill(g, font, dx + DASH_W - 5 - netW, dy + 4, 12, netTxt,
                 online ? 0xFF3E849C : 0xFF564F66,
                 online ? 0xFF142A36 : 0xFF211C2E,
                 online ? 0xFF62F0FF : 0xFF7D7890,
-                online ? 0xFFB8F8FF : 0xFFAFA8C0, 0.72F);
+                online ? 0xFFB8F8FF : 0xFFAFA8C0, 1.0F);
 
         if (!formed) {
             String msg = menu.getFailureMessage().isEmpty()
@@ -184,19 +184,19 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
                 };
 
         int rightCursor = dx + DASH_W - 6;
-        int multW = Math.max(22, Math.round(font.width(multText) * 0.72F) + 6);
+        int multW = Math.max(22, font.width(multText) + 6);
         rightCursor -= multW;
         drawMiniBadge(g, rightCursor, genY, multW, 11, multText, multColor, 0xFF211A36);
 
         if (menu.hasUploadUnit() && menu.isOnline()) {
             String upTxt = Component.translatable("gui.sakuramemorial.spire.badge.upload").getString();
-            int upW = Math.max(16, Math.round(font.width(upTxt) * 0.72F) + 6);
+            int upW = Math.max(16, font.width(upTxt) + 6);
             rightCursor -= (upW + 2);
             drawMiniBadge(g, rightCursor, genY, upW, 11, upTxt, 0xFF72FF9C, 0xFF163024);
         }
         if (menu.hasDownloadUnit()) {
             String dlTxt = Component.translatable("gui.sakuramemorial.spire.badge.download").getString();
-            int dlW = Math.max(16, Math.round(font.width(dlTxt) * 0.72F) + 6);
+            int dlW = Math.max(16, font.width(dlTxt) + 6);
             rightCursor -= (dlW + 2);
             drawMiniBadge(g, rightCursor, genY, dlW, 11, dlTxt, 0xFF72E4FF, 0xFF15293A);
         }
@@ -208,9 +208,9 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
         int genColor = menu.getVisualState() == AstralSpireControllerBlockEntity.VisualState.FULL
                 ? 0xFFFFEE75
                 : (menu.getTotalGenAe().signum() > 0 ? 0xFFFFA8DC : 0xFFA29CB8);
-        int maxGenPx = Math.max(40, Math.round((rightCursor - (dx + 8)) / 0.78F));
-        MultiblockGuiDraw.drawScaled(g, font, MultiblockGuiDraw.truncPx(font, genText, maxGenPx),
-                dx + 6, genY + 2, 0.78F, genColor, true);
+        int maxGenPx = Math.max(36, rightCursor - (dx + 8));
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, genText, maxGenPx),
+                dx + 6, genY + 2, genColor, true);
 
         // Burn Reactor Progress Bar
         double burnRatio = bothInfinite ? 1.0
@@ -225,15 +225,14 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
                 burnRatio, 0xFF564373, 0xFF120D1D,
                 bothInfinite ? 0xFFFFEA8A : 0xFFFFD54F,
                 bothInfinite ? 0xFFFF88CC : 0xFFFF6D26,
-                burnTxt, 0.70F);
+                burnTxt, 1.0F);
 
         // Coolant active header + Voltaic Surge byproduct mini-bar on the right half
         Component coolTitle = coolantDisabled
                 ? Component.translatable("gui.sakuramemorial.spire.coolant.disabled_genesis")
                 : Component.translatable(menu.getActiveCoolantTier().translationKey());
-        MultiblockGuiDraw.drawScaled(g, font,
-                MultiblockGuiDraw.truncPx(font, coolTitle.getString(), Math.round(78 / 0.72F)),
-                dx + 6, topPos + COOLANT_TITLE_Y, 0.72F, multColor, false);
+        g.drawString(font, MultiblockGuiDraw.truncPx(font, coolTitle.getString(), 78),
+                dx + 6, topPos + COOLANT_TITLE_Y, multColor, false);
 
         long bpAmt = com.sakurarina.sakuramemorial.config.SakuraServerConfig.getSpireByproductVoltaicAmount();
         if (bpAmt > 0L) {
@@ -242,8 +241,8 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
                     menu.getByproductAeAccum(), java.math.BigInteger.valueOf(bpThresh)));
             String bpTxt = "⚡ " + AstralSpireEnergyFormat.format(menu.getByproductAeAccum())
                     + "/" + AstralSpireEnergyFormat.formatLong(bpThresh);
-            MultiblockGuiDraw.drawGlossyBar(g, font, dx + 88, topPos + COOLANT_TITLE_Y - 1, 88, 9,
-                    bpRatio, 0xFF3E6A8C, 0xFF0E1624, 0xFF55E6FF, 0xFF1F7CB8, bpTxt, 0.60F);
+            MultiblockGuiDraw.drawGlossyBar(g, font, dx + 88, topPos + COOLANT_TITLE_Y - 1, 88, 10,
+                    bpRatio, 0xFF3E6A8C, 0xFF0E1624, 0xFF55E6FF, 0xFF1F7CB8, bpTxt, 1.0F);
         }
 
         int cY = topPos + COOLANT_BAR_Y;
@@ -304,12 +303,10 @@ public class AstralSpireControllerScreen extends AbstractContainerScreen<AstralS
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, titleLabelX, titleLabelY, AE_TEXT_COLOR, false);
-        // Slightly scaled inventory label cleanly nestled below the divider at y=128..129
-        MultiblockGuiDraw.drawScaled(g, font, playerInventoryTitle.getString(),
-                inventoryLabelX, AstralSpireControllerMenu.PLAYER_INV_Y - 7, 0.72F, AE_TEXT_COLOR, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, AstralSpireControllerMenu.PLAYER_INV_Y - 9, AE_TEXT_COLOR, false);
         // Centered header inside the dark Fuel Bay plaque (x=195..267, y=21..33)
         String fuelHeader = Component.translatable("gui.sakuramemorial.spire.fuel_slots").getString();
-        MultiblockGuiDraw.drawCenteredScaled(g, font, fuelHeader, 195, 21, 72, 12, 0.72F, 0xFFF2E6FF, true);
+        MultiblockGuiDraw.drawCenteredScaled(g, font, fuelHeader, 195, 21, 72, 12, 1.0F, 0xFFF2E6FF, true);
     }
 
     @Override

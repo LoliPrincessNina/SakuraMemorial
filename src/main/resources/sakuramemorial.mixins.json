@@ -40,10 +40,12 @@
     "CableBusBakedModelMixin",
     "CableBusContainerMixin",
     "CableBusRenderStateMixin",
+    "LevelRendererAccessor",
     "MEStorageScreenMixin",
     "RepoMixin",
     "SodiumBlockOcclusionCacheMixin",
     "SodiumBlockRendererMixin",
+    "SodiumFoilItemSpriteMixin",
     "ThermalTrackerClientMixin",
     "ThermalTrackerColorMixin",
     "VisGraphMixin"
