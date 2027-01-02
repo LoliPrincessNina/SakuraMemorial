@@ -57,16 +57,16 @@ public final class PermafrostPantheonJeiCategory implements IRecipeCategory<Reci
     private static final int GRID_COLS = 8;
     private static final int GRID_ROWS = 4;
     private static final int MAX_INPUT_SLOTS = GRID_COLS * GRID_ROWS; // 32
-    private static final int GRID_X = 7;
-    private static final int GRID_Y = 24;
+    private static final int GRID_X = 9;
+    private static final int GRID_Y = 26;
 
-    private static final int ARROW_X = 154;
-    private static final int ARROW_Y = 55;
-    private static final int OUT_X = 177;
-    private static final int FLUID_OUT_X = 198;
+    private static final int ARROW_X = 158;
+    private static final int ARROW_Y = 57;
+    private static final int OUT_X = 183;
+    private static final int FLUID_OUT_X = 207;
 
-    private static final int WIDTH = 216;
-    private static final int HEIGHT = 102;
+    private static final int WIDTH = 230;
+    private static final int HEIGHT = 104;
 
     private final IDrawable icon;
 
@@ -206,9 +206,9 @@ public final class PermafrostPantheonJeiCategory implements IRecipeCategory<Reci
         int dx = x + 16 - textW;
         int dy = y + 16 - Math.round(8 * sc);
         g.pose().pushPose();
-        g.pose().translate(0.0F, 0.0F, 200.0F);
+        g.pose().translate(dx, dy, 200.0F);
         g.pose().scale(sc, sc, 1.0F);
-        g.drawString(font, text, Math.round(dx / sc), Math.round(dy / sc), 0xFFFFFFFF, true);
+        g.drawString(font, text, 0, 0, 0xFFFFFFFF, true);
         g.pose().popPose();
     }
 
@@ -394,48 +394,60 @@ public final class PermafrostPantheonJeiCategory implements IRecipeCategory<Reci
         g.fill(ax + 16, ay + 2, ax + 17, ay + 6, 0xFFB8F8FF);
         g.fill(ax + 17, ay + 3, ax + 18, ay + 5, 0xFFFFFFFF);
 
-        // Top-left header: Requirement / Minimum Tier / Base badge (unified "Min Tier: ..." format)
+        // Top header: crisp 1.0F Requirement / Minimum Tier badge (left) & Energy (right)
         Font font = Minecraft.getInstance().font;
+        String energyStr = formatEnergyString(recipe);
+        int energyW = font.width(energyStr);
         int bx = 6;
         int by = 5;
-        int bw = 108;
-        int bh = 14;
+        int bh = 15;
+        Component badgeTxt = resolveBadgeText(recipe);
+        int bw = resolveBadgeWidth(font, badgeTxt, energyW);
+        int bd;
+        int bg;
+        int textColor;
         if (recipe.requirement() != PermafrostPantheonRecipe.Requirement.NONE) {
             boolean isGenesis = recipe.requirement() == PermafrostPantheonRecipe.Requirement.GENESIS_STRICT;
-            int bd = isGenesis ? 0xFFFFD866 : 0xFFC28CFF;
-            int bg = isGenesis ? 0xFF473612 : 0xFF33204F;
-            g.fill(bx, by, bx + bw, by + bh, bd);
-            g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, bg);
+            bd = isGenesis ? 0xFFFFD866 : 0xFFC28CFF;
+            bg = isGenesis ? 0xFF473612 : 0xFF33204F;
+            textColor = isGenesis ? 0xFFFFF0A0 : 0xFFE8CCFF;
+        } else if (recipe.minTier() != PermafrostPantheonTier.NONE) {
+            bd = 0xFF000000 | recipe.minTier().nameStyle().rgb();
+            bg = 0xFF141E32;
+            textColor = 0xFFFFFFFF;
+        } else {
+            bd = 0xFF4F7EA8;
+            bg = 0xFF14243B;
+            textColor = 0xFFFFFFFF;
+        }
+        g.fill(bx, by, bx + bw, by + bh, bd);
+        g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, bg);
+        drawCenteredBadge(g, font, badgeTxt, bx, by, bw, bh, textColor);
+
+        // Top-right header: Energy at 1.0F (right-aligned, baseline-aligned with badge)
+        g.drawString(font, energyStr, WIDTH - 7 - energyW, by + (bh - 8) / 2, 0xFF8CEEFF, false);
+    }
+
+    private static String formatEnergyString(PermafrostPantheonRecipe recipe) {
+        return AstralSpireEnergyFormat.format(BigInteger.valueOf(Math.max(1L, Math.round(recipe.energy())))) + " AE";
+    }
+
+    private static Component resolveBadgeText(PermafrostPantheonRecipe recipe) {
+        if (recipe.requirement() != PermafrostPantheonRecipe.Requirement.NONE) {
+            boolean isGenesis = recipe.requirement() == PermafrostPantheonRecipe.Requirement.GENESIS_STRICT;
             Component reqTier = Component.translatable(isGenesis
                     ? "gui.sakuramemorial.pantheon.jei.req.genesis_short"
                     : "gui.sakuramemorial.pantheon.jei.req.fathomless_short");
-            Component badgeTxt = Component.translatable("gui.sakuramemorial.pantheon.jei.min_tier_short", reqTier);
-            drawCenteredScaled(g, font, badgeTxt, bx, by, bw, bh, 0.68F, isGenesis ? 0xFFFFF0A0 : 0xFFE8CCFF);
-        } else if (recipe.minTier() != PermafrostPantheonTier.NONE) {
-            PermafrostPantheonTier tier = recipe.minTier();
-            int bd = 0xFF000000 | tier.nameStyle().rgb();
-            g.fill(bx, by, bx + bw, by + bh, bd);
-            g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, 0xFF141E32);
-            Component tierName = tier.nameStyle().apply(Component.translatable(tier.translationKey()));
-            Component badgeTxt = Component.translatable("gui.sakuramemorial.pantheon.jei.min_tier_short", tierName);
-            drawCenteredScaled(g, font, badgeTxt, bx, by, bw, bh, 0.72F, 0xFFFFFFFF);
-        } else {
-            PermafrostPantheonTier baseTier = PermafrostPantheonTier.NONE;
-            g.fill(bx, by, bx + bw, by + bh, 0xFF4F7EA8);
-            g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, 0xFF14243B);
-            Component tierName = baseTier.nameStyle().apply(Component.translatable(baseTier.translationKey()));
-            Component badgeTxt = Component.translatable("gui.sakuramemorial.pantheon.jei.min_tier_short", tierName);
-            drawCenteredScaled(g, font, badgeTxt, bx, by, bw, bh, 0.72F, 0xFFFFFFFF);
+            return Component.translatable("gui.sakuramemorial.pantheon.jei.min_tier_short", reqTier);
         }
+        PermafrostPantheonTier tier = recipe.minTier();
+        Component tierName = tier.nameStyle().apply(Component.translatable(tier.translationKey()));
+        return Component.translatable("gui.sakuramemorial.pantheon.jei.min_tier_short", tierName);
+    }
 
-        // Top-right header: Energy (right-aligned)
-        String energyStr = AstralSpireEnergyFormat.format(BigInteger.valueOf(Math.max(1L, Math.round(recipe.energy())))) + " AE";
-        float esc = 0.80F;
-        int ew = Math.round(font.width(energyStr) * esc);
-        g.pose().pushPose();
-        g.pose().scale(esc, esc, 1.0F);
-        g.drawString(font, energyStr, Math.round((WIDTH - 7 - ew) / esc), Math.round(9 / esc), 0xFF8CEEFF, false);
-        g.pose().popPose();
+    private static int resolveBadgeWidth(Font font, Component badgeTxt, int energyW) {
+        int maxBw = Math.max(84, WIDTH - 6 - 7 - energyW - 8);
+        return Math.min(maxBw, Math.max(84, font.width(badgeTxt) + 10));
     }
 
     private static int countVisibleNonFluidOutputs(PermafrostPantheonRecipe recipe) {
@@ -457,30 +469,40 @@ public final class PermafrostPantheonJeiCategory implements IRecipeCategory<Reci
     private static int outputSlotY(int idx, int totalOutputs) {
         return switch (totalOutputs) {
             case 4 -> GRID_Y + idx * 18;
-            case 3 -> 31 + idx * 20;
-            case 2 -> 41 + idx * 20;
-            default -> 51;
+            case 3 -> 33 + idx * 20;
+            case 2 -> 43 + idx * 20;
+            default -> 53;
         };
     }
 
-    private static void drawCenteredScaled(GuiGraphics g, Font font, Component text, int bx, int by, int bw, int bh, float maxSc, int color) {
+    private static void drawCenteredBadge(GuiGraphics g, Font font, Component text, int bx, int by, int bw, int bh, int color) {
         int rawW = Math.max(1, font.width(text));
-        float sc = Math.min(maxSc, (bw - 6.0F) / rawW);
-        g.pose().pushPose();
-        g.pose().scale(sc, sc, 1.0F);
+        int maxW = Math.max(16, bw - 6);
+        if (rawW <= maxW) {
+            int tx = bx + (bw - rawW) / 2;
+            int ty = by + (bh - 8) / 2;
+            g.drawString(font, text, tx, ty, color, false);
+            return;
+        }
+        float sc = Math.max(0.70F, (float) maxW / (float) rawW);
         int tw = Math.round(rawW * sc);
-        int th = Math.round(font.lineHeight * sc);
-        g.drawString(font, text,
-                Math.round((bx + (bw - tw) / 2.0F) / sc),
-                Math.round((by + (bh - th) / 2.0F + 0.5F) / sc),
-                color, false);
+        int th = Math.round(8 * sc);
+        int tx = bx + (bw - tw) / 2;
+        int ty = by + (bh - th) / 2;
+        g.pose().pushPose();
+        g.pose().translate(tx, ty, 0.0F);
+        g.pose().scale(sc, sc, 1.0F);
+        g.drawString(font, text, 0, 0, color, false);
         g.pose().popPose();
     }
 
     @Override
     public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<PermafrostPantheonRecipe> holder, IRecipeSlotsView slotsView, double mouseX, double mouseY) {
         PermafrostPantheonRecipe recipe = holder.value();
-        if (mouseX >= 6 && mouseX <= 115 && mouseY >= 4 && mouseY <= 20) {
+        Font font = Minecraft.getInstance().font;
+        int energyW = font.width(formatEnergyString(recipe));
+        int bw = resolveBadgeWidth(font, resolveBadgeText(recipe), energyW);
+        if (mouseX >= 6 && mouseX <= 6 + bw && mouseY >= 4 && mouseY <= 21) {
             if (recipe.requirement() != PermafrostPantheonRecipe.Requirement.NONE) {
                 boolean isGenesis = recipe.requirement() == PermafrostPantheonRecipe.Requirement.GENESIS_STRICT;
                 tooltip.add(Component.translatable(isGenesis
@@ -512,7 +534,8 @@ public final class PermafrostPantheonJeiCategory implements IRecipeCategory<Reci
                     .withStyle(ChatFormatting.GRAY));
             return;
         }
-        if (mouseX >= 120 && mouseX <= WIDTH - 4 && mouseY >= 4 && mouseY <= 20) {
+        int energyHitX = Math.max(6 + bw + 4, WIDTH - 10 - energyW);
+        if (mouseX >= energyHitX && mouseX <= WIDTH - 4 && mouseY >= 4 && mouseY <= 21) {
             long energy = Math.max(1L, Math.round(recipe.energy()));
             tooltip.add(Component.literal(String.format(Locale.ROOT, "%,d AE", energy)).withStyle(ChatFormatting.AQUA));
             tooltip.add(Component.translatable("gui.sakuramemorial.pantheon.jei.tier_time_tip").withStyle(ChatFormatting.GRAY));

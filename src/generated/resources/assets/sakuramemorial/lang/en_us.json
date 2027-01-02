@@ -1963,7 +1963,7 @@
   "jei.sakuramemorial.multiblocks.preview.auto_off": "⏸ Hold",
   "jei.sakuramemorial.multiblocks.preview.auto_on": "↻ Auto",
   "jei.sakuramemorial.multiblocks.preview.blocks": "%s blocks",
-  "jei.sakuramemorial.multiblocks.preview.hint": "L-Drag: Rotate · R-Drag: Pan · Scroll: Zoom · Shift+Scroll: Layer",
+  "jei.sakuramemorial.multiblocks.preview.hint": "L:Rotate · R:Pan · Wheel:Zoom · Shift:Layer",
   "jei.sakuramemorial.multiblocks.preview.mode_all": "All",
   "jei.sakuramemorial.multiblocks.preview.mode_cut": "Cut ≤Y",
   "jei.sakuramemorial.multiblocks.preview.mode_single": "Layer =Y",

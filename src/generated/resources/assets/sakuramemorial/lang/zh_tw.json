@@ -1963,7 +1963,7 @@
   "jei.sakuramemorial.multiblocks.preview.auto_off": "⏸ 暫停",
   "jei.sakuramemorial.multiblocks.preview.auto_on": "↻ 旋轉",
   "jei.sakuramemorial.multiblocks.preview.blocks": "%s 方塊",
-  "jei.sakuramemorial.multiblocks.preview.hint": "左鍵拖曳: 旋轉 · 右鍵拖曳: 平移 · 滾輪: 縮放 · Shift+滾輪: 分層",
+  "jei.sakuramemorial.multiblocks.preview.hint": "左鍵旋轉 · 右鍵平移 · 滾輪縮放 · Shift+滾輪分層",
   "jei.sakuramemorial.multiblocks.preview.mode_all": "全部",
   "jei.sakuramemorial.multiblocks.preview.mode_cut": "剖面 ≤Y",
   "jei.sakuramemorial.multiblocks.preview.mode_single": "單層 =Y",

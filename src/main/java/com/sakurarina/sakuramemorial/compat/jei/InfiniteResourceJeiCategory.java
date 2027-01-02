@@ -70,12 +70,12 @@ public final class InfiniteResourceJeiCategory implements IRecipeCategory<Infini
     private static final int ROWS = 2;
     private static final int MAX_PER_PAGE = COLS * ROWS; // 16 outputs per entry
 
-    private static final int WIDTH = 188;
+    private static final int WIDTH = 194;
     private static final int HEIGHT = 48;
 
     private static final int SRC_X = 7;
     private static final int SRC_Y = 16;
-    private static final int GRID_X = 41;
+    private static final int GRID_X = 47;
     private static final int GRID_Y = 7;
 
     public enum SourceKind {
@@ -609,25 +609,19 @@ public final class InfiniteResourceJeiCategory implements IRecipeCategory<Infini
         // Source slot recess
         drawSlotBox(g, SRC_X - 1, SRC_Y - 1, recipe.accentColor());
 
-        // Minimalist arrow + ∞ symbol (plus tiny ALL badge for Everything Unit)
-        g.fill(27, 24, 36, 25, recipe.accentColor());
-        g.fill(34, 22, 36, 27, recipe.accentColor());
-        g.fill(36, 23, 38, 26, recipe.accentColor());
+        // Minimalist arrow + ∞ symbol (plus crisp 1.0F badge for Everything Unit / ECO Matrix)
+        int centerX = 35;
+        g.fill(29, 24, 38, 25, recipe.accentColor());
+        g.fill(36, 22, 38, 27, recipe.accentColor());
+        g.fill(38, 23, 40, 26, recipe.accentColor());
         Font font = Minecraft.getInstance().font;
-        g.drawString(font, "∞", 29, 13, recipe.accentColor(), true);
+        g.drawString(font, "∞", centerX - font.width("∞") / 2, 12, recipe.accentColor(), true);
         if (recipe.sourceKind() == SourceKind.EVERYTHING_UNIT) {
-            g.pose().pushPose();
-            g.pose().translate(26.5F, 28.0F, 0.0F);
-            g.pose().scale(0.60F, 0.60F, 1.0F);
-            g.drawString(font, Component.translatable("gui.sakuramemorial.jei.infinite.badge_all").getString(),
-                    0, 0, 0xFFFFE588, true);
-            g.pose().popPose();
+            String badge = Component.translatable("gui.sakuramemorial.jei.infinite.badge_all").getString();
+            g.drawString(font, badge, centerX - font.width(badge) / 2, 30, 0xFFFFE588, true);
         } else if (recipe.sourceKind() == SourceKind.ECOP_ALL_ITEMS_CELL) {
-            g.pose().pushPose();
-            g.pose().translate(26.5F, 28.0F, 0.0F);
-            g.pose().scale(0.60F, 0.60F, 1.0F);
-            g.drawString(font, "ECO", 0, 0, 0xFF7CF5C0, true);
-            g.pose().popPose();
+            String badge = "ECO";
+            g.drawString(font, badge, centerX - font.width(badge) / 2, 30, 0xFF7CF5C0, true);
         }
 
         // Output slot recesses
@@ -647,7 +641,7 @@ public final class InfiniteResourceJeiCategory implements IRecipeCategory<Infini
 
     @Override
     public void getTooltip(ITooltipBuilder tooltip, Entry recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
-        if (mouseX >= 24 && mouseX <= 39 && mouseY >= 8 && mouseY <= HEIGHT - 8) {
+        if (mouseX >= 24 && mouseX <= 45 && mouseY >= 8 && mouseY <= HEIGHT - 8) {
             tooltip.add(recipe.sourceStack().getHoverName().copy().withStyle(ChatFormatting.AQUA));
             switch (recipe.sourceKind()) {
                 case CREATIVE_SAKURA_CELL -> {

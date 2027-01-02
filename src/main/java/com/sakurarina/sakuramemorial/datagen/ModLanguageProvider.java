@@ -1042,7 +1042,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.sakuramemorial.multiblocks.preview.tip_layer_step", "Adjust visible Y layer (Shift: ±5 · Shift+Scroll in viewport)");
         add("jei.sakuramemorial.multiblocks.preview.tip_layer_reset", "Click to show all layers");
         add("jei.sakuramemorial.multiblocks.preview.tip_zoom", "Zoom in/out (or scroll mouse wheel in viewport)");
-        add("jei.sakuramemorial.multiblocks.preview.hint", "L-Drag: Rotate · R-Drag: Pan · Scroll: Zoom · Shift+Scroll: Layer");
+        add("jei.sakuramemorial.multiblocks.preview.hint", "L:Rotate · R:Pan · Wheel:Zoom · Shift:Layer");
         add("jei.sakuramemorial.multiblocks.preview.blocks", "%s blocks");
         add("gui.sakuramemorial.pantheon.tier.none", "Base");
         add("gui.sakuramemorial.pantheon.tier.sakura", "Sakura");
@@ -2480,7 +2480,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_layer_step", "调整显示层高（Shift: ±5 · 视口内 Shift+滚轮）");
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_layer_reset", "点击恢复显示全部层");
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_zoom", "缩放预览（也可在视口内滚动滚轮）");
-        translations.put("jei.sakuramemorial.multiblocks.preview.hint", "左键拖动: 旋转 · 右键拖动: 平移 · 滚轮: 缩放 · Shift+滚轮: 分层");
+        translations.put("jei.sakuramemorial.multiblocks.preview.hint", "左键旋转 · 右键平移 · 滚轮缩放 · Shift+滚轮分层");
         translations.put("jei.sakuramemorial.multiblocks.preview.blocks", "%s 方块");
         translations.put("gui.sakuramemorial.pantheon.tier.none", "基础");
         translations.put("gui.sakuramemorial.pantheon.tier.sakura", "繁樱阶");
@@ -3967,7 +3967,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_layer_step", "調整顯示層高（Shift: ±5 · 視口內 Shift+滾輪）");
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_layer_reset", "點擊恢復顯示全部層");
         translations.put("jei.sakuramemorial.multiblocks.preview.tip_zoom", "縮放預覽（也可在視口內滾動滾輪）");
-        translations.put("jei.sakuramemorial.multiblocks.preview.hint", "左鍵拖曳: 旋轉 · 右鍵拖曳: 平移 · 滾輪: 縮放 · Shift+滾輪: 分層");
+        translations.put("jei.sakuramemorial.multiblocks.preview.hint", "左鍵旋轉 · 右鍵平移 · 滾輪縮放 · Shift+滾輪分層");
         translations.put("jei.sakuramemorial.multiblocks.preview.blocks", "%s 方塊");
         translations.put("gui.sakuramemorial.pantheon.tier.none", "基礎");
         translations.put("gui.sakuramemorial.pantheon.tier.sakura", "繁櫻階");

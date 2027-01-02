@@ -88,19 +88,19 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
     public static final RecipeType<Entry> RECIPE_TYPE =
             RecipeType.create(SakuraMemorial.MOD_ID, "multiblocks", Entry.class);
 
-    private static final int WIDTH = 268;
-    private static final int HEIGHT = 178;
+    private static final int WIDTH = 284;
+    private static final int HEIGHT = 180;
     private static final int GRID_X = 29;
-    private static final int GRID_Y = 85;
+    private static final int GRID_Y = 87;
     private static final int GRID_COLS = 9;
     private static final int GRID_ROWS = 4;
     private static final int MAX_INPUT_SLOTS = GRID_COLS * GRID_ROWS; // 36
-    private static final int OUT_X = 217;
-    private static final int OUT_Y = 112;
+    private static final int OUT_X = 230;
+    private static final int OUT_Y = 114;
     private static final int VP_X = 5;
     private static final int VP_Y = 21;
-    private static final int VP_W = WIDTH - 10; // 258
-    private static final int VP_H = 134;
+    private static final int VP_W = WIDTH - 10; // 274
+    private static final int VP_H = 135;
 
     public enum Kind {
         ASTRAL_CONVERGENCE_SPIRE("astral_convergence_spire", "jei.sakuramemorial.multiblocks.name.spire",
@@ -355,9 +355,9 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 int dx = 16 - tw;
                 int dy = 16 - Math.round(8 * sc);
                 g.pose().pushPose();
-                g.pose().translate(0.0F, 0.0F, 200.0F);
+                g.pose().translate(dx, dy, 200.0F);
                 g.pose().scale(sc, sc, 1.0F);
-                g.drawString(font, txt, Math.round(dx / sc), Math.round(dy / sc), 0xFFFFFFFF, true);
+                g.drawString(font, txt, 0, 0, 0xFFFFFFFF, true);
                 g.pose().popPose();
             }
         }
@@ -851,7 +851,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         List<ChipButton> list = new ArrayList<>();
 
         // Header Mode Toggle (3D Preview <-> Bill of Materials)
-        list.add(new ChipButton(WIDTH - 80, 4, 34, 12,
+        list.add(new ChipButton(WIDTH - 81, 4, 34, 14,
                 tr(e.preview3d ? "jei.sakuramemorial.multiblocks.btn.materials"
                         : "jei.sakuramemorial.multiblocks.btn.preview3d"),
                 e.kind().accent, e.preview3d, true, true,
@@ -866,7 +866,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         if (e.preview3d) {
             // Header Reset View button (in-place camera reset, zero layout flicker)
             MultiblockPreviewSceneRenderer.StructureData data = getStructureData(e.kind());
-            list.add(new ChipButton(WIDTH - 44, 4, 38, 12,
+            list.add(new ChipButton(WIDTH - 44, 4, 38, 14,
                     tr("jei.sakuramemorial.multiblocks.btn.reset_view"),
                     0xFF9C89B8, false, true, false,
                     List.of(Component.translatable("jei.sakuramemorial.multiblocks.tip.reset_view").withStyle(ChatFormatting.GRAY)),
@@ -879,7 +879,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         }
 
         // Header Reset-to-Minimum button (BOM mode)
-        list.add(new ChipButton(WIDTH - 44, 4, 38, 12,
+        list.add(new ChipButton(WIDTH - 44, 4, 38, 14,
                 Component.translatable("jei.sakuramemorial.multiblocks.btn.reset").getString(),
                 0xFF9C89B8, false, true, true,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.tip.reset").withStyle(ChatFormatting.GRAY)),
@@ -900,13 +900,13 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
     }
 
     private void buildPreview3dChips(Entry e, MultiblockPreviewSceneRenderer.StructureData data, List<ChipButton> out) {
-        int barY = 158;
+        int barY = 160;
         int barH = 15;
         int accent = e.kind().accent;
         MultiblockPreviewSceneRenderer.CameraState cam = e.camera;
 
         // 1. Auto-rotate toggle
-        out.add(new ChipButton(5, barY, 44, barH,
+        out.add(new ChipButton(5, barY, 48, barH,
                 tr(cam.autoRotate() ? "jei.sakuramemorial.multiblocks.preview.auto_on"
                         : "jei.sakuramemorial.multiblocks.preview.auto_off"),
                 cam.autoRotate() ? accent : 0xFF554A66, cam.autoRotate(), true, false,
@@ -923,7 +923,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
             case SINGLE_LAYER -> tr("jei.sakuramemorial.multiblocks.preview.mode_single");
         };
         boolean sliced = cam.sliceMode() != MultiblockPreviewSceneRenderer.SliceMode.ALL;
-        out.add(new ChipButton(51, barY, 52, barH,
+        out.add(new ChipButton(55, barY, 54, barH,
                 sliceLabel, sliced ? 0xFF7CEBFF : 0xFF6B5B8C, sliced, true, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_slice_mode").withStyle(ChatFormatting.GRAY)),
                 (btn, sh) -> {
@@ -932,7 +932,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 }));
 
         // 3. Layer -
-        out.add(new ChipButton(105, barY, 16, barH,
+        out.add(new ChipButton(111, barY, 16, barH,
                 "-", 0xFF7CEBFF, false, true, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_layer_step").withStyle(ChatFormatting.GRAY)),
                 (btn, sh) -> {
@@ -944,7 +944,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         int relY = cam.resolvedSliceY(data.minY(), data.maxY()) - data.minY() + 1;
         int totalLayers = data.layerCount();
         String layerText = sliced ? ("Y:" + relY + "/" + totalLayers) : ("Y:1.." + totalLayers);
-        out.add(new ChipButton(123, barY, 52, barH,
+        out.add(new ChipButton(129, barY, 54, barH,
                 layerText, sliced ? 0xFF7CEBFF : 0xFF554A66, sliced, sliced, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_layer_reset").withStyle(ChatFormatting.GRAY)),
                 sliced ? (btn, sh) -> {
@@ -955,7 +955,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 } : null));
 
         // 5. Layer +
-        out.add(new ChipButton(177, barY, 16, barH,
+        out.add(new ChipButton(185, barY, 16, barH,
                 "+", 0xFF7CEBFF, false, true, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_layer_step").withStyle(ChatFormatting.GRAY)),
                 (btn, sh) -> {
@@ -964,7 +964,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 }));
 
         // 6. Zoom -
-        out.add(new ChipButton(197, barY, 16, barH,
+        out.add(new ChipButton(207, barY, 16, barH,
                 "−", 0xFFFFB74D, false, true, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_zoom").withStyle(ChatFormatting.GRAY)),
                 (btn, sh) -> {
@@ -974,13 +974,13 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
 
         // 7. Zoom readout
         String zoomText = String.format(Locale.ROOT, "%d%%", Math.round(cam.zoom() * 100.0F));
-        out.add(new ChipButton(215, barY, 30, barH,
+        out.add(new ChipButton(225, barY, 36, barH,
                 zoomText, 0xFF6B5B8C, false, false, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_zoom").withStyle(ChatFormatting.GRAY)),
                 null));
 
         // 8. Zoom +
-        out.add(new ChipButton(247, barY, 16, barH,
+        out.add(new ChipButton(263, barY, 16, barH,
                 "+", 0xFFFFB74D, false, true, false,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.preview.tip_zoom").withStyle(ChatFormatting.GRAY)),
                 (btn, sh) -> {
@@ -997,14 +997,14 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         int cellCap = Math.max(0, cellSlots - fuelUsed);
         int coreUsed = e.spireCoolant + e.spireDownload + e.spireUpload;
 
-        // Row 1: AE Tier + Count | FE Tier + Count
-        out.add(tierChip(6, 22, 66, 16, "AE", e.spireAeTier, 0xFF4CC9F0, (btn, sh) -> {
+        // Row 1: AE Tier + Count | FE Tier + Count (full width 7..277)
+        out.add(tierChip(7, 22, 92, 16, "AE", e.spireAeTier, 0xFF4CC9F0, (btn, sh) -> {
             e.spireAeTier = cycle(e.spireAeTier, 1, 7, btn == 0 ? 1 : -1);
             if (e.spireAeTier == 7) e.spireAeCount = 1;
             if (e.spireAeTier < 7 && e.spireFeTier < 7 && e.spireCoolant < 1) e.spireCoolant = 1;
             return true;
         }));
-        out.add(countChip(74, 22, 36, 16, "×" + (e.spireAeTier == 7 ? 1 : e.spireAeCount),
+        out.add(countChip(101, 22, 38, 16, "×" + (e.spireAeTier == 7 ? 1 : e.spireAeCount),
                 e.spireAeTier < 7, 0xFF4CC9F0, "jei.sakuramemorial.multiblocks.tip.spire_ae_cnt", (btn, sh) -> {
                     if (e.spireAeTier == 7) return false;
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
@@ -1013,7 +1013,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                     return true;
                 }));
 
-        out.add(tierChip(114, 22, 66, 16, "FE", e.spireFeTier, 0xFFFFB74D, (btn, sh) -> {
+        out.add(tierChip(143, 22, 92, 16, "FE", e.spireFeTier, 0xFFFFB74D, (btn, sh) -> {
             int prev = e.spireFeTier;
             e.spireFeTier = cycle(e.spireFeTier, 0, 7, btn == 0 ? 1 : -1);
             if (e.spireFeTier == 0) e.spireFeCount = 0;
@@ -1022,7 +1022,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
             if (e.spireAeTier < 7 && e.spireFeTier < 7 && e.spireCoolant < 1) e.spireCoolant = 1;
             return true;
         }));
-        out.add(countChip(182, 22, 36, 16, "×" + (e.spireFeTier == 0 ? 0 : (e.spireFeTier == 7 ? 1 : e.spireFeCount)),
+        out.add(countChip(237, 22, 40, 16, "×" + (e.spireFeTier == 0 ? 0 : (e.spireFeTier == 7 ? 1 : e.spireFeCount)),
                 e.spireFeTier > 0 && e.spireFeTier < 7, 0xFFFFB74D, "jei.sakuramemorial.multiblocks.tip.spire_fe_cnt", (btn, sh) -> {
                     if (e.spireFeTier <= 0 || e.spireFeTier == 7) return false;
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
@@ -1031,21 +1031,21 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 }));
 
         // Row 2: Coolant, Solid, Fluid
-        out.add(unitChip(6, 42, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.coolant") + ": " + e.spireCoolant,
+        out.add(unitChip(7, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.coolant") + ": " + e.spireCoolant,
                 e.spireCoolant > 0, 0xFF78E4FF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     int maxHere = coreSlots - (coreUsed - e.spireCoolant);
                     e.spireCoolant = clamp(e.spireCoolant + delta, anyGenesis ? 0 : 1, Math.max(anyGenesis ? 0 : 1, maxHere));
                     return true;
                 }));
-        out.add(unitChip(78, 42, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.solid") + ": " + e.spireSolid,
+        out.add(unitChip(98, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.solid") + ": " + e.spireSolid,
                 e.spireSolid > 0, 0xFFFFB74D, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     int maxHere = cellSlots - (fuelUsed - e.spireSolid) - (e.spireAeCount + e.spireFeCount);
                     e.spireSolid = clamp(e.spireSolid + delta, 0, Math.max(0, maxHere));
                     return true;
                 }));
-        out.add(unitChip(150, 42, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid") + ": " + e.spireFluid,
+        out.add(unitChip(189, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid") + ": " + e.spireFluid,
                 e.spireFluid > 0, 0xFF62C8FF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     int maxHere = cellSlots - (fuelUsed - e.spireFluid) - (e.spireAeCount + e.spireFeCount);
@@ -1055,7 +1055,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
 
         // Row 3: Chem, Download, Upload
         boolean chemOk = AstralSpireUnitKind.CHEMICAL_FUEL.isRegistered();
-        out.add(unitChip(6, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.chem") + ": " + e.spireChem,
+        out.add(unitChip(7, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.chem") + ": " + e.spireChem,
                 chemOk && e.spireChem > 0, chemOk ? 0xFFD88CFF : 0xFF554A66,
                 chemOk ? "jei.sakuramemorial.multiblocks.tip.count" : "gui.sakuramemorial.spire.download.chem_missing",
                 chemOk ? (btn, sh) -> {
@@ -1064,14 +1064,14 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                     e.spireChem = clamp(e.spireChem + delta, 0, Math.max(0, maxHere));
                     return true;
                 } : null));
-        out.add(unitChip(78, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.download") + ": " + e.spireDownload,
+        out.add(unitChip(98, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.download") + ": " + e.spireDownload,
                 e.spireDownload > 0, 0xFF6AE8FF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     int maxHere = coreSlots - (coreUsed - e.spireDownload);
                     e.spireDownload = clamp(e.spireDownload + delta, 0, Math.max(0, maxHere));
                     return true;
                 }));
-        out.add(unitChip(150, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.upload") + ": " + e.spireUpload,
+        out.add(unitChip(189, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.upload") + ": " + e.spireUpload,
                 e.spireUpload > 0, 0xFF72FF9C, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     int maxHere = coreSlots - (coreUsed - e.spireUpload);
@@ -1084,44 +1084,44 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         int shrineSlots = base.role(PermafrostPantheonBlueprint.ROLE_SHRINE_WALL);
 
         // Row 1: Speed, Parallel, Thread
-        out.add(tierChip(6, 22, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.speed"), e.pantheonSpeed, 0xFF78E4FF, (btn, sh) -> {
+        out.add(tierChip(7, 22, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.speed"), e.pantheonSpeed, 0xFF78E4FF, (btn, sh) -> {
             e.pantheonSpeed = cycle(e.pantheonSpeed, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
-        out.add(tierChip(78, 22, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.pantheonParallel, 0xFFA2C4FF, (btn, sh) -> {
+        out.add(tierChip(98, 22, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.pantheonParallel, 0xFFA2C4FF, (btn, sh) -> {
             e.pantheonParallel = cycle(e.pantheonParallel, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
-        out.add(tierChip(150, 22, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.pantheonThread, 0xFFD8A8FF, (btn, sh) -> {
+        out.add(tierChip(189, 22, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.pantheonThread, 0xFFD8A8FF, (btn, sh) -> {
             e.pantheonThread = cycle(e.pantheonThread, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
 
         // Row 2: 4 front I/O toggles
-        out.add(toggleChip(6, 42, 51, 16, tr("jei.sakuramemorial.multiblocks.lbl.item_in"), e.pantheonItemIn, 0xFF62F0FF, (btn, sh) -> {
+        out.add(toggleChip(7, 42, 65, 16, tr("jei.sakuramemorial.multiblocks.lbl.item_in"), e.pantheonItemIn, 0xFF62F0FF, (btn, sh) -> {
             e.pantheonItemIn = !e.pantheonItemIn; return true;
         }));
-        out.add(toggleChip(60, 42, 51, 16, tr("jei.sakuramemorial.multiblocks.lbl.item_out"), e.pantheonItemOut, 0xFFFFB74D, (btn, sh) -> {
+        out.add(toggleChip(75, 42, 65, 16, tr("jei.sakuramemorial.multiblocks.lbl.item_out"), e.pantheonItemOut, 0xFFFFB74D, (btn, sh) -> {
             e.pantheonItemOut = !e.pantheonItemOut; return true;
         }));
-        out.add(toggleChip(114, 42, 51, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid_in"), e.pantheonFluidIn, 0xFF6BA8FF, (btn, sh) -> {
+        out.add(toggleChip(143, 42, 65, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid_in"), e.pantheonFluidIn, 0xFF6BA8FF, (btn, sh) -> {
             e.pantheonFluidIn = !e.pantheonFluidIn; return true;
         }));
-        out.add(toggleChip(168, 42, 50, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid_out"), e.pantheonFluidOut, 0xFFFF8F6B, (btn, sh) -> {
+        out.add(toggleChip(211, 42, 66, 16, tr("jei.sakuramemorial.multiblocks.lbl.fluid_out"), e.pantheonFluidOut, 0xFFFF8F6B, (btn, sh) -> {
             e.pantheonFluidOut = !e.pantheonFluidOut; return true;
         }));
 
         // Row 3: Pattern, Module & Catalyst shrine counts (shared 288 slots)
-        out.add(unitChip(6, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.pattern") + ": " + e.pantheonPattern,
+        out.add(unitChip(7, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.pattern") + ": " + e.pantheonPattern,
                 e.pantheonPattern > 0, 0xFF7CEBFF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.pantheonPattern = clamp(e.pantheonPattern + delta, 0, Math.max(0, shrineSlots - e.pantheonModule - e.pantheonCatalyst));
                     return true;
                 }));
-        out.add(unitChip(78, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.module") + ": " + e.pantheonModule,
+        out.add(unitChip(98, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.module") + ": " + e.pantheonModule,
                 e.pantheonModule > 0, 0xFFD88CFF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.pantheonModule = clamp(e.pantheonModule + delta, 0, Math.max(0, shrineSlots - e.pantheonPattern - e.pantheonCatalyst));
                     return true;
                 }));
-        out.add(unitChip(150, 62, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.catalyst") + ": " + e.pantheonCatalyst,
+        out.add(unitChip(189, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.catalyst") + ": " + e.pantheonCatalyst,
                 e.pantheonCatalyst > 0, 0xFF72FF9C, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.pantheonCatalyst = clamp(e.pantheonCatalyst + delta, 0, Math.max(0, shrineSlots - e.pantheonPattern - e.pantheonModule));
@@ -1133,7 +1133,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         int unitSlots = base.role(SomniumPlanisphereBlueprint.ROLE_STORAGE_SLOT);
         int maxSt = maxPlanisphereStorageCount(e.planisphereStorageTier, unitSlots);
 
-        out.add(tierChip(6, 28, 66, 16, tr("jei.sakuramemorial.multiblocks.lbl.storage"), e.planisphereStorageTier, 0xFFFFE066, (btn, sh) -> {
+        out.add(tierChip(7, 29, 104, 16, tr("jei.sakuramemorial.multiblocks.lbl.storage"), e.planisphereStorageTier, 0xFFFFE066, (btn, sh) -> {
             int prev = e.planisphereStorageTier;
             e.planisphereStorageTier = cycle(e.planisphereStorageTier, 0, 7, btn == 0 ? 1 : -1);
             if (e.planisphereStorageTier == 0) e.planisphereStorageCount = 0;
@@ -1142,7 +1142,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
             else e.planisphereStorageCount = clamp(e.planisphereStorageCount, 1, maxPlanisphereStorageCount(e.planisphereStorageTier, unitSlots));
             return true;
         }));
-        out.add(countChip(74, 28, 36, 16, "×" + (e.planisphereStorageTier == 0 ? 0 : e.planisphereStorageCount),
+        out.add(countChip(113, 29, 44, 16, "×" + (e.planisphereStorageTier == 0 ? 0 : e.planisphereStorageCount),
                 e.planisphereStorageTier > 0 && e.planisphereStorageTier < 6, 0xFFFFE066,
                 "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     if (e.planisphereStorageTier <= 0 || e.planisphereStorageTier >= 6) return false;
@@ -1150,15 +1150,15 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                     e.planisphereStorageCount = clamp(e.planisphereStorageCount + delta, 1, maxSt);
                     return true;
                 }));
-        out.add(tierChip(114, 28, 104, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.planisphereParallel, 0xFFD8A8FF, (btn, sh) -> {
+        out.add(tierChip(161, 29, 116, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.planisphereParallel, 0xFFD8A8FF, (btn, sh) -> {
             e.planisphereParallel = cycle(e.planisphereParallel, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
 
-        out.add(toggleChip(6, 52, 104, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.planisphereThread, 0xFF72FF9C, (btn, sh) -> {
+        out.add(toggleChip(7, 53, 133, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.planisphereThread, 0xFF72FF9C, (btn, sh) -> {
             e.planisphereThread = !e.planisphereThread; return true;
         }));
         int used = e.planisphereStorageCount;
-        out.add(new ChipButton(114, 52, 104, 16,
+        out.add(new ChipButton(144, 53, 133, 16,
                 tr("jei.sakuramemorial.multiblocks.lbl.bays") + ": " + used + "/" + unitSlots,
                 0xFF6B5B8C, false, false, true,
                 List.of(Component.translatable("jei.sakuramemorial.multiblocks.tip.bays").withStyle(ChatFormatting.GRAY)),
@@ -1168,20 +1168,20 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
     private void buildWonderlandChips(Entry e, BlueprintCounts base, List<ChipButton> out) {
         int patternSlots = base.role(SakuraWonderlandBlueprint.ROLE_PATTERN_SLOT);
 
-        out.add(tierChip(6, 28, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.speed"), e.wonderlandSpeed, 0xFFFF96C8, (btn, sh) -> {
+        out.add(tierChip(7, 29, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.speed"), e.wonderlandSpeed, 0xFFFF96C8, (btn, sh) -> {
             e.wonderlandSpeed = cycle(e.wonderlandSpeed, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
-        out.add(tierChip(78, 28, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.wonderlandParallel, 0xFF7CEBFF, (btn, sh) -> {
+        out.add(tierChip(98, 29, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.parallel"), e.wonderlandParallel, 0xFF7CEBFF, (btn, sh) -> {
             e.wonderlandParallel = cycle(e.wonderlandParallel, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
-        out.add(tierChip(150, 28, 68, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.wonderlandThread, 0xFFD8A8FF, (btn, sh) -> {
+        out.add(tierChip(189, 29, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.thread"), e.wonderlandThread, 0xFFD8A8FF, (btn, sh) -> {
             e.wonderlandThread = cycle(e.wonderlandThread, 0, 7, btn == 0 ? 1 : -1); return true;
         }));
 
-        out.add(toggleChip(6, 52, 104, 16, tr("jei.sakuramemorial.multiblocks.lbl.upload"), e.wonderlandUpload, 0xFF72FF9C, (btn, sh) -> {
+        out.add(toggleChip(7, 53, 133, 16, tr("jei.sakuramemorial.multiblocks.lbl.upload"), e.wonderlandUpload, 0xFF72FF9C, (btn, sh) -> {
             e.wonderlandUpload = !e.wonderlandUpload; return true;
         }));
-        out.add(unitChip(114, 52, 104, 16, tr("jei.sakuramemorial.multiblocks.lbl.pattern") + ": " + e.wonderlandPattern + "/" + patternSlots,
+        out.add(unitChip(144, 53, 133, 16, tr("jei.sakuramemorial.multiblocks.lbl.pattern") + ": " + e.wonderlandPattern + "/" + patternSlots,
                 e.wonderlandPattern > 0, 0xFFFFB2DC, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.wonderlandPattern = clamp(e.wonderlandPattern + delta, 0, patternSlots);
@@ -1198,7 +1198,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         boolean tiered = e.mnemosyneStorageType >= 1 && e.mnemosyneStorageType <= 4;
 
         // Row 1: Storage Type, Storage Tier, Storage Count (0..128)
-        out.add(unitChip(6, 22, 92, 16,
+        out.add(unitChip(7, 22, 102, 16,
                 tr("jei.sakuramemorial.multiblocks.lbl.mnemosyne_storage") + ":" + mnemosyneStorageLabel(e.mnemosyneStorageType),
                 e.mnemosyneStorageType > 0, 0xFF7CEBFF, "jei.sakuramemorial.multiblocks.tip.tier", (btn, sh) -> {
                     int delta = btn == 0 ? 1 : -1;
@@ -1214,13 +1214,13 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                     else if (prev == 0) e.mnemosyneStorageCount = 1;
                     return true;
                 }));
-        out.add(tierChip(100, 22, 74, 16, tr("jei.sakuramemorial.multiblocks.lbl.tier"),
+        out.add(tierChip(111, 22, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.tier"),
                 tiered ? e.mnemosyneStorageTier : 0, 0xFFFFB2DC, (btn, sh) -> {
                     if (!tiered) return false;
                     e.mnemosyneStorageTier = cycle(e.mnemosyneStorageTier, 1, 7, btn == 0 ? 1 : -1);
                     return true;
                 }));
-        out.add(countChip(176, 22, 86, 16,
+        out.add(countChip(201, 22, 76, 16,
                 "×" + (e.mnemosyneStorageType == 0 ? 0 : e.mnemosyneStorageCount) + "/" + storageSlots,
                 e.mnemosyneStorageType > 0, 0xFF7CEBFF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     if (e.mnemosyneStorageType == 0) return false;
@@ -1230,19 +1230,19 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 }));
 
         // Row 2: Request (0..16), Quantum (0..16), Channel (0..128)
-        out.add(unitChip(6, 42, 82, 16, tr("jei.sakuramemorial.multiblocks.lbl.request") + ": " + e.mnemosyneRequest + "/" + reqSlots,
+        out.add(unitChip(7, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.request") + ": " + e.mnemosyneRequest + "/" + reqSlots,
                 e.mnemosyneRequest > 0, 0xFFFFD872, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 5 : 1);
                     e.mnemosyneRequest = clamp(e.mnemosyneRequest + delta, 0, reqSlots);
                     return true;
                 }));
-        out.add(unitChip(90, 42, 84, 16, tr("jei.sakuramemorial.multiblocks.lbl.quantum") + ": " + e.mnemosyneQuantum + "/" + qcSlots,
+        out.add(unitChip(98, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.quantum") + ": " + e.mnemosyneQuantum + "/" + qcSlots,
                 e.mnemosyneQuantum > 0, 0xFF72F2D4, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 5 : 1);
                     e.mnemosyneQuantum = clamp(e.mnemosyneQuantum + delta, 0, qcSlots);
                     return true;
                 }));
-        out.add(unitChip(176, 42, 86, 16, tr("jei.sakuramemorial.multiblocks.lbl.channel") + ": " + e.mnemosyneChannel + "/" + chSlots,
+        out.add(unitChip(189, 42, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.channel") + ": " + e.mnemosyneChannel + "/" + chSlots,
                 e.mnemosyneChannel > 0, 0xFFFF96D0, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.mnemosyneChannel = clamp(e.mnemosyneChannel + delta, 0, chSlots);
@@ -1250,23 +1250,23 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 }));
 
         // Row 3: Cabin (0..48), Anchor Toggle, Apothic Toggle
-        out.add(unitChip(6, 62, 82, 16, tr("jei.sakuramemorial.multiblocks.lbl.cabin") + ": " + e.mnemosyneCabin + "/" + cabSlots,
+        out.add(unitChip(7, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.cabin") + ": " + e.mnemosyneCabin + "/" + cabSlots,
                 e.mnemosyneCabin > 0, 0xFFC29BFF, "jei.sakuramemorial.multiblocks.tip.count", (btn, sh) -> {
                     int delta = (btn == 0 ? 1 : -1) * (sh ? 10 : 1);
                     e.mnemosyneCabin = clamp(e.mnemosyneCabin + delta, 0, cabSlots);
                     return true;
                 }));
-        out.add(toggleChip(90, 62, 84, 16, tr("jei.sakuramemorial.multiblocks.lbl.anchor"), e.mnemosyneAnchor, 0xFF62C8FF, (btn, sh) -> {
+        out.add(toggleChip(98, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.anchor"), e.mnemosyneAnchor, 0xFF62C8FF, (btn, sh) -> {
             e.mnemosyneAnchor = !e.mnemosyneAnchor;
             return true;
         }));
         boolean apothOk = ApothicEnchantingBridge.isLoaded() && MnemosyneUnitKind.APOTHIC_ENCHANTING.isRegistered();
         out.add(apothOk
-                ? toggleChip(176, 62, 86, 16, tr("jei.sakuramemorial.multiblocks.lbl.apothic"), e.mnemosyneApothic, 0xFFD88CFF, (btn, sh) -> {
+                ? toggleChip(189, 62, 88, 16, tr("jei.sakuramemorial.multiblocks.lbl.apothic"), e.mnemosyneApothic, 0xFFD88CFF, (btn, sh) -> {
                     e.mnemosyneApothic = !e.mnemosyneApothic;
                     return true;
                 })
-                : new ChipButton(176, 62, 86, 16,
+                : new ChipButton(189, 62, 88, 16,
                         tr("jei.sakuramemorial.multiblocks.lbl.apothic") + ":" + tr("jei.sakuramemorial.multiblocks.off"),
                         0xFF4A4258, false, false, true,
                         List.of(Component.translatable("jei.sakuramemorial.multiblocks.tip.apothic_missing").withStyle(ChatFormatting.GRAY)),
@@ -1456,23 +1456,15 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         g.fill(1, 1, WIDTH - 1, 2, k.accent);
 
         Font font = Minecraft.getInstance().font;
-        // Header title & dimensions (auto-scaled so long names never collide with [3D]/[Min] buttons)
+        // Header title & dimensions at crisp 1.0F (never scale down CJK text)
         String dimsText = k.dims;
-        float dimsScale = 0.68F;
-        int dimsW = Math.round(font.width(dimsText) * dimsScale);
-        int dimsX = WIDTH - 84 - dimsW;
-        drawScaled(g, font, dimsText, dimsX, 7, dimsScale, 0xFFBFB8CE);
+        int dimsW = font.width(dimsText);
+        int dimsX = WIDTH - 86 - dimsW;
+        g.drawString(font, dimsText, dimsX, 7, 0xFFBFB8CE, false);
 
         String titleText = Component.translatable(k.nameKey).getString();
-        int maxTitleW = Math.max(40, dimsX - 11);
-        float titleScale = font.width(titleText) > maxTitleW
-                ? Math.max(0.68F, (float) maxTitleW / (float) font.width(titleText))
-                : 1.0F;
-        if (titleScale >= 0.99F) {
-            g.drawString(font, titleText, 7, 6, k.accent, false);
-        } else {
-            drawScaled(g, font, titleText, 7, 6 + Math.round((1.0F - titleScale) * 3.0F), titleScale, k.accent);
-        }
+        int maxTitleW = Math.max(48, dimsX - 11);
+        drawFittedLeft(g, font, titleText, 7, 7, maxTitleW, k.accent);
 
         if (entry.preview3d) {
             drawPreview3dBody(entry, g, font, mouseX, mouseY);
@@ -1497,8 +1489,8 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         }
 
         // Animated arrow pointing to written_book output
-        int ax = 195;
-        int ay = 116;
+        int ax = 201;
+        int ay = 118;
         g.fill(ax, ay + 2, ax + 14, ay + 6, 0xFF2E2644);
         float anim = ((System.currentTimeMillis() / 70L) % 21L) / 20.0F;
         int fillW = Math.round(14 * anim);
@@ -1509,13 +1501,15 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         g.fill(ax + 15, ay + 1, ax + 16, ay + 7, k.accent);
         g.fill(ax + 16, ay + 2, ax + 17, ay + 6, 0xFFFFFFFF);
 
-        // Output slot recess + label
+        // Output slot recess + crisp 1.0F label
         g.fill(OUT_X - 2, OUT_Y - 2, OUT_X + 18, OUT_Y + 18, k.accent);
         g.fill(OUT_X - 1, OUT_Y - 1, OUT_X + 17, OUT_Y + 17, 0xFF100C1A);
-        drawScaledCentered(g, font, tr("jei.sakuramemorial.multiblocks.book_label"), OUT_X + 8, OUT_Y + 22, 0.65F, k.accent);
+        String bookLabel = tr("jei.sakuramemorial.multiblocks.book_label");
+        g.drawString(font, bookLabel, OUT_X + 8 - font.width(bookLabel) / 2, OUT_Y + 22, k.accent, false);
 
-        // Footer hint
-        drawScaled(g, font, tr("jei.sakuramemorial.multiblocks.footer"), 7, 164, 0.65F, 0xFFAFA8C0);
+        // Crisp 1.0F footer hint
+        String footerText = tr("jei.sakuramemorial.multiblocks.footer");
+        drawFittedLeft(g, font, footerText, 7, 165, WIDTH - 14, 0xFFAFA8C0);
     }
 
     private void drawPreview3dBody(Entry entry, GuiGraphics g, Font font, double mouseX, double mouseY) {
@@ -1528,27 +1522,21 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         int visibleBlocks = MultiblockPreviewSceneRenderer.renderViewport(
                 g, data, entry.camera, VP_X, VP_Y, VP_W, VP_H, vpBg);
 
-        // Top-left HUD badge (visible block count)
+        // Top-left HUD badge (visible block count at crisp 1.0F)
         String blockBadge = Component.translatable("jei.sakuramemorial.multiblocks.preview.blocks",
                 String.format(Locale.ROOT, "%,d", visibleBlocks)).getString();
-        float badgeScale = 0.62F;
-        int badgeW = Math.round(font.width(blockBadge) * badgeScale) + 6;
-        g.fill(VP_X + 3, VP_Y + 3, VP_X + 3 + badgeW, VP_Y + 13, 0x99100C1C);
-        drawScaled(g, font, blockBadge, VP_X + 6, VP_Y + 5, badgeScale, 0xFFE6E0F5);
+        int badgeW = font.width(blockBadge) + 8;
+        g.fill(VP_X + 3, VP_Y + 3, VP_X + 3 + badgeW, VP_Y + 16, 0x99100C1C);
+        g.drawString(font, blockBadge, VP_X + 7, VP_Y + 6, 0xFFE6E0F5, false);
 
-        // Bottom-left compact interaction hint
-        String hint = tr("jei.sakuramemorial.multiblocks.preview.hint");
-        float hintScale = 0.56F;
-        int maxHintW = VP_W - 34;
-        while (hint.length() > 8 && font.width(hint) * hintScale > maxHintW) {
-            hint = hint.substring(0, hint.length() - 2) + "…";
-        }
-        int hintW = Math.round(font.width(hint) * hintScale) + 6;
-        g.fill(VP_X + 3, VP_Y + VP_H - 12, VP_X + 3 + hintW, VP_Y + VP_H - 2, 0x88100C1C);
-        drawScaled(g, font, hint, VP_X + 6, VP_Y + VP_H - 10, hintScale, 0xFFC5BDDD);
+        // Bottom-left compact interaction hint at crisp 1.0F
+        String hint = trimToWidth(font, tr("jei.sakuramemorial.multiblocks.preview.hint"), VP_W - 48);
+        int hintW = font.width(hint) + 8;
+        g.fill(VP_X + 3, VP_Y + VP_H - 15, VP_X + 3 + hintW, VP_Y + VP_H - 2, 0x88100C1C);
+        g.drawString(font, hint, VP_X + 7, VP_Y + VP_H - 12, 0xFFC5BDDD, false);
 
-        // Bottom-right mini 3D RGB orientation compass
-        drawOrientationCompass(g, font, VP_X + VP_W - 16, VP_Y + VP_H - 16, entry.camera.yaw(), entry.camera.pitch());
+        // Bottom-right mini 3D RGB orientation compass (1.0F labels)
+        drawOrientationCompass(g, font, VP_X + VP_W - 19, VP_Y + VP_H - 19, entry.camera.yaw(), entry.camera.pitch());
 
         // Header + bottom toolbar chips
         drawChips(buildChips(entry), g, font, mouseX, mouseY);
@@ -1565,16 +1553,32 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
             if (chip.active()) {
                 g.fill(chip.x() + 2, chip.y() + 2, chip.x() + 4, chip.y() + chip.h() - 2, chip.accent());
             }
-            float sc = 0.66F;
-            int maxW = chip.w() - 6;
+            int color = chip.interactive() ? 0xFFFFFFFF : 0xFFB0A8C0;
+            int maxW = Math.max(8, chip.w() - (chip.active() ? 7 : 4));
             String text = chip.label();
-            while (text.length() > 3 && font.width(text) * sc > maxW) {
-                text = text.substring(0, text.length() - 2) + "…";
+            int rawW = font.width(text);
+            int offsetX = chip.active() ? 1 : 0;
+            if (rawW <= maxW) {
+                int tx = chip.x() + (chip.w() - rawW) / 2 + offsetX;
+                int ty = chip.y() + (chip.h() - 8) / 2;
+                g.drawString(font, text, tx, ty, color, false);
+            } else if (containsCjk(text)) {
+                // CJK glyphs stay at 1.0F so 16px Unifont strokes never blur
+                String trimmed = trimToWidth(font, text, maxW);
+                int tw = font.width(trimmed);
+                int tx = chip.x() + Math.max(2, (chip.w() - tw) / 2 + offsetX);
+                int ty = chip.y() + (chip.h() - 8) / 2;
+                g.drawString(font, trimmed, tx, ty, color, false);
+            } else {
+                float sc = Math.max(0.76F, (float) maxW / (float) rawW);
+                while (text.length() > 3 && font.width(text) * sc > maxW) {
+                    text = text.substring(0, text.length() - 2) + "…";
+                }
+                int tw = Math.round(font.width(text) * sc);
+                int tx = chip.x() + Math.max(2, (chip.w() - tw) / 2 + offsetX);
+                int ty = chip.y() + Math.max(2, (chip.h() - Math.round(8 * sc)) / 2);
+                drawScaled(g, font, text, tx, ty, sc, color);
             }
-            int tw = Math.round(font.width(text) * sc);
-            int tx = chip.x() + Math.max(2, (chip.w() - tw) / 2 + (chip.active() ? 1 : 0));
-            int ty = chip.y() + Math.max(2, (chip.h() - Math.round(8 * sc)) / 2);
-            drawScaled(g, font, text, tx, ty, sc, chip.interactive() ? 0xFFFFFFFF : 0xFFB0A8C0);
         }
     }
 
@@ -1597,16 +1601,17 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         Integer[] order = { 0, 1, 2 };
         java.util.Arrays.sort(order, Comparator.comparingDouble(i -> dirs[i].z));
 
-        g.fill(cx - 12, cy - 12, cx + 13, cy + 13, 0x77100C1C);
-        float len = 9.0F;
+        g.fill(cx - 16, cy - 16, cx + 17, cy + 17, 0x88100C1C);
+        float len = 8.0F;
         for (int idx : order) {
             Vector3f v = dirs[idx];
             int ex = cx + Math.round(v.x * len);
             int ey = cy - Math.round(v.y * len);
             drawPixelLine(g, cx, cy, ex, ey, colors[idx]);
-            int lx = cx + Math.round(v.x * (len + 3.0F)) - 2;
-            int ly = cy - Math.round(v.y * (len + 3.0F)) - 2;
-            drawScaled(g, font, labels[idx], lx, ly, 0.52F, colors[idx]);
+            int lw = font.width(labels[idx]);
+            int lx = clamp(cx + Math.round(v.x * (len + 4.5F)) - lw / 2, cx - 15, cx + 16 - lw);
+            int ly = clamp(cy - Math.round(v.y * (len + 4.5F)) - 4, cy - 15, cy + 16 - 8);
+            g.drawString(font, labels[idx], lx, ly, colors[idx], false);
         }
         g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xFFEAE4F8);
     }
@@ -1639,7 +1644,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
                 return;
             }
         }
-        if (!entry.preview3d && mouseX >= 194 && mouseX <= 214 && mouseY >= 110 && mouseY <= 130) {
+        if (!entry.preview3d && mouseX >= 200 && mouseX <= 220 && mouseY >= 112 && mouseY <= 132) {
             tooltip.add(Component.translatable("jei.sakuramemorial.multiblocks.tip.book_output").withStyle(ChatFormatting.AQUA));
         }
     }
@@ -1724,15 +1729,52 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         return Math.max(min, Math.min(max, val));
     }
 
-    private static void drawScaled(GuiGraphics g, Font font, String text, int x, int y, float scale, int color) {
-        g.pose().pushPose();
-        g.pose().scale(scale, scale, 1.0F);
-        g.drawString(font, text, Math.round(x / scale), Math.round(y / scale), color, false);
-        g.pose().popPose();
+    private static boolean containsCjk(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c >= '\u2E80' && c <= '\u9FFF')
+                    || (c >= '\uF900' && c <= '\uFAFF')
+                    || (c >= '\uFF00' && c <= '\uFFEF')) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    private static void drawScaledCentered(GuiGraphics g, Font font, String text, int cx, int y, float scale, int color) {
-        int tw = Math.round(font.width(text) * scale);
-        drawScaled(g, font, text, cx - tw / 2, y, scale, color);
+    private static String trimToWidth(Font font, String text, int maxW) {
+        if (font.width(text) <= maxW) {
+            return text;
+        }
+        String s = text;
+        while (s.length() > 1 && font.width(s + "…") > maxW) {
+            s = s.substring(0, s.length() - 1);
+        }
+        return s + "…";
+    }
+
+    private static void drawFittedLeft(GuiGraphics g, Font font, String text, int x, int y, int maxW, int color) {
+        int rawW = font.width(text);
+        if (rawW <= maxW) {
+            g.drawString(font, text, x, y, color, false);
+            return;
+        }
+        if (containsCjk(text)) {
+            g.drawString(font, trimToWidth(font, text, maxW), x, y, color, false);
+            return;
+        }
+        float sc = Math.max(0.76F, (float) maxW / (float) rawW);
+        drawScaled(g, font, text, x, y + Math.round((1.0F - sc) * 3.0F), sc, color);
+    }
+
+    private static void drawScaled(GuiGraphics g, Font font, String text, int x, int y, float scale, int color) {
+        if (scale >= 0.99F) {
+            g.drawString(font, text, x, y, color, false);
+            return;
+        }
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0.0F);
+        g.pose().scale(scale, scale, 1.0F);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
     }
 }
