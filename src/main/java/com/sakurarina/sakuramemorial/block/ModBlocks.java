@@ -1287,6 +1287,7 @@ public class ModBlocks {
                         RoyalRoseTeasetBlock::new,
                         SakuraNameStyle.WONDERLAND_CORE, true);
 
+        // Fumo Plushies (1/2): Author, Flower Fairy & Original Characters (8)
         public static final DeferredBlock<AuthorFumoBlock> AUTHOR_FUMO = registerAuthorFumoBlock("author_fumo", null, false);
         public static final DeferredBlock<AuthorFumoBlock> RIURI_FUMO = registerAuthorFumoBlock(
                         "riuri_fumo",
@@ -1307,6 +1308,68 @@ public class ModBlocks {
                         "frostella_fumo",
                         net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                                         SakuraMemorial.MOD_ID, "textures/entity/frostella_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> AYA_FUMO = registerAuthorFumoBlock(
+                        "aya_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/aya_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> ANN_FUMO = registerAuthorFumoBlock(
+                        "ann_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/ann_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> FREYNIA_FUMO = registerAuthorFumoBlock(
+                        "freynia_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/freynia_fumo.png"),
+                        false);
+
+        // Fumo Plushies (2/2): Twilight Wars Original Heroines (9) — Shadow -> Royal -> Mercenary -> Ice Spirit
+        public static final DeferredBlock<AuthorFumoBlock> SHADOW_MISTRESS_FUMO = registerAuthorFumoBlock(
+                        "shadow_mistress_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/shadow_mistress_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> YINXIN_FUMO = registerAuthorFumoBlock(
+                        "yinxin_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/yinxin_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> ARTEMIS_FUMO = registerAuthorFumoBlock(
+                        "artemis_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/artemis_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> FLAMING_SPIRIT_FUMO = registerAuthorFumoBlock(
+                        "flaming_spirit_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/flaming_spirit_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> MERCENARY_F_FUMO = registerAuthorFumoBlock(
+                        "mercenary_f_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/mercenary_f_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> GINA_FUMO = registerAuthorFumoBlock(
+                        "gina_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/gina_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> ZHIMENG_FUMO = registerAuthorFumoBlock(
+                        "zhimeng_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/zhimeng_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> EDITH_FUMO = registerAuthorFumoBlock(
+                        "edith_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/edith_fumo.png"),
+                        false);
+        public static final DeferredBlock<AuthorFumoBlock> ICY_FUMO = registerAuthorFumoBlock(
+                        "icy_fumo",
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        SakuraMemorial.MOD_ID, "textures/entity/icy_fumo.png"),
                         false);
 
         public static final DeferredBlock<TwinStarQuantumBridgeBlock> TWIN_STAR_QUANTUM_BRIDGE = registerBlock(

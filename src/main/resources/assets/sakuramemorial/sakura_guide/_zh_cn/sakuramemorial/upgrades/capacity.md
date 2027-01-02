@@ -3,7 +3,7 @@ navigation:
   title: 容量卡
   parent: sakuramemorial/upgrades/index.md
   icon: sakuramemorial:genesis_capacity_card
-  position: 40
+  position: 50
 item_ids:
   - sakuramemorial:sakura_capacity_card
   - sakuramemorial:glacial_capacity_card

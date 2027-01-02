@@ -7,7 +7,7 @@ navigation:
 ---
 # Progression Roadmap
 
-Not sure what to do next? Follow this roadmap and you won't get lost. The whole mod roughly splits into **four stages**.
+Not sure what to do next? Follow this roadmap and you won't get lost. The whole mod roughly splits into **five stages**.
 
 ---
 

@@ -1,0 +1,126 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:beef"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:porkchop"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:mutton"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:chicken"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:rabbit"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:leather"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:feather"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:white_wool"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:egg"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:rabbit_foot"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:armadillo_scute"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:cod"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:salmon"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:tropical_fish"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:pufferfish"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:glow_ink_sac"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:turtle_scute"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_wonderland_hare"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_dodo_meat"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_mock_turtle_meat"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_gryphon_meat"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_wonderland_morsel"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:raw_jabberwock_meat"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:myriad_feast"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

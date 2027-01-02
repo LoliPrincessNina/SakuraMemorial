@@ -87,7 +87,11 @@ The **Mnemosyne Athenaeum** is a `47 × 64 × 47` three-story stepped octagonal 
 
 ## Step 1: Floor Layout
 
-Aside from the <ItemLink id="sakuramemorial:mnemosyne_athenaeum_core" /> (**Miracle**-tier Permafrost Pantheon), the Athenaeum's casings, bookshelves, stained glass, chandeliers, blank units, Mnemosyne Nodes, Lectern, Anchor/Channel/Wireless/IO/Cabin/Request/Quantum Crafter/Apothic units, and special storage units are all crafted in a **Base-tier Permafrost Pantheon**. **Sakura Memorial Cable** is forged in the **[Sakura Forger](../machines/sakura_forger.md)**, and the **Wireless Mnemosyne Terminal** is crafted in a **Miracle-tier Permafrost Pantheon**. Tiered storage units require the **same** Pantheon tier (using `256M` storage components starting at Sakura tier), **Themed Infinite Units** require **Fathomless** tier (except the Monument Infinite Unit, which requires a **Full Fathomless Pantheon**), and the **Omniverse Storage Unit** plus all **Genesis** storage units require a **Full Genesis Pantheon**.
+- **Base-tier Permafrost Pantheon**: Casings, bookshelves, stained glass, chandeliers, blank units, Mnemosyne Nodes, Lectern, Anchor / Channel / Wireless / IO / Cabin / Request / Quantum Crafter / Apothic units, and the three special storage units.
+- **Sakura Forger**: **Sakura Memorial Cable** (crafted in the [Sakura Forger](../machines/sakura_forger.md)).
+- **Miracle-tier Permafrost Pantheon**: <ItemLink id="sakuramemorial:mnemosyne_athenaeum_core" /> and **Wireless Mnemosyne Terminal**.
+- **Matching Pantheon Tier**: All four tiered storage families (starting from `256M` storage components at Sakura tier).
+- **Fathomless / Full Pantheon**: **Themed Infinite Units** require **Fathomless** tier (the Monument Infinite Unit requires a **Full Fathomless Pantheon**); the **Omniverse Storage Unit** and all **Genesis** storage units require a **Full Genesis Pantheon**.
 
 Aside from the <ItemLink id="sakuramemorial:mnemosyne_athenaeum_core" />, every single functional slot (including the Lectern above the core and the 4 central hall slots) can start out filled with a <ItemLink id="sakuramemorial:mnemosyne_athenaeum_blank_unit" /> and the Athenaeum will still form and run — install or upgrade units one by one whenever you are ready.
 
@@ -167,7 +171,7 @@ Combine your [Infinite Storage Cells](../tools/infinite_cells.md) in the [Permaf
 | <ItemLink id="sakuramemorial:mnemosyne_athenaeum_infinite_monument" /> | Sakura Memorial, Voltaic Surge, Cosmic Reverie, Mortal Devotion (crafted in a **Full Fathomless Pantheon**) |
 | <ItemLink id="sakuramemorial:mnemosyne_athenaeum_infinite_essence" /> | Astral Dust & the `7` Base Environmental Essences |
 | **Mnemosyne Athenaeum Basic Chemicals Infinite Unit** *(Mekanism + AppMek)* | Oxygen, Hydrogen, Chlorine, Steam, Brine *(Fluid)*, Sodium |
-| <ItemLink id="sakuramemorial:mnemosyne_athenaeum_infinite_custom" /> | Blank modpack template configurable with mixed resources via [KubeJS](../kubejs/custom_infinite.md) |
+| <ItemLink id="sakuramemorial:mnemosyne_athenaeum_infinite_custom" /> | Special customizable infinite resource unit template (configured by modpacks) |
 
 ---
 
@@ -179,7 +183,10 @@ Combine your [Infinite Storage Cells](../tools/infinite_cells.md) in the [Permaf
   - **Dynamic Width & Full-Screen Height**: Toggle between **`9 / 12 (default) / 15 / 18` columns** from the left toolbar, and cycle through four terminal heights (Short / Medium / Tall / FULL).
   - **Always-Visible ME Storage + Full-Height Management Tabs**: The ME Storage Grid stays visible above the work panel on `13` tabs; switching to **Pattern Access** or **Pantheon Modules & Catalysts** expands the searchable list across the entire height (Pattern Access shows each encoded pattern's crafted output icon—hold **Shift** to view the raw pattern).
   - **Player Armor, 3D Preview & Offhand**: Full `4` Armor slots, live 3D player preview, and Offhand slot docked cleanly above your inventory (to the left of the work panel, hidden on Pattern Access and Pantheon Unit Manager).
-  - **Top Ribbon (`15` tabs)**: Crafting (auto-refill + JEI), 4-Mode Pattern Encoding (Craft/Proc/Cut/Smith, live ME Blank Pattern stock & auto-pull, `81` input + `27` output slots in Processing mode + **Middle-Click exact amount input** & **whole-pattern `×/÷ 2, 3, 5, 10, 16, 32, 64, 100` scaling dock** + decode + Wonderland/Pantheon/Quantum upload + JEI), Pattern Access, **Pantheon Modules & Catalysts** (Blank Module icon; remotely view, insert, extract, and highlight all Module Units and Catalyst Units of formed Permafrost Pantheons on the same ME network, with a quick toggle for **All / Modules / Catalysts**), 63-slot Cell Workbench (+ `5` cell upgrade slots), Request Manager, Quantum Crafter Manager | Stonecutter, Smithing, Anvil, Grindstone, Loom, Cartography, Dual-Mode Enchanting | **Upgrades & Settings** (scrollable Upgrade Cards grid, **`10` View Cell slots**, plus Wireless Singularity slot & 2×2 quick toggles on the Wireless Terminal).
+  - **Top Ribbon (`15` tabs)**:
+    - **AE2 Core**: Crafting (auto-refill + JEI), 4-Mode Pattern Encoding (Crafting / Processing / Stonecutting / Smithing, live Blank Pattern auto-pull, `81` input + `27` output slots in Processing mode, **Middle-Click exact amount**, **whole-pattern `×/÷ 2, 3, 5, 10, 16, 32, 64, 100` scaling**, decode, and one-click upload to Wonderland / Pantheon / Quantum Crafter), Pattern Access, **Pantheon Modules & Catalysts** (remotely view, insert, extract, and locate all Module & Catalyst Units across formed Pantheons with **All / Modules / Catalysts** filter), 63-slot Cell Workbench (+ `5` upgrade slots), Request Manager, and Quantum Crafter Manager.
+    - **Vanilla Workstations**: Stonecutter, Smithing Table, Anvil, Grindstone, Loom, Cartography Table, and Dual-Mode Enchanting Table.
+    - **Upgrades & Settings**: Scrollable Upgrade Cards grid, **`10` View Cell slots**, plus the Wireless Singularity slot & 2×2 quick toggles on the Wireless Terminal.
   - **Shorthand & Scientific Number Input**: Every Sakura Memorial numeric box (Pattern Encoding amount popup with `±1/10/16/32/64/100/1000` & `×2/÷2` buttons, Interface stock popup, Planisphere crafting order, reserve energy, IO Port, and Request/Quantum Managers) supports shorthand (`1K`, `2.5M`, `1G`, `1T`, `1E`, `10B` for fluids), scientific notation (`1e19`), and integer-quotient math expressions (`64*16`, `10/3 = 3`).
 - **Dual-Mode Enchanting Table**:
   - **Vanilla Mode**: Built-in full level `30` bookshelf bonus with real clue previews, pulling Lapis directly from your ME network.

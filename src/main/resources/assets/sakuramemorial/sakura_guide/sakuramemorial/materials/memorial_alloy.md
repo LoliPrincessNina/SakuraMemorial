@@ -55,6 +55,7 @@ Other ways to get it:
 <RecipeFor id="sakuramemorial:sakura_memorial_block" />
 
 <RecipeFor id="sakuramemorial:sakura_memorial_machine_core" />
+
 ## Memorial Folio
 <ItemImage id="sakuramemorial:memorial_folio" scale="2" />
 

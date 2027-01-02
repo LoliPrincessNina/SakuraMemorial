@@ -1,0 +1,46 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.31072E8,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:myriad_feast"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:hyakka_crown"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:banboku_heart"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:bountiful_sheaf"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:evergrowing_soil"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:celestial_wood"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:calabash_vine"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:elemental_core"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:shinra_essence"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 42
+}

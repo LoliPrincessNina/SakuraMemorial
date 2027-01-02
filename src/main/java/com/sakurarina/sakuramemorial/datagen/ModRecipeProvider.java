@@ -665,6 +665,34 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .energy(8000.0).time(TICKS)
                                 .save(output, machineRecipeId("polymerizer/suspicious_gravel"));
 
+                // Frogspawn crafting recipe (for Sakura Emporium 1:1 Magma Cream -> any Froglight)
+                net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
+                                net.minecraft.data.recipes.RecipeCategory.MISC, Items.FROGSPAWN, 1)
+                                .pattern("SLS")
+                                .pattern("LEL")
+                                .pattern("SLS")
+                                .define('S', Items.SLIME_BALL)
+                                .define('L', Items.LILY_PAD)
+                                .define('E', Items.EGG)
+                                .unlockedBy("has_slime_ball", has(Items.SLIME_BALL))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "crafting/frogspawn"));
+
+                // Tall Grass (2x Short Grass) & Large Fern (2x Fern)
+                net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(
+                                net.minecraft.data.recipes.RecipeCategory.MISC, Items.TALL_GRASS, 1)
+                                .requires(Items.SHORT_GRASS, 2)
+                                .unlockedBy("has_short_grass", has(Items.SHORT_GRASS))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "crafting/tall_grass_from_short_grass"));
+
+                net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(
+                                net.minecraft.data.recipes.RecipeCategory.MISC, Items.LARGE_FERN, 1)
+                                .requires(Items.FERN, 2)
+                                .unlockedBy("has_fern", has(Items.FERN))
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "crafting/large_fern_from_fern"));
+
                 // T1.5 Liquid Powder Snow (細雪流體) in Sakura Dreamweaver (replaces
                 // iron-bucket-eating powder_snow_bucket!)
                 SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_DREAMWEAVER)
@@ -2232,6 +2260,446 @@ public class ModRecipeProvider extends RecipeProvider {
                 // Full Pantheon required!
                 // Ingredients ordered largest to smallest:
                 // Genesis Quintessence x Long.MAX_VALUE (9,223,372,036,854,775,807)
+                // 6h-0. Hizakura Ingot (緋櫻錠), Ashes of Dream (幻夢餘燼), Nexus Prism (星樞稜晶),
+                // Yuzakura Ingot (幽櫻錠) & The Community (同心之契) — Memorial-tier+ Pantheon relics
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(37)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.IRON_INGOT, 64)
+                                .input(Items.COPPER_INGOT, 64)
+                                .input(Items.GOLD_INGOT, 64)
+                                .input(Items.NETHERITE_INGOT, 64)
+                                .input(Items.DIAMOND, 64)
+                                .input(Items.EMERALD, 64)
+                                .input(Items.LAPIS_LAZULI, 64)
+                                .input(Items.QUARTZ, 64)
+                                .input(Items.AMETHYST_SHARD, 64)
+                                .input(Items.PRISMARINE_SHARD, 64)
+                                .input(Items.PRISMARINE_CRYSTALS, 64)
+                                .input(Items.ECHO_SHARD, 64)
+                                .input(Items.REDSTONE, 64)
+                                .input(Items.GLOWSTONE_DUST, 64)
+                                .input(Items.GUNPOWDER, 64)
+                                .input(Items.BLAZE_POWDER, 64)
+                                .input(Items.SUGAR, 64)
+                                .input(Items.BONE_MEAL, 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:certus_quartz_crystal")), 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:charged_certus_quartz_crystal")), 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:fluix_crystal")), 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:sky_dust")), 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:ender_dust")), 64)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:silicon")), 64)
+                                .input(ModItems.HEART_SOVEREIGN_CORE.get(), 1)
+                                .output(ModItems.HIZAKURA_INGOT.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/hizakura_ingot"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(38)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(ModItems.MEMORIAL_STAFF.get(), 1)
+                                .input(ModItems.CRYO_SABER.get(), 1)
+                                .input(ModItems.AURORA_BOW.get(), 1)
+                                .input(ModItems.COSMILITE_OMNI_TOOL.get(), 1)
+                                .input(ModItems.MEMORIAL_RIURI_VEIL.get(), 1)
+                                .input(ModItems.MEMORIAL_RIURI_PLUME.get(), 1)
+                                .input(ModItems.MEMORIAL_RIURI_SILKS.get(), 1)
+                                .input(ModItems.MEMORIAL_RIURI_CHIMES.get(), 1)
+                                .input(ModItems.SAKURA_MEMORIAL_CARD.get(), 1)
+                                .input(ModItems.DREAMWAND.get(), 1)
+                                .input(ModItems.VORPAL_SWORD.get(), 1)
+                                .input(ModItems.FLAMINGO_MALLET.get(), 1)
+                                .input(ModItems.HEDGEHOG_BALL.get(), 1)
+                                .input(ModItems.WHITE_RABBIT_POCKET_WATCH.get(), 1)
+                                .input(ModItems.WHITE_QUEEN_CROWN_CHARM.get(), 1)
+                                .input(ModItems.LOOKING_GLASS_BINDING_MIRROR.get(), 1)
+                                .input(ModItems.CHESHIRE_PHASE_LINKER.get(), 1)
+                                .input(ModItems.CHRONO_WEATHER_STAFF.get(), 1)
+                                .output(ModItems.DREAM_ASHES.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/dream_ashes"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(38)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(ModBlocks.SAKURA_GENERATOR.get(), 1)
+                                .input(ModBlocks.SAKURA_GALVANIZER.get(), 1)
+                                .input(ModBlocks.SAKURA_FORGER.get(), 1)
+                                .input(ModBlocks.SAKURA_VACUUM_STATION.get(), 1)
+                                .input(ModBlocks.SAKURA_BOTTLING_STATION.get(), 1)
+                                .input(ModBlocks.SAKURA_MIXER.get(), 1)
+                                .input(ModBlocks.SAKURA_TIDEVEIL.get(), 1)
+                                .input(ModBlocks.SAKURA_HARMONIZER.get(), 1)
+                                .input(ModBlocks.SAKURA_EMPORIUM.get(), 1)
+                                .input(ModBlocks.SAKURA_STARBREAKER.get(), 1)
+                                .input(ModBlocks.SAKURA_POLYMERIZER.get(), 1)
+                                .input(ModBlocks.SAKURA_REFLUENTOR.get(), 1)
+                                .input(ModBlocks.SAKURA_CALCINER.get(), 1)
+                                .input(ModBlocks.SAKURA_GERMINATOR.get(), 1)
+                                .input(ModBlocks.SAKURA_DISINTEGRATOR.get(), 1)
+                                .input(ModBlocks.SAKURA_PHASOR.get(), 1)
+                                .input(ModBlocks.SAKURA_SYNTHESIZER.get(), 1)
+                                .input(ModBlocks.SAKURA_COLLAPSOR.get(), 1)
+                                .input(ModBlocks.SAKURA_DREAMWEAVER.get(), 1)
+                                .input(ModBlocks.SAKURA_FABRICATOR.get(), 1)
+                                .input(ModBlocks.SAKURA_MEMORIAL_DRIVE.get(), 1)
+                                .input(ModBlocks.SAKURA_MEMORIAL_PATTERN_PROVIDER.get(), 1)
+                                .input(ModBlocks.SAKURA_MEMORIAL_INTERFACE.get(), 1)
+                                .input(ModBlocks.ENERGY_CELL_MEMORIAL.get(), 1)
+                                .input(ModBlocks.MNEMOSYNE_NODE.get(), 1)
+                                .input(ModItems.SAKURA_MEMORIAL_CABLE.get(), 64)
+                                .input(ModBlocks.LOOKING_GLASS_PATTERN_PROVIDER.get(), 1)
+                                .input(ModBlocks.CHESHIRE_PHASE_CONNECTOR.get(), 1)
+                                .input(ModBlocks.CHRONO_WATCH_ACCELERATOR.get(), 1)
+                                .input(ModBlocks.FOUR_SUIT_CELESTIAL_ANCHOR.get(), 1)
+                                .output(ModItems.EXO_PRISM.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/exo_prism"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(ModItems.HIZAKURA_INGOT.get(), 1)
+                                .input(ModItems.DREAM_ASHES.get(), 1)
+                                .input(ModItems.EXO_PRISM.get(), 1)
+                                .output(ModItems.YUZAKURA_INGOT.get(), 1)
+                                .energy(131_072_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/yuzakura_ingot"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.BEEF, 1)
+                                .input(Items.PORKCHOP, 1)
+                                .input(Items.MUTTON, 1)
+                                .input(Items.CHICKEN, 1)
+                                .input(Items.RABBIT, 1)
+                                .input(Items.LEATHER, 1)
+                                .input(Items.FEATHER, 1)
+                                .input(Items.WHITE_WOOL, 1)
+                                .input(Items.EGG, 1)
+                                .input(Items.RABBIT_HIDE, 1)
+                                .input(Items.RABBIT_FOOT, 1)
+                                .input(Items.ARMADILLO_SCUTE, 1)
+                                .input(Items.COD, 1)
+                                .input(Items.SALMON, 1)
+                                .input(Items.TROPICAL_FISH, 1)
+                                .input(Items.PUFFERFISH, 1)
+                                .input(Items.INK_SAC, 1)
+                                .input(Items.GLOW_INK_SAC, 1)
+                                .input(Items.TURTLE_SCUTE, 1)
+                                .input(Items.HONEYCOMB, 1)
+                                .input(Items.HONEY_BOTTLE, 1)
+                                .input(Items.MILK_BUCKET, 1)
+                                .input(ModItems.RAW_WONDERLAND_HARE.get(), 1)
+                                .input(ModItems.RAW_DODO_MEAT.get(), 1)
+                                .input(ModItems.RAW_MOCK_TURTLE_MEAT.get(), 1)
+                                .input(ModItems.RAW_GRYPHON_MEAT.get(), 1)
+                                .input(ModItems.RAW_WONDERLAND_MORSEL.get(), 1)
+                                .input(ModItems.RAW_JABBERWOCK_MEAT.get(), 1)
+                                .output(ModItems.MYRIAD_FEAST.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/myriad_feast"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.DANDELION, 1)
+                                .input(Items.POPPY, 1)
+                                .input(Items.BLUE_ORCHID, 1)
+                                .input(Items.ALLIUM, 1)
+                                .input(Items.AZURE_BLUET, 1)
+                                .input(Items.RED_TULIP, 1)
+                                .input(Items.ORANGE_TULIP, 1)
+                                .input(Items.WHITE_TULIP, 1)
+                                .input(Items.PINK_TULIP, 1)
+                                .input(Items.OXEYE_DAISY, 1)
+                                .input(Items.CORNFLOWER, 1)
+                                .input(Items.LILY_OF_THE_VALLEY, 1)
+                                .input(Items.WITHER_ROSE, 1)
+                                .input(Items.SUNFLOWER, 1)
+                                .input(Items.LILAC, 1)
+                                .input(Items.ROSE_BUSH, 1)
+                                .input(Items.PEONY, 1)
+                                .input(Items.PINK_PETALS, 1)
+                                .input(Items.SPORE_BLOSSOM, 1)
+                                .input(Items.TORCHFLOWER, 1)
+                                .input(Items.PITCHER_PLANT, 1)
+                                .input(ModBlocks.WONDERLAND_RED_ROSE.get(), 1)
+                                .input(ModBlocks.WONDERLAND_PAINTED_ROSE.get(), 1)
+                                .input(ModBlocks.WONDERLAND_WHITE_ROSE.get(), 1)
+                                .output(ModItems.HYAKKA_CROWN.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/hyakka_crown"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.OAK_SAPLING, 1)
+                                .input(Items.SPRUCE_SAPLING, 1)
+                                .input(Items.BIRCH_SAPLING, 1)
+                                .input(Items.JUNGLE_SAPLING, 1)
+                                .input(Items.ACACIA_SAPLING, 1)
+                                .input(Items.DARK_OAK_SAPLING, 1)
+                                .input(Items.MANGROVE_PROPAGULE, 1)
+                                .input(Items.CHERRY_SAPLING, 1)
+                                .input(Items.AZALEA, 1)
+                                .input(Items.FLOWERING_AZALEA, 1)
+                                .input(Items.RED_MUSHROOM, 1)
+                                .input(Items.BROWN_MUSHROOM, 1)
+                                .input(Items.CRIMSON_FUNGUS, 1)
+                                .input(Items.WARPED_FUNGUS, 1)
+                                .input(ModBlocks.TUMTUM_SAPLING.get(), 1)
+                                .input(ModBlocks.TEA_BLOSSOM_SAPLING.get(), 1)
+                                .input(ModBlocks.WONDERLAND_BLUE_MUSHROOM.get(), 1)
+                                .input(ModBlocks.WONDERLAND_PINK_MUSHROOM.get(), 1)
+                                .input(Items.OAK_LEAVES, 1)
+                                .input(Items.SPRUCE_LEAVES, 1)
+                                .input(Items.BIRCH_LEAVES, 1)
+                                .input(Items.JUNGLE_LEAVES, 1)
+                                .input(Items.ACACIA_LEAVES, 1)
+                                .input(Items.DARK_OAK_LEAVES, 1)
+                                .input(Items.MANGROVE_LEAVES, 1)
+                                .input(Items.CHERRY_LEAVES, 1)
+                                .input(Items.AZALEA_LEAVES, 1)
+                                .input(Items.FLOWERING_AZALEA_LEAVES, 1)
+                                .input(ModBlocks.TUMTUM_LEAVES.get(), 1)
+                                .input(ModBlocks.TEA_BLOSSOM_LEAVES.get(), 1)
+                                .output(ModItems.BANBOKU_HEART.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/banboku_heart"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.WHEAT, 1)
+                                .input(Items.CARROT, 1)
+                                .input(Items.POTATO, 1)
+                                .input(Items.POISONOUS_POTATO, 1)
+                                .input(Items.BEETROOT, 1)
+                                .input(Items.MELON_SLICE, 1)
+                                .input(Items.PUMPKIN, 1)
+                                .input(Items.COCOA_BEANS, 1)
+                                .input(Items.SUGAR_CANE, 1)
+                                .input(Items.CACTUS, 1)
+                                .input(Items.BAMBOO, 1)
+                                .input(Items.SWEET_BERRIES, 1)
+                                .input(Items.GLOW_BERRIES, 1)
+                                .input(Items.NETHER_WART, 1)
+                                .input(Items.CHORUS_FRUIT, 1)
+                                .input(Items.APPLE, 1)
+                                .input(Items.KELP, 1)
+                                .input(Items.SEA_PICKLE, 1)
+                                .input(Items.TUBE_CORAL_FAN, 1)
+                                .input(Items.BRAIN_CORAL_FAN, 1)
+                                .input(Items.BUBBLE_CORAL_FAN, 1)
+                                .input(Items.FIRE_CORAL_FAN, 1)
+                                .input(Items.HORN_CORAL_FAN, 1)
+                                .input(Items.WHEAT_SEEDS, 1)
+                                .input(Items.BEETROOT_SEEDS, 1)
+                                .input(Items.MELON_SEEDS, 1)
+                                .input(Items.PUMPKIN_SEEDS, 1)
+                                .input(Items.TORCHFLOWER_SEEDS, 1)
+                                .input(Items.PITCHER_POD, 1)
+                                .input(Items.CHORUS_FLOWER, 1)
+                                .output(ModItems.BOUNTIFUL_SHEAF.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/bountiful_sheaf"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.GRASS_BLOCK, 1)
+                                .input(Items.DIRT, 1)
+                                .input(Items.COARSE_DIRT, 1)
+                                .input(Items.ROOTED_DIRT, 1)
+                                .input(Items.PODZOL, 1)
+                                .input(Items.MYCELIUM, 1)
+                                .input(Items.MUD, 1)
+                                .input(Items.MUDDY_MANGROVE_ROOTS, 1)
+                                .input(Items.MOSS_BLOCK, 1)
+                                .input(Items.CRIMSON_NYLIUM, 1)
+                                .input(Items.WARPED_NYLIUM, 1)
+                                .input(Items.DIRT_PATH, 1)
+                                .input(Items.FARMLAND, 1)
+                                .input(Items.NETHERRACK, 1)
+                                .input(Items.END_STONE, 1)
+                                .input(ModBlocks.WONDERLAND_GRASS_BLOCK.get(), 1)
+                                .input(ModBlocks.WONDERLAND_SOIL.get(), 1)
+                                .input(Items.CLAY, 1)
+                                .input(Items.SAND, 1)
+                                .input(Items.RED_SAND, 1)
+                                .input(Items.GRAVEL, 1)
+                                .input(Items.SOUL_SAND, 1)
+                                .input(Items.SOUL_SOIL, 1)
+                                .input(Items.SUSPICIOUS_SAND, 1)
+                                .input(Items.SUSPICIOUS_GRAVEL, 1)
+                                .input(Items.SNOW_BLOCK, 1)
+                                .input(Items.ICE, 1)
+                                .input(Items.PACKED_ICE, 1)
+                                .input(Items.BLUE_ICE, 1)
+                                .input(Items.SCULK, 1)
+                                .input(Items.SCULK_CATALYST, 1)
+                                .output(ModItems.EVERGROWING_SOIL.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/evergrowing_soil"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.OAK_LOG, 1)
+                                .input(Items.SPRUCE_LOG, 1)
+                                .input(Items.BIRCH_LOG, 1)
+                                .input(Items.JUNGLE_LOG, 1)
+                                .input(Items.ACACIA_LOG, 1)
+                                .input(Items.DARK_OAK_LOG, 1)
+                                .input(Items.MANGROVE_LOG, 1)
+                                .input(Items.CHERRY_LOG, 1)
+                                .input(Items.CRIMSON_STEM, 1)
+                                .input(Items.WARPED_STEM, 1)
+                                .input(Items.BAMBOO_BLOCK, 1)
+                                .input(Items.MANGROVE_ROOTS, 1)
+                                .input(ModBlocks.TUMTUM_LOG.get(), 1)
+                                .input(ModBlocks.ROYAL_HEDGE.get(), 1)
+                                .input(Items.RED_MUSHROOM_BLOCK, 1)
+                                .input(Items.BROWN_MUSHROOM_BLOCK, 1)
+                                .input(Items.MUSHROOM_STEM, 1)
+                                .input(Items.NETHER_WART_BLOCK, 1)
+                                .input(Items.WARPED_WART_BLOCK, 1)
+                                .input(ModBlocks.WONDERLAND_BLUE_MUSHROOM_BLOCK.get(), 1)
+                                .input(ModBlocks.WONDERLAND_PINK_MUSHROOM_BLOCK.get(), 1)
+                                .input(ModBlocks.WONDERLAND_MUSHROOM_STEM.get(), 1)
+                                .input(ModBlocks.WONDERLAND_SPORE_LANTERN.get(), 1)
+                                .input(Items.SHROOMLIGHT, 1)
+                                .input(Items.OCHRE_FROGLIGHT, 1)
+                                .input(Items.VERDANT_FROGLIGHT, 1)
+                                .input(Items.PEARLESCENT_FROGLIGHT, 1)
+                                .input(Items.SCULK_SENSOR, 1)
+                                .input(Items.SCULK_SHRIEKER, 1)
+                                .output(ModItems.CELESTIAL_WOOD.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/celestial_wood"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.SHORT_GRASS, 1)
+                                .input(Items.TALL_GRASS, 1)
+                                .input(Items.FERN, 1)
+                                .input(Items.LARGE_FERN, 1)
+                                .input(Items.DEAD_BUSH, 1)
+                                .input(Items.SEAGRASS, 1)
+                                .input(Items.VINE, 1)
+                                .input(Items.WEEPING_VINES, 1)
+                                .input(Items.TWISTING_VINES, 1)
+                                .input(Items.GLOW_LICHEN, 1)
+                                .input(Items.HANGING_ROOTS, 1)
+                                .input(Items.MOSS_CARPET, 1)
+                                .input(Items.LILY_PAD, 1)
+                                .input(Items.BIG_DRIPLEAF, 1)
+                                .input(Items.SMALL_DRIPLEAF, 1)
+                                .input(Items.CRIMSON_ROOTS, 1)
+                                .input(Items.WARPED_ROOTS, 1)
+                                .input(Items.NETHER_SPROUTS, 1)
+                                .output(ModItems.CALABASH_VINE.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/calabash_vine"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(39)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(Items.STONE, 1)
+                                .input(Items.DEEPSLATE, 1)
+                                .input(Items.GRANITE, 1)
+                                .input(Items.DIORITE, 1)
+                                .input(Items.ANDESITE, 1)
+                                .input(Items.TUFF, 1)
+                                .input(Items.CALCITE, 1)
+                                .input(Items.DRIPSTONE_BLOCK, 1)
+                                .input(Items.POINTED_DRIPSTONE, 1)
+                                .input(Items.SANDSTONE, 1)
+                                .input(Items.RED_SANDSTONE, 1)
+                                .input(Items.TERRACOTTA, 1)
+                                .input(Items.AMETHYST_BLOCK, 1)
+                                .input(Items.SMOOTH_BASALT, 1)
+                                .input(Items.OBSIDIAN, 1)
+                                .input(Items.CRYING_OBSIDIAN, 1)
+                                .input(Items.BLACKSTONE, 1)
+                                .input(Items.GILDED_BLACKSTONE, 1)
+                                .input(Items.BASALT, 1)
+                                .input(Items.MAGMA_BLOCK, 1)
+                                .input(Items.PRISMARINE, 1)
+                                .input(Items.GLOWSTONE, 1)
+                                .input(Items.COBBLESTONE, 1)
+                                .input(Items.MOSSY_COBBLESTONE, 1)
+                                .input(Items.COBBLED_DEEPSLATE, 1)
+                                .input(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                                .get(ResourceLocation.parse("ae2:sky_stone_block")), 1)
+                                .input(ModBlocks.WONDERLAND_STONE.get(), 1)
+                                .input(ModBlocks.WONDERLAND_COBBLESTONE.get(), 1)
+                                .output(ModItems.ELEMENTAL_CORE.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/elemental_core"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(42)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(ModItems.MYRIAD_FEAST.get(), 1)
+                                .input(ModItems.HYAKKA_CROWN.get(), 1)
+                                .input(ModItems.BANBOKU_HEART.get(), 1)
+                                .input(ModItems.BOUNTIFUL_SHEAF.get(), 1)
+                                .input(ModItems.EVERGROWING_SOIL.get(), 1)
+                                .input(ModItems.CELESTIAL_WOOD.get(), 1)
+                                .input(ModItems.CALABASH_VINE.get(), 1)
+                                .input(ModItems.ELEMENTAL_CORE.get(), 1)
+                                .output(ModItems.SHINRA_ESSENCE.get(), 1)
+                                .energy(131_072_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/shinra_essence"));
+
+                PermafrostPantheonRecipeBuilder.create()
+                                .order(42)
+                                .minTier(com.sakurarina.sakuramemorial.multiblock.PermafrostPantheonTier.MEMORIAL)
+                                .input(ModBlocks.AUTHOR_FUMO.get(), 1)
+                                .input(ModBlocks.RIURI_FUMO.get(), 1)
+                                .input(ModBlocks.SHIORI_FUMO.get(), 1)
+                                .input(ModBlocks.VIVIAN_FUMO.get(), 1)
+                                .input(ModBlocks.FROSTELLA_FUMO.get(), 1)
+                                .input(ModBlocks.AYA_FUMO.get(), 1)
+                                .input(ModBlocks.ANN_FUMO.get(), 1)
+                                .input(ModBlocks.FREYNIA_FUMO.get(), 1)
+                                .input(ModBlocks.SHADOW_MISTRESS_FUMO.get(), 1)
+                                .input(ModBlocks.YINXIN_FUMO.get(), 1)
+                                .input(ModBlocks.ARTEMIS_FUMO.get(), 1)
+                                .input(ModBlocks.FLAMING_SPIRIT_FUMO.get(), 1)
+                                .input(ModBlocks.MERCENARY_F_FUMO.get(), 1)
+                                .input(ModBlocks.GINA_FUMO.get(), 1)
+                                .input(ModBlocks.ZHIMENG_FUMO.get(), 1)
+                                .input(ModBlocks.EDITH_FUMO.get(), 1)
+                                .input(ModBlocks.ICY_FUMO.get(), 1)
+                                .output(ModItems.THE_COMMUNITY.get(), 1)
+                                .energy(65_536_000.0)
+                                .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
+                                                "pantheon/the_community"));
+
                 // Sakura Crystal x 1,073,741,824
                 // Glacial Prism x 16,777,216
                 // Enlightened Astral x 262,144
@@ -2247,7 +2715,9 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .input(ModItems.ENLIGHTENED_ASTRAL_INGOT.get(), 262_144)
                                 .input(ModItems.MIRACLE_MATTER.get(), 65_536)
                                 .input(ModItems.FATHOMLESS_SIGIL.get(), 8_192)
-                                .input(ModItems.HEART_SOVEREIGN_CORE.get(), 1)
+                                .input(ModItems.THE_COMMUNITY.get(), 1)
+                                .input(ModItems.YUZAKURA_INGOT.get(), 1)
+                                .input(ModItems.SHINRA_ESSENCE.get(), 1)
                                 .output(ModItems.GENESIS_CODEX.get(), 1)
                                 .energy(1_048_576_000.0)
                                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID,
@@ -5877,6 +6347,78 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .energy(2_000.0).time(60)
                                 .save(output, machineRecipeId("forger/author_fumo"));
 
+                // Character Fumo plushies: Sakura Forger recipes
+                addFumoForgerRecipe(output, "riuri_fumo", ModBlocks.RIURI_FUMO.get(),
+                                Items.LIGHT_BLUE_WOOL, Items.WHITE_WOOL, ModItems.SAKURA_CRYSTAL.get(), ModItems.SAKURA_PEARL.get());
+                addFumoForgerRecipe(output, "shiori_fumo", ModBlocks.SHIORI_FUMO.get(),
+                                Items.YELLOW_WOOL, Items.WHITE_WOOL, ModItems.SAKURA_CRYSTAL.get(), ModItems.SAKURA_PEARL.get());
+                addFumoForgerRecipe(output, "vivian_fumo", ModBlocks.VIVIAN_FUMO.get(),
+                                Items.PURPLE_WOOL, Items.RED_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.AMETHYST_SHARD);
+                addFumoForgerRecipe(output, "frostella_fumo", ModBlocks.FROSTELLA_FUMO.get(),
+                                Items.CYAN_WOOL, Items.WHITE_WOOL, ModItems.GLACIAL_PRISM.get(), Items.BLUE_ICE);
+                addFumoForgerRecipe(output, "aya_fumo", ModBlocks.AYA_FUMO.get(),
+                                Items.BROWN_WOOL, Items.ORANGE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.QUARTZ);
+                addFumoForgerRecipe(output, "ann_fumo", ModBlocks.ANN_FUMO.get(),
+                                Items.YELLOW_WOOL, Items.WHITE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.EMERALD);
+                addFumoForgerRecipe(output, "freynia_fumo", ModBlocks.FREYNIA_FUMO.get(),
+                                Items.LIME_WOOL, Items.LIGHT_BLUE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.GLOWSTONE_DUST);
+                addFumoForgerRecipe(output, "shadow_mistress_fumo", ModBlocks.SHADOW_MISTRESS_FUMO.get(),
+                                Items.BLACK_WOOL, Items.PINK_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.ENDER_PEARL);
+                addFumoForgerRecipe(output, "yinxin_fumo", ModBlocks.YINXIN_FUMO.get(),
+                                Items.CYAN_WOOL, Items.RED_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.AMETHYST_SHARD);
+                addFumoForgerRecipe(output, "artemis_fumo", ModBlocks.ARTEMIS_FUMO.get(),
+                                Items.YELLOW_WOOL, Items.WHITE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.GOLDEN_APPLE);
+                addFumoForgerRecipe(output, "flaming_spirit_fumo", ModBlocks.FLAMING_SPIRIT_FUMO.get(),
+                                Items.RED_WOOL, Items.BLACK_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.BLAZE_POWDER);
+                addFumoForgerRecipe(output, "mercenary_f_fumo", ModBlocks.MERCENARY_F_FUMO.get(),
+                                Items.BLACK_WOOL, Items.ORANGE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.IRON_INGOT);
+                addFumoForgerRecipe(output, "gina_fumo", ModBlocks.GINA_FUMO.get(),
+                                Items.BROWN_WOOL, Items.ORANGE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.COPPER_INGOT);
+                addFumoForgerRecipe(output, "zhimeng_fumo", ModBlocks.ZHIMENG_FUMO.get(),
+                                Items.RED_WOOL, Items.PURPLE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.EMERALD);
+                addFumoForgerRecipe(output, "edith_fumo", ModBlocks.EDITH_FUMO.get(),
+                                Items.YELLOW_WOOL, Items.WHITE_WOOL, ModItems.SAKURA_CRYSTAL.get(), Items.GOLD_INGOT);
+                addFumoForgerRecipe(output, "icy_fumo", ModBlocks.ICY_FUMO.get(),
+                                Items.LIGHT_BLUE_WOOL, Items.WHITE_WOOL, ModItems.GLACIAL_PRISM.get(), Items.PACKED_ICE);
+
+                // Twin-Star Quantum Bridge: Sakura Forger recipe
+                SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_FORGER)
+                                .input(appeng.core.definitions.AEBlocks.QUANTUM_RING.asItem(), 16)
+                                .input(appeng.core.definitions.AEBlocks.QUANTUM_LINK.asItem(), 2)
+                                .input(ModBlocks.RIURI_FUMO.get(), 1)
+                                .input(ModBlocks.SHIORI_FUMO.get(), 1)
+                                .input(ModItems.SAKURA_PEARL.get(), 16)
+                                .input(appeng.core.definitions.AEItems.SINGULARITY.asItem(), 16)
+                                .output(ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get(), 2)
+                                .energy(64_000.0).time(200)
+                                .save(output, machineRecipeId("forger/twin_star_quantum_bridge"));
+
+                // Curios accessories: Sakura Forger recipes
+                SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_FORGER)
+                                .input(ModItems.ASTRAL_INGOT.get(), 4)
+                                .input(Items.GOLDEN_APPLE, 4)
+                                .input(Items.GLISTERING_MELON_SLICE, 4)
+                                .input(ModItems.SAKURA_PEARL.get(), 4)
+                                .output(ModItems.LIFE_RING.get(), 1)
+                                .energy(16_000.0).time(120)
+                                .save(output, machineRecipeId("forger/life_ring"));
+                SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_FORGER)
+                                .input(Items.SPYGLASS, 1)
+                                .input(Items.GLOWSTONE_DUST, 8)
+                                .input(appeng.core.definitions.AEItems.CALCULATION_PROCESSOR.asItem(), 2)
+                                .input(ModItems.ASTRAL_INGOT.get(), 2)
+                                .output(ModItems.THERMAL_TRACKER.get(), 1)
+                                .energy(16_000.0).time(120)
+                                .save(output, machineRecipeId("forger/thermal_tracker"));
+                SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_FORGER)
+                                .input(Items.HEART_OF_THE_SEA, 1)
+                                .input(Items.NAUTILUS_SHELL, 4)
+                                .input(ModItems.SAKURA_PEARL.get(), 4)
+                                .input(ModItems.GLACIAL_PRISM.get(), 4)
+                                .output(ModItems.WATER_REPELLING_PEARL.get(), 1)
+                                .energy(16_000.0).time(120)
+                                .save(output, machineRecipeId("forger/water_repelling_pearl"));
+
                 // Royal Hedge: survival crafting recipe from Wonderland leaves & red rose
                 net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(
                                 net.minecraft.data.recipes.RecipeCategory.DECORATIONS, ModBlocks.ROYAL_HEDGE.get(), 8)
@@ -5890,6 +6432,24 @@ public class ModRecipeProvider extends RecipeProvider {
                                 .define('R', ModBlocks.WONDERLAND_RED_ROSE.get())
                                 .unlockedBy("has_red_rose", has(ModBlocks.WONDERLAND_RED_ROSE.get()))
                                 .save(output, ResourceLocation.fromNamespaceAndPath(SakuraMemorial.MOD_ID, "crafting/royal_hedge"));
+        }
+
+        private static void addFumoForgerRecipe(
+                        RecipeOutput output,
+                        String name,
+                        net.minecraft.world.level.ItemLike fumoBlock,
+                        net.minecraft.world.level.ItemLike woolA,
+                        net.minecraft.world.level.ItemLike woolB,
+                        net.minecraft.world.level.ItemLike crystal,
+                        net.minecraft.world.level.ItemLike accent) {
+                SakuraMachineRecipeBuilder.of(SakuraMachineType.SAKURA_FORGER)
+                                .input(woolA, 1)
+                                .input(woolB, 1)
+                                .input(crystal, 4)
+                                .input(accent, 1)
+                                .output(fumoBlock, 1)
+                                .energy(2_000.0).time(60)
+                                .save(output, machineRecipeId("forger/" + name));
         }
 
         private static void addWonderlandMeatCooking(

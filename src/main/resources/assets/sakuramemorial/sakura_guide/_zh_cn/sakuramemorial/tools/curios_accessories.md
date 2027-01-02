@@ -3,12 +3,11 @@ navigation:
   title: 专属饰品与繁樱珍珠
   icon: sakuramemorial:life_ring
   parent: sakuramemorial/tools/index.md
-  position: 12
+  position: 8
 item_ids:
   - sakuramemorial:life_ring
   - sakuramemorial:water_repelling_pearl
   - sakuramemorial:thermal_tracker
-  - sakuramemorial:sakura_pearl
 ---
 # 专属饰品与繁樱珍珠
 

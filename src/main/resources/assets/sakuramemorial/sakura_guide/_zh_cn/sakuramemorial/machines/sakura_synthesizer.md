@@ -3,7 +3,7 @@ navigation:
   title: 繁樱模造仪
   icon: sakuramemorial:sakura_synthesizer
   parent: sakuramemorial/machines/index.md
-  position: 17
+  position: 12
 item_ids:
   - sakuramemorial:sakura_synthesizer
 ---

@@ -55,6 +55,7 @@ item_ids:
 <RecipeFor id="sakuramemorial:sakura_memorial_block" />
 
 <RecipeFor id="sakuramemorial:sakura_memorial_machine_core" />
+
 ## 幻憶典頁
 <ItemImage id="sakuramemorial:memorial_folio" scale="2" />
 

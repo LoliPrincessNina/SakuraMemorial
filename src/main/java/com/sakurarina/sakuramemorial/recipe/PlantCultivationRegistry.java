@@ -289,6 +289,83 @@ public final class PlantCultivationRegistry {
                 120
         ));
 
+        // Special-case: Nether fungi produce their stems, wart blocks, and Shroomlight
+        map.put(Items.CRIMSON_FUNGUS, new PlantPlan(
+                Items.CRIMSON_FUNGUS,
+                List.of(
+                        new ItemStack(Items.CRIMSON_STEM, 6),
+                        new ItemStack(Items.NETHER_WART_BLOCK, 8),
+                        new ItemStack(Items.SHROOMLIGHT, 1),
+                        new ItemStack(Items.CRIMSON_FUNGUS, 1)
+                ),
+                1000,
+                2000.0,
+                160
+        ));
+        map.put(Items.WARPED_FUNGUS, new PlantPlan(
+                Items.WARPED_FUNGUS,
+                List.of(
+                        new ItemStack(Items.WARPED_STEM, 6),
+                        new ItemStack(Items.WARPED_WART_BLOCK, 8),
+                        new ItemStack(Items.SHROOMLIGHT, 1),
+                        new ItemStack(Items.WARPED_FUNGUS, 1)
+                ),
+                1000,
+                2000.0,
+                160
+        ));
+
+        // Special-case: Mangrove Propagule also produces Mangrove Roots
+        map.put(Items.MANGROVE_PROPAGULE, new PlantPlan(
+                Items.MANGROVE_PROPAGULE,
+                List.of(
+                        new ItemStack(Items.MANGROVE_LOG, 6),
+                        new ItemStack(Items.MANGROVE_LEAVES, 8),
+                        new ItemStack(Items.MANGROVE_ROOTS, 2),
+                        new ItemStack(Items.MANGROVE_PROPAGULE, 1)
+                ),
+                1000,
+                2000.0,
+                160
+        ));
+
+        // Special-case: Chorus Flower cultivates both Chorus Fruit and Chorus Flower
+        map.put(Items.CHORUS_FLOWER, new PlantPlan(
+                Items.CHORUS_FLOWER,
+                List.of(
+                        new ItemStack(Items.CHORUS_FRUIT, 4),
+                        new ItemStack(Items.CHORUS_FLOWER, 2)
+                ),
+                500,
+                1200.0,
+                120
+        ));
+
+        // Special-case: Wild grasses, ferns, vines, hanging flora, moss carpet, spore blossom & nether roots
+        for (Item wildPlant : List.of(
+                Items.SHORT_GRASS,
+                Items.FERN,
+                Items.DEAD_BUSH,
+                Items.VINE,
+                Items.WEEPING_VINES,
+                Items.TWISTING_VINES,
+                Items.GLOW_LICHEN,
+                Items.HANGING_ROOTS,
+                Items.MOSS_CARPET,
+                Items.SPORE_BLOSSOM,
+                Items.CRIMSON_ROOTS,
+                Items.WARPED_ROOTS,
+                Items.NETHER_SPROUTS
+        )) {
+            map.put(wildPlant, new PlantPlan(
+                    wildPlant,
+                    List.of(new ItemStack(wildPlant, 4)),
+                    250,
+                    800.0,
+                    80
+            ));
+        }
+
         for (Item item : BuiltInRegistries.ITEM) {
             if (item == Items.AIR || map.containsKey(item)) {
                 continue;

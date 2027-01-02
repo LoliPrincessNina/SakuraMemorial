@@ -1,17 +1,13 @@
 ---
 navigation:
-  title: 双星之虹量子桥与玩偶
+  title: 双星之虹量子桥
   icon: sakuramemorial:twin_star_quantum_bridge
   parent: sakuramemorial/tools/index.md
-  position: 11
+  position: 12
 item_ids:
   - sakuramemorial:twin_star_quantum_bridge
-  - sakuramemorial:riuri_fumo
-  - sakuramemorial:shiori_fumo
-  - sakuramemorial:vivian_fumo
-  - sakuramemorial:frostella_fumo
 ---
-# 双星之虹量子桥与角色玩偶
+# 双星之虹量子桥
 
 <ItemImage id="sakuramemorial:twin_star_quantum_bridge" scale="3" />
 
@@ -36,17 +32,4 @@ item_ids:
 
 > 💡 **小提醒**：双星之虹量子桥**只会在两个端点处于不同维度时运作**。如果把两个放进同一个维度，右键查看时会提醒你把它们分别放到不同世界哦！
 
----
-
-## 角色玩偶（Fumo）
-
-除了原本的作者玩偶，你还可以在 [繁樱匠作站](../machines/sakura_forger.md) 用对应颜色的羊毛与晶体制作 4 款可爱的坐姿角色玩偶：
-
-- <ItemLink id="sakuramemorial:riuri_fumo" />（琉璃玩偶）
-- <ItemLink id="sakuramemorial:shiori_fumo" />（璃汐玩偶）
-- <ItemLink id="sakuramemorial:vivian_fumo" />（薇薇安玩偶，附带精致女巫帽！）
-- <ItemLink id="sakuramemorial:frostella_fumo" />（霜星玩偶）
-
-### 玩偶的小玩法
-- **放在地上当摆饰**：对着方块右键放下，**空手右键** 就能摸摸它、让它开心弹跳并切换旋转！
-- **戴在头上**：放进装备栏的头盔格，就能顶着软绵绵的玩偶到处冒险！
+想认识琉璃、璃汐与其他所有可爱的角色玩偶，请前往专属的 [角色玩偶图鉴](../fumo/index.md)！

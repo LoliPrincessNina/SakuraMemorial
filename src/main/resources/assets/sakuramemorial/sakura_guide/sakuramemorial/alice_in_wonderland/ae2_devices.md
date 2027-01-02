@@ -21,12 +21,15 @@ Harness the magic of Looking-Glass mirrors, Cheshire phasing, and the White Rabb
 <Row gap="6">
   <RecipeFor id="sakuramemorial:looking_glass_pattern_provider" />
   <RecipeFor id="sakuramemorial:looking_glass_binding_mirror" />
+</Row>
+
+<Row gap="6">
   <RecipeFor id="sakuramemorial:cheshire_phase_connector" />
   <RecipeFor id="sakuramemorial:cheshire_phase_linker" />
 </Row>
 
 - **Looking-Glass Pattern Provider & Binding Mirror**: Sneak + Right-Click any master Pattern Provider *(Sakura Memorial, vanilla AE2 block/part, or compatible addon providers)* with the **Looking-Glass Binding Mirror** to record it, then Right-Click a **Looking-Glass Pattern Provider** to mirror every pattern on the same loaded ME network without placing duplicate patterns!
-- **Cheshire Phase Connector & Phase Linker**: Pair two connectors in the same dimension using the **Cheshire Phase Linker** to pass dense ME channels and power right through walls without cables *(default max distance: 32 blocks; adjustable from 16 to 128 in server config)*.
+- **Cheshire Phase Connector & Phase Linker**: Pair two connectors in the same dimension using the **Cheshire Phase Linker** to pass dense ME channels and power right through walls without cables *(default max distance: 32 blocks)*.
 
 ---
 
@@ -34,8 +37,9 @@ Harness the magic of Looking-Glass mirrors, Cheshire phasing, and the White Rabb
 <Row gap="6">
   <RecipeFor id="sakuramemorial:chrono_watch_accelerator" />
   <RecipeFor id="sakuramemorial:chrono_weather_staff" />
-  <RecipeFor id="sakuramemorial:four_suit_celestial_anchor" />
 </Row>
+
+<RecipeFor id="sakuramemorial:four_suit_celestial_anchor" />
 
 - **Chrono-Watch Growth Accelerator**: Accelerates all budding crystals *(Certus Quartz, Sakura Crystal, Amethyst, and modded buds)*, crops, saplings, and plants in range! Insert **Capacity Cards** to expand range from **3×3×3** up to **17×17×17**, **Acceleration Cards** to boost speed & multi-stage growth pulses, and **Energy Cards** to discount AE power cost.
 - **Chrono-Weather Watch Staff**: Chargeable handheld celestial tool *(3.2M AE, links to Wireless Access Points)* that opens a quick menu to change time or weather using AE plus a one-time offering of Card-Suit Blocks from your inventory or linked ME network.

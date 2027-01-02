@@ -3,7 +3,7 @@ navigation:
   title: Decorative Blocks
   icon: sakuramemorial:sakura_tiles
   parent: sakuramemorial/materials/index.md
-  position: 14
+  position: 15
 item_ids:
   - sakuramemorial:glacial_prism_lamp
   - sakuramemorial:glacial_prism_pillar

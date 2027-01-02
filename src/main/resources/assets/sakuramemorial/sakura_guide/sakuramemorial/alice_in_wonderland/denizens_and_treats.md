@@ -16,7 +16,21 @@ item_ids:
   - sakuramemorial:white_queen_crown_charm
   - sakuramemorial:flamingo_mallet
   - sakuramemorial:hedgehog_ball
-  - sakuramemorial:author_fumo
+  - sakuramemorial:card_soldier_spawn_egg
+  - sakuramemorial:cheshire_cat_spawn_egg
+  - sakuramemorial:mad_hatter_spawn_egg
+  - sakuramemorial:march_hare_spawn_egg
+  - sakuramemorial:blue_caterpillar_spawn_egg
+  - sakuramemorial:jabberwock_spawn_egg
+  - sakuramemorial:chess_piece_spawn_egg
+  - sakuramemorial:tweedle_twin_spawn_egg
+  - sakuramemorial:humpty_dumpty_spawn_egg
+  - sakuramemorial:dormouse_spawn_egg
+  - sakuramemorial:dodo_spawn_egg
+  - sakuramemorial:mock_turtle_spawn_egg
+  - sakuramemorial:gryphon_spawn_egg
+  - sakuramemorial:white_queen_spawn_egg
+  - sakuramemorial:red_queen_spawn_egg
 ---
 # Denizens, Relics & Toys
 
@@ -41,8 +55,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:wonderland_tea" />
   <RecipeFor id="sakuramemorial:eat_me_cake" />
-  <RecipeFor id="sakuramemorial:drink_me_bottle" />
 </Row>
+
+<RecipeFor id="sakuramemorial:drink_me_bottle" />
 
 - **Six-O'Clock Wonderland Tea**: Clears Poison, Wither, Slowness, and Weakness, granting Regeneration II and Absorption II.
 - **"Eat Me" Wonder-Cake**: Grows you to **1.65×** height with extra reach, step height, and Strength *(or returns you to normal if shrunk)*.
@@ -62,8 +77,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:vorpal_sword" />
   <RecipeFor id="sakuramemorial:flamingo_mallet" />
-  <RecipeFor id="sakuramemorial:hedgehog_ball" />
 </Row>
+
+<RecipeFor id="sakuramemorial:hedgehog_ball" />
 
 - **Vorpal Sword**: Crafted from **Jabberwock** drops; deals **2.5×** damage to the Jabberwock, triggers **Snicker-Snack** bonus strikes every 3rd hit (guaranteeing skull drops), and dashes forward on right-click!
 - **White Queen's Crown Charm**: Awarded by the **Chess Promotion Pedestal**; right-click (60s cooldown) to cleanse debuffs, heal 12 HP, and gain Absorption III + Speed II.

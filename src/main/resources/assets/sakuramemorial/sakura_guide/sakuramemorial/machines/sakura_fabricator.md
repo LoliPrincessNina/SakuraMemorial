@@ -3,7 +3,7 @@ navigation:
   title: Sakura Fabricator
   icon: sakuramemorial:sakura_fabricator
   parent: sakuramemorial/machines/index.md
-  position: 20
+  position: 17
 item_ids:
   - sakuramemorial:sakura_fabricator
 ---

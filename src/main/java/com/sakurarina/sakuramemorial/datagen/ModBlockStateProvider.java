@@ -420,6 +420,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 com.sakurarina.sakuramemorial.block.AuthorFumoBlock.WATERLOGGED
         );
 
+        // Character Fumo plushies (item models are hand-authored builtin/entity in src/main/resources)
+        for (var fumo : java.util.List.of(
+                ModBlocks.RIURI_FUMO, ModBlocks.SHIORI_FUMO, ModBlocks.VIVIAN_FUMO, ModBlocks.FROSTELLA_FUMO,
+                ModBlocks.AYA_FUMO, ModBlocks.ANN_FUMO, ModBlocks.FREYNIA_FUMO,
+                ModBlocks.SHADOW_MISTRESS_FUMO, ModBlocks.YINXIN_FUMO, ModBlocks.ARTEMIS_FUMO,
+                ModBlocks.FLAMING_SPIRIT_FUMO, ModBlocks.MERCENARY_F_FUMO, ModBlocks.GINA_FUMO,
+                ModBlocks.ZHIMENG_FUMO, ModBlocks.EDITH_FUMO, ModBlocks.ICY_FUMO)) {
+            String fumoName = fumo.getId().getPath();
+            ModelFile fumoModel = models().getBuilder(fumoName)
+                    .texture("particle", modLoc("entity/" + fumoName));
+            getVariantBuilder(fumo.get()).forAllStatesExcept(
+                    state -> ConfiguredModel.builder().modelFile(fumoModel).build(),
+                    com.sakurarina.sakuramemorial.block.AuthorFumoBlock.FACING,
+                    com.sakurarina.sakuramemorial.block.AuthorFumoBlock.WATERLOGGED
+            );
+        }
+
+        simpleBlockWithItem(ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get(), cubeAll(ModBlocks.TWIN_STAR_QUANTUM_BRIDGE.get()));
+
         // Phase 6: Wonderland x AE2 Devices
         {
             ModelFile lgOff = models().cubeAll("looking_glass_pattern_provider", modLoc("block/looking_glass_pattern_provider"));

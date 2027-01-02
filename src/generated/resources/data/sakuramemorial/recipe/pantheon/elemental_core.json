@@ -1,0 +1,126 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:stone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:deepslate"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:granite"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:diorite"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:andesite"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:tuff"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:calcite"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dripstone_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:pointed_dripstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sandstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:red_sandstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:terracotta"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:amethyst_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:smooth_basalt"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:obsidian"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:crying_obsidian"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:blackstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gilded_blackstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:basalt"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:magma_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:prismarine"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:glowstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:mossy_cobblestone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:cobbled_deepslate"
+    },
+    {
+      "count": 1,
+      "item": "ae2:sky_stone_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_stone"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_cobblestone"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:elemental_core"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

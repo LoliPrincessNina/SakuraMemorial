@@ -1,0 +1,82 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:author_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:riuri_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:shiori_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:vivian_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:frostella_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:aya_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:ann_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:freynia_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:shadow_mistress_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:yinxin_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:artemis_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:flaming_spirit_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:mercenary_f_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:gina_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:zhimeng_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:edith_fumo"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:icy_fumo"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:the_community"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 42
+}

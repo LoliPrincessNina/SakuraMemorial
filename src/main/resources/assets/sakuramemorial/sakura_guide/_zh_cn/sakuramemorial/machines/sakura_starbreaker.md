@@ -3,7 +3,7 @@ navigation:
   title: 繁樱碎星仪
   icon: sakuramemorial:sakura_starbreaker
   parent: sakuramemorial/machines/index.md
-  position: 10
+  position: 24
 item_ids:
   - sakuramemorial:sakura_starbreaker
 ---
@@ -39,7 +39,7 @@ item_ids:
 1. 依目标方块的硬度与工具对该方块的挖掘速度计算基础时间。
 2. 若工具对该方块有效，叠加**效率（Efficiency）附魔**加成（`等级² + 1`）。
 3. 依据是否为正确工具套用原版系数（正确工具基数 **30**、错误工具基数 **100**），换算出精确的基础挖掘 Tick 数。
-4. 再将基础耗时除以机器内安装的**加速卡倍率**（装入悖论无限级加速卡可直接缩短至 **1 tick**）。
+4. 再将基础耗时除以机器内安装的**加速卡倍率**（装入创世级加速卡可直接缩短至 **0.05 秒（瞬间完成）**）。
 
 ## 升级建议
 - **加速卡**：与工具本身的效率附魔叠加，大幅缩短挖掘耗时。

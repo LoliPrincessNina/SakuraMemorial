@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻織夢儀
   icon: sakuramemorial:sakura_dreamweaver
   parent: sakuramemorial/machines/index.md
-  position: 19
+  position: 16
 item_ids:
   - sakuramemorial:sakura_dreamweaver
 ---
@@ -33,7 +33,7 @@ AE 鍵格可以用流體容器、Mekanism 儲罐直接點擊倒入／裝出，�
 - 1 繁櫻錠 + 1,000 [繁櫻幻憶](../materials/special_materials.md) → 1 繁櫻幻憶合金
 - 1 繁櫻塊 + 8,000 繁櫻幻憶 → 1 繁櫻幻憶塊
 - **Forbidden & Arcanus** 精華物品／容器 → **聖輝流光**（輝光 1:1）、**冥淵夢魘**（靈魂 1:10）、**歲月殘響**（經驗 1:1）、**生機原質**（鮮血 1:1）
-- **應用新生魔藝（Ars Énergistique）** 魔源 AE 鍵 → **創世靈萃**（1:1，安裝 `arseng` 時啟用）
+- **應用新生魔藝（Ars Énergistique）** 魔源 AE 鍵 → **創世靈萃**（1:1，安裝應用新生魔藝時啟用）
 
 ## 可用模塊
 | 分類 | 模塊 |
@@ -49,7 +49,7 @@ AE 鍵格可以用流體容器、Mekanism 儲罐直接點擊倒入／裝出，�
 | **NuclearCraft** | <ModuleLink group="nuclearcraft:chemical_reactor" />、<ModuleLink group="nuclearcraft:centrifuge" />、<ModuleLink group="nuclearcraft:electrolyzer" />、<ModuleLink group="nuclearcraft:leacher" />、<ModuleLink group="nuclearcraft:fusion_reactor" />、<ModuleLink group="nuclearcraft:heat_exchanger" /> |
 | **Forbidden & Arcanus** | <ModuleLink group="forbidden_arcanus:hephaestus_forge_tier_1" /> ～ <ModuleLink group="forbidden_arcanus:hephaestus_forge_tier_5" />（消耗聖輝流光／冥淵夢魘／歲月殘響／生機原質） |
 | **Ars Nouveau** | <ModuleLink group="ars_nouveau:imbuement" />、<ModuleLink group="ars_nouveau:enchanting_apparatus" />（以創世靈萃 1:1 消耗魔源） |
-| **Apotheosis** | <ModuleLink group="apotheosis:infusion" />（附魔灌注；消耗 `#c:experience` 經驗流體或歲月殘響） |
+| **Apotheosis** | <ModuleLink group="apotheosis:infusion" />（附魔灌注；消耗液態經驗或歲月殘響） |
 
 > 💡 Create 的加熱等級 **不能降級**：加熱模塊只做加熱配方、超級加熱模塊只做超級加熱配方。
 > 💡 ECO 大型綜合工作站模塊 **向下相容** 一般綜合工作站的配方。

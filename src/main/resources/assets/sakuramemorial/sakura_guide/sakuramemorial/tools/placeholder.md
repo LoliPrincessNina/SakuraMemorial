@@ -3,7 +3,7 @@ navigation:
   title: Sakura Placeholder
   icon: sakuramemorial:sakura_placeholder
   parent: sakuramemorial/tools/index.md
-  position: 7
+  position: 2
 item_ids:
   - sakuramemorial:sakura_placeholder
 ---

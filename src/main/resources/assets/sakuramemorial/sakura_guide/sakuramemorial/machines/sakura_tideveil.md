@@ -3,7 +3,7 @@ navigation:
   title: Sakura Tideveil
   icon: sakuramemorial:sakura_tideveil
   parent: sakuramemorial/machines/index.md
-  position: 7
+  position: 21
 item_ids:
   - sakuramemorial:sakura_tideveil
 ---
@@ -20,7 +20,7 @@ A **fully automatic fishing machine**. Give it water and power, and it keeps ree
 | Output | 32 slots (8×4 grid) |
 | Fluid Tank | Water |
 | Function Slot | None |
-| Per Cast | **100 mB water + 400 AE**, base 80 ticks (4 seconds) |
+| Per Cast | **100 mB water + 400 AE**, base **4 seconds** |
 
 ## Fishing Rod Enchantments Work!
 - **Luck of the Sea**: boosts treasure chance and lowers junk chance (same formula as vanilla).
@@ -28,7 +28,7 @@ A **fully automatic fishing machine**. Give it water and power, and it keeps ree
 - Works even without a Fishing Rod—just without enchantment bonuses.
 
 ## Drops
-Uses the vanilla **fishing loot table** (fish, junk, treasure), so it automatically supports fishing items added by datapacks and other mods. When **Productive Bees** is installed, it also supports `bee_fishing` recipes to fish up Bee Spawn Eggs directly. No entities are spawned.
+Uses the vanilla **fishing loot table** (fish, junk, treasure), so it automatically supports fishing items added by datapacks and other mods. When **Productive Bees** is installed, it can also directly fish up Bee Spawn Eggs. No entities are spawned.
 
 ## Recommended Upgrades
 - **Parallel Card**: casts multiple lines at once.

@@ -10,6 +10,19 @@ item_ids:
   - sakuramemorial:heart_palace_lamp
   - sakuramemorial:white_rabbit_plush
   - sakuramemorial:royal_rose_teaset
+  - sakuramemorial:ivory_chess_stairs
+  - sakuramemorial:ivory_chess_slab
+  - sakuramemorial:ivory_chess_wall
+  - sakuramemorial:ivory_chess_pillar
+  - sakuramemorial:onyx_chess_stairs
+  - sakuramemorial:onyx_chess_slab
+  - sakuramemorial:onyx_chess_wall
+  - sakuramemorial:onyx_chess_pillar
+  - sakuramemorial:card_suit_heart_block
+  - sakuramemorial:card_suit_spade_block
+  - sakuramemorial:card_suit_diamond_block
+  - sakuramemorial:card_suit_club_block
+  - sakuramemorial:royal_hedge
 ---
 # 童话地标与缩小密室
 

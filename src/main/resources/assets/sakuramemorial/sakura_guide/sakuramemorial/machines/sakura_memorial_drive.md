@@ -3,7 +3,7 @@ navigation:
   title: Sakura Memorial Drive
   icon: sakuramemorial:sakura_memorial_drive
   parent: sakuramemorial/machines/index.md
-  position: 22
+  position: 4
 item_ids:
   - sakuramemorial:sakura_memorial_drive
 ---

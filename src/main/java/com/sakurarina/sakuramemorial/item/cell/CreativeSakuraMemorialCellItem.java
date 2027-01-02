@@ -89,8 +89,6 @@ public class CreativeSakuraMemorialCellItem extends Item implements IDynamicName
         super.appendHoverText(stack, context, lines, advancedTooltips);
         lines.add(Component.translatable("tooltip." + SakuraMemorial.MOD_ID + ".creative_cell.desc")
                 .withStyle(ChatFormatting.LIGHT_PURPLE));
-        lines.add(Component.translatable("tooltip." + SakuraMemorial.MOD_ID + ".creative_cell.dynamic")
-                .withStyle(ChatFormatting.GRAY));
         List<AEKey> keys = collectAllModKeys();
         if (!keys.isEmpty()) {
             if (Screen.hasShiftDown()) {

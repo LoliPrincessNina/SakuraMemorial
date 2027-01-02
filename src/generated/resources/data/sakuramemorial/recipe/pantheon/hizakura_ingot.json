@@ -1,0 +1,114 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 64,
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:diamond"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:emerald"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:quartz"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:redstone"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:sugar"
+    },
+    {
+      "count": 64,
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "count": 64,
+      "item": "ae2:certus_quartz_crystal"
+    },
+    {
+      "count": 64,
+      "item": "ae2:charged_certus_quartz_crystal"
+    },
+    {
+      "count": 64,
+      "item": "ae2:fluix_crystal"
+    },
+    {
+      "count": 64,
+      "item": "ae2:sky_dust"
+    },
+    {
+      "count": 64,
+      "item": "ae2:ender_dust"
+    },
+    {
+      "count": 64,
+      "item": "ae2:silicon"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:heart_sovereign_core"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:hizakura_ingot"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 37
+}

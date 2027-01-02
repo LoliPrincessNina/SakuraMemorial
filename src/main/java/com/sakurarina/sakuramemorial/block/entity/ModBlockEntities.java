@@ -292,7 +292,19 @@ public class ModBlockEntities {
                     ModBlocks.RIURI_FUMO.get(),
                     ModBlocks.SHIORI_FUMO.get(),
                     ModBlocks.VIVIAN_FUMO.get(),
-                    ModBlocks.FROSTELLA_FUMO.get()
+                    ModBlocks.FROSTELLA_FUMO.get(),
+                    ModBlocks.AYA_FUMO.get(),
+                    ModBlocks.ANN_FUMO.get(),
+                    ModBlocks.FREYNIA_FUMO.get(),
+                    ModBlocks.SHADOW_MISTRESS_FUMO.get(),
+                    ModBlocks.YINXIN_FUMO.get(),
+                    ModBlocks.ARTEMIS_FUMO.get(),
+                    ModBlocks.FLAMING_SPIRIT_FUMO.get(),
+                    ModBlocks.MERCENARY_F_FUMO.get(),
+                    ModBlocks.GINA_FUMO.get(),
+                    ModBlocks.ZHIMENG_FUMO.get(),
+                    ModBlocks.EDITH_FUMO.get(),
+                    ModBlocks.ICY_FUMO.get()
             ).build(null));
 
     private static final Map<com.sakurarina.sakuramemorial.multiblock.MnemosyneUnitKind, DeferredHolder<BlockEntityType<?>, BlockEntityType<MnemosyneAthenaeumUnitBlockEntity>>> MNEMOSYNE_UNIT_BE_TYPES =

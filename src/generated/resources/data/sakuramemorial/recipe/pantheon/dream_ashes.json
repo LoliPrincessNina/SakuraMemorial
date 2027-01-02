@@ -1,0 +1,86 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_staff"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:cryo_saber"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:aurora_bow"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:cosmilite_omni_tool"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_riuri_veil"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_riuri_plume"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_riuri_silks"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:memorial_riuri_chimes"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_card"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:dreamwand"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:vorpal_sword"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:flamingo_mallet"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:hedgehog_ball"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:white_rabbit_pocket_watch"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:white_queen_crown_charm"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:looking_glass_binding_mirror"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:cheshire_phase_linker"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:chrono_weather_staff"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:dream_ashes"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 38
+}

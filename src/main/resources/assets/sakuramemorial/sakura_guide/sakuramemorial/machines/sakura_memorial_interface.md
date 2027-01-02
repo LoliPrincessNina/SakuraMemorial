@@ -3,7 +3,7 @@ navigation:
   title: Sakura Memorial Interface
   icon: sakuramemorial:sakura_memorial_interface
   parent: sakuramemorial/machines/index.md
-  position: 24
+  position: 6
 item_ids:
   - sakuramemorial:sakura_memorial_interface
 ---

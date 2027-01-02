@@ -3,7 +3,7 @@ navigation:
   title: 繁樱坍缩仪
   icon: sakuramemorial:sakura_collapsor
   parent: sakuramemorial/machines/index.md
-  position: 18
+  position: 15
 item_ids:
   - sakuramemorial:sakura_collapsor
 ---

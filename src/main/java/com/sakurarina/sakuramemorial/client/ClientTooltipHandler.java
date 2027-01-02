@@ -7,10 +7,14 @@ import com.sakurarina.sakuramemorial.item.IDynamicNameItem;
 import com.sakurarina.sakuramemorial.machine.MachineUpgradeStats;
 import com.sakurarina.sakuramemorial.machine.SakuraMachineType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -21,15 +25,18 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Dynamically appends compatible-machine tooltips to all Sakura Memorial Upgrade Cards
- * and Function Slot Modules / Molds / Presses without hardcoding lists.
+ * and Function Slot Modules / Molds / Presses without hardcoding lists, and wraps overly
+ * wide Sakura Memorial tooltip lines cleanly so they never overflow off-screen.
  */
 @EventBusSubscriber(modid = SakuraMemorial.MOD_ID, value = Dist.CLIENT)
 public final class ClientTooltipHandler {
 
     private static final String ORIGINAL_MOD_NAME = "AE2: Sakura Memorial";
+    private static final int MAX_TOOLTIP_WIDTH_PX = 260;
 
     private ClientTooltipHandler() {
     }
@@ -54,6 +61,67 @@ public final class ClientTooltipHandler {
             if (dynamicTitle != null) {
                 tooltip.set(0, dynamicTitle);
             }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onItemTooltipWrapLongLines(ItemTooltipEvent event) {
+        List<Component> tooltip = event.getToolTip();
+        if (tooltip.size() <= 1) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) {
+            return;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!SakuraMemorial.MOD_ID.equals(id.getNamespace())) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || mc.font == null) {
+            return;
+        }
+        Font font = mc.font;
+        String localizedModName = Component.translatable("sakuramemorial.mod_name").getString();
+        boolean anyWrapped = false;
+        List<Component> wrapped = new ArrayList<>(tooltip.size() + 4);
+        for (int i = 0; i < tooltip.size(); i++) {
+            Component line = tooltip.get(i);
+            if (i == 0 || font.width(line) <= MAX_TOOLTIP_WIDTH_PX) {
+                wrapped.add(line);
+                continue;
+            }
+            String plain = ChatFormatting.stripFormatting(line.getString());
+            if (plain == null || plain.isBlank()
+                    || ORIGINAL_MOD_NAME.equals(plain)
+                    || localizedModName.equals(plain)) {
+                wrapped.add(line);
+                continue;
+            }
+            boolean hasLeadingIndent = plain.startsWith("  ");
+            int wrapWidth = hasLeadingIndent ? MAX_TOOLTIP_WIDTH_PX - 8 : MAX_TOOLTIP_WIDTH_PX;
+            List<FormattedText> parts = font.getSplitter().splitLines(line, wrapWidth, Style.EMPTY);
+            if (parts.size() <= 1) {
+                wrapped.add(line);
+                continue;
+            }
+            anyWrapped = true;
+            for (int p = 0; p < parts.size(); p++) {
+                MutableComponent segment = Component.empty();
+                if (p > 0 && hasLeadingIndent) {
+                    segment.append(Component.literal("  "));
+                }
+                parts.get(p).visit((style, text) -> {
+                    segment.append(Component.literal(text).withStyle(style));
+                    return Optional.empty();
+                }, Style.EMPTY);
+                wrapped.add(segment);
+            }
+        }
+        if (anyWrapped) {
+            tooltip.clear();
+            tooltip.addAll(wrapped);
         }
     }
 
@@ -115,12 +183,19 @@ public final class ClientTooltipHandler {
                 }
             }
             if (!supported.isEmpty()) {
-                event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.upgrade.supported_machines")
-                        .withStyle(ChatFormatting.GOLD));
-                for (SakuraMachineType type : supported) {
-                    event.getToolTip().add(Component.literal("  • ")
-                            .append(type.getDisplayName())
-                            .withStyle(ChatFormatting.AQUA));
+                if (supported.size() > 6 && !net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+                    event.getToolTip().add(Component.translatable(
+                            "tooltip.sakuramemorial.upgrade.supported_machines_collapsed",
+                            supported.size()
+                    ).withStyle(ChatFormatting.GOLD));
+                } else {
+                    event.getToolTip().add(Component.translatable("tooltip.sakuramemorial.upgrade.supported_machines")
+                            .withStyle(ChatFormatting.GOLD));
+                    for (SakuraMachineType type : supported) {
+                        event.getToolTip().add(Component.literal("  • ")
+                                .append(type.getDisplayName())
+                                .withStyle(ChatFormatting.AQUA));
+                    }
                 }
             }
             return;

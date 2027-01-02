@@ -19,6 +19,7 @@ Every Sakura Memorial machine has **5 upgrade slots** on the right side of its U
 
 | Series | Details |
 | :--- | :--- |
+| **Modules & Molds** | [Modules & Molds](modules_and_molds.md) |
 | **Acceleration Card** | [Acceleration Cards](acceleration.md) |
 | **Parallel Card** | [Parallel Cards](parallel.md) |
 | **Energy Card** | [Energy Cards](energy.md) |

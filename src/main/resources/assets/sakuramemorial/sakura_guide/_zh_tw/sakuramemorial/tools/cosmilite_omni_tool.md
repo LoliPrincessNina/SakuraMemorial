@@ -5,7 +5,7 @@ navigation:
   icon_components:
     sakuramemorial:stored_energy: 32768000.0
   parent: sakuramemorial/tools/index.md
-  position: 5
+  position: 6
 item_ids:
   - sakuramemorial:cosmilite_omni_tool
 ---
@@ -20,7 +20,7 @@ item_ids:
 ## 使用前準備（如何充能）
 寰宇全能工具**沒有耐久度**，永遠不會壞，最大儲電量為 **32,768,000 AE**。剛做出來時是空電的，記得先充能再出門！
 
-- **無線自動補電（最推薦）**：把它放進 **AE2 無線訪問點** 綁定你的 ME 網路（綁定方式同 <ItemLink id="sakuramemorial:sakura_memorial_card" />）。只要網路在線有電，放在背包裡就會**自動源源不斷補電**。
+- **無線自動補電（最推薦）**：把它放進 **AE2 無線存取點** 綁定你的 ME 網路（綁定方式同 <ItemLink id="sakuramemorial:sakura_memorial_card" />）。只要網路在線有電，放在背包裡就會**自動源源不斷補電**。
 - **機器手動充電**：放進 <ItemLink id="sakuramemorial:sakura_galvanizer" /> 或 **AE2 充能器** 即可快速充滿。
 
 | 電量狀態 | 表現效果 |
@@ -76,11 +76,11 @@ item_ids:
 | **垂直面** | 依你的朝向挖出一片矩形牆面，適合**開鑿垂直斷面**（不會挖穿腳下地板） |
 | **立方體（9×9×9）** | 一口氣清出最多 9×9×9 的立體空間，適合**開挖地下機房**（不會挖穿腳下地板） |
 
-## 萌新小貼士
+## 萌新小提示
 
 > 💡 **附魔指南**：因為工具已經自帶挖掘速度、絲綢之觸和最高幸運 X，所以**不能**打上「效率、幸運、絲綢之觸、經驗修補」及武器類附魔。最推薦給它附魔 **耐久（Unbreaking）**——每次挖掘或互動時都有機率**完全免除本次 AE 消耗**！
 
-> ⚠️ **高倍率模式注意留電**：如果同時開啟「幸運 X + 自動熔煉」，單次挖礦會消耗 **12,000 AE**。只要剩餘電量低於目前配置的挖礦耗電，工具就會暫時當成沒電處理，建議儘早綁定 **AE2 無線訪問點** 隨時補電。
+> ⚠️ **高倍率模式注意留電**：如果同時開啟「幸運 X + 自動熔煉」，單次挖礦會消耗 **12,000 AE**。只要剩餘電量低於目前配置的挖礦耗電，工具就會暫時當成沒電處理，建議儘早綁定 **AE2 無線存取點** 隨時補電。
 
 ## 取得方式（合成配方）
 在 <ItemLink id="sakuramemorial:sakura_refluentor" /> 中放入 <ItemLink id="sakuramemorial:blank_module" />，輸入 **32,000 mB** <ItemLink id="sakuramemorial:glacial_aether_bucket" /> 與以下物品合成：

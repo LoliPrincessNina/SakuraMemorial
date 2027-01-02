@@ -210,6 +210,23 @@ public final class SakuraEmporiumRegistry {
                 || fnStack.is(BRUSH_TAG);
     }
 
+    public static boolean isFrogspawnItem(ItemStack fnStack) {
+        return fnStack != null && !fnStack.isEmpty() && fnStack.is(Items.FROGSPAWN);
+    }
+
+    /**
+     * Collects Frogspawn Froglight trades: {@code 1x Magma Cream -> 1x any Froglight}.
+     */
+    public static List<TradeEntry> collectFroglightTrades() {
+        return List.of(
+                new TradeEntry(new ItemStack(Items.MAGMA_CREAM, 1), ItemStack.EMPTY,
+                        new ItemStack(Items.OCHRE_FROGLIGHT, 1), 1),
+                new TradeEntry(new ItemStack(Items.MAGMA_CREAM, 1), ItemStack.EMPTY,
+                        new ItemStack(Items.VERDANT_FROGLIGHT, 1), 1),
+                new TradeEntry(new ItemStack(Items.MAGMA_CREAM, 1), ItemStack.EMPTY,
+                        new ItemStack(Items.PEARLESCENT_FROGLIGHT, 1), 1));
+    }
+
     /**
      * Resolves the best {@link Level} for evaluating
      * {@link VillagerTrades.ItemListing}s.
@@ -1120,6 +1137,8 @@ public final class SakuraEmporiumRegistry {
         List<TradeEntry> trades;
         if (isBrushItem(fnStack)) {
             trades = collectArchaeologyTrades(level);
+        } else if (isFrogspawnItem(fnStack)) {
+            trades = collectFroglightTrades();
         } else {
             VillagerProfession profession = null;
             if (!isWanderingTraderMode(fnStack)) {
@@ -1254,6 +1273,17 @@ public final class SakuraEmporiumRegistry {
                         "emporium/archaeology_" + aIdx++);
                 recipes.add(toJeiRecipe(brushFn, trade, id));
             }
+        }
+
+        // 4. Frogspawn Froglight trades (Frogspawn in Function Slot: 1x Magma Cream ->
+        // 1x any Froglight)
+        Ingredient frogspawnFn = Ingredient.of(Items.FROGSPAWN);
+        int fIdx = 0;
+        for (TradeEntry trade : collectFroglightTrades()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    SakuraMemorial.MOD_ID,
+                    "emporium/froglight_" + fIdx++);
+            recipes.add(toJeiRecipe(frogspawnFn, trade, id));
         }
 
         return recipes;

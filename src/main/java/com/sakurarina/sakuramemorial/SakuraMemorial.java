@@ -1044,7 +1044,19 @@ public class SakuraMemorial {
                     ModBlocks.RIURI_FUMO.asItem(),
                     ModBlocks.SHIORI_FUMO.asItem(),
                     ModBlocks.VIVIAN_FUMO.asItem(),
-                    ModBlocks.FROSTELLA_FUMO.asItem());
+                    ModBlocks.FROSTELLA_FUMO.asItem(),
+                    ModBlocks.AYA_FUMO.asItem(),
+                    ModBlocks.ANN_FUMO.asItem(),
+                    ModBlocks.FREYNIA_FUMO.asItem(),
+                    ModBlocks.SHADOW_MISTRESS_FUMO.asItem(),
+                    ModBlocks.YINXIN_FUMO.asItem(),
+                    ModBlocks.ARTEMIS_FUMO.asItem(),
+                    ModBlocks.FLAMING_SPIRIT_FUMO.asItem(),
+                    ModBlocks.MERCENARY_F_FUMO.asItem(),
+                    ModBlocks.GINA_FUMO.asItem(),
+                    ModBlocks.ZHIMENG_FUMO.asItem(),
+                    ModBlocks.EDITH_FUMO.asItem(),
+                    ModBlocks.ICY_FUMO.asItem());
 
             for (ModFluids.FluidEntry entry : ModFluids.ALL_FLUIDS) {
                 event.registerFluidType(new IClientFluidTypeExtensions() {

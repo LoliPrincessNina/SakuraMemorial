@@ -9,6 +9,7 @@ item_ids:
   - sakuramemorial:queen_trial_altar
   - sakuramemorial:heart_sovereign_core
   - sakuramemorial:queen_of_hearts_trophy
+  - sakuramemorial:queen_of_hearts_spawn_egg
 ---
 # Boss: Queen of Hearts
 
@@ -22,7 +23,7 @@ item_ids:
 The **Queen of Hearts** awaits inside her grand **Royal Castle** with **2,500 HP** and a strict royal rulebook. Until you defeat her fairly, her Castle enforces its sacred court trial.
 
 ## Preparation & Court Rules
-- **Allowed Gear Only**: You may only carry **Vanilla Minecraft**, **AE2**, and **Sakura Memorial** items inside the Castle (your **Wireless Mnemosyne Terminal**, **AE2WTLib Wireless Universal Terminal**, and any extra utility items listed in the world's server config — by default **Explorer's Compass** and **Nature's Compass** — may also be carried, though withdrawing items from ME terminals inside is sealed). External items, containers holding forbidden items, or foreign armor/accessories will gently return you to the Castle gate *(unremovable cursed rings are allowed with their positive bonuses silenced)*.
+- **Allowed Gear Only**: You may only carry **Vanilla Minecraft**, **AE2**, and **Sakura Memorial** items inside the Castle (your **Wireless Mnemosyne Terminal**, **AE2WTLib Wireless Universal Terminal**, as well as **Explorer's Compass** and **Nature's Compass** (plus any extra utility items allowed in your world), though withdrawing items from ME terminals inside is sealed). External items, containers holding forbidden items, or foreign armor/accessories will gently return you to the Castle gate *(unremovable cursed rings are allowed with their positive bonuses silenced)*.
 - **Starting the Battle**: The Queen waits quietly upon her throne until you are ready. **Right-click the Queen of Hearts** to accept the Royal Trial — challengers will be whisked safely onto the Cathedral floor before her first volley begins!
 - **Clean Combat**: Inside the Castle, external creatures and projectiles cannot come within 5 chunks, lightning summoning is forbidden, and **wireless armor recharging is sealed**. Vanilla and AE2 weapons deal clean unenchanted damage (capped at 20 per hit), while Sakura Memorial weapons fight at full strength *(enchantments above Level 10 count as Level 10)*.
 - **Re-Summoning**: Craft a <ItemLink id="sakuramemorial:queen_summon_seal" /> at a crafting table and right-click the <ItemLink id="sakuramemorial:queen_trial_altar" /> **twice within 10 seconds**. This repairs the entire Castle *(already-looted chests remain empty)* and calls the Queen back to her throne.

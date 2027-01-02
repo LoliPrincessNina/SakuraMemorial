@@ -16,7 +16,21 @@ item_ids:
   - sakuramemorial:white_queen_crown_charm
   - sakuramemorial:flamingo_mallet
   - sakuramemorial:hedgehog_ball
-  - sakuramemorial:author_fumo
+  - sakuramemorial:card_soldier_spawn_egg
+  - sakuramemorial:cheshire_cat_spawn_egg
+  - sakuramemorial:mad_hatter_spawn_egg
+  - sakuramemorial:march_hare_spawn_egg
+  - sakuramemorial:blue_caterpillar_spawn_egg
+  - sakuramemorial:jabberwock_spawn_egg
+  - sakuramemorial:chess_piece_spawn_egg
+  - sakuramemorial:tweedle_twin_spawn_egg
+  - sakuramemorial:humpty_dumpty_spawn_egg
+  - sakuramemorial:dormouse_spawn_egg
+  - sakuramemorial:dodo_spawn_egg
+  - sakuramemorial:mock_turtle_spawn_egg
+  - sakuramemorial:gryphon_spawn_egg
+  - sakuramemorial:white_queen_spawn_egg
+  - sakuramemorial:red_queen_spawn_egg
 ---
 # 仙境住民、寶物與槌球
 
@@ -41,8 +55,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:wonderland_tea" />
   <RecipeFor id="sakuramemorial:eat_me_cake" />
-  <RecipeFor id="sakuramemorial:drink_me_bottle" />
 </Row>
+
+<RecipeFor id="sakuramemorial:drink_me_bottle" />
 
 - **永恆六點鐘紅茶**：清除中毒、凋零、緩速與虛弱，並賦予回復 II 與傷害吸收 II。
 - **「吃我」奇想變大蛋糕**：身形放大為 **1.65 倍**並增加觸及距離、跨步高度與力量 *（縮小時使用則恢復正常大小）*。
@@ -62,8 +77,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:vorpal_sword" />
   <RecipeFor id="sakuramemorial:flamingo_mallet" />
-  <RecipeFor id="sakuramemorial:hedgehog_ball" />
 </Row>
+
+<RecipeFor id="sakuramemorial:hedgehog_ball" />
 
 - **佛帕爾之劍**：由**炸脖龍**戰利品鍛造；對炸脖龍造成 **2.5 倍**傷害，每第 3 擊觸發強力斬擊並必掉頭顱，右鍵還能向前突進斬擊！
 - **白皇后加冕護符**：完成**棋盤升變祭壇**試煉取得；右鍵（冷卻 60 秒）清除負面效果、回復 12 生命，並獲得傷害吸收 III 與速度 II。

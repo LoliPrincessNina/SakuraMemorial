@@ -77,6 +77,10 @@ public class ModItemModelProvider extends ItemModelProvider {
                 return;
             }
             String path = item.getId().getPath();
+            // Skip items that already have a hand-authored model in src/main/resources
+            if (existingFileHelper.exists(modLoc("models/item/" + path + ".json"), PackType.CLIENT_RESOURCES)) {
+                return;
+            }
             String parent = (item.get() == ModItems.MEMORIAL_STAFF.get()
                     || item.get() == ModItems.VORPAL_SWORD.get()
                     || item.get() == ModItems.FLAMINGO_MALLET.get()

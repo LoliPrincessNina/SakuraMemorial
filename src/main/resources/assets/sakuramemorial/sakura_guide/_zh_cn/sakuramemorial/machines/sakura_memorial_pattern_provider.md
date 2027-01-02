@@ -3,7 +3,7 @@ navigation:
   title: 繁樱幻忆样板供应器
   icon: sakuramemorial:sakura_memorial_pattern_provider
   parent: sakuramemorial/machines/index.md
-  position: 23
+  position: 5
 item_ids:
   - sakuramemorial:sakura_memorial_pattern_provider
 ---
@@ -11,7 +11,7 @@ item_ids:
 
 <ItemImage id="sakuramemorial:sakura_memorial_pattern_provider" scale="3" />
 
-**54 槽（9×6）** ME 样板供应器，专为繁樱幻忆机器、超大堆叠配方、繁樱幻忆特殊材料与梦境星盘子 CPU 打造。
+**54 槽（9×6）** ME 样板供应器，专为繁樱幻忆机器、超大堆叠配方、繁樱幻忆特殊材料与织梦星盘子 CPU 打造。
 
 ## 规格一览
 | 项目 | 说明 |

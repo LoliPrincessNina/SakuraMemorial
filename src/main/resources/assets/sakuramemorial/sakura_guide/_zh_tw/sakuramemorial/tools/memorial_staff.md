@@ -3,7 +3,7 @@ navigation:
   title: 幻憶手杖
   icon: sakuramemorial:memorial_staff
   parent: sakuramemorial/tools/index.md
-  position: 2
+  position: 3
 item_ids:
   - sakuramemorial:memorial_staff
 ---
@@ -23,7 +23,7 @@ item_ids:
 | 怎麼充電 | AE2 充能器，或 [繁櫻凝能儀](../machines/sakura_galvanizer.md) |
 
 ## 能採集的方塊
-- **絲綢之觸類方塊**：所有原版及模組中需要絲綢之觸才能完整取得的方塊（如玻璃、冰／藍冰、各類礦石、海晶燈、螢光石、伏聆方塊、終界箱、蜂箱、水晶芽／晶簇等）
+- **絲綢之觸類方塊**：所有原版及模組中需要絲綢之觸才能完整取得的方塊（如玻璃、冰／藍冰、各類礦石、海燈籠、螢光石、伏聆方塊、終界箱、蜂箱、水晶芽／晶簇等）
 - **各種母岩**：紫水晶母岩、AE2 賽特斯石英母岩、繁櫻水晶母岩，以及其他模組的母岩類方塊
 - **基岩**、**強化深板岩**、**終界傳送門框架**
 - **生怪磚**、**試煉生怪磚**、**寶庫**

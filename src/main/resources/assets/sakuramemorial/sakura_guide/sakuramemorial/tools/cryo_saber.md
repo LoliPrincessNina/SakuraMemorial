@@ -6,7 +6,7 @@ navigation:
     sakuramemorial:stored_energy: 8192000.0
     sakuramemorial:stored_fluid: 256000
   parent: sakuramemorial/tools/index.md
-  position: 3
+  position: 4
 item_ids:
   - sakuramemorial:cryo_saber
   - sakuramemorial:cryo_soul

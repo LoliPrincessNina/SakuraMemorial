@@ -19,14 +19,15 @@ Don't worry — this guide will walk you through everything step by step from sc
 | You are... | Suggested Reading |
 | :--- | :--- |
 | 🌱 **A complete beginner** | Read every page in [Getting Started](getting_started/index.md) in order |
-| 🔧 **Looking for how to use a specific machine** | Head to the [Machines Guide](machines/index.md) |
 | 🧪 **Wondering how to get a material** | Head to the [Materials Guide](materials/index.md) |
+| 🔧 **Looking for how to use a specific machine** | Head to the [Machines Guide](machines/index.md) |
 | ⚡ **Wanting faster, stronger machines** | Head to [Upgrades & Modules](upgrades/index.md) |
 | 🤖 **Building full automation** | Head to [Automation & Machine UI](automation/index.md) |
 | 🧰 **Looking for tools & storage cells** | Head to [Tools & Storage](tools/index.md) |
 | 🗺️ **Exploring worldgen landmarks** | Head to [Structures and POIs](structures/index.md) |
 | 🚀 **Building endgame giant multiblocks** | Head to [Large Multiblock Structures](multiblocks/index.md) |
 | 🐇 **Exploring Alice in Wonderland** | Head to [Alice in Wonderland](alice_in_wonderland/index.md) |
+| 🧸 **Collect adorable character Fumos** | Head to the [Fumo Collection](fumo/index.md) |
 | 💻 **A modpack maker / KubeJS beginner** | Head to the [KubeJS Tutorial](kubejs/index.md) |
 
 ## Mod Highlights

@@ -40,6 +40,8 @@ item_ids:
   - sakuramemorial:permafrost_pantheon_thread_unit_miracle
   - sakuramemorial:permafrost_pantheon_thread_unit_fathomless
   - sakuramemorial:permafrost_pantheon_thread_unit_genesis
+  - sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit
+  - sakuramemorial:permafrost_pantheon_multiplication_unit
 ---
 # Permafrost Pantheon
 
@@ -82,7 +84,10 @@ You can run the Pantheon even before crafting your first Pattern Unit:
 
 ## Step 2: Core Functional Slots, Networking & Chunk Loading
 
-The **6 core functional slots** on the **upper row** directly above the core and I/O row are **completely interchangeable**. You can place **Speed**, **Parallel**, **Thread**, **Upload**, **Link**, and **Anchor** Units in any of these 6 slots (max **1 per category**), and fill unused slots with **Blank Units**. The **2 flanking slots** on either side of the front I/O row accept the optional addon units <ItemLink id="sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit" /> *(when AE2 Lightning Tech is installed: crafted in a Memorial-tier Pantheon; allows `8 HV → 1 EHV` lightning substitution)* and <ItemLink id="sakuramemorial:permafrost_pantheon_multiplication_unit" /> *(when Data Energistics is installed: crafted in a Full Fathomless Pantheon; `2×` output at `1.5×` energy)* — interchangeable left/right, and defaulting to **Permafrost Pantheon Casing** (which does not count as a Blank Unit placeholder):
+- **Upper Core Row (6 interchangeable core slots)**: Holds **Speed**, **Parallel**, **Thread**, **Upload**, **Link**, and **Anchor** Units (max **1 per category**); fill unused slots with **Blank Units**.
+- **Front Outer Flanking Slots (2 interchangeable addon slots)**: Leave as **Permafrost Pantheon Casing** when unused (does not count as a Blank Unit placeholder), or swap in optional compat units:
+  - <ItemLink id="sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit" /> *(requires AE2 Lightning Tech; Memorial-tier Pantheon; allows `8 HV → 1 EHV` lightning substitution)*
+  - <ItemLink id="sakuramemorial:permafrost_pantheon_multiplication_unit" /> *(requires Data Energistics; Full Fathomless Pantheon; `2×` output at `1.5×` energy)*
 
 - **Networking (Optional for formation, required for ME)**: Right-click the <ItemLink id="sakuramemorial:permafrost_pantheon_link_unit" /> to insert a paired **Quantum Entangled Singularity** (can pair with an AE2 Quantum Bridge or another multiblock Link Unit; uses **1 AE channel** and **`22 AE/t`**).
 - **Chunk Loading (Optional)**: Place an <ItemLink id="sakuramemorial:permafrost_pantheon_anchor_unit" /> to force-load only the chunks occupied by the Pantheon while formed and online (**`80 + n(n+1)/2 AE/t`**, with a 10-second grace period on temporary power loss).

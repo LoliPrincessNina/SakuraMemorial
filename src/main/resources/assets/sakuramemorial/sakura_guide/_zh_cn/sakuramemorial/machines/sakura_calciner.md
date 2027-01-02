@@ -3,7 +3,7 @@ navigation:
   title: 繁樱锻冶仪
   icon: sakuramemorial:sakura_calciner
   parent: sakuramemorial/machines/index.md
-  position: 13
+  position: 10
 item_ids:
   - sakuramemorial:sakura_calciner
 ---

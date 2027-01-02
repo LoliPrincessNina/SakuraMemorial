@@ -625,11 +625,15 @@ public class SakuraMachineJeiCategory implements IRecipeCategory<SakuraJeiRecipe
             return;
         }
 
-        // Progress Arrow hover -> localized duration in ticks
+        // Progress Arrow hover -> localized duration in seconds & ticks
         int px = machineType.getProgressX();
         int py = machineType.getProgressY() - CROP_TOP;
         if (isInside(mouseX, mouseY, px, py, 18, 18)) {
-            tooltip.add(Component.translatable("gui.sakuramemorial.jei.duration", recipe.time()).withStyle(ChatFormatting.GRAY));
+            int ticks = recipe.time();
+            String secs = (ticks % 20 == 0)
+                    ? Integer.toString(ticks / 20)
+                    : String.format(Locale.ROOT, "%.2f", ticks / 20.0).replaceAll("0+$", "").replaceAll("\\.$", "");
+            tooltip.add(Component.translatable("gui.sakuramemorial.jei.duration", secs, ticks).withStyle(ChatFormatting.GRAY));
         }
     }
 

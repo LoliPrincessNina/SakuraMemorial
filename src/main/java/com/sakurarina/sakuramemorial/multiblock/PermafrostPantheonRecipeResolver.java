@@ -254,7 +254,8 @@ public final class PermafrostPantheonRecipeResolver {
                     || SakuraMachineType.isWorldTransformTrigger(probe)
                     || SakuraMachineType.isAe2LtOverloadTntItem(item)
                     || SakuraEmporiumRegistry.resolveProfession(probe) != null
-                    || SakuraEmporiumRegistry.isBrushItem(probe)) {
+                    || SakuraEmporiumRegistry.isBrushItem(probe)
+                    || SakuraEmporiumRegistry.isFrogspawnItem(probe)) {
                 list.add(probe);
             }
         }
@@ -1397,14 +1398,17 @@ public final class PermafrostPantheonRecipeResolver {
 
         for (ItemStack mod : effectiveModules) {
             boolean brush = SakuraEmporiumRegistry.isBrushItem(mod);
-            boolean wanderer = !brush && SakuraEmporiumRegistry.isWanderingTraderMode(mod);
-            var prof = (brush || wanderer) ? null : SakuraEmporiumRegistry.resolveProfession(mod);
-            if (!brush && !wanderer && prof == null) {
+            boolean frog = !brush && SakuraEmporiumRegistry.isFrogspawnItem(mod);
+            boolean wanderer = !brush && !frog && SakuraEmporiumRegistry.isWanderingTraderMode(mod);
+            var prof = (brush || frog || wanderer) ? null : SakuraEmporiumRegistry.resolveProfession(mod);
+            if (!brush && !frog && !wanderer && prof == null) {
                 continue;
             }
             List<SakuraEmporiumRegistry.TradeEntry> trades = brush
                     ? SakuraEmporiumRegistry.collectArchaeologyTrades(level)
-                    : SakuraEmporiumRegistry.collectTrades(level, prof);
+                    : frog
+                            ? SakuraEmporiumRegistry.collectFroglightTrades()
+                            : SakuraEmporiumRegistry.collectTrades(level, prof);
             for (SakuraEmporiumRegistry.TradeEntry trade : trades) {
                 ItemStack res = trade.result();
                 boolean sameOut = ignoreOutNbt
@@ -1646,12 +1650,13 @@ public final class PermafrostPantheonRecipeResolver {
             }
         }
 
-        // Priority 4: Sakura Emporium Villager / Wandering Trader / Brush Archaeology trades
+        // Priority 4: Sakura Emporium Villager / Wandering Trader / Brush Archaeology / Frogspawn Froglight trades
         for (ItemStack mod : effectiveModules) {
             boolean brush = SakuraEmporiumRegistry.isBrushItem(mod);
-            boolean wanderer = !brush && SakuraEmporiumRegistry.isWanderingTraderMode(mod);
-            var prof = (brush || wanderer) ? null : SakuraEmporiumRegistry.resolveProfession(mod);
-            if (!brush && !wanderer && prof == null) {
+            boolean frog = !brush && SakuraEmporiumRegistry.isFrogspawnItem(mod);
+            boolean wanderer = !brush && !frog && SakuraEmporiumRegistry.isWanderingTraderMode(mod);
+            var prof = (brush || frog || wanderer) ? null : SakuraEmporiumRegistry.resolveProfession(mod);
+            if (!brush && !frog && !wanderer && prof == null) {
                 continue;
             }
             ItemStackHandler previewItems = cloneItemHandler(safeItems);

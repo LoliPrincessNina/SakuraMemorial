@@ -3,7 +3,7 @@ navigation:
   title: 溟瀚铭印
   icon: sakuramemorial:fathomless_sigil
   parent: sakuramemorial/materials/index.md
-  position: 11
+  position: 12
 item_ids:
   - sakuramemorial:fathomless_sigil
 ---

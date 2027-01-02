@@ -3,7 +3,7 @@ navigation:
   title: Environment Sampling Cards
   icon: sakuramemorial:biome_card
   parent: sakuramemorial/upgrades/index.md
-  position: 6
+  position: 70
 item_ids:
   - sakuramemorial:biome_card
   - sakuramemorial:dimension_card
@@ -33,7 +33,7 @@ These three handy cards let you record the conditions of a place you've visited 
 - **Star Sea Calculation Mainframe mode** *(Omnisequence Transfinite)*:
   - Place a Dimension Card sampled in the **Detached Signal Realm** to collect Star Signal Flow indoors during the day!
 
-> 💡 Tip: If a modded biome or dimension doesn't have a translation in your current language, the card automatically falls back to its default name and always shows its full ID in parentheses.
+> 💡 Tip: If a modded biome or dimension has no localized name in your language, the card automatically displays its default name so you can still identify it easily.
 
 ## Crafting
 All three cards are crafted in the <ItemLink id="sakuramemorial:sakura_forger" />.

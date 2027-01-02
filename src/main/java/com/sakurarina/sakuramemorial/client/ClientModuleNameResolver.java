@@ -21,6 +21,11 @@ public final class ClientModuleNameResolver {
     private ClientModuleNameResolver() {
     }
 
+    public static boolean isLocalPlayerCreative() {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        return mc != null && mc.player != null && mc.player.isCreative();
+    }
+
     public static Component resolveGroupDisplayName(ResourceLocation group) {
         String ns = group.getNamespace();
         String path = group.getPath();

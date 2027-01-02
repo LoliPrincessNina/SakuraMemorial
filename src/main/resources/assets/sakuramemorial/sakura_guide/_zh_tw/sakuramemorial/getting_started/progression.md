@@ -7,7 +7,7 @@ navigation:
 ---
 # 進度路線圖
 
-不知道下一步做什麼？照著這張「路線圖」走，就不會迷路。整個模組大致分成 **四個階段**。
+不知道下一步做什麼？照著這張「路線圖」走，就不會迷路。整個模組大致分成 **五個階段**。
 
 ---
 
@@ -86,9 +86,9 @@ navigation:
 ## ⛩️ 第五階段：信仰聖物與四大副產多方塊
 **完成小型機器時代後，依序解鎖多方塊進度階梯：**
 
-1. 在 **[繁櫻織夢儀](../machines/sakura_dreamweaver.md)** 凝成 **`初信·虔信聖契`**，並搭配 `幻憶能量單元` 製作 `繁櫻構築儀` 與 **`永凍聖殿核心`**。
-2. 建造 `基礎` **[永凍聖殿](../multiblocks/permafrost_pantheon.md)**，再依序於前一階聖殿祝聖下一階聖物：**`侍祭·繁櫻誓章`** → **`司祭·霜華聖徽`** → **`星使·星宇聖印`** → **`聖徒·幻憶聖匣`**。
-3. 達到 **`幻憶階`** 後可建造 **`星界聚能塔`**（副產 **`天霆電弧`**）、**`織夢星盤`**（副產 **`星河殘夢`**）與 **`繁櫻幻夢仙境`**（副產 **`繁櫻幻憶`**），搭配永凍聖殿本身的 **`眾生願力`**，開始在 `幻憶階` 聖殿釀造 **`幻憶靈泉`**、增殖 **`奇蹟物質`** 並製作 **`神諭·奇蹟聖冕`**！
+1. 在 **[繁櫻織夢儀](../machines/sakura_dreamweaver.md)** 凝成 <ItemLink id="sakuramemorial:acolyte_relic" />，並搭配 <ItemLink id="sakuramemorial:energy_cell_memorial" /> 製作 <ItemLink id="sakuramemorial:sakura_fabricator" /> 與 <ItemLink id="sakuramemorial:permafrost_pantheon_core" />。
+2. 建造基礎 **[永凍聖殿](../multiblocks/permafrost_pantheon.md)**，再依序於前一階聖殿祝聖下一階 **[信仰聖物](../materials/relics.md)**：<ItemLink id="sakuramemorial:sakura_relic" /> → <ItemLink id="sakuramemorial:glacial_relic" /> → <ItemLink id="sakuramemorial:astral_relic" /> → <ItemLink id="sakuramemorial:memorial_relic" />。
+3. 達到**幻憶階**後可建造**[星界聚能塔](../multiblocks/astral_convergence_spire.md)**（副產**天霆電弧**）、**[織夢星盤](../multiblocks/somnium_planisphere.md)**（副產**星河殘夢**）與**[繁櫻幻夢仙境](../multiblocks/sakura_wonderland.md)**（副產**繁櫻幻憶**），搭配永凍聖殿本身的**眾生願力**，開始在幻憶階聖殿釀造 <ItemLink id="sakuramemorial:liquid_memory_bucket" />、增殖 <ItemLink id="sakuramemorial:miracle_matter" /> 並製作 <ItemLink id="sakuramemorial:miracle_relic" />！
 4. 之後邁向 **`奇蹟階`**（解鎖 `奇蹟硬幣`、`無線幻憶終端`、`幻憶秘閣核心` 與各類無限磁盤）、**`溟瀚階`**（`溟瀚銘印`、<ItemLink id="sakuramemorial:infinite_cell_sakura_memorial" />、<ItemLink id="sakuramemorial:infinite_cell_voltaic_surge" />、<ItemLink id="sakuramemorial:infinite_cell_cosmic_reverie" />、<ItemLink id="sakuramemorial:infinite_cell_mortal_devotion" /> 與 <ItemLink id="sakuramemorial:mnemosyne_athenaeum_infinite_monument" />），最終以 **`創世原典`** 登頂 **`創世級`**！
 
 詳見：[7 階升級卡](../upgrades/index.md)、[7 階能量單元](../machines/sakura_energy_cells.md)、[無限磁盤](../tools/infinite_cells.md) 與 [大型多方塊結構](../multiblocks/index.md)。🌸

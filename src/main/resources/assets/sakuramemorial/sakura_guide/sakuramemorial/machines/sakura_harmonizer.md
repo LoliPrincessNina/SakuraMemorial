@@ -3,7 +3,7 @@ navigation:
   title: Sakura Harmonizer
   icon: sakuramemorial:sakura_harmonizer
   parent: sakuramemorial/machines/index.md
-  position: 8
+  position: 22
 item_ids:
   - sakuramemorial:sakura_harmonizer
 ---
@@ -27,10 +27,10 @@ With lots of mods installed, you might end up with 5 different kinds of "Steel I
 3. The machine converts them **1-for-1** into the target item from your Whitelist.
 
 ## Matching Rules
-Two items must share the **same material tag** to convert—for example, `#c:ingots/steel`, `#c:dusts/iron`, `#c:raw_materials/tin`, or `#c:plates/steel`.
+Two items must be the **same kind of material** to convert — for example, two different mods' Steel Ingots, Iron Dusts, Raw Tin, or Steel Plates.
 
 - Supported categories: ingots, nuggets, dusts (including tiny/small/dirty dusts), ores, raw materials, raw storage blocks, storage blocks, gems, plates, gears, rods, wires, sheets, crystals, shards, clumps, crushed ores, pellets, bolts, screws, rings, springs, and more.
-- To prevent exploits, overly broad tags like `#c:ingots` (all ingots) **do not count**.
+- Overly broad categories like "any ingot" **do not count**, so you can only unify genuinely identical materials.
 - **Damaged** or **enchanted** items are skipped.
 - Items that already match the target item are left alone.
 

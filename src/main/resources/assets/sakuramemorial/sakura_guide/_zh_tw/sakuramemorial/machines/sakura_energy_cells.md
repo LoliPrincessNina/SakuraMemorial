@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻幻憶能量單元
   icon: sakuramemorial:energy_cell_genesis
   parent: sakuramemorial/machines/index.md
-  position: 21
+  position: 3
 item_ids:
   - sakuramemorial:energy_cell_sakura
   - sakuramemorial:energy_cell_glacial

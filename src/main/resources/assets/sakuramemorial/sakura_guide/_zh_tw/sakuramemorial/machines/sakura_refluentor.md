@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻迴流儀
   icon: sakuramemorial:sakura_refluentor
   parent: sakuramemorial/machines/index.md
-  position: 12
+  position: 8
 item_ids:
   - sakuramemorial:sakura_refluentor
 ---
@@ -29,7 +29,7 @@ item_ids:
 | <ModuleLink group="ae2:charger" /> | AE2 充能器 | 繁櫻錠 → 凝能繁櫻錠 |
 | **裝了流體的容器**（水桶等） | AE2 世界交互 | 把物品「丟進」那種流體的 AE2 配方 |
 | AE2 **小型 TNT** | AE2 世界交互與頭顱製作 | 爆炸轉化配方，以及搭配避雷針、火藥與怪物材料製作 **骷髏／殭屍／苦力怕／豬布林頭顱**（也可用骷髏頭顱＋煤炭塊＋凋零玫瑰轉化為 **凋零骷髏頭顱**） |
-| AE2LT **過載 TNT** | 閃電交互 | 1,000 閃電坍縮矩陣 → 研究筆記（AE2LT 舊版，或 2.1.5 以上需搭配 Pigmee Craft） |
+| AE2LT **過載 TNT** | 閃電交互 | 1,000 閃電坍縮矩陣 → 研究筆記（搭配閃電科技／Pigmee Craft 支援時可用） |
 
 ## 跨模組模塊
 | 模塊 | 用途 | 需要模組 |

@@ -61,6 +61,20 @@ public class ModLanguageProvider extends LanguageProvider {
                     || path.equals("miracle_relic")
                     || path.equals("white_rabbit_egg")
                     || path.equals("looking_glass_crystal")
+                    || path.equals("the_community")
+                    || path.equals("hizakura_ingot")
+                    || path.equals("dream_ashes")
+                    || path.equals("exo_prism")
+                    || path.equals("yuzakura_ingot")
+                    || path.equals("myriad_feast")
+                    || path.equals("hyakka_crown")
+                    || path.equals("banboku_heart")
+                    || path.equals("bountiful_sheaf")
+                    || path.equals("evergrowing_soil")
+                    || path.equals("celestial_wood")
+                    || path.equals("calabash_vine")
+                    || path.equals("elemental_core")
+                    || path.equals("shinra_essence")
                     || path.equals("life_ring")
                     || path.equals("water_repelling_pearl")
                     || path.equals("thermal_tracker")
@@ -172,7 +186,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.sakura_dreamweaver", "Handles recipes involving AE Keys or multi-fluid/chemical inputs and outputs.");
         add("tooltip.sakuramemorial.sakura_fabricator", "Features a massive 9x9 input grid supporting Draconic Evolution Fusion Crafting, Avaritia, Extended Crafting, and other high-input recipes.");
         add("tooltip.sakuramemorial.sakura_memorial_drive", "High-capacity ME Drive with 40 storage cell slots.");
-        add("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "54-slot atomic Pattern Provider with native Sakura Memorial machine & custom AEKey support.");
+        add("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "54-slot atomic Pattern Provider with native Sakura Memorial machine & custom AE Key support.");
         add("tooltip.sakuramemorial.sakura_memorial_interface", "36-slot (9x4) generic ME Interface supporting items, fluids, chemicals, Sakura Memorial Keys, and CPU-first returns.");
         add("gui.sakuramemorial.pattern_provider.blocking_on", "Blocking Mode: ON (Skip occupied targets)");
         add("gui.sakuramemorial.pattern_provider.blocking_off", "Blocking Mode: OFF");
@@ -381,7 +395,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.reserve.hint", "Click to open manual input & quick presets (0..8E)");
         add("gui.sakuramemorial.open_guide", "Open Guide");
         add("item.sakuramemorial.guide", "Sakura Memorial Guide");
-        add("tooltip.sakuramemorial.guide", "In-game handbook for AE2: Sakura Memorial");
         add("gui.sakuramemorial.chemical_disabled", "Disabled (Mekanism not installed)");
         add("gui.sakuramemorial.requires_mekanism", "Requires Mekanism");
         add("key_type.sakuramemorial.memorial_key", "Special Materials");
@@ -412,7 +425,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.ae_key.genesis_quintessence", "Ars Source (1:1) or Pantheon batch craft (×1,024k).");
         add("tooltip.sakuramemorial.storage_cell.whitelist", "Exclusively stores Sakura Memorial AE Keys");
         add("tooltip.sakuramemorial.creative_cell.desc", "Creative-only: infinitely provides all Sakura Memorial AE Keys");
-        add("tooltip.sakuramemorial.creative_cell.dynamic", "Automatically includes any newly added mod AE Keys");
         add("item.sakuramemorial.sakura_memorial_cell_housing", "Sakura Memorial Cell Housing");
         add("item.sakuramemorial.creative_sakura_memorial_cell", "Creative Sakura Memorial Cell");
         for (com.sakurarina.sakuramemorial.item.cell.SakuraStorageTier tier : com.sakurarina.sakuramemorial.item.cell.SakuraStorageTier.values()) {
@@ -521,7 +533,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.dreamwand.anim.sakura_ring", "Sakura Mirage");
         add("tooltip.sakuramemorial.dreamwand.anim.star_stream", "Starpath Weave");
         add("tooltip.sakuramemorial.dreamwand.anim_status_instant", "Animation: Instant Build");
-        add("tooltip.sakuramemorial.dreamwand.anim_status_timed", "Animation: %s (%s ticks / %ss)");
+        add("tooltip.sakuramemorial.dreamwand.anim_status_timed", "Animation: %1$s (%3$ss / %2$s ticks)");
         add("gui.sakuramemorial.dreamwand.clear_preview", "Clear Preview");
         add("gui.sakuramemorial.dreamwand.preview_locked_short", "Anchor: [%s, %s, %s]");
         add("gui.sakuramemorial.dreamwand.dismantle_hint", "Dismantle mode preserves the core (remove it with a wrench) & halts if bag/ME is full.");
@@ -562,7 +574,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_recall", "(Charge Right-Click to Recall)");
         add("tooltip.sakuramemorial.cryo_saber.skill_icy_lonely", "Summon Icy: Master... where are you... Icy is so lonely...");
         add("tooltip.sakuramemorial.cryo_saber.skill_ready", "Ready");
-        add("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%s ticks (%ss)");
+        add("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%2$ss (%1$s ticks)");
         add("tooltip.sakuramemorial.cryo_saber.skill_unavailable", "Unavailable");
         add("tooltip.sakuramemorial.cryo_soul.quote", "\"Heart and Soul of the Poles.\"");
         add("tooltip.sakuramemorial.cryo_soul.energy", "AE Energy: %s / %s AE");
@@ -680,7 +692,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.memorial_riuri_armor.status_inactive", "Inactive");
         add("tooltip.sakuramemorial.memorial_riuri_armor.phantom_of_the_past", "Phantom of the Past: ");
         add("tooltip.sakuramemorial.memorial_riuri_armor.phantom_ready", "Ready");
-        add("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%s ticks (%ss)");
+        add("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%2$ss (%1$s ticks)");
         add("message.sakuramemorial.memorial_riuri_armor.shield_absorbed", "Memorial Shield absorbed %s damage (-%s AE)");
 
         // Empty Slot & Item Tooltips
@@ -714,8 +726,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.slot.upgrade.cat.energy", "Energy Cards");
         add("gui.sakuramemorial.slot.upgrade.cat.capacity", "Capacity Cards");
         add("tooltip.sakuramemorial.upgrade.supported_machines", "Supported Machines:");
+        add("tooltip.sakuramemorial.upgrade.supported_machines_collapsed", "Compatible with %s Sakura machines (hold Shift to view all)");
         add("tooltip.sakuramemorial.module.compatible_machines", "Compatible Machine: %s");
-        add("tooltip.sakuramemorial.fusion_module.energy_overdrive", "With 1+ Paradox Infinite Energy Card in the Sakura Fabricator: energy buffer becomes %s AE");
+        add("tooltip.sakuramemorial.fusion_module.energy_overdrive", "With 1+ Genesis Energy Card in the Sakura Fabricator: energy buffer becomes %s AE");
 
         // Astral Convergence Spire (Endgame Multiblock)
         if (ModBlocks.ASTRAL_CONVERGENCE_SPIRE_CHEMICAL_FUEL_UNIT == null) {
@@ -723,8 +736,7 @@ public class ModLanguageProvider extends LanguageProvider {
         }
         add("config.jade.plugin_sakuramemorial.astral_spire_info", "Astral Convergence Spire Info");
         add("tooltip.sakuramemorial.spire_cell.stored", "Stored: %s / %s %s (%s)");
-        add("tooltip.sakuramemorial.spire_cell.infinite", "Capacity: ∞+ %s (Nominal: BIG_INT)");
-        add("tooltip.sakuramemorial.spire_cell.long_exact", "Max: %s %s (LONG)");
+        add("tooltip.sakuramemorial.spire_cell.infinite", "Capacity: ∞ %s");
         add("tooltip.sakuramemorial.spire_cell.genesis_note", "Provides infinite AE/FE and disables coolant consumption");
         add("tooltip.sakuramemorial.spire_cell.exclusive_hint", "Only 1 Genesis %s cell is allowed; cannot be mixed with other cells of the same type");
         add("gui.sakuramemorial.spire.status.formed", "Structure: Formed");
@@ -808,9 +820,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.generator.jei.fuel_note", "Base rate before Coolant multiplier (up to ×16)");
         add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_dynamic", "Yield scales by Spire coolant multiplier: %s × coolant multiplier");
         add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_layers", "Also harvests Powder Snow blocks, liquid chemical coolants, and Snow layers (× layer count)");
-        add("gui.sakuramemorial.spire.jei.coolant_t3_note", "Spire Exclusive · Deducted every 20 ticks · Highest priority");
-        add("gui.sakuramemorial.spire.jei.coolant_t2_note", "Auto-fallback when T3 is empty · Deducted per tick");
-        add("gui.sakuramemorial.spire.jei.coolant_t1_note", "Auto-fallback when T2/T3 are empty · Deducted per tick");
+        add("gui.sakuramemorial.spire.jei.coolant_t3_note", "Spire Exclusive · Consumed once per second · Highest priority");
+        add("gui.sakuramemorial.spire.jei.coolant_t2_note", "Auto-switches when T3 is empty · Consumed continuously");
+        add("gui.sakuramemorial.spire.jei.coolant_t1_note", "Auto-switches when T2/T3 are empty · Consumed continuously");
         add("gui.sakuramemorial.spire.jei.byproduct_rate", "Byproduct Output: %s");
         add("gui.sakuramemorial.spire.jei.exclusive_fuel", "Spire High-Tier Fuel");
         add("gui.sakuramemorial.spire.jei.fuel_coolant_note", "Base rate before Coolant multiplier (up to ×64)");
@@ -818,30 +830,30 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.jei.annihilation_harvest", "Special Material & AE Key Acquisition");
         add("gui.sakuramemorial.jei.annihilation.sky_dust.title", "Sky Stone Dust (AE2)");
         add("gui.sakuramemorial.jei.annihilation.sky_dust.desc1", "Place an upward-facing ME Annihilation Plane at the Overworld build-height limit (Y = max - 1).");
-        add("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "Generates 1 Sky Stone Dust every 200 ticks (10s) directly into the ME Network.");
+        add("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "Generates 1 Sky Stone Dust every 10s directly into the ME Network.");
         add("gui.sakuramemorial.jei.annihilation.astral_dust.title", "Astral Dust");
         add("gui.sakuramemorial.jei.annihilation.astral_dust.desc1", "Place an upward-facing ME Annihilation Plane at the Nether build-height limit (Y = max - 1).");
-        add("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "Generates 1 Astral Dust every 200 ticks (10s) directly into the ME Network.");
+        add("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "Generates 1 Astral Dust every 10s directly into the ME Network.");
         add("gui.sakuramemorial.jei.annihilation.firmament_dust.title", "Firmament Dust (AE2 Lightning Tech)");
         add("gui.sakuramemorial.jei.annihilation.firmament_dust.desc1", "Place an upward-facing ME Annihilation Plane at the End build-height limit (Y = max - 1).");
-        add("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "Generates 1 Firmament Dust every 200 ticks (10s) directly into the ME Network.");
+        add("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "Generates 1 Firmament Dust every 10s directly into the ME Network.");
         add("gui.sakuramemorial.jei.annihilation.floating_matter.title", "Floating Matter (AE2 Lightning Tech)");
         add("gui.sakuramemorial.jei.annihilation.floating_matter.desc1", "Enchant an ME Annihilation Plane with Silk Touch and face it toward incoming Shulker Bullets.");
         add("gui.sakuramemorial.jei.annihilation.floating_matter.desc2", "Captures each impacting Shulker Bullet directly into 1 Floating Matter.");
-        add("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "Mountain biomes (#minecraft:is_mountain / #c:is_mountain), facing Air at Y > 128 (below world top).");
-        add("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "Yield: %s per %s ticks.");
-        add("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "Deep Dark facing Air: %s per %s ticks.");
-        add("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "Soul Sand Valley facing Air: %s per %s ticks.");
-        add("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "Swamp / Mangrove Swamp (#c:is_swamp), facing Air above sea level (below world top).");
-        add("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "Yield: %s per %s ticks.");
-        add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "Cold biomes (#c:is_cold), facing cold fluids or ice/snow blocks.");
+        add("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "Mountain biomes, facing Air at Y > 128 (below world top).");
+        add("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "Yield: %s every %ss.");
+        add("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "Deep Dark facing Air: %s every %ss.");
+        add("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "Soul Sand Valley facing Air: %s every %ss.");
+        add("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "Swamp / Mangrove Swamp biomes, facing Air above sea level (below world top).");
+        add("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "Yield: %s every %ss.");
+        add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "Cold biomes, facing cold fluids or ice/snow blocks.");
         add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc2", "Fluids: Water %s | Glacial Aether %s | Stellar Permafrost %s");
         add("gui.sakuramemorial.jei.annihilation.weeping_rime.desc3", "Blocks: Snow %s | Ice %s | Packed %s | Blue %s | Glacial Prism %s");
         add("gui.sakuramemorial.jei.annihilation.vitality_prima.desc1", "Flower Forest biome, facing Flowers, Saplings, or Leaves (excludes Logs).");
         add("gui.sakuramemorial.jei.annihilation.vitality_prima.desc2", "Yield: Flower %s | Sapling %s | Leaves %s");
         add("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc1", "Any biome, facing any non-Sakura Memorial light-emitting block (light > 0).");
         add("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc2", "Formula: Light × %s × Rarity (Common ×1 / Uncommon ×4 / Rare ×16 / Epic ×64).");
-        add("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "Any biome, facing a Liquid Experience source block (#c:experience / #forge:experience).");
+        add("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "Any biome, facing a Liquid Experience source block.");
         add("gui.sakuramemorial.jei.annihilation.chrono_echo.desc2", "Yield: %s per 1,000 mB source block.");
         add("gui.sakuramemorial.jei.annihilation.sakura_memorial.desc1", "Sakura Wonderland byproduct: every %s completed crafts injects %s into the ME Network.");
         add("gui.sakuramemorial.jei.annihilation.genesis_quintessence.desc1", "Endgame aspect synthesized in the Permafrost Pantheon (press R for full recipes).");
@@ -851,8 +863,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.jei.annihilation.ecop_sky_dust.desc2", "Self-producing stock builds over time; extract directly from your ME network.");
         add("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc1", "Install the Lightning Self-Supply Matrix into an ECO Drive to periodically refill HV / EHV Lightning quota.");
         add("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc2", "Refuses insertions; unused refill budget is preserved.");
-        add("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "KubeJS custom ECO Supply Matrix — install into an ECO Drive for continuous supply.");
-        add("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "Configured by modpack KubeJS scripts.");
+        add("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "Custom ECO Supply Matrix — install into an ECO Drive for continuous supply.");
+        add("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "Configured by the modpack.");
         add("gui.sakuramemorial.jei.annihilation.ecop_music.desc1", "NeoECOPrototype × Data Energistics Music AE Key, collected via acoustic/music sources.");
         add("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc1", "Harvested by AE2 Lightning Tech Lightning Collectors / Lightning Rods during thunderstorms or via Lightning Assembly.");
         add("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc2", "Can also be self-supplied via ECOP Lightning Self-Supply Matrix or infinite lightning cells.");
@@ -901,7 +913,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.spire.jei.output", "Output: %s");
         add("gui.sakuramemorial.spire.jei.multiplier", "Multiplier: %s");
         add("gui.sakuramemorial.spire.jei.total_energy", "Total: %s AE (%s t / %s s)");
-        add("gui.sakuramemorial.jei.duration", "Duration: %s ticks");
+        add("gui.sakuramemorial.jei.duration", "Duration: %ss (%s ticks)");
         add("gui.sakuramemorial.drive.summary.title", "Storage Cells (%s / 40)");
         add("gui.sakuramemorial.drive.summary.empty", "Empty: %s");
         add("gui.sakuramemorial.drive.summary.active", "In Use: %s");
@@ -1015,7 +1027,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.sakuramemorial.multiblocks.book.materials_header", "Materials (%s/%s)");
         add("jei.sakuramemorial.multiblocks.footer", "L:+1 / R:-1 · Shift:×10");
         add("jei.sakuramemorial.multiblocks.btn.preview3d", "3D");
-        add("jei.sakuramemorial.multiblocks.btn.materials", "BOM");
+        add("jei.sakuramemorial.multiblocks.btn.materials", "List");
         add("jei.sakuramemorial.multiblocks.btn.reset_view", "Reset");
         add("jei.sakuramemorial.multiblocks.tip.preview3d", "Toggle interactive 3D multiblock projection");
         add("jei.sakuramemorial.multiblocks.tip.materials", "Return to bill-of-materials & unit configurator");
@@ -1481,7 +1493,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.gui_length.short", "短");
         translations.put("gui.sakuramemorial.gui_length.medium", "中");
         translations.put("gui.sakuramemorial.gui_length.tall", "长");
-        translations.put("gui.sakuramemorial.gui_length.full", "FULL");
+        translations.put("gui.sakuramemorial.gui_length.full", "全展开");
         translations.put("gui.sakuramemorial.gui_length.hint", "左键切换下一长度 | 右键切换上一长度");
         translations.put("gui.sakuramemorial.reserve.input", "预留数值");
         translations.put("gui.sakuramemorial.reserve.hint", "点击打开手动输入与快捷预设（0..8E）");
@@ -1501,8 +1513,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.memorial_riuri_chimes", "幻忆琉璃铃");
         translations.put("item.sakuramemorial.cryo_soul", "仙剑冰魂");
         translations.put("item.sakuramemorial.dreamwand", "幻梦法杖");
-        translations.put("curios.identifier.cryo_soul", "Cryo-Soul");
-        translations.put("curios.modifiers.cryo_soul", "装备在 Cryo-Soul 槽位时:");
+        translations.put("curios.identifier.cryo_soul", "霜华之魂");
+        translations.put("curios.modifiers.cryo_soul", "装备在霜华之魂槽位时：");
         translations.put("curios.identifier.mnemosyne_terminal", "幻忆无线终端");
         translations.put("curios.modifiers.mnemosyne_terminal", "装备在幻忆无线终端槽位时:");
         translations.put("curios.identifier.pocket_watch", "怀表");
@@ -1550,25 +1562,25 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.slot.generator_fuel.title", "固体燃料槽");
         translations.put("gui.sakuramemorial.slot.generator_fuel.desc", "可放入任意固体燃料（煤炭、木炭、烈焰棒等）");
         translations.put("gui.sakuramemorial.slot.generator_fuel.no_bucket", "拒绝桶装燃料与容器物品，请使用左侧流体槽");
-        translations.put("tooltip.sakuramemorial.memorial_staff.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.memorial_staff.chain_status", "连锁采集: %s (上限: %s 格)");
+        translations.put("tooltip.sakuramemorial.memorial_staff.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.memorial_staff.chain_status", "连锁采集：%s (上限：%s 格)");
         translations.put("tooltip.sakuramemorial.memorial_staff.desc", "右键或潜行右键无损采集特殊方块与精准采集方块");
-        translations.put("tooltip.sakuramemorial.memorial_staff.hint_gui", "右键或潜行右键空气: 打开连锁配置界面");
+        translations.put("tooltip.sakuramemorial.memorial_staff.hint_gui", "右键或潜行右键空气：打开连锁配置界面");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.none", "无（关闭预览）");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.astral_convergence_spire", "星界聚能塔");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.permafrost_pantheon", "永冻圣殿");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.somnium_planisphere", "织梦星盘");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.sakura_wonderland", "繁樱幻梦仙境");
-        translations.put("tooltip.sakuramemorial.dreamwand.mode", "当前蓝图: %s");
-        translations.put("tooltip.sakuramemorial.dreamwand.preview_pos", "预览坐标: [%s, %s, %s]");
-        translations.put("tooltip.sakuramemorial.dreamwand.preview_none", "预览坐标: 未锁定");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_online", "ME 网络: 已绑定 (%s, %s, %s) — 在线");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_offline", "ME 网络: 已绑定 (%s, %s, %s) — 离线");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_unlinked", "ME 网络: 未绑定");
-        translations.put("tooltip.sakuramemorial.dreamwand.hint_sneak", "潜行右键: 绑定无线访问点 / 对控制器搭建或拆除 / 打开配置界面");
-        translations.put("tooltip.sakuramemorial.dreamwand.hint_right_click", "普通右键: 锁定预览(控制器或上方1格) / 解除预览");
+        translations.put("tooltip.sakuramemorial.dreamwand.mode", "当前蓝图：%s");
+        translations.put("tooltip.sakuramemorial.dreamwand.preview_pos", "预览坐标：[%s, %s, %s]");
+        translations.put("tooltip.sakuramemorial.dreamwand.preview_none", "预览坐标：未锁定");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_online", "ME 网络：已绑定 (%s, %s, %s) — 在线");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_offline", "ME 网络：已绑定 (%s, %s, %s) — 离线");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_unlinked", "ME 网络：未绑定");
+        translations.put("tooltip.sakuramemorial.dreamwand.hint_sneak", "潜行右键：绑定无线访问点 / 对控制器搭建或拆除 / 打开配置界面");
+        translations.put("tooltip.sakuramemorial.dreamwand.hint_right_click", "普通右键：锁定预览(控制器或上方1格) / 解除预览");
         translations.put("tooltip.sakuramemorial.dreamwand.no_energy", "无需电量 · 不消耗能量");
-        translations.put("tooltip.sakuramemorial.dreamwand.tool_mode", "当前模式: %s");
+        translations.put("tooltip.sakuramemorial.dreamwand.tool_mode", "当前模式：%s");
         translations.put("tooltip.sakuramemorial.dreamwand.tool_mode.build", "建筑");
         translations.put("tooltip.sakuramemorial.dreamwand.tool_mode.dismantle", "拆除");
         translations.put("gui.sakuramemorial.dreamwand.title", "幻梦法杖配置");
@@ -1581,7 +1593,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.dreamwand.anim.sakura_ring", "落樱幻阵");
         translations.put("tooltip.sakuramemorial.dreamwand.anim.star_stream", "星轨织梦");
         translations.put("tooltip.sakuramemorial.dreamwand.anim_status_instant", "动画：瞬间建筑");
-        translations.put("tooltip.sakuramemorial.dreamwand.anim_status_timed", "动画：%s（%s ticks / %ss）");
+        translations.put("tooltip.sakuramemorial.dreamwand.anim_status_timed", "动画：%1$s（%3$s 秒／%2$s ticks）");
         translations.put("gui.sakuramemorial.dreamwand.clear_preview", "清除预览");
         translations.put("gui.sakuramemorial.dreamwand.preview_locked_short", "锚点: [%s, %s, %s]");
         translations.put("gui.sakuramemorial.dreamwand.dismantle_hint", "拆除模式会保留核心（请用扳手拆除），背包与ME空间不足时自动停止。");
@@ -1611,30 +1623,30 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.memorial_staff.chain_limit_label", "单次连锁上限 (%s - %s)：");
         translations.put("gui.sakuramemorial.memorial_staff.chain_limit_value", "上限: %s 格");
         translations.put("tooltip.sakuramemorial.cryo_saber.quote", "『冰的光芒划破黑暗、冰的温度冻结生命、冰的剑刃左右世界』");
-        translations.put("tooltip.sakuramemorial.cryo_saber.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.cryo_saber.fluid", "霜华灵液: %s / %s mB");
-        translations.put("tooltip.sakuramemorial.cryo_saber.state_full", "状态: 拥有冰魂之力");
-        translations.put("tooltip.sakuramemorial.cryo_saber.state_lost", "状态: 失去灵气");
-        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_linked", "无线访问点: 已绑定（自动补充 AE 与霜华灵液）");
+        translations.put("tooltip.sakuramemorial.cryo_saber.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.cryo_saber.fluid", "霜华灵液：%s / %s mB");
+        translations.put("tooltip.sakuramemorial.cryo_saber.state_full", "状态：拥有冰魂之力");
+        translations.put("tooltip.sakuramemorial.cryo_saber.state_lost", "状态：失去灵气");
+        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_linked", "无线访问点：已绑定（自动补充 AE 与霜华灵液）");
         translations.put("tooltip.sakuramemorial.cryo_saber.wireless_unlinked", "可放入 AE2 无线访问点绑定，自动补充 AE 与霜华灵液");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_iaijutsu", "居合斩: %s");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_burst", "冰气爆发: %s");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy", "召唤冰儿: %s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_iaijutsu", "居合斩：%s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_burst", "冰气爆发：%s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy", "召唤冰儿：%s");
         translations.put("tooltip.sakuramemorial.cryo_saber.icy_ready", "可召唤");
         translations.put("tooltip.sakuramemorial.cryo_saber.icy_active", "已召唤");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_iaijutsu", "(短按右键)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_burst", "(潜行右键)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_summon", "(蓄力右键)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_recall", "(蓄力右键收回)");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy_lonely", "召唤冰儿: 主人…你在哪…冰儿好孤独…");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy_lonely", "召唤冰儿：主人…你在哪…冰儿好孤独…");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_ready", "可释放");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%s ticks (%s秒)");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%2$s 秒（%1$s ticks）");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_unavailable", "无法释放");
         translations.put("tooltip.sakuramemorial.cryo_soul.quote", "『凝极地之心，铸霜华之魂。』");
-        translations.put("tooltip.sakuramemorial.cryo_soul.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.cryo_soul.state_active", "状态: 冰魂共鸣");
-        translations.put("tooltip.sakuramemorial.cryo_soul.state_unpowered", "状态: 失去灵气");
-        translations.put("tooltip.sakuramemorial.cryo_soul.icy_totem", "冰儿图腾: %s");
+        translations.put("tooltip.sakuramemorial.cryo_soul.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.cryo_soul.state_active", "状态：冰魂共鸣");
+        translations.put("tooltip.sakuramemorial.cryo_soul.state_unpowered", "状态：失去灵气");
+        translations.put("tooltip.sakuramemorial.cryo_soul.icy_totem", "冰儿图腾：%s");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_unsummoned", "未召唤");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_active", "可用");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_used", "已消耗");
@@ -1651,12 +1663,12 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("entity.sakuramemorial.icy", "冰儿");
         translations.put("entity.sakuramemorial.icy_bolt", "冰气弹");
         translations.put("tooltip.sakuramemorial.aurora_bow.quote", "『棱光裂穹、晶矢如雨，极昼之辉照彻长空』");
-        translations.put("tooltip.sakuramemorial.aurora_bow.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.aurora_bow.state_powered", "状态: 棱光充盈");
-        translations.put("tooltip.sakuramemorial.aurora_bow.state_offline", "状态: 能量耗尽");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_explosive", "爆炸箭: %s");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_rebound", "反冲箭: %s");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_sky", "天箭: %s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.aurora_bow.state_powered", "状态：棱光充盈");
+        translations.put("tooltip.sakuramemorial.aurora_bow.state_offline", "状态：能量耗尽");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_explosive", "爆炸箭：%s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_rebound", "反冲箭：%s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_sky", "天箭：%s");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_explosive", "(短按右键)");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_rebound", "(潜行右键)");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_sky", "(蓄力右键)");
@@ -1671,13 +1683,13 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("entity.sakuramemorial.explosive_arrow", "爆炸箭");
         translations.put("entity.sakuramemorial.rebound_arrow", "反冲箭");
         translations.put("entity.sakuramemorial.sky_arrow", "天箭");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.energy", "AE 能量: %s / %s AE");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.energy", "AE 能量：%s / %s AE");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.unpowered", "能量不足，仅有扳手功能可用");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mining_speed", "挖掘速度: %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_silk_touch", "模式: 精准采集");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_fortune", "模式: 时运 %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.auto_smelt", "自动熔炼: %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.chain_status", "连锁挖掘: %s（%s，上限: %s）");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mining_speed", "挖掘速度：%s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_silk_touch", "模式：精准采集");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_fortune", "模式：时运 %s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.auto_smelt", "自动熔炼：%s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.chain_status", "连锁挖掘：%s（%s，上限：%s）");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.pickaxe", "[镐]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.axe", "[斧]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.shovel", "[铲]");
@@ -1686,7 +1698,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.brush", "[刷]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.wrench", "[扳手]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.flint_and_steel", "[打火石]");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_linked", "无线访问点: 已绑定（自动补充 AE）");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_linked", "无线访问点：已绑定（自动补充 AE）");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_unlinked", "可放入 AE2 无线访问点绑定，自动补充 AE 能量");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.hint_gui", "潜行右键空气开启子工具与挖掘速度配置界面");
         translations.put("message.sakuramemorial.cosmilite_omni_tool.no_energy_blink", "AE 能量不足（需要 50,000 AE）");
@@ -1730,15 +1742,15 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_active_ctrl", "连锁 [Ctrl]: %s | 选区 %s / %s 格");
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_idle", "连锁: %s | 上限 %s 格");
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_idle_ctrl", "连锁 [Ctrl]: %s | 上限 %s 格");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.unpowered", "未充能: 附魔与套装效果已失效");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.unpowered", "未充能：附魔与套装效果已失效");
         translations.put("message.sakuramemorial.memorial_riuri_armor.shield_absorbed", "幻忆护盾抵消了 %s 点伤害 (-%s AE)");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.dreams_blessing", "梦想庇佑: ");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.dreams_blessing", "梦想庇佑：");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.status_active", "已激活");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.status_inactive", "未激活");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_of_the_past", "往昔幻影: ");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_of_the_past", "往昔幻影：");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_ready", "可用");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%s ticks (%s秒)");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%2$s 秒（%1$s ticks）");
         translations.put("gui.sakuramemorial.slot.function.title", "功能槽");
         translations.put("gui.sakuramemorial.slot.function.accepts", "可放入的模块 / 模具:");
         translations.put("gui.sakuramemorial.slot.function.molds", "各类成型 / 打包 / 拆解模具");
@@ -1768,9 +1780,10 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.slot.upgrade.cat.parallel", "并行卡系列");
         translations.put("gui.sakuramemorial.slot.upgrade.cat.energy", "能量卡系列");
         translations.put("gui.sakuramemorial.slot.upgrade.cat.capacity", "容量卡系列");
-        translations.put("tooltip.sakuramemorial.upgrade.supported_machines", "可放入机器:");
-        translations.put("tooltip.sakuramemorial.module.compatible_machines", "适配机器: %s");
-        translations.put("tooltip.sakuramemorial.fusion_module.energy_overdrive", "繁樱构筑仪装有至少 1 张悖论无限级能量卡时: 电量上限提升至 %s AE");
+        translations.put("tooltip.sakuramemorial.upgrade.supported_machines", "可放入机器：");
+        translations.put("tooltip.sakuramemorial.upgrade.supported_machines_collapsed", "可放入 %s 台繁樱机器（按住 Shift 查看全部）");
+        translations.put("tooltip.sakuramemorial.module.compatible_machines", "适配机器：%s");
+        translations.put("tooltip.sakuramemorial.fusion_module.energy_overdrive", "繁樱构筑仪装有至少 1 张创世级能量卡时：电量上限提升至 %s AE");
         translations.put("gui.sakuramemorial.chemical_input", "化学品输入槽");
         translations.put("gui.sakuramemorial.chemical_fuel_tank", "化学燃料槽");
         translations.put("gui.sakuramemorial.chemical_output", "化学品输出槽");
@@ -1825,7 +1838,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.sakura_dreamweaver", "用于处理包含 AE 键或多流体/化学品输入输出的配方。");
         translations.put("tooltip.sakuramemorial.sakura_fabricator", "搭载 9x9 超大输入阵列，支持龙之研究聚合合成、无尽贪婪或合成拓展等需要极端多材料输入的配方。");
         translations.put("tooltip.sakuramemorial.sakura_memorial_drive", "拥有 40 格大空间的 ME 驱动器。");
-        translations.put("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "拥有 54 槽与整批原子发配的样板供应器，原生兼容繁樱幻忆机器与自定义 AEKey。");
+        translations.put("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "拥有 54 槽与整批原子发配的样板供应器，原生兼容繁樱幻忆机器与自定义 AE 键。");
         translations.put("tooltip.sakuramemorial.sakura_memorial_interface", "拥有 36 组（9×4）设定/缓存槽的通用接口，支持物品、流体、化学品、繁樱幻忆键与 CPU 优先回流。");
         translations.put("gui.sakuramemorial.pattern_provider.blocking_on", "阻挡模式：开启（跳过非空目标）");
         translations.put("gui.sakuramemorial.pattern_provider.blocking_off", "阻挡模式：关闭");
@@ -1898,11 +1911,11 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.interface.auto_return_off", "多余自动回存：关闭");
         translations.put("gui.sakuramemorial.planisphere.confirm.bookmarked", "已添加至 JEI 书签");
         translations.put("gui.sakuramemorial.planisphere.confirm.bookmark_failed", "无法添加至 JEI 书签");
-        translations.put("tooltip.sakuramemorial.machine.whitelist_count", "白名单: %s/%s");
+        translations.put("tooltip.sakuramemorial.machine.whitelist_count", "白名单：%s/%s");
         translations.put("tooltip.sakuramemorial.machine.hold_shift", "按住 [Shift] 查看详情");
-        translations.put("tooltip.sakuramemorial.machine.io_summary", "IO 配置: %s 面 | 自动输入: %s | 自动输出: %s");
-        translations.put("tooltip.sakuramemorial.machine.stored_items", "内部物品:");
-        translations.put("tooltip.sakuramemorial.machine.stored_fluids", "内部流体:");
+        translations.put("tooltip.sakuramemorial.machine.io_summary", "IO 配置：%s 面 | 自动输入：%s | 自动输出：%s");
+        translations.put("tooltip.sakuramemorial.machine.stored_items", "内部物品：");
+        translations.put("tooltip.sakuramemorial.machine.stored_fluids", "内部流体：");
         translations.put("tooltip.sakuramemorial.machine.more_entries", "  ……以及其他 %s 项");
         translations.put("gui.sakuramemorial.memory_card.title", "繁樱幻忆卡配置");
         translations.put("gui.sakuramemorial.memory_card.section_sync", "选择同步项目：");
@@ -1919,16 +1932,16 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.memory_card.chain_limit", "连锁上限");
         translations.put("gui.sakuramemorial.memory_card.chain_limit_label", "单次连锁上限 (%s - %s)：");
         translations.put("gui.sakuramemorial.memory_card.chain_limit_value", "上限: %s 台");
-        translations.put("tooltip.sakuramemorial.memory_card.stored", "已保存配置: %s");
+        translations.put("tooltip.sakuramemorial.memory_card.stored", "已保存配置：%s");
         translations.put("tooltip.sakuramemorial.memory_card.empty", "尚未保存机器配置");
-        translations.put("tooltip.sakuramemorial.memory_card.wireless_linked", "已连结无线访问点: [%s, %s, %s] (%s)");
-        translations.put("tooltip.sakuramemorial.memory_card.wireless_unlinked", "无线网络: 未连结");
-        translations.put("tooltip.sakuramemorial.memory_card.sync_items", "同步项: %s");
-        translations.put("tooltip.sakuramemorial.memory_card.paste_mode", "粘贴模式: %s");
+        translations.put("tooltip.sakuramemorial.memory_card.wireless_linked", "已连结无线访问点：[%s, %s, %s] (%s)");
+        translations.put("tooltip.sakuramemorial.memory_card.wireless_unlinked", "无线网络：未连结");
+        translations.put("tooltip.sakuramemorial.memory_card.sync_items", "同步项：%s");
+        translations.put("tooltip.sakuramemorial.memory_card.paste_mode", "粘贴模式：%s");
         translations.put("tooltip.sakuramemorial.memory_card.paste_mode.exact", "精准");
         translations.put("tooltip.sakuramemorial.memory_card.paste_mode.fuzzy", "模糊");
-        translations.put("tooltip.sakuramemorial.memory_card.chain_status", "连锁粘贴: %s (上限: %s 台)");
-        translations.put("tooltip.sakuramemorial.memory_card.hint_gui", "Shift + 右键空气: 打开配置界面");
+        translations.put("tooltip.sakuramemorial.memory_card.chain_status", "连锁粘贴：%s (上限：%s 台)");
+        translations.put("tooltip.sakuramemorial.memory_card.hint_gui", "Shift + 右键空气：打开配置界面");
         translations.put("tooltip.sakuramemorial.memory_card.hint_use", "Shift+右键保存 | 右键粘贴 | Ctrl+右键连锁");
         translations.put("message.sakuramemorial.memory_card.saved", "已保存 %s 的配置");
         translations.put("message.sakuramemorial.memory_card.no_config", "繁樱幻忆卡尚未保存配置");
@@ -2015,7 +2028,6 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jade.cat_processor", "压印器处理器");
         translations.put("gui.sakuramemorial.open_guide", "打开指南");
         translations.put("item.sakuramemorial.guide", "繁樱幻忆指南");
-        translations.put("tooltip.sakuramemorial.guide", "AE2: 繁樱幻忆 游戏内百科手册");
         translations.put("gui.sakuramemorial.chemical_disabled", "未启用（未安装 Mekanism）");
         translations.put("gui.sakuramemorial.requires_mekanism", "需要安装 Mekanism");
         translations.put("key_type.sakuramemorial.memorial_key", "特殊材料");
@@ -2045,8 +2057,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.ae_key.radiant_gleam", "破坏面板采非本模组发光块，或 F&A 辉光(1:1)。");
         translations.put("tooltip.sakuramemorial.ae_key.genesis_quintessence", "魔源(1:1)或永冻圣殿批量合成(×1,024k)。");
         translations.put("tooltip.sakuramemorial.storage_cell.whitelist", "仅限存储繁樱幻忆专属 AE 键");
-        translations.put("tooltip.sakuramemorial.creative_cell.desc", "创造模式专用: 无限提供本模组所有繁樱幻忆 AE 键");
-        translations.put("tooltip.sakuramemorial.creative_cell.dynamic", "自动包含未来新增的本模组 AE 键");
+        translations.put("tooltip.sakuramemorial.creative_cell.desc", "创造模式专用：无限提供本模组所有繁樱幻忆 AE 键");
         translations.put("item.sakuramemorial.sakura_memorial_cell_housing", "繁樱幻忆元件外壳");
         translations.put("item.sakuramemorial.creative_sakura_memorial_cell", "创造繁樱幻忆磁盘");
         translations.put("block.sakuramemorial.sakura_dreamweaver", "繁樱织梦仪");
@@ -2125,9 +2136,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("block.sakuramemorial.astral_convergence_spire_fe_cell_fathomless", "星界聚能塔溟瀚 FE 能量单元");
         translations.put("block.sakuramemorial.astral_convergence_spire_fe_cell_genesis", "星界聚能塔创世 FE 能量单元");
         translations.put("config.jade.plugin_sakuramemorial.astral_spire_info", "星界聚能塔信息");
-        translations.put("tooltip.sakuramemorial.spire_cell.stored", "已存储: %s / %s %s (%s)");
-        translations.put("tooltip.sakuramemorial.spire_cell.infinite", "容量: ∞+ %s（名义: BIG_INT）");
-        translations.put("tooltip.sakuramemorial.spire_cell.long_exact", "上限: %s %s (LONG)");
+        translations.put("tooltip.sakuramemorial.spire_cell.stored", "已存储：%s / %s %s (%s)");
+        translations.put("tooltip.sakuramemorial.spire_cell.infinite", "容量：∞ %s");
         translations.put("tooltip.sakuramemorial.spire_cell.genesis_note", "提供无限 AE/FE，并停用冷却液机制");
         translations.put("tooltip.sakuramemorial.spire_cell.exclusive_hint", "同类型（%s）最多只能放置 1 颗创世级能量单元，且不可与其他同类型单元混装");
         translations.put("gui.sakuramemorial.spire.status.formed", "结构状态: 已成型");
@@ -2211,9 +2221,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.generator.jei.fuel_note", "基础发电量（未乘冷却液倍率，最高 ×16）");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_dynamic", "按星界聚能塔冷却倍率动态产出：基础 %s × 冷却倍率");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_layers", "同时支持采集方块态细雪、化学冷却剂对应液体，以及雪片（单片产出 × 层数）");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t3_note", "聚能塔专属 · 每 20 ticks 扣一次 · 最高优先级");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t2_note", "T3 耗尽时自动降级 · 按 tick 消耗");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t1_note", "T2/T3 耗尽时自动降级 · 按 tick 消耗");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t3_note", "聚能塔专属 · 每秒消耗一次 · 最高优先级");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t2_note", "T3 耗尽时自动切换 · 持续消耗");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t1_note", "T2/T3 耗尽时自动切换 · 持续消耗");
         translations.put("gui.sakuramemorial.spire.jei.byproduct_rate", "副产物产出：%s");
         translations.put("gui.sakuramemorial.spire.jei.exclusive_fuel", "聚能塔高阶燃料");
         translations.put("gui.sakuramemorial.spire.jei.fuel_coolant_note", "基础发电量（未乘冷却液倍率，最高 ×64）");
@@ -2221,30 +2231,30 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jei.annihilation_harvest", "特殊材料与 AE 键获取");
         translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.title", "陨石粉（AE2）");
         translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc1", "在主世界建筑高度上限（Y = max - 1）放置朝上的 ME 破坏面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "每 200 tick（10 秒）直接向 ME 网络产出 1 个陨石粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "每 10 秒直接向 ME 网络产出 1 个陨石粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.title", "星宇粉");
         translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc1", "在下界建筑高度上限（Y = max - 1）放置朝上的 ME 破坏面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "每 200 tick（10 秒）直接向 ME 网络产出 1 个星宇粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "每 10 秒直接向 ME 网络产出 1 个星宇粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.title", "苍穹粉（闪电科技 AE2LT）");
         translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc1", "在末地建筑高度上限（Y = max - 1）放置朝上的 ME 破坏面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "每 200 tick（10 秒）直接向 ME 网络产出 1 个苍穹粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "每 10 秒直接向 ME 网络产出 1 个苍穹粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.title", "漂浮物质（闪电科技 AE2LT）");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.desc1", "为 ME 破坏面板附魔精准采集，并将正面朝向潜影贝子弹。");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.desc2", "潜影贝子弹撞击面板正面时会被直接捕获为 1 个漂浮物质。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "山地群系（#minecraft:is_mountain / #c:is_mountain），Y > 128 且低于世界顶层，朝向空气。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "产量：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "深暗之域朝向空气：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "灵魂沙峡谷朝向空气：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "沼泽／红树林沼泽（#c:is_swamp），高于海平面且低于世界顶层，朝向空气。");
-        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "产量：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "寒冷群系（#c:is_cold），朝向冷流体或冰雪类方块。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "山地生物群系，Y > 128 且低于世界顶层，朝向空气。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "产量：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "深暗之域朝向空气：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "灵魂沙峡谷朝向空气：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "沼泽／红树林沼泽生物群系，高于海平面且低于世界顶层，朝向空气。");
+        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "产量：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "寒冷生物群系，朝向冷流体或冰雪类方块。");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc2", "流体：水 %s | 霜华灵液 %s | 永冻星霜 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc3", "方块：雪块 %s | 冰 %s | 浮冰 %s | 蓝冰 %s | 霜华灵髓块 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.vitality_prima.desc1", "繁花森林群系，朝向花朵、树苗或树叶（不含原木）。");
         translations.put("gui.sakuramemorial.jei.annihilation.vitality_prima.desc2", "产量：花 %s | 树苗 %s | 树叶 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc1", "任意群系，朝向任意非本模组发光方块（光照 > 0）。");
         translations.put("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc2", "公式：光照 × %s × 稀有度（普通 ×1 / 少见 ×4 / 稀有 ×16 / 史诗 ×64）。");
-        translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "任意群系，朝向液态经验源方块（#c:experience / #forge:experience）。");
+        translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "任意生物群系，朝向液态经验源方块。");
         translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc2", "产量：每 1,000 mB 源方块产出 %s。");
         translations.put("gui.sakuramemorial.jei.annihilation.sakura_memorial.desc1", "繁樱幻梦仙境合成副产物：每完成 %s 次合成自动向 ME 网络注入 %s。");
         translations.put("gui.sakuramemorial.jei.annihilation.genesis_quintessence.desc1", "终局精华，于永冻圣殿合成获取（按 R 查看完整配方）。");
@@ -2254,8 +2264,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_sky_dust.desc2", "自产库存随时间增长，可直接从 ME 网络提取。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc1", "将闪电自产矩阵装入 ECO 驱动器即可定时补充高压／极高压闪电额度。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc2", "拒收存入，未使用的补充额度会保留。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "KubeJS 自定义 ECO 自产矩阵 — 装入 ECO 驱动器即可持续供应对应资源。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "由整合包 KubeJS 脚本自定义配置。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "自定义 ECO 自产矩阵 — 装入 ECO 驱动器即可持续供应对应资源。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "由整合包自定义配置。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_music.desc1", "ECOP × 数据能源联动的音乐 AE 键，通过唱片机／音乐来源采集。");
         translations.put("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc1", "闪电科技闪电 AE 键，通过雷雨天气避雷针／闪电收集器或闪电装配获取。");
         translations.put("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc2", "也可由 ECOP 闪电自产矩阵或无限闪电元件供应。");
@@ -2304,7 +2314,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.spire.jei.output", "发电: %s");
         translations.put("gui.sakuramemorial.spire.jei.multiplier", "倍率: %s");
         translations.put("gui.sakuramemorial.spire.jei.total_energy", "总发电: %s AE（%s t / %s 秒）");
-        translations.put("gui.sakuramemorial.jei.duration", "耗时：%s ticks");
+        translations.put("gui.sakuramemorial.jei.duration", "耗时：%s 秒（%s ticks）");
         translations.put("gui.sakuramemorial.drive.summary.title", "存储元件（%s / 40）");
         translations.put("gui.sakuramemorial.drive.summary.empty", "空元件：%s");
         translations.put("gui.sakuramemorial.drive.summary.active", "使用中：%s");
@@ -2970,7 +2980,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.gui_length.short", "短");
         translations.put("gui.sakuramemorial.gui_length.medium", "中");
         translations.put("gui.sakuramemorial.gui_length.tall", "長");
-        translations.put("gui.sakuramemorial.gui_length.full", "FULL");
+        translations.put("gui.sakuramemorial.gui_length.full", "全展開");
         translations.put("gui.sakuramemorial.gui_length.hint", "左鍵切換下一長度 | 右鍵切換上一長度");
         translations.put("gui.sakuramemorial.reserve.input", "預留數值");
         translations.put("gui.sakuramemorial.reserve.hint", "點擊開啟手動輸入與快捷預設（0..8E）");
@@ -2990,8 +3000,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("item.sakuramemorial.memorial_riuri_chimes", "幻憶琉璃鈴");
         translations.put("item.sakuramemorial.cryo_soul", "仙劍冰魂");
         translations.put("item.sakuramemorial.dreamwand", "幻夢法杖");
-        translations.put("curios.identifier.cryo_soul", "Cryo-Soul");
-        translations.put("curios.modifiers.cryo_soul", "裝備在 Cryo-Soul 槽位時:");
+        translations.put("curios.identifier.cryo_soul", "霜華之魂");
+        translations.put("curios.modifiers.cryo_soul", "裝備在霜華之魂槽位時：");
         translations.put("curios.identifier.mnemosyne_terminal", "幻憶無線終端");
         translations.put("curios.modifiers.mnemosyne_terminal", "裝備在幻憶無線終端槽位時:");
         translations.put("curios.identifier.pocket_watch", "懷錶");
@@ -3039,25 +3049,25 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.slot.generator_fuel.title", "固體燃料槽");
         translations.put("gui.sakuramemorial.slot.generator_fuel.desc", "可放入任意固體燃料（煤炭、木炭、烈焰棒等）");
         translations.put("gui.sakuramemorial.slot.generator_fuel.no_bucket", "拒絕桶裝燃料與容器物品，請使用左側流體槽");
-        translations.put("tooltip.sakuramemorial.memorial_staff.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.memorial_staff.chain_status", "連鎖採集: %s (上限: %s 格)");
+        translations.put("tooltip.sakuramemorial.memorial_staff.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.memorial_staff.chain_status", "連鎖採集：%s (上限：%s 格)");
         translations.put("tooltip.sakuramemorial.memorial_staff.desc", "右鍵或潛行右鍵無損採集特殊方塊與絲綢之觸方塊");
-        translations.put("tooltip.sakuramemorial.memorial_staff.hint_gui", "右鍵或潛行右鍵空氣: 開啟連鎖配置介面");
+        translations.put("tooltip.sakuramemorial.memorial_staff.hint_gui", "右鍵或潛行右鍵空氣：開啟連鎖配置介面");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.none", "無（關閉預覽）");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.astral_convergence_spire", "星界聚能塔");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.permafrost_pantheon", "永凍聖殿");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.somnium_planisphere", "織夢星盤");
         translations.put("tooltip.sakuramemorial.dreamwand.mode.sakura_wonderland", "繁櫻幻夢仙境");
-        translations.put("tooltip.sakuramemorial.dreamwand.mode", "當前藍圖: %s");
-        translations.put("tooltip.sakuramemorial.dreamwand.preview_pos", "預覽座標: [%s, %s, %s]");
-        translations.put("tooltip.sakuramemorial.dreamwand.preview_none", "預覽座標: 未鎖定");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_online", "ME 網路: 已綁定 (%s, %s, %s) — 在線");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_offline", "ME 網路: 已綁定 (%s, %s, %s) — 離線");
-        translations.put("tooltip.sakuramemorial.dreamwand.network_unlinked", "ME 網路: 未綁定");
-        translations.put("tooltip.sakuramemorial.dreamwand.hint_sneak", "潛行右鍵: 綁定無線訪問點 / 對控制器搭建或拆除 / 開啟設定介面");
-        translations.put("tooltip.sakuramemorial.dreamwand.hint_right_click", "普通右鍵: 鎖定預覽(控制器或上方1格) / 解除預覽");
+        translations.put("tooltip.sakuramemorial.dreamwand.mode", "當前藍圖：%s");
+        translations.put("tooltip.sakuramemorial.dreamwand.preview_pos", "預覽座標：[%s, %s, %s]");
+        translations.put("tooltip.sakuramemorial.dreamwand.preview_none", "預覽座標：未鎖定");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_online", "ME 網路：已綁定 (%s, %s, %s) — 在線");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_offline", "ME 網路：已綁定 (%s, %s, %s) — 離線");
+        translations.put("tooltip.sakuramemorial.dreamwand.network_unlinked", "ME 網路：未綁定");
+        translations.put("tooltip.sakuramemorial.dreamwand.hint_sneak", "潛行右鍵：綁定無線存取點 / 對控制器搭建或拆除 / 開啟設定介面");
+        translations.put("tooltip.sakuramemorial.dreamwand.hint_right_click", "普通右鍵：鎖定預覽(控制器或上方1格) / 解除預覽");
         translations.put("tooltip.sakuramemorial.dreamwand.no_energy", "無需電量 · 不消耗能量");
-        translations.put("tooltip.sakuramemorial.dreamwand.tool_mode", "當前模式: %s");
+        translations.put("tooltip.sakuramemorial.dreamwand.tool_mode", "當前模式：%s");
         translations.put("tooltip.sakuramemorial.dreamwand.tool_mode.build", "建築");
         translations.put("tooltip.sakuramemorial.dreamwand.tool_mode.dismantle", "拆除");
         translations.put("gui.sakuramemorial.dreamwand.title", "幻夢法杖設定");
@@ -3070,11 +3080,11 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.dreamwand.anim.sakura_ring", "落櫻幻陣");
         translations.put("tooltip.sakuramemorial.dreamwand.anim.star_stream", "星軌織夢");
         translations.put("tooltip.sakuramemorial.dreamwand.anim_status_instant", "動畫：瞬間建築");
-        translations.put("tooltip.sakuramemorial.dreamwand.anim_status_timed", "動畫：%s（%s ticks / %ss）");
+        translations.put("tooltip.sakuramemorial.dreamwand.anim_status_timed", "動畫：%1$s（%3$s 秒／%2$s ticks）");
         translations.put("gui.sakuramemorial.dreamwand.clear_preview", "清除預覽");
         translations.put("gui.sakuramemorial.dreamwand.preview_locked_short", "錨點: [%s, %s, %s]");
         translations.put("gui.sakuramemorial.dreamwand.dismantle_hint", "拆除模式會保留核心（請用扳手拆除），背包與ME空間不足時自動停止。");
-        translations.put("message.sakuramemorial.dreamwand.linked", "幻夢法杖已綁定至無線訪問點 [%s, %s, %s]");
+        translations.put("message.sakuramemorial.dreamwand.linked", "幻夢法杖已綁定至無線存取點 [%s, %s, %s]");
         translations.put("message.sakuramemorial.dreamwand.mode_switched", "幻夢法杖藍圖: %s");
         translations.put("message.sakuramemorial.dreamwand.config_saved", "幻夢法杖已切換至 %s 模式 · 藍圖: %s · 動畫: %s");
         translations.put("message.sakuramemorial.dreamwand.preview_locked", "已鎖定 %s 預覽於 [%s, %s, %s]");
@@ -3100,30 +3110,30 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.memorial_staff.chain_limit_label", "單次連鎖上限 (%s - %s)：");
         translations.put("gui.sakuramemorial.memorial_staff.chain_limit_value", "上限: %s 格");
         translations.put("tooltip.sakuramemorial.cryo_saber.quote", "『冰的光芒劃破黑暗、冰的溫度凍結生命、冰的劍刃左右世界』");
-        translations.put("tooltip.sakuramemorial.cryo_saber.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.cryo_saber.fluid", "霜華靈液: %s / %s mB");
-        translations.put("tooltip.sakuramemorial.cryo_saber.state_full", "狀態: 擁有冰魂之力");
-        translations.put("tooltip.sakuramemorial.cryo_saber.state_lost", "狀態: 失去靈氣");
-        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_linked", "無線訪問點: 已綁定（自動補充 AE 與霜華靈液）");
-        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_unlinked", "可放入 AE2 無線訪問點綁定，自動補充 AE 與霜華靈液");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_iaijutsu", "居合斬: %s");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_burst", "冰氣爆發: %s");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy", "召喚冰兒: %s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.cryo_saber.fluid", "霜華靈液：%s / %s mB");
+        translations.put("tooltip.sakuramemorial.cryo_saber.state_full", "狀態：擁有冰魂之力");
+        translations.put("tooltip.sakuramemorial.cryo_saber.state_lost", "狀態：失去靈氣");
+        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_linked", "無線存取點：已綁定（自動補充 AE 與霜華靈液）");
+        translations.put("tooltip.sakuramemorial.cryo_saber.wireless_unlinked", "可放入 AE2 無線存取點綁定，自動補充 AE 與霜華靈液");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_iaijutsu", "居合斬：%s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_burst", "冰氣爆發：%s");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy", "召喚冰兒：%s");
         translations.put("tooltip.sakuramemorial.cryo_saber.icy_ready", "可召喚");
         translations.put("tooltip.sakuramemorial.cryo_saber.icy_active", "已召喚");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_iaijutsu", "(短按右鍵)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_burst", "(潛行右鍵)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_summon", "(蓄力右鍵)");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_hint_icy_recall", "(蓄力右鍵收回)");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy_lonely", "召喚冰兒: 主人…你在哪…冰兒好孤獨…");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_icy_lonely", "召喚冰兒：主人…你在哪…冰兒好孤獨…");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_ready", "可釋放");
-        translations.put("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%s ticks (%s秒)");
+        translations.put("tooltip.sakuramemorial.cryo_saber.skill_cooldown", "%2$s 秒（%1$s ticks）");
         translations.put("tooltip.sakuramemorial.cryo_saber.skill_unavailable", "無法釋放");
         translations.put("tooltip.sakuramemorial.cryo_soul.quote", "『凝極地之心，鑄霜華之魂。』");
-        translations.put("tooltip.sakuramemorial.cryo_soul.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.cryo_soul.state_active", "狀態: 冰魂共鳴");
-        translations.put("tooltip.sakuramemorial.cryo_soul.state_unpowered", "狀態: 失去靈氣");
-        translations.put("tooltip.sakuramemorial.cryo_soul.icy_totem", "冰兒圖騰: %s");
+        translations.put("tooltip.sakuramemorial.cryo_soul.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.cryo_soul.state_active", "狀態：冰魂共鳴");
+        translations.put("tooltip.sakuramemorial.cryo_soul.state_unpowered", "狀態：失去靈氣");
+        translations.put("tooltip.sakuramemorial.cryo_soul.icy_totem", "冰兒圖騰：%s");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_unsummoned", "未召喚");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_active", "可用");
         translations.put("tooltip.sakuramemorial.cryo_soul.totem_used", "已消耗");
@@ -3140,12 +3150,12 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("entity.sakuramemorial.icy", "冰兒");
         translations.put("entity.sakuramemorial.icy_bolt", "冰氣彈");
         translations.put("tooltip.sakuramemorial.aurora_bow.quote", "『稜光裂穹、晶矢如雨，極晝之輝照徹長空』");
-        translations.put("tooltip.sakuramemorial.aurora_bow.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.aurora_bow.state_powered", "狀態: 稜光充盈");
-        translations.put("tooltip.sakuramemorial.aurora_bow.state_offline", "狀態: 能量耗盡");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_explosive", "爆炸箭: %s");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_rebound", "反衝箭: %s");
-        translations.put("tooltip.sakuramemorial.aurora_bow.skill_sky", "天箭: %s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.aurora_bow.state_powered", "狀態：稜光充盈");
+        translations.put("tooltip.sakuramemorial.aurora_bow.state_offline", "狀態：能量耗盡");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_explosive", "爆炸箭：%s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_rebound", "反衝箭：%s");
+        translations.put("tooltip.sakuramemorial.aurora_bow.skill_sky", "天箭：%s");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_explosive", "(短按右鍵)");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_rebound", "(潛行右鍵)");
         translations.put("tooltip.sakuramemorial.aurora_bow.skill_hint_sky", "(蓄力右鍵)");
@@ -3160,13 +3170,13 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("entity.sakuramemorial.explosive_arrow", "爆炸箭");
         translations.put("entity.sakuramemorial.rebound_arrow", "反衝箭");
         translations.put("entity.sakuramemorial.sky_arrow", "天箭");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.energy", "AE 能量: %s / %s AE");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.energy", "AE 能量：%s / %s AE");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.unpowered", "能量不足，僅有扳手功能可用");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mining_speed", "挖掘速度: %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_silk_touch", "模式: 絲綢之觸");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_fortune", "模式: 幸運 %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.auto_smelt", "自動熔煉: %s");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.chain_status", "連鎖挖掘: %s（%s，上限: %s）");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mining_speed", "挖掘速度：%s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_silk_touch", "模式：絲綢之觸");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.enchant_mode_fortune", "模式：幸運 %s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.auto_smelt", "自動熔煉：%s");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.chain_status", "連鎖挖掘：%s（%s，上限：%s）");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.pickaxe", "[鎬]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.axe", "[斧]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.shovel", "[鏟]");
@@ -3175,8 +3185,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.brush", "[刷]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.wrench", "[扳手]");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.mode.flint_and_steel", "[打火石]");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_linked", "無線訪問點: 已綁定（自動補充 AE）");
-        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_unlinked", "可放入 AE2 無線訪問點綁定，自動補充 AE 能量");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_linked", "無線存取點：已綁定（自動補充 AE）");
+        translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.wireless_unlinked", "可放入 AE2 無線存取點綁定，自動補充 AE 能量");
         translations.put("tooltip.sakuramemorial.cosmilite_omni_tool.hint_gui", "潛行右鍵空氣開啟子工具與挖掘速度配置介面");
         translations.put("message.sakuramemorial.cosmilite_omni_tool.no_energy_blink", "AE 能量不足（需要 50,000 AE）");
         translations.put("message.sakuramemorial.cosmilite_omni_tool.mined_chain", "已連鎖挖掘 %s 個方塊");
@@ -3219,15 +3229,15 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_active_ctrl", "連鎖 [Ctrl]: %s | 選區 %s / %s 格");
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_idle", "連鎖: %s | 上限 %s 格");
         translations.put("hud.sakuramemorial.cosmilite_omni_tool.chain_idle_ctrl", "連鎖 [Ctrl]: %s | 上限 %s 格");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.energy", "AE 能量: %s / %s AE");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.unpowered", "未充能: 附魔與套裝效果已失效");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.energy", "AE 能量：%s / %s AE");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.unpowered", "未充能：附魔與套裝效果已失效");
         translations.put("message.sakuramemorial.memorial_riuri_armor.shield_absorbed", "幻憶護盾抵消了 %s 點傷害 (-%s AE)");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.dreams_blessing", "夢想庇祐: ");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.dreams_blessing", "夢想庇祐：");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.status_active", "已啟用");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.status_inactive", "未啟用");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_of_the_past", "往昔幻影: ");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_of_the_past", "往昔幻影：");
         translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_ready", "可用");
-        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%s ticks (%s秒)");
+        translations.put("tooltip.sakuramemorial.memorial_riuri_armor.phantom_cooldown", "%2$s 秒（%1$s ticks）");
         translations.put("gui.sakuramemorial.slot.function.title", "功能槽");
         translations.put("gui.sakuramemorial.slot.function.accepts", "可放入的模塊 / 模具:");
         translations.put("gui.sakuramemorial.slot.function.molds", "各類成型 / 打包 / 拆解模具");
@@ -3245,7 +3255,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.starbreaker.status.need_hole_catalyst", "缺失條件：需在輸入區放入黑洞或白洞（不消耗）");
         translations.put("gui.sakuramemorial.starbreaker.status.need_graviton_junk", "缺失條件：需放入任意垃圾物品以轉化為引力子／反引力子");
         translations.put("gui.sakuramemorial.starbreaker.status.need_night_or_signal_realm", "缺失條件：僅限露天夜晚、離訊之境（星訊界），或放入已讀取對應維度的維度卡");
-        translations.put("gui.sakuramemorial.starbreaker.status.need_data_extractor_input", "缺失條件：請在輸入格放入盔甲架或刷怪蛋");
+        translations.put("gui.sakuramemorial.starbreaker.status.need_data_extractor_input", "缺失條件：請在輸入格放入盔甲架或生怪蛋");
         translations.put("gui.sakuramemorial.starbreaker.status.need_data_sanctum_junk", "缺失條件：請在輸入格放入任意垃圾物品");
         translations.put("gui.sakuramemorial.starbreaker.status.me_storage_full", "已暫停：ME 網路無法接收產出");
         translations.put("gui.sakuramemorial.starbreaker.status.output_full", "已暫停：輸出格已滿（無法返還容器）");
@@ -3257,18 +3267,19 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.slot.upgrade.cat.parallel", "並行卡系列");
         translations.put("gui.sakuramemorial.slot.upgrade.cat.energy", "能量卡系列");
         translations.put("gui.sakuramemorial.slot.upgrade.cat.capacity", "容量卡系列");
-        translations.put("tooltip.sakuramemorial.upgrade.supported_machines", "可放入機器:");
-        translations.put("tooltip.sakuramemorial.module.compatible_machines", "適配機器: %s");
-        translations.put("tooltip.sakuramemorial.fusion_module.energy_overdrive", "繁櫻構築儀裝有至少 1 張悖論無限級能量卡時: 電量上限提升至 %s AE");
+        translations.put("tooltip.sakuramemorial.upgrade.supported_machines", "可放入機器：");
+        translations.put("tooltip.sakuramemorial.upgrade.supported_machines_collapsed", "可放入 %s 台繁櫻機器（按住 Shift 查看全部）");
+        translations.put("tooltip.sakuramemorial.module.compatible_machines", "適配機器：%s");
+        translations.put("tooltip.sakuramemorial.fusion_module.energy_overdrive", "繁櫻構築儀裝有至少 1 張創世級能量卡時：電量上限提升至 %s AE");
         translations.put("gui.sakuramemorial.chemical_input", "化學品輸入槽");
         translations.put("gui.sakuramemorial.chemical_fuel_tank", "化學燃料槽");
         translations.put("gui.sakuramemorial.chemical_output", "化學品輸出槽");
-        translations.put("gui.sakuramemorial.priority", "優先級");
+        translations.put("gui.sakuramemorial.priority", "優先權");
         translations.put("gui.sakuramemorial.export_input_ae", "將輸入欄輸出至 AE 網路");
         translations.put("gui.sakuramemorial.export_output_ae", "將輸出欄輸出至 AE 網路");
         translations.put("gui.sakuramemorial.ae_export_priority.ae_first", "匯出優先: 優先輸出至 ME 網路");
         translations.put("gui.sakuramemorial.ae_export_priority.io_first", "匯出優先: 優先尊重機器側面 IO");
-        translations.put("gui.sakuramemorial.ae_export_priority.hint", "點擊切換匯出優先級");
+        translations.put("gui.sakuramemorial.ae_export_priority.hint", "點擊切換匯出優先權");
         translations.put("gui.sakuramemorial.clear_tank", "清空槽位");
         translations.put("gui.sakuramemorial.clear_tank.confirm", "再次點擊以確認清空");
         translations.put("gui.sakuramemorial.clear_tank.shift_hint", "Shift + 左鍵極速清空");
@@ -3314,8 +3325,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.sakura_dreamweaver", "用於處理包含 AE 鍵或多流體/化學品輸入輸出的配方。");
         translations.put("tooltip.sakuramemorial.sakura_fabricator", "搭載 9x9 超大輸入陣列，支援龍之研究聚合合成、無盡貪婪或合成拓展等需要極端多材料輸入的配方。");
         translations.put("tooltip.sakuramemorial.sakura_memorial_drive", "擁有 40 格大空間的 ME 驅動器。");
-        translations.put("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "擁有 54 槽與整批原子發配的樣板供應器，原生相容繁櫻幻憶機器與自訂 AEKey。");
-        translations.put("tooltip.sakuramemorial.sakura_memorial_interface", "擁有 36 組（9×4）設定/緩存槽的通用接口，支援物品、流體、化學品、繁櫻幻憶鍵與 CPU 優先回流。");
+        translations.put("tooltip.sakuramemorial.sakura_memorial_pattern_provider", "擁有 54 槽與整批原子發配的樣板供應器，原生相容繁櫻幻憶機器與自訂 AE 鍵。");
+        translations.put("tooltip.sakuramemorial.sakura_memorial_interface", "擁有 36 組（9×4）設定／快取槽的通用接口，支援物品、流體、化學品、繁櫻幻憶鍵與 CPU 優先回流。");
         translations.put("gui.sakuramemorial.pattern_provider.blocking_on", "阻擋模式：開啟（跳過非空目標）");
         translations.put("gui.sakuramemorial.pattern_provider.blocking_off", "阻擋模式：關閉");
         translations.put("gui.sakuramemorial.pattern_provider.lock_none", "鎖定模式：關閉");
@@ -3372,12 +3383,12 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("message.sakuramemorial.upload.pantheon_no_unit", "上傳失敗：永凍聖殿未安裝上傳單元。");
         translations.put("message.sakuramemorial.upload.pantheon_offline", "上傳失敗：目前網路未找到已成型並在線的永凍聖殿。");
         translations.put("gui.sakuramemorial.interface.config", "設定過濾");
-        translations.put("gui.sakuramemorial.interface.storage", "內部緩存");
+        translations.put("gui.sakuramemorial.interface.storage", "內部快取");
         translations.put("gui.sakuramemorial.interface.config_hint", "中鍵或齒輪設定數量｜滾輪微調（Shift=64，Ctrl=1000）｜右鍵清空");
         translations.put("gui.sakuramemorial.interface.config_empty_hint", "手持物品點擊（右鍵容器設流體）或從 JEI 拖入");
         translations.put("gui.sakuramemorial.interface.set_amount", "設定目標數量");
         translations.put("gui.sakuramemorial.interface.target_amount", "目標: %s");
-        translations.put("gui.sakuramemorial.interface.stored_amount", "緩存: %s");
+        translations.put("gui.sakuramemorial.interface.stored_amount", "快取：%s");
         translations.put("gui.sakuramemorial.interface.clear", "清空");
         translations.put("gui.sakuramemorial.interface.cancel", "取消");
         translations.put("gui.sakuramemorial.interface.confirm", "確定");
@@ -3387,11 +3398,11 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.interface.auto_return_off", "多餘自動回存：關閉");
         translations.put("gui.sakuramemorial.planisphere.confirm.bookmarked", "已加入 JEI 書籤");
         translations.put("gui.sakuramemorial.planisphere.confirm.bookmark_failed", "無法加入 JEI 書籤");
-        translations.put("tooltip.sakuramemorial.machine.whitelist_count", "白名單: %s/%s");
+        translations.put("tooltip.sakuramemorial.machine.whitelist_count", "白名單：%s/%s");
         translations.put("tooltip.sakuramemorial.machine.hold_shift", "按住 [Shift] 查看詳情");
-        translations.put("tooltip.sakuramemorial.machine.io_summary", "IO 配置: %s 面 | 自動輸入: %s | 自動輸出: %s");
-        translations.put("tooltip.sakuramemorial.machine.stored_items", "內部物品:");
-        translations.put("tooltip.sakuramemorial.machine.stored_fluids", "內部流體:");
+        translations.put("tooltip.sakuramemorial.machine.io_summary", "IO 配置：%s 面 | 自動輸入：%s | 自動輸出：%s");
+        translations.put("tooltip.sakuramemorial.machine.stored_items", "內部物品：");
+        translations.put("tooltip.sakuramemorial.machine.stored_fluids", "內部流體：");
         translations.put("tooltip.sakuramemorial.machine.more_entries", "  ……以及其他 %s 項");
         translations.put("gui.sakuramemorial.memory_card.title", "繁櫻幻憶卡配置");
         translations.put("gui.sakuramemorial.memory_card.section_sync", "選擇同步項目：");
@@ -3408,16 +3419,16 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.memory_card.chain_limit", "連鎖上限");
         translations.put("gui.sakuramemorial.memory_card.chain_limit_label", "單次連鎖上限 (%s - %s)：");
         translations.put("gui.sakuramemorial.memory_card.chain_limit_value", "上限: %s 台");
-        translations.put("tooltip.sakuramemorial.memory_card.stored", "已保存配置: %s");
+        translations.put("tooltip.sakuramemorial.memory_card.stored", "已保存配置：%s");
         translations.put("tooltip.sakuramemorial.memory_card.empty", "尚未保存機器配置");
-        translations.put("tooltip.sakuramemorial.memory_card.wireless_linked", "已連結無線訪問點: [%s, %s, %s] (%s)");
-        translations.put("tooltip.sakuramemorial.memory_card.wireless_unlinked", "無線網路: 未連結");
-        translations.put("tooltip.sakuramemorial.memory_card.sync_items", "同步項: %s");
-        translations.put("tooltip.sakuramemorial.memory_card.paste_mode", "貼上模式: %s");
+        translations.put("tooltip.sakuramemorial.memory_card.wireless_linked", "已連結無線存取點：[%s, %s, %s] (%s)");
+        translations.put("tooltip.sakuramemorial.memory_card.wireless_unlinked", "無線網路：未連結");
+        translations.put("tooltip.sakuramemorial.memory_card.sync_items", "同步項：%s");
+        translations.put("tooltip.sakuramemorial.memory_card.paste_mode", "貼上模式：%s");
         translations.put("tooltip.sakuramemorial.memory_card.paste_mode.exact", "精準");
         translations.put("tooltip.sakuramemorial.memory_card.paste_mode.fuzzy", "模糊");
-        translations.put("tooltip.sakuramemorial.memory_card.chain_status", "連鎖貼上: %s (上限: %s 台)");
-        translations.put("tooltip.sakuramemorial.memory_card.hint_gui", "Shift + 右鍵空氣: 開啟配置介面");
+        translations.put("tooltip.sakuramemorial.memory_card.chain_status", "連鎖貼上：%s (上限：%s 台)");
+        translations.put("tooltip.sakuramemorial.memory_card.hint_gui", "Shift + 右鍵空氣：開啟配置介面");
         translations.put("tooltip.sakuramemorial.memory_card.hint_use", "Shift+右鍵保存 | 右鍵貼上 | Ctrl+右鍵連鎖");
         translations.put("message.sakuramemorial.memory_card.saved", "已保存 %s 的配置");
         translations.put("message.sakuramemorial.memory_card.no_config", "繁櫻幻憶卡尚未保存配置");
@@ -3504,7 +3515,6 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jade.cat_processor", "壓印器處理器");
         translations.put("gui.sakuramemorial.open_guide", "開啟指南");
         translations.put("item.sakuramemorial.guide", "繁櫻幻憶指南");
-        translations.put("tooltip.sakuramemorial.guide", "AE2: 繁櫻幻憶 遊戲內百科手冊");
         translations.put("gui.sakuramemorial.chemical_disabled", "未啟用（未安裝 Mekanism）");
         translations.put("gui.sakuramemorial.requires_mekanism", "需要安裝 Mekanism");
         translations.put("key_type.sakuramemorial.memorial_key", "特殊材料");
@@ -3534,8 +3544,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("tooltip.sakuramemorial.ae_key.radiant_gleam", "破壞面板採非本模組發光塊，或 F&A 輝光(1:1)。");
         translations.put("tooltip.sakuramemorial.ae_key.genesis_quintessence", "魔源(1:1)或永凍聖殿批量合成(×1,024k)。");
         translations.put("tooltip.sakuramemorial.storage_cell.whitelist", "僅限存儲繁櫻幻憶專屬 AE 鍵");
-        translations.put("tooltip.sakuramemorial.creative_cell.desc", "創造模式專用: 無限提供本模組所有繁櫻幻憶 AE 鍵");
-        translations.put("tooltip.sakuramemorial.creative_cell.dynamic", "自動包含未來新增的本模組 AE 鍵");
+        translations.put("tooltip.sakuramemorial.creative_cell.desc", "創造模式專用：無限提供本模組所有繁櫻幻憶 AE 鍵");
         translations.put("item.sakuramemorial.sakura_memorial_cell_housing", "繁櫻幻憶元件外殼");
         translations.put("item.sakuramemorial.creative_sakura_memorial_cell", "創造繁櫻幻憶磁盤");
         translations.put("block.sakuramemorial.sakura_dreamweaver", "繁櫻織夢儀");
@@ -3614,9 +3623,8 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("block.sakuramemorial.astral_convergence_spire_fe_cell_fathomless", "星界聚能塔溟瀚 FE 能量單元");
         translations.put("block.sakuramemorial.astral_convergence_spire_fe_cell_genesis", "星界聚能塔創世 FE 能量單元");
         translations.put("config.jade.plugin_sakuramemorial.astral_spire_info", "星界聚能塔資訊");
-        translations.put("tooltip.sakuramemorial.spire_cell.stored", "已儲存: %s / %s %s (%s)");
-        translations.put("tooltip.sakuramemorial.spire_cell.infinite", "容量: ∞+ %s（名義: BIG_INT）");
-        translations.put("tooltip.sakuramemorial.spire_cell.long_exact", "上限: %s %s (LONG)");
+        translations.put("tooltip.sakuramemorial.spire_cell.stored", "已儲存：%s / %s %s (%s)");
+        translations.put("tooltip.sakuramemorial.spire_cell.infinite", "容量：∞ %s");
         translations.put("tooltip.sakuramemorial.spire_cell.genesis_note", "提供無限 AE/FE，並停用冷卻液機制");
         translations.put("tooltip.sakuramemorial.spire_cell.exclusive_hint", "同類型（%s）最多只能放置 1 顆創世級能量單元，且不可與其他同類型單元混裝");
         translations.put("gui.sakuramemorial.spire.status.formed", "結構狀態: 已成型");
@@ -3700,9 +3708,9 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.generator.jei.fuel_note", "基礎發電量（未乘冷卻液倍率，最高 ×16）");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_dynamic", "按星界聚能塔冷卻倍率動態產出：基礎 %s × 冷卻倍率");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc_layers", "同時支援採集方塊態細雪、化學冷卻劑對應液體，以及雪片（單片產出 × 層數）");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t3_note", "聚能塔專屬 · 每 20 ticks 扣一次 · 最高優先級");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t2_note", "T3 耗盡時自動降級 · 按 tick 消耗");
-        translations.put("gui.sakuramemorial.spire.jei.coolant_t1_note", "T2/T3 耗盡時自動降級 · 按 tick 消耗");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t3_note", "聚能塔專屬 · 每秒消耗一次 · 最高優先權");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t2_note", "T3 耗盡時自動切換 · 持續消耗");
+        translations.put("gui.sakuramemorial.spire.jei.coolant_t1_note", "T2/T3 耗盡時自動切換 · 持續消耗");
         translations.put("gui.sakuramemorial.spire.jei.byproduct_rate", "副產物產出：%s");
         translations.put("gui.sakuramemorial.spire.jei.exclusive_fuel", "聚能塔高階燃料");
         translations.put("gui.sakuramemorial.spire.jei.fuel_coolant_note", "基礎發電量（未乘冷卻液倍率，最高 ×64）");
@@ -3710,30 +3718,30 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jei.annihilation_harvest", "特殊材料與 AE 鍵獲取");
         translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.title", "隕石粉（AE2）");
         translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc1", "在主世界建築高度上限（Y = max - 1）放置朝上的 ME 破壞面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "每 200 tick（10 秒）直接向 ME 網路產出 1 個隕石粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.sky_dust.desc2", "每 10 秒直接向 ME 網路產出 1 個隕石粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.title", "星宇粉");
         translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc1", "在地獄建築高度上限（Y = max - 1）放置朝上的 ME 破壞面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "每 200 tick（10 秒）直接向 ME 網路產出 1 個星宇粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.astral_dust.desc2", "每 10 秒直接向 ME 網路產出 1 個星宇粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.title", "蒼穹粉（閃電科技 AE2LT）");
         translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc1", "在終界建築高度上限（Y = max - 1）放置朝上的 ME 破壞面板。");
-        translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "每 200 tick（10 秒）直接向 ME 網路產出 1 個蒼穹粉。");
+        translations.put("gui.sakuramemorial.jei.annihilation.firmament_dust.desc2", "每 10 秒直接向 ME 網路產出 1 個蒼穹粉。");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.title", "漂浮物質（閃電科技 AE2LT）");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.desc1", "為 ME 破壞面板附魔絲綢之觸，並將正面朝向界伏蚌子彈。");
         translations.put("gui.sakuramemorial.jei.annihilation.floating_matter.desc2", "界伏蚌子彈撞擊面板正面時會被直接捕獲為 1 個漂浮物質。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "山地生態域（#minecraft:is_mountain / #c:is_mountain），Y > 128 且低於世界頂層，朝向空氣。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "產量：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "深暗之域朝向空氣：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "靈魂砂谷朝向空氣：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "沼澤／紅樹林沼澤（#c:is_swamp），高於海平面且低於世界頂層，朝向空氣。");
-        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "產量：%s / 每 %s tick。");
-        translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "寒冷生態域（#c:is_cold），朝向冷流體或冰雪類方塊。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc1", "山地生態域，Y > 128 且低於世界頂層，朝向空氣。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2", "產量：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1", "深暗之域朝向空氣：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2", "靈魂砂谷朝向空氣：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc1", "沼澤／紅樹林沼澤生態域，高於海平面且低於世界頂層，朝向空氣。");
+        translations.put("gui.sakuramemorial.jei.annihilation.blight_ichor.desc2", "產量：%s／每 %s 秒。");
+        translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc1", "寒冷生態域，朝向冷流體或冰雪類方塊。");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc2", "流體：水 %s | 霜華靈液 %s | 永凍星霜 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.weeping_rime.desc3", "方塊：雪塊 %s | 冰 %s | 冰磚 %s | 藍冰 %s | 霜華靈髓塊 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.vitality_prima.desc1", "繁花森林生態域，朝向花朵、樹苗或樹葉（不含原木）。");
         translations.put("gui.sakuramemorial.jei.annihilation.vitality_prima.desc2", "產量：花 %s | 樹苗 %s | 樹葉 %s");
         translations.put("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc1", "任意生態域，朝向任意非本模組發光方塊（光照 > 0）。");
         translations.put("gui.sakuramemorial.jei.annihilation.radiant_gleam.desc2", "公式：光照 × %s × 稀有度（普通 ×1 / 少見 ×4 / 稀有 ×16 / 史詩 ×64）。");
-        translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "任意生態域，朝向液態經驗源方塊（#c:experience / #forge:experience）。");
+        translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc1", "任意生態域，朝向液態經驗源方塊。");
         translations.put("gui.sakuramemorial.jei.annihilation.chrono_echo.desc2", "產量：每 1,000 mB 源方塊產出 %s。");
         translations.put("gui.sakuramemorial.jei.annihilation.sakura_memorial.desc1", "繁櫻幻夢仙境合成副產物：每完成 %s 次合成自動向 ME 網路注入 %s。");
         translations.put("gui.sakuramemorial.jei.annihilation.genesis_quintessence.desc1", "終局精華，於永凍聖殿合成取得（按 R 查看完整配方）。");
@@ -3743,15 +3751,15 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_sky_dust.desc2", "自產庫存隨時間增長，可直接從 ME 網路提取。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc1", "將閃電自產矩陣裝入 ECO 磁碟機即可定時補充高壓／極高壓閃電額度。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_lightning.desc2", "拒收存入，未使用的補充額度會保留。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "KubeJS 自定義 ECO 自產矩陣 — 裝入 ECO 磁碟機即可持續供應對應資源。");
-        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "由整合包 KubeJS 腳本自定義配置。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc1", "自訂 ECO 自產矩陣 — 裝入 ECO 磁碟機即可持續供應對應資源。");
+        translations.put("gui.sakuramemorial.jei.annihilation.ecop_kjs_supply.desc2", "由整合包自訂設定。");
         translations.put("gui.sakuramemorial.jei.annihilation.ecop_music.desc1", "ECOP × 數據能源聯動的音樂 AE 鍵，透過唱片機／音樂來源採集。");
         translations.put("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc1", "閃電科技閃電 AE 鍵，透過雷雨天氣避雷針／閃電收集器或閃電裝配獲取。");
         translations.put("gui.sakuramemorial.jei.annihilation.ae2lt_lightning.desc2", "也可由 ECOP 閃電自產矩陣或無限閃電元件供應。");
         translations.put("gui.sakuramemorial.jei.annihilation.ae2ltpp_maid.desc1", "AE2LT 打包擴展 × 車萬女僕聯動的女僕能量 AE 鍵，從女僕能量來源採集。");
         translations.put("gui.sakuramemorial.jei.annihilation.de_data_flow.desc1", "數據能源數據流 AE 鍵 — 透過數據提取儀或數據聖所採集。");
         translations.put("gui.sakuramemorial.jei.annihilation.de_binary.desc1", "數據能源二進制 AE 鍵 — 透過進制收容球體或 ME 吸塵器獲取。");
-        translations.put("gui.sakuramemorial.jei.annihilation.de_echo.desc1", "數據能源回響 AE 鍵 — 使用紫水晶音叉從幽匿設施採集。");
+        translations.put("gui.sakuramemorial.jei.annihilation.de_echo.desc1", "數據能源回響 AE 鍵 — 使用紫水晶音叉從伏聆設施採集。");
         translations.put("gui.sakuramemorial.jei.annihilation.de_stellar_flux.desc1", "數據能源耀星流 AE 鍵 — 透過天文台與天文反射鏡採集。");
         translations.put("gui.sakuramemorial.jei.annihilation.de_blood.desc1", "數據能源血液 AE 鍵 — 使用數據提取儀擊殺生物獲取。");
         translations.put("gui.sakuramemorial.jei.annihilation.de_experience.desc1", "數據能源經驗 AE 鍵 — 使用數據提取儀擊殺生物獲取。");
@@ -3793,7 +3801,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.spire.jei.output", "發電: %s");
         translations.put("gui.sakuramemorial.spire.jei.multiplier", "倍率: %s");
         translations.put("gui.sakuramemorial.spire.jei.total_energy", "總發電: %s AE（%s t / %s 秒）");
-        translations.put("gui.sakuramemorial.jei.duration", "耗時：%s ticks");
+        translations.put("gui.sakuramemorial.jei.duration", "耗時：%s 秒（%s ticks）");
         translations.put("gui.sakuramemorial.drive.summary.title", "儲存元件（%s / 40）");
         translations.put("gui.sakuramemorial.drive.summary.empty", "空元件：%s");
         translations.put("gui.sakuramemorial.drive.summary.active", "使用中：%s");
@@ -3998,7 +4006,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.pantheon.expected.anchor_slot", "錨點單元、空白單元或外殼");
         translations.put("gui.sakuramemorial.pantheon.expected.perf_slot", "速度／並行／線程／上傳／鏈結／錨點單元（各至多1個）或空白單元");
         translations.put("gui.sakuramemorial.pantheon.expected.addon_perf_slot", "閃電坍縮矩陣／倍增單元（各至多1個，左右可互換）、空白單元或外殼");
-        translations.put("gui.sakuramemorial.pantheon.expected.quantum_access", "空氣、活板門或任意方塊（量子艙室上方入口）");
+        translations.put("gui.sakuramemorial.pantheon.expected.quantum_access", "空氣、地板門或任意方塊（量子艙室上方入口）");
         translations.put("gui.sakuramemorial.pantheon.error.block_mismatch", "位置 %s 方塊不符：應為 %s");
         translations.put("gui.sakuramemorial.pantheon.error.duplicate_io", "在 %s 偵測到重複的輸入/輸出單元（%s）——每種 I/O 單元至多放置 1 個！");
         translations.put("gui.sakuramemorial.pantheon.error.duplicate_perf", "在 %s 偵測到重複的功能單元（%s）——每類僅允許放置 1 個最高級單元！");
@@ -4013,7 +4021,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.multiblock.jade.me_energy", "ME 電量：%s / %s AE（%s）");
         translations.put("gui.sakuramemorial.multiblock.jade.me_energy_infinite", "ME 電量：∞ / ∞ AE");
         translations.put("gui.sakuramemorial.planisphere.jade.pool", "算力池：%s");
-        translations.put("gui.sakuramemorial.planisphere.jade.threads", "執行緒：%s");
+        translations.put("gui.sakuramemorial.planisphere.jade.threads", "線程：%s");
         translations.put("gui.sakuramemorial.mnemosyne.jade.channels", "頻道容量：%s");
         translations.put("gui.sakuramemorial.pantheon.jei.speed_by_tier", "耗時：250t → 0t（由速度單元決定）");
         translations.put("gui.sakuramemorial.pantheon.jei.tier_time_tip", "基礎 250t | 繁櫻 200t | 霜華 160t | 星宇 100t | 幻憶 50t | 奇蹟 5t | 溟瀚 1t | 創世 0t(×4)");
@@ -4088,7 +4096,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.planisphere.draining", "正在將物品歸還至 ME 網路...");
         translations.put("gui.sakuramemorial.planisphere.expected.unit_slot", "織夢星盤功能單元或空白單元");
         translations.put("gui.sakuramemorial.planisphere.expected.anchor_slot", "錨點單元、空白單元或外殼");
-        translations.put("gui.sakuramemorial.planisphere.expected.quantum_access", "空氣、活板門或任意方塊（量子艙室上方入口）");
+        translations.put("gui.sakuramemorial.planisphere.expected.quantum_access", "空氣、地板門或任意方塊（量子艙室上方入口）");
         translations.put("gui.sakuramemorial.planisphere.error.block_mismatch", "位置 %s 方塊不符：應為 %s");
         translations.put("gui.sakuramemorial.planisphere.error.fathomless_exclusive", "算力單元排布不合法：溟瀚階算力單元嚴格互斥，整座多方塊僅允許存在這 1 個算力單元（當前共偵測到 %s 個）！");
         translations.put("gui.sakuramemorial.planisphere.error.genesis_exclusive", "算力單元排布不合法：創世級算力單元嚴格互斥，整座多方塊僅允許存在這 1 個算力單元（當前共偵測到 %s 個）！");
@@ -4202,7 +4210,7 @@ public class ModLanguageProvider extends LanguageProvider {
         translations.put("gui.sakuramemorial.wonderland.expected.upload_slot", "繁櫻幻夢仙境上傳單元或空白單元");
         translations.put("gui.sakuramemorial.wonderland.expected.pattern_slot", "繁櫻幻夢仙境樣板單元或空白單元");
         translations.put("gui.sakuramemorial.wonderland.expected.anchor_slot", "錨點單元、空白單元或黃綠色染色玻璃");
-        translations.put("gui.sakuramemorial.wonderland.expected.quantum_access", "空氣、活板門或任意方塊（量子艙室前方入口）");
+        translations.put("gui.sakuramemorial.wonderland.expected.quantum_access", "空氣、地板門或任意方塊（量子艙室前方入口）");
         translations.put("gui.sakuramemorial.wonderland.error.block_mismatch", "位置 %s 方塊不符：應為 %s");
         translations.put("gui.sakuramemorial.wonderland.jade.stats", "速度 %s | 並行 %s | 線程 %s");
         translations.put("gui.sakuramemorial.wonderland.jade.byproduct", "繁櫻幻憶副產物：%s/%s（+%s）");
@@ -4732,11 +4740,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.sakuramemorial.mnemosyne.tab.grindstone", zhTw ? "砂輪" : (zhCn ? "砂轮" : "Grindstone"));
         add("gui.sakuramemorial.mnemosyne.tab.loom", zhTw ? "織布機" : (zhCn ? "织布机" : "Loom"));
         add("gui.sakuramemorial.mnemosyne.tab.cartography", zhTw ? "製圖台" : (zhCn ? "制图台" : "Cartography Table"));
-        add("gui.sakuramemorial.mnemosyne.tab.enchant", zh ? "附魔台" : "Enchanting Table");
+        add("gui.sakuramemorial.mnemosyne.tab.enchant", zhTw ? "附魔檯" : (zhCn ? "附魔台" : "Enchanting Table"));
         add("tooltip.sakuramemorial.mnemosyne.missing_block", zh ? "缺漏或不符：%s (%s, %s, %s)" : "Missing/mismatch: %s at (%s, %s, %s)");
         add("tooltip.sakuramemorial.mnemosyne.invalid_layout", zhTw ? "秘閣槽位數量驗證失敗" : (zhCn ? "秘阁槽位数量验证失败" : "Invalid Athenaeum slot layout"));
         add("tooltip.sakuramemorial.mnemosyne.slot.storage", zhTw ? "通用存儲單元或空白單元" : (zhCn ? "通用存储单元或空白单元" : "Storage Unit or Blank Unit"));
-        add("tooltip.sakuramemorial.mnemosyne.slot.apothic", zhTw ? "神化附魔單元、空白單元或海晶燈" : (zhCn ? "神化附魔单元、空白单元或海晶灯" : "Apothic Enchanting Unit, Blank Unit, or Sea Lantern"));
+        add("tooltip.sakuramemorial.mnemosyne.slot.apothic", zhTw ? "神化附魔單元、空白單元或海燈籠" : (zhCn ? "神化附魔单元、空白单元或海晶灯" : "Apothic Enchanting Unit, Blank Unit, or Sea Lantern"));
         add("tooltip.sakuramemorial.mnemosyne.slot.central_hall", zhTw ? "幻憶閱覽台／無線接入／IO 端口／錨點／空白單元" : (zhCn ? "幻忆阅览台／无线接入／IO 端口／锚点／空白单元" : "Lectern / Wireless / IO Port / Anchor / Blank Unit"));
         add("tooltip.sakuramemorial.mnemosyne.missing_central_unit", zhTw ? "一樓中庭缺少必備單元：%s" : (zhCn ? "一楼中庭缺少必备单元：%s" : "Missing required 1F central hall unit: %s"));
         add("tooltip.sakuramemorial.mnemosyne.duplicate_central_unit", zhTw ? "一樓中庭存在重複單元：%s" : (zhCn ? "一楼中庭存在重复单元：%s" : "Duplicate 1F central hall unit: %s"));
@@ -4900,17 +4908,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.sakuramemorial.infinite_cell.custom_empty",
                 zhTw ? "尚未配置自訂資源（空白範本）" : (zhCn ? "尚未配置自定义资源（空白模板）" : "No custom resources configured (blank template)"));
         add("tooltip.sakuramemorial.infinite_cell.custom_kjs_hint",
-                zhTw ? "整合包作者可使用 KubeJS SakuraInfinite.cell(...) / unit(...) 混寫物品、流體、化學品與 AE 鍵"
-                        : (zhCn ? "整合包作者可使用 KubeJS SakuraInfinite.cell(...) / unit(...) 混写物品、流体、化学品与 AE 键"
-                        : "Modpack authors: configure mixed items, fluids, chemicals & AEKeys via KubeJS SakuraInfinite"));
+                zhTw ? "自訂無限資源範本（可混裝物品、流體、化學品與 AE 鍵）"
+                        : (zhCn ? "自定义无限资源模板（可混装物品、流体、化学品与 AE 键）"
+                        : "Custom infinite cell template (can hold mixed items, fluids, chemicals & AE Keys)"));
         add("tooltip.sakuramemorial.mnemosyne.infinite_unit_desc",
                 zhTw ? "安裝於幻憶秘閣存儲槽位，0 AE/t 無限供應以下 %s 種資源："
                         : (zhCn ? "安装于幻忆秘阁存储槽位，0 AE/t 无限供应以下 %s 种资源："
                         : "Install in Mnemosyne Storage Wall for 0 AE/t infinite supply of %s resources:"));
         add("tooltip.sakuramemorial.mnemosyne.infinite_custom_empty",
-                zhTw ? "尚未配置自訂無限資源（請透過 KubeJS 或資料組件設定）"
-                        : (zhCn ? "尚未配置自定义无限资源（请通过 KubeJS 或数据组件设定）"
-                        : "No custom resources configured (set via KubeJS or DataComponent)"));
+                zhTw ? "尚未設定自訂無限資源"
+                        : (zhCn ? "尚未设定自定义无限资源"
+                        : "No custom infinite resources configured yet"));
         add("tooltip.sakuramemorial.mnemosyne.infinite_more",
                 zhTw ? "  … 還有 %s 種（按住 Shift 檢視全部）"
                         : (zhCn ? "  … 还有 %s 种（按住 Shift 查看全部）"
@@ -5766,16 +5774,16 @@ public class ModLanguageProvider extends LanguageProvider {
                 "已綁定萬象樣板轉換目標 [%s]");
         addCfgTitle("tooltip.sakuramemorial.pattern_conv.useless_bound", zhCn, zhTw,
                 "Omniversal Target: [%s]",
-                "万象转换绑定: [%s]",
-                "萬象轉換綁定: [%s]");
+                "万象转换绑定：[%s]",
+                "萬象轉換綁定：[%s]");
 
         if (zhTw) {
             add("item.sakuramemorial.filled.format", "模塊：%s");
             add("item.sakuramemorial.filled.unset", "未設定");
             add("tooltip.sakuramemorial.filled.unset_hint", "尚未設定配方組。創造模式 Shift + 右鍵選擇配方組（未設定時無法於機器運作）。");
-            add("tooltip.sakuramemorial.module.creative_edit_hint", "創造模式: Shift + 右鍵配置配方組");
-            add("tooltip.sakuramemorial.module.source_mod", "來源模組: %s");
-            add("tooltip.sakuramemorial.module.recipe_group", "配方組: %s");
+            add("tooltip.sakuramemorial.module.creative_edit_hint", "創造模式：Shift + 右鍵配置配方組");
+            add("tooltip.sakuramemorial.module.source_mod", "來源模組：%s");
+            add("tooltip.sakuramemorial.module.recipe_group", "配方組：%s");
             add("gui.sakuramemorial.module_config.title", "配置模塊配方組");
             add("gui.sakuramemorial.module_config.search_hint", "搜尋或輸入自訂 recipe_group (modid:path)...");
             add("gui.sakuramemorial.module_config.confirm", "確認");
@@ -5869,9 +5877,9 @@ public class ModLanguageProvider extends LanguageProvider {
             add("item.sakuramemorial.filled.format", "模块：%s");
             add("item.sakuramemorial.filled.unset", "未设置");
             add("tooltip.sakuramemorial.filled.unset_hint", "尚未设置配方组。创造模式 Shift + 右键选择配方组（未设置时无法在机器中运作）。");
-            add("tooltip.sakuramemorial.module.creative_edit_hint", "创造模式: Shift + 右键配置配方组");
-            add("tooltip.sakuramemorial.module.source_mod", "来源模组: %s");
-            add("tooltip.sakuramemorial.module.recipe_group", "配方组: %s");
+            add("tooltip.sakuramemorial.module.creative_edit_hint", "创造模式：Shift + 右键配置配方组");
+            add("tooltip.sakuramemorial.module.source_mod", "来源模组：%s");
+            add("tooltip.sakuramemorial.module.recipe_group", "配方组：%s");
             add("gui.sakuramemorial.module_config.title", "配置模块配方组");
             add("gui.sakuramemorial.module_config.search_hint", "搜索或输入自定义 recipe_group (modid:path)...");
             add("gui.sakuramemorial.module_config.confirm", "确认");
@@ -6420,17 +6428,21 @@ public class ModLanguageProvider extends LanguageProvider {
                 "AE: %s ×%s\nFE: %s ×%s\nCoolant: %s\nSolid/Fluid/Chem: %s/%s/%s\nDL/UL: %s/%s",
                 "AE：%s ×%s\nFE：%s ×%s\n冷卻：%s\n固／液／化：%s/%s/%s\n下載／上傳：%s/%s",
                 "AE：%s ×%s\nFE：%s ×%s\n冷却：%s\n固／液／化：%s/%s/%s\n下载／上传：%s/%s");
+        addTri("jei.sakuramemorial.multiblocks.lbl.mnemosyne_storage", zhCn, zhTw,
+                "Storage", "儲存", "存储");
+        addTri("gui.sakuramemorial.spire.jei.cost_solid_coolant", zhCn, zhTw,
+                "%s / %ss", "%s 個／%s 秒", "%s 个／%s 秒");
         addTri("jei.sakuramemorial.multiblock.book.summary.pantheon", zhCn, zhTw,
                 "Speed: %s\nParallel: %s\nThread: %s\nI/O: I%s O%s FI%s FO%s\nPattern/Mod/Cat: %s/%s/%s",
-                "速度：%s\n並行：%s\n執行緒：%s\nI/O：I%s O%s FI%s FO%s\n樣板／模組／催化：%s/%s/%s",
+                "速度：%s\n並行：%s\n線程：%s\nI/O：I%s O%s FI%s FO%s\n樣板／模塊／催化：%s/%s/%s",
                 "速度：%s\n并行：%s\n线程：%s\nI/O：I%s O%s FI%s FO%s\n样板／模块／催化：%s/%s/%s");
         addTri("jei.sakuramemorial.multiblock.book.summary.somnium", zhCn, zhTw,
                 "Storage: %s ×%s\nParallel: %s\nThread: %s",
-                "存儲：%s ×%s\n並行：%s\n執行緒：%s",
+                "存儲：%s ×%s\n並行：%s\n線程：%s",
                 "存储：%s ×%s\n并行：%s\n线程：%s");
         addTri("jei.sakuramemorial.multiblock.book.summary.wonderland", zhCn, zhTw,
                 "Speed: %s\nParallel: %s\nThread: %s\nUpload: %s\nPattern: %s",
-                "速度：%s\n並行：%s\n執行緒：%s\n上傳：%s\n樣板：%s",
+                "速度：%s\n並行：%s\n線程：%s\n上傳：%s\n樣板：%s",
                 "速度：%s\n并行：%s\n线程：%s\n上传：%s\n样板：%s");
         addTri("jei.sakuramemorial.multiblock.book.summary.mnemosyne", zhCn, zhTw,
                 "Storage: %s%s ×%s\nReq/Quantum: %s/%s\nChannel/Cabin: %s/%s\nAnchor/Apothic: %s/%s",
@@ -6495,7 +6507,7 @@ public class ModLanguageProvider extends LanguageProvider {
                 "• 溟瀚秘商：于繁樱百汇仪功能槽放入溟瀚铭印，");
         addTri("tooltip.sakuramemorial.fathomless_coin.emporium_2", zhCn, zhTw,
                 "  Sakura Emporium to trade coins for rare treasures.",
-                "  即可消耗硬幣兌換刷怪蛋與稀缺寶物。",
+                "  即可消耗硬幣兌換生怪蛋與稀缺寶物。",
                 "  即可消耗硬币兑换刷怪蛋与稀缺宝物。");
         addTri("tooltip.sakuramemorial.fathomless_coin.instant_1", zhCn, zhTw,
                 "• Instant Craft: Right-click a machine to spend 1 coin",
@@ -6637,7 +6649,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
         addTri("message.sakuramemorial.wonderland.dream_need_memorial_tier", zhCn, zhTw,
                 "The Sakura Wonderland must have Speed, Parallel, and Thread units all physically at Memorial tier or above to enter the dream.",
-                "繁櫻幻夢仙境的速度、並行與執行緒單元必須全數達到實體「幻憶階」以上，才能入夢前往愛麗絲夢遊仙境。",
+                "繁櫻幻夢仙境的速度、並行與線程單元必須全數達到實體「幻憶階」以上，才能入夢前往愛麗絲夢遊仙境。",
                 "繁樱幻梦仙境的速度、并行与线程单元必须全数达到实体「幻忆阶」以上，才能入梦前往爱丽丝梦游仙境。");
         addTri("message.sakuramemorial.wonderland.dream_starting", zhCn, zhTw,
                 "Drifting into Alice in Wonderland...",
@@ -6737,27 +6749,27 @@ public class ModLanguageProvider extends LanguageProvider {
                 "使身形縮小至 0.5 倍，並賦予速度 II 與跳躍提升 II（放大時則恢復原狀）。",
                 "使身形缩小至 0.5 倍，并赋予速度 II 与跳跃提升 II（放大时则恢复原状）。");
 
-        addTri("item.sakuramemorial.card_soldier_spawn_egg", zhCn, zhTw, "Card Soldier Spawn Egg", "撲克牌士兵生成蛋", "扑克牌士兵刷怪蛋");
+        addTri("item.sakuramemorial.card_soldier_spawn_egg", zhCn, zhTw, "Card Soldier Spawn Egg", "撲克牌士兵生怪蛋", "扑克牌士兵刷怪蛋");
         addTri("tooltip.sakuramemorial.card_soldier_spawn_egg", zhCn, zhTw,
                 "Summons a Playing-Card Soldier. Spade and Club gardeners paint white roses red.",
                 "召喚撲克牌士兵。黑桃與梅花士兵會把白玫瑰漆成紅玫瑰。",
                 "召唤扑克牌士兵。黑桃与梅花士兵会把白玫瑰漆成红玫瑰。");
-        addTri("item.sakuramemorial.cheshire_cat_spawn_egg", zhCn, zhTw, "Cheshire Cat Spawn Egg", "柴郡貓生成蛋", "柴郡猫刷怪蛋");
+        addTri("item.sakuramemorial.cheshire_cat_spawn_egg", zhCn, zhTw, "Cheshire Cat Spawn Egg", "柴郡貓生怪蛋", "柴郡猫刷怪蛋");
         addTri("tooltip.sakuramemorial.cheshire_cat_spawn_egg", zhCn, zhTw,
                 "Summons the vanishing Cheshire Cat. Offer fish or Wonderland Tea for a blessing.",
                 "召喚會隱身露出微笑的柴郡貓。贈予魚或紅茶可獲得奇想祝福。",
                 "召唤会隐身露出微笑的柴郡猫。赠予鱼或红茶可获得奇想祝福。");
-        addTri("item.sakuramemorial.mad_hatter_spawn_egg", zhCn, zhTw, "Mad Hatter Spawn Egg", "瘋帽匠生成蛋", "疯帽匠刷怪蛋");
+        addTri("item.sakuramemorial.mad_hatter_spawn_egg", zhCn, zhTw, "Mad Hatter Spawn Egg", "瘋帽匠生怪蛋", "疯帽匠刷怪蛋");
         addTri("tooltip.sakuramemorial.mad_hatter_spawn_egg", zhCn, zhTw,
                 "Summons the Mad Hatter. Trade a Looking-Glass Crystal for Unbirthday tea & treats.",
                 "召喚瘋帽匠。交付鏡花水晶即可換取非生日茶點。",
                 "召唤疯帽匠。交付镜花水晶即可换取非生日茶点。");
-        addTri("item.sakuramemorial.march_hare_spawn_egg", zhCn, zhTw, "March Hare Spawn Egg", "三月兔生成蛋", "三月兔刷怪蛋");
+        addTri("item.sakuramemorial.march_hare_spawn_egg", zhCn, zhTw, "March Hare Spawn Egg", "三月兔生怪蛋", "三月兔刷怪蛋");
         addTri("tooltip.sakuramemorial.march_hare_spawn_egg", zhCn, zhTw,
                 "Summons the lively March Hare. Offer a Golden Carrot or Dandelion for gifts.",
                 "召喚活潑的三月兔。贈予金胡蘿蔔或蒲公英可換取茶香樹苗與玫瑰。",
                 "召唤活泼的三月兔。赠予金胡萝卜或蒲公英可换取茶香树苗与玫瑰。");
-        addTri("item.sakuramemorial.blue_caterpillar_spawn_egg", zhCn, zhTw, "Blue Caterpillar Spawn Egg", "智蟲生成蛋", "智虫刷怪蛋");
+        addTri("item.sakuramemorial.blue_caterpillar_spawn_egg", zhCn, zhTw, "Blue Caterpillar Spawn Egg", "智蟲生怪蛋", "智虫刷怪蛋");
         addTri("tooltip.sakuramemorial.blue_caterpillar_spawn_egg", zhCn, zhTw,
                 "Summons the Blue Caterpillar. Give a Blue or Pink Mushroom for \"Drink Me\" or \"Eat Me\".",
                 "召喚智蟲。給予藍蘑菇或粉蘑菇即可換取「喝我」或「吃我」魔藥茶點。",
@@ -7064,11 +7076,6 @@ public class ModLanguageProvider extends LanguageProvider {
                 "右鍵方塊放置槌球刺蝟；潛行空手右鍵即可抱回背包！",
                 "右键方块放置槌球刺猬；潜行空手右键即可抱回背包！");
         addTri("tooltip.sakuramemorial.jabberwock_spawn_egg", zhCn, zhTw, "Summons the Jabberwock (320 HP).", "召喚炸脖龍（320 生命值）。", "召唤炸脖龙（320 生命值）。");
-        addTri("tooltip.sakuramemorial.chess_piece_spawn_egg", zhCn, zhTw, "Summons a Living Chess Piece.", "召喚鏡中棋靈。", "召唤镜中棋灵。");
-        addTri("tooltip.sakuramemorial.tweedle_twin_spawn_egg", zhCn, zhTw, "Summons Tweedledum or Tweedledee.", "召喚胖雙胞胎兄弟。", "召唤胖双胞胎兄弟。");
-        addTri("tooltip.sakuramemorial.humpty_dumpty_spawn_egg", zhCn, zhTw, "Summons Humpty Dumpty.", "召喚矮胖子。", "召唤矮胖子。");
-        addTri("tooltip.sakuramemorial.dormouse_spawn_egg", zhCn, zhTw, "Summons a sleepy Dormouse.", "召喚愛打瞌睡的睡鼠。", "召唤爱打瞌睡的睡鼠。");
-        addTri("tooltip.sakuramemorial.dodo_spawn_egg", zhCn, zhTw, "Summons the Dodo.", "召喚渡渡鳥。", "召唤渡渡鸟。");
 
         addTri("message.sakuramemorial.wonderland.jabberwock_slain", zhCn, zhTw,
                 "One, two! And through and through! The Jabberwock is slain!",
@@ -7186,18 +7193,10 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Right-click (25s CD): Late-for-Tea Dash with Speed III, Haste II & Slow Falling.",
                 "右鍵（冷卻 25 秒）：懷錶急行，獲得速度 III、挖掘加速 II 與緩降。",
                 "右键（冷却 25 秒）：怀表急行，获得速度 III、急迫 II 与缓降。");
-        addTri("tooltip.sakuramemorial.wonderland_music_disc", zhCn, zhTw,
-                "A fairytale music-box waltz: \"Golden Six-O'Clock Waltz\".",
-                "童話八音盒圓舞曲：《永恆六點鐘圓舞曲》。",
-                "童话八音盒圆舞曲：《永恒六点钟圆舞曲》。");
         addTri("tooltip.sakuramemorial.beautiful_soup", zhCn, zhTw,
                 "\"Soup of the evening, beautiful Soup!\" Grants Conduit Power, Dolphin's Grace & Resistance.",
                 "「夜晚的濃湯，絕妙的濃湯！」賦予海靈能量、海豚的恩惠與抗性提升。",
                 "「夜晚的浓汤，绝妙的浓汤！」赋予潮涌能量、海豚的恩惠与抗性提升。");
-        addTri("tooltip.sakuramemorial.mock_turtle_spawn_egg", zhCn, zhTw, "Summons the weeping Mock Turtle.", "召喚愛哭的假海龜。", "召唤爱哭的假海龟。");
-        addTri("tooltip.sakuramemorial.gryphon_spawn_egg", zhCn, zhTw, "Summons the spirited Gryphon.", "召喚熱愛跳舞的獅鷲獸。", "召唤热爱跳舞的狮鹫兽。");
-        addTri("tooltip.sakuramemorial.white_queen_spawn_egg", zhCn, zhTw, "Summons the Looking-Glass White Queen.", "召喚鏡中白皇后。", "召唤镜中白皇后。");
-        addTri("tooltip.sakuramemorial.red_queen_spawn_egg", zhCn, zhTw, "Summons the Looking-Glass Red Queen.", "召喚鏡中紅皇后。", "召唤镜中红皇后。");
 
         addTri("message.sakuramemorial.wonderland.keyhole_too_big", zhCn, zhTw,
                 "You're far too big! Drink a \"Drink Me\" potion to shrink to 0.5x and slip inside!",
@@ -7417,34 +7416,14 @@ public class ModLanguageProvider extends LanguageProvider {
 
         addTri("item.sakuramemorial.queen_stolen_berry_tart", zhCn, zhTw,
                 "Queen's Stolen Berry Tart", "紅心皇后的失竊莓果塔", "红心皇后的失窃莓果塔");
-        addTri("tooltip.sakuramemorial.queen_stolen_berry_tart", zhCn, zhTw,
-                "A flaky royal tart best enjoyed before losing your head.",
-                "酥脆香甜的皇室莓果塔，最好趁著頭還在的時候享用。",
-                "酥脆香甜的皇室莓果塔，最好趁着头还在的时候享用。");
         addTri("item.sakuramemorial.mad_tea_glazed_hare", zhCn, zhTw,
                 "Mad Tea-Glazed Roast Hare", "瘋茶蜜汁烤兔腿", "疯茶蜜汁烤兔腿");
-        addTri("tooltip.sakuramemorial.mad_tea_glazed_hare", zhCn, zhTw,
-                "Glazed with eternal six-o'clock tea for tireless hopping.",
-                "刷滿永恆六點鐘茶蜜的烤兔腿，讓人步伐輕快停不下來。",
-                "刷满永恒六点钟茶蜜的烤兔腿，让人步伐轻快停不下来。");
         addTri("item.sakuramemorial.caucus_herb_roast_dodo", zhCn, zhTw,
                 "Caucus-Race Herb Roast Dodo", "圈圈賽香草烤渡渡鳥", "圈圈赛香草烤渡渡鸟");
-        addTri("tooltip.sakuramemorial.caucus_herb_roast_dodo", zhCn, zhTw,
-                "Everybody wins a warm platter after running around the pool.",
-                "繞完眼淚之池後，人人都能享用的香草烤肉拼盤。",
-                "绕完眼泪之池后，人人都能享用的香草烤肉拼盘。");
         addTri("item.sakuramemorial.tulgey_mushroom_gryphon_stew", zhCn, zhTw,
                 "Tulgey Mushroom Gryphon Stew", "迷霧蕈香獅鷲燉肉", "迷雾蕈香狮鹫炖肉");
-        addTri("tooltip.sakuramemorial.tulgey_mushroom_gryphon_stew", zhCn, zhTw,
-                "Slow-simmered with glowing mushrooms for feather-light leaps.",
-                "以發光蘑菇慢火熬燉，帶來如羽毛般的輕盈與夜視。",
-                "以发光蘑菇慢火熬炖，带来如羽毛般的轻盈与夜视。");
         addTri("item.sakuramemorial.royal_jabberwock_banquet", zhCn, zhTw,
                 "Royal Jabberwock Banquet Steak", "皇家炸脖龍盛宴排", "皇家炸脖龙盛宴排");
-        addTri("tooltip.sakuramemorial.royal_jabberwock_banquet", zhCn, zhTw,
-                "A triumphant dragon-slayer's feast bursting with royal vigor.",
-                "慶祝屠龍凱旋的頂級盛宴，蘊含炙熱強大的皇家活力。",
-                "庆祝屠龙凯旋的顶级盛宴，蕴含炙热强大的皇家活力。");
 
         // Souvenirs & Author Fumo
         addTri("block.sakuramemorial.white_rabbit_plush", zhCn, zhTw,
@@ -7471,6 +7450,114 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Vivian Fumo", "薇薇安玩偶", "薇薇安玩偶");
         addTri("block.sakuramemorial.frostella_fumo", zhCn, zhTw,
                 "Frostella Fumo", "霜星玩偶", "霜星玩偶");
+        addTri("block.sakuramemorial.aya_fumo", zhCn, zhTw,
+                "Aya Fumo", "紋玩偶", "纹玩偶");
+        addTri("block.sakuramemorial.ann_fumo", zhCn, zhTw,
+                "Ann Fumo", "安玩偶", "安玩偶");
+        addTri("block.sakuramemorial.freynia_fumo", zhCn, zhTw,
+                "Freynia Fumo", "芙蕾妮雅玩偶", "芙蕾妮雅玩偶");
+        addTri("block.sakuramemorial.shadow_mistress_fumo", zhCn, zhTw,
+                "Shadow Mistress Fumo", "影娘玩偶", "影娘玩偶");
+        addTri("block.sakuramemorial.yinxin_fumo", zhCn, zhTw,
+                "Yinxin Fumo", "隱心玩偶", "隐心玩偶");
+        addTri("block.sakuramemorial.artemis_fumo", zhCn, zhTw,
+                "Artemis Fumo", "雅堤米絲玩偶", "雅堤米丝玩偶");
+        addTri("block.sakuramemorial.flaming_spirit_fumo", zhCn, zhTw,
+                "Flaming Spirit Fumo", "赤焰精靈玩偶", "赤焰精灵玩偶");
+        addTri("block.sakuramemorial.mercenary_f_fumo", zhCn, zhTw,
+                "Female Mercenary Fumo", "女傭兵玩偶", "女佣兵玩偶");
+        addTri("block.sakuramemorial.gina_fumo", zhCn, zhTw,
+                "Gina Fumo", "吉娜玩偶", "吉娜玩偶");
+        addTri("block.sakuramemorial.zhimeng_fumo", zhCn, zhTw,
+                "Zhimeng Fumo", "九方織夢玩偶", "九方织梦玩偶");
+        addTri("block.sakuramemorial.edith_fumo", zhCn, zhTw,
+                "Edith Fumo", "伊蒂絲玩偶", "伊蒂丝玩偶");
+        addTri("block.sakuramemorial.icy_fumo", zhCn, zhTw,
+                "Icy Fumo", "冰兒玩偶", "冰儿玩偶");
+        addTri("item.sakuramemorial.the_community", zhCn, zhTw,
+                "The Community", "同心之契", "同心之契");
+        addTri("jei.sakuramemorial.info.the_community", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon using 1 of every Fumo plushie in Sakura Memorial. Required to craft the Genesis Codex.",
+                "於「幻憶級」及以上的永凍聖殿中，放入本模組所有角色玩偶（Fumo）各 1 個合成，是終局「創世原典」的必備材料。",
+                "于「幻忆级」及以上的永冻圣殿中，放入本模组所有角色玩偶（Fumo）各 1 个合成，是终局「创世原典」的必备材料。");
+        addTri("item.sakuramemorial.hizakura_ingot", zhCn, zhTw,
+                "Hizakura Ingot", "緋櫻錠", "绯樱锭");
+        addTri("jei.sakuramemorial.info.hizakura_ingot", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 64 of 24 vanilla & AE2 ingots, crystals, dusts, and Silicon plus 1 Heart Sovereign Core. Combined with Ashes of Dream and Nexus Prism to create the Yuzakura Ingot.",
+                "於「幻憶級」及以上的永凍聖殿中，放入 24 種原版與 AE2 晶體、錠、粉末與矽各 64 個及 1 個紅心皇權核心合成；與幻夢餘燼、星樞稜晶共同合鑄「幽櫻錠」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入 24 种原版与 AE2 晶体、锭、粉末与硅各 64 个及 1 个红心皇权核心合成；与幻梦余烬、星枢棱晶共同合铸「幽樱锭」。");
+        addTri("item.sakuramemorial.dream_ashes", zhCn, zhTw,
+                "Ashes of Dream", "幻夢餘燼", "幻梦余烬");
+        addTri("jei.sakuramemorial.info.dream_ashes", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from all 18 Sakura Memorial & Wonderland weapons, armor pieces, tools, and relics. Combined with Hizakura Ingot and Nexus Prism to create the Yuzakura Ingot.",
+                "於「幻憶級」及以上的永凍聖殿中，放入本模組全部 18 件武器、防具、工具與愛麗絲仙境遺物各 1 個合成；與緋櫻錠、星樞稜晶共同合鑄「幽櫻錠」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入本模组全部 18 件武器、防具、工具与爱丽丝仙境遗物各 1 个合成；与绯樱锭、星枢棱晶共同合铸「幽樱锭」。");
+        addTri("item.sakuramemorial.exo_prism", zhCn, zhTw,
+                "Nexus Prism", "星樞稜晶", "星枢棱晶");
+        addTri("jei.sakuramemorial.info.exo_prism", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon using all 20 single-block Sakura machines and 10 ME devices (including 64 Sakura Memorial Cables, Memorial Energy Cell, Mnemosyne Node, and all 4 Wonderland ME devices). Combined with Hizakura Ingot and Ashes of Dream to create the Yuzakura Ingot.",
+                "於「幻憶級」及以上的永凍聖殿中，放入本模組全部 20 台單方塊機器與 10 種 ME 裝置（含繁櫻幻憶線纜 ×64、幻憶能量單元、幻憶節點及 4 種仙境 ME 裝置）合成；與緋櫻錠、幻夢餘燼共同合鑄「幽櫻錠」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入本模组全部 20 台单方块机器与 10 种 ME 装置（含繁樱幻忆线缆 ×64、幻忆能量单元、幻忆节点及 4 种仙境 ME 装置）合成；与绯樱锭、幻梦余烬共同合铸「幽樱锭」。");
+        addTri("item.sakuramemorial.yuzakura_ingot", zhCn, zhTw,
+                "Yuzakura Ingot", "幽櫻錠", "幽樱锭");
+        addTri("jei.sakuramemorial.info.yuzakura_ingot", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 1 Hizakura Ingot, 1 Ashes of Dream, and 1 Nexus Prism. Together with The Community and Essence of Shinra, forms the crowning relics required for the Genesis Codex.",
+                "於「幻憶級」及以上的永凍聖殿中，以 1 個緋櫻錠、1 個幻夢餘燼與 1 個星樞稜晶合鑄而成；與「同心之契」、「森羅之息」並列為終局「創世原典」的核心遺物材料。",
+                "于「幻忆级」及以上的永冻圣殿中，以 1 个绯樱锭、1 个幻梦余烬与 1 个星枢棱晶合铸而成；与「同心之契」、「森罗之息」并列为终局「创世原典」的核心遗物材料。");
+        addTri("item.sakuramemorial.myriad_feast", zhCn, zhTw,
+                "Myriad Feast", "百獸饗宴", "百兽飨宴");
+        addTri("jei.sakuramemorial.info.myriad_feast", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 28 vanilla & Wonderland animal drops (×1 each). Can be eaten for Regeneration II, Absorption III, Strength II & Water Breathing, or combined with the other 7 nature relics into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入 28 種原版與愛麗絲仙境動物掉落物各 1 個合成。可直接食用獲得回復、吸收、力量與水下呼吸增益，或與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入 28 种原版与爱丽丝仙境动物掉落物各 1 个合成。可直接食用获得恢复、吸收、力量与水下呼吸增益，或与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.hyakka_crown", zhCn, zhTw,
+                "Hyakka Crown", "百花之冠", "百花之冠");
+        addTri("jei.sakuramemorial.info.hyakka_crown", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 24 vanilla & Wonderland flowers (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入原版與愛麗絲仙境全部 24 種花朵各 1 個合成；與其餘 7 項自然信物共同合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入原版与爱丽丝仙境全部 24 种花朵各 1 个合成；与其余 7 项自然信物共同合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.banboku_heart", zhCn, zhTw,
+                "Banboku Heart", "萬木之芯", "万木之芯");
+        addTri("jei.sakuramemorial.info.banboku_heart", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 30 vanilla & Wonderland saplings, mushrooms, fungi, and leaves (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入原版與愛麗絲仙境全部 30 種樹苗、蘑菇、蕈菇與樹葉各 1 個合成；與其餘 7 項自然信物共同合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入原版与爱丽丝仙境全部 30 种树苗、蘑菇、菌菇与树叶各 1 个合成；与其余 7 项自然信物共同合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.bountiful_sheaf", zhCn, zhTw,
+                "Bountiful Sheaf", "豐饒穀穗", "丰饶谷穗");
+        addTri("jei.sakuramemorial.info.bountiful_sheaf", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 30 crops, aquatic plants, 5 coral fans, and their seed/planting forms (×1 each). Edible for Saturation, Haste II, Speed II & Luck II, or combined with the other 7 nature relics into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入全部 30 種農作物、水生植物、五種珊瑚扇與對應種子各 1 個合成。可直接食用獲得飽食、急迫、速度與幸運增益，或與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入全部 30 种农作物、水生植物、五种珊瑚扇与对应种子各 1 个合成。可直接食用获得饱食、急迫、速度与幸运增益，或与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.evergrowing_soil", zhCn, zhTw,
+                "Evergrowing Soil", "息壤", "息壤");
+        addTri("jei.sakuramemorial.info.evergrowing_soil", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 31 natural soils, terrains, sands, ice blocks, and sculk strata (×1 each; Dirt Path & Farmland can be made in a Sakura Starbreaker with the Vanilla Tool Right-Click Module). Combined into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入 31 種原版與愛麗絲仙境土壤、地貌、冰雪與伏聆方塊各 1 個合成（草徑與耕地可在繁櫻碎星儀裝入原版工具右鍵模塊製作）；與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入 31 种原版与爱丽丝仙境土壤、地貌、冰雪与幽匿方块各 1 个合成（土径与耕地可在繁樱碎星仪装入原版工具右键模块制作）；与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.celestial_wood", zhCn, zhTw,
+                "Celestial Wood", "建木", "建木");
+        addTri("jei.sakuramemorial.info.celestial_wood", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 29 logs, stems, giant mushroom blocks, shroomlight, froglights, and sculk sensors/shriekers (×1 each; Froglights can be traded 1:1 from Magma Cream with Frogspawn in a Sakura Emporium). Combined into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入 29 種原木、菌柄、巨型蘑菇方塊、蕈光體、三色蛙明燈與伏聆感測器／尖嘯器各 1 個合成（蛙明燈可用青蛙蛋在繁櫻百匯儀以岩漿膏 1:1 轉換）；與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入 29 种原木、菌柄、巨型蘑菇方块、菌光体、三色蛙明灯与幽匿感测体／尖啸体各 1 个合成（蛙明灯可用青蛙卵在繁樱百汇仪以岩浆膏 1:1 转换）；与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.calabash_vine", zhCn, zhTw,
+                "Calabash Vine", "葫蘆藤", "葫芦藤");
+        addTri("jei.sakuramemorial.info.calabash_vine", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from all 18 wild grasses, ferns, vines, hanging flora, dripleaves, and nether roots (×1 each; all cultivable in a Sakura Germinator). Combined into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入全部 18 種野草、蕨類、藤蔓、懸葉草與地獄蕈根各 1 個合成（所有植物皆可在繁櫻培育儀中培育）；與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入全部 18 种野草、蕨类、藤蔓、垂滴叶与下界菌索各 1 个合成（所有植物皆可在繁樱培育仪中培育）；与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.elemental_core", zhCn, zhTw,
+                "Elemental Core", "元素晶核", "元素晶核");
+        addTri("jei.sakuramemorial.info.elemental_core", zhCn, zhTw,
+                "Crafted in a Memorial-tier (or higher) Permafrost Pantheon from 28 natural stones, cobblestone variants, geodes, nether/ocean rocks, AE2 Sky Stone, and Wonderland stones (×1 each). Combined with the other 7 nature relics into Essence of Shinra.",
+                "於「幻憶級」及以上的永凍聖殿中，放入 28 種原版岩石、圓石、晶洞、地獄與海洋天然石、AE2 隕石及仙境岩石各 1 個合成；與其餘 7 項自然信物合鑄為「森羅之息」。",
+                "于「幻忆级」及以上的永冻圣殿中，放入 28 种原版岩石、圆石、晶洞、下界与海洋天然石、AE2 陨石及仙境岩石各 1 个合成；与其余 7 项自然信物合铸为「森罗之息」。");
+        addTri("item.sakuramemorial.shinra_essence", zhCn, zhTw,
+                "Essence of Shinra", "森羅之息", "森罗之息");
+        addTri("jei.sakuramemorial.info.shinra_essence", zhCn, zhTw,
+                "Forged in a Memorial-tier (or higher) Permafrost Pantheon from 1 each of all 8 nature relics: Myriad Feast, Hyakka Crown, Banboku Heart, Bountiful Sheaf, Evergrowing Soil, Celestial Wood, Calabash Vine, and Elemental Core. Required as the final relic ingredient for the Genesis Codex.",
+                "於「幻憶級」及以上的永凍聖殿中，以百獸饗宴、百花之冠、萬木之芯、豐饒穀穗、息壤、建木、葫蘆藤與元素晶核各 1 個合鑄而成，是終局「創世原典」的必備材料之一。",
+                "于「幻忆级」及以上的永冻圣殿中，以百兽飨宴、百花之冠、万木之芯、丰饶谷穗、息壤、建木、葫芦藤与元素晶核各 1 个合铸而成，是终局「创世原典」的必备材料之一。");
 
         // ==================== Twin-Star Quantum Bridge & Independent Curios ====================
         addTri("block.sakuramemorial.twin_star_quantum_bridge", zhCn, zhTw,
@@ -7506,9 +7593,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addTri("curios.identifier.water_repelling_pearl", zhCn, zhTw, "Water-Repelling Pearl", "避水珠", "避水珠");
         addTri("curios.identifier.thermal_tracker", zhCn, zhTw, "Thermal Tracker", "熱感應追蹤器", "热感应追踪器");
 
-        addTri("tooltip.sakuramemorial.floria_curio.life_ring", zhCn, zhTw, "Curio (Life Ring): +50% Max Health across all dimensions.", "飾品（生命指環欄）：全維度提升 50% 生命上限。", "饰品（生命指环栏）：全维度提升 50% 生命上限。");
-        addTri("tooltip.sakuramemorial.floria_curio.water_repelling_pearl", zhCn, zhTw, "Curio (Water-Repelling Pearl): Grants permanent Conduit Power.", "飾品（避水珠欄）：裝備時全維度常駐海靈祝福效果。", "饰品（避水珠栏）：装备时全维度常驻海灵祝福效果。");
-        addTri("tooltip.sakuramemorial.floria_curio.thermal_tracker", zhCn, zhTw, "Curio (Thermal Tracker): Reveals mobs within 5 chunks (Red=Hostile, Green=Ally, Yellow=Neutral).", "飾品（熱感應追蹤器欄）：僅自身畫面透視 5 區塊內生物（紅敵對／綠友軍／黃中立）。", "饰品（热感应追踪器栏）：仅自身画面透视 5 区块内生物（红敌对／绿友军／黄中立）。");
+        addTri("tooltip.sakuramemorial.floria_curio.life_ring", zhCn, zhTw, "+50% Max Health across all dimensions.", "全維度提升 50% 生命上限。", "全维度提升 50% 生命上限。");
+        addTri("tooltip.sakuramemorial.floria_curio.water_repelling_pearl", zhCn, zhTw, "Grants permanent Conduit Power across all dimensions.", "裝備時全維度常駐海靈祝福效果。", "装备时全维度常驻潮涌能量效果。");
+        addTri("tooltip.sakuramemorial.floria_curio.thermal_tracker", zhCn, zhTw, "Reveals mobs within 5 chunks (Red=Hostile, Green=Ally, Yellow=Neutral).", "僅自身畫面透視 5 區塊內生物（紅敵對／綠友軍／黃中立）。", "仅自身画面透视 5 区块内生物（红敌对／绿友军／黄中立）。");
         addTri("jei.sakuramemorial.info.twin_star_quantum_bridge", zhCn, zhTw,
                 "Crafted in pairs inside the Sakura Forger. Both blocks share a unique Pair ID and link two AE2 ME networks automatically ONLY when placed in different dimensions. Shift+Right-Click with a wrench to pick up while keeping its Pair ID.",
                 "在繁櫻匠作站一次成對合成 2 個，兩者共享同一組配對編號。只需將兩個量子橋分別放置在「不同維度」並接上 ME 線纜，就會自動建立跨維度 AE2 網路連線；潛行右鍵使用扳手可保留配對編號無損拆下。",
@@ -7535,6 +7622,14 @@ public class ModLanguageProvider extends LanguageProvider {
                 "Waxing", "上蠟", "上蜡");
         addTri("jei.sakuramemorial.vanilla_tool_right_click", zhCn, zhTw,
                 "Starbreaker: Vanilla Tool Right-Click", "繁櫻碎星儀：原版工具右鍵", "繁樱碎星仪：原版工具右键");
+        addTri("jei.sakuramemorial.vanilla_tool_right_click.tip_tool", zhCn, zhTw,
+                "Right-click block conversion in Sakura Starbreaker (tool unconsumed)",
+                "於繁櫻碎星儀模擬右鍵方塊轉換（工具不消耗）",
+                "于繁樱碎星仪模拟右键方块转换（工具不消耗）");
+        addTri("jei.sakuramemorial.vanilla_tool_right_click.tip_consume", zhCn, zhTw,
+                "Waxing / right-click conversion in Sakura Starbreaker (consumes secondary item)",
+                "於繁櫻碎星儀執行上蠟／右鍵轉換（消耗右側材料）",
+                "于繁樱碎星仪执行上蜡／右键转换（消耗右侧材料）");
         addTri("tooltip.sakuramemorial.author_fumo", zhCn, zhTw,
                 "A bouncy sitting Fumo! Wear it on your head or right-click to toggle spinning.",
                 "軟綿綿的坐姿 Fumo！可戴在頭上，右鍵切換旋轉並彈跳！",
@@ -7724,6 +7819,9 @@ public class ModLanguageProvider extends LanguageProvider {
             "wonderland_keyhole_door",
             "white_rabbit_plush", "royal_rose_teaset", "author_fumo",
             "riuri_fumo", "shiori_fumo", "vivian_fumo", "frostella_fumo",
+            "aya_fumo", "ann_fumo", "freynia_fumo",
+            "shadow_mistress_fumo", "yinxin_fumo", "artemis_fumo", "flaming_spirit_fumo",
+            "mercenary_f_fumo", "gina_fumo", "zhimeng_fumo", "edith_fumo", "icy_fumo",
             "twin_star_quantum_bridge",
             "looking_glass_pattern_provider", "cheshire_phase_connector",
             "chrono_watch_accelerator", "four_suit_celestial_anchor"

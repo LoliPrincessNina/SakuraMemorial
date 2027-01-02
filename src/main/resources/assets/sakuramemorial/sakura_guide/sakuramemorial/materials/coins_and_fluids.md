@@ -34,7 +34,7 @@ Ordered from early to endgame:
 
 Sakura Coins and Sakura Memorial Coins can also be cast from **30 mB** of Molten Sakura / Molten Sakura Memorial in a [Sakura Phasor](../machines/sakura_phasor.md).
 
-**Use**: Surround 1 Sakura Block with 8 coins of any kind (`#c:coins`) → 16 [Sakura Placeholders](../tools/placeholder.md), or use as currency in modpack shops.
+**Use**: Surround 1 Sakura Block with 8 coins of any kind → 16 [Sakura Placeholders](../tools/placeholder.md).
 
 ## Liquid Powder Snow & Special Fluids
 - **<ItemLink id="sakuramemorial:powder_snow_bucket" /> (Liquid Powder Snow)**: Crafted in a [Sakura Dreamweaver](../machines/sakura_dreamweaver.md) (Blank Module) from `1,000 mB Water` + `4× Snow Block` + `2× Packed Ice` → **1,000 mB**. Used as a pure fluid ingredient when brewing [Stellar Permafrost](stellar_permafrost.md) without consuming iron buckets. You can also convert between **Sakura Memorial's Powder Snow Bucket** and **vanilla's Powder Snow Bucket** `1:1` in a Crafting Table without losing or duplicating buckets, or melt a vanilla Powder Snow Bucket back into `1,000 mB` Liquid Powder Snow + empty Bucket in the [Sakura Phasor](../machines/sakura_phasor.md). Also serves as a Tier 1 **`×4`** Spire coolant.

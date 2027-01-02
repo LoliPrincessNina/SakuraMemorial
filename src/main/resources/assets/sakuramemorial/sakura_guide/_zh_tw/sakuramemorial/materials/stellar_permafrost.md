@@ -21,8 +21,8 @@ item_ids:
 
 ## 用途與專屬限制
 - **星界聚能塔專屬 T3 冷卻液**：輸入至 [星界聚能塔](../multiblocks/astral_convergence_spire.md) 背牆的 <ItemLink id="sakuramemorial:astral_convergence_spire_coolant_unit" /> 中使用。
-  - **發電效能倍率**：**`×64`**（最高消耗優先級：`T3 → T2 → T1`，耗盡後自動無縫降級）
-  - **消耗速率**：**`125 mB / 秒`**（每 **20 ticks** 扣除一次）
+  - **發電效能倍率**：**`×64`**（最高消耗優先權：`T3 → T2 → T1`，耗盡後自動無縫降級）
+  - **消耗速率**：**`125 mB / 秒`**（每秒扣除一次）
 - **終局合成流體**：用於製作 <ItemLink id="sakuramemorial:miracle_wafer" />、<ItemLink id="sakuramemorial:astral_convergence_spire_coolant_unit" /> 以及各類 **溟瀚階** 多方塊單元。
 - **禁止用於普通繁櫻聚能儀**：永凍星霜的超低溫能級遠超小型單方塊設備承受極限，**無法輸入普通 [繁櫻聚能儀](../machines/sakura_generator.md)**（普通發電機僅支援水與霜華靈液）。
 - **世界內特性**：倒出後擁有 **15 級亮度**，且會對站在其中的生物持續施加如同細雪般的極寒凍傷效果。

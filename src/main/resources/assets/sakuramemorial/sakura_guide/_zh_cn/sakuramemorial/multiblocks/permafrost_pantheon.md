@@ -40,6 +40,8 @@ item_ids:
   - sakuramemorial:permafrost_pantheon_thread_unit_miracle
   - sakuramemorial:permafrost_pantheon_thread_unit_fathomless
   - sakuramemorial:permafrost_pantheon_thread_unit_genesis
+  - sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit
+  - sakuramemorial:permafrost_pantheon_multiplication_unit
 ---
 # 永冻圣殿
 
@@ -82,7 +84,10 @@ item_ids:
 
 ## 第二步：6 格核心功能槽、联网与区块加载
 
-面对核心时，核心正上方一排全部 **6 格皆为可互换的核心功能槽**，专用于放置**速度、并行、线程、上传、链结、锚点单元**（同一类别上限 **1 颗**），空位可填**空白单元**。前排 I/O 接口最外侧左右 **2 格为可扩展联动槽**（左右可互换），可放入 <ItemLink id="sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit" /> *（安装 `AE2 Lightning Tech` 时可用，幻忆阶圣殿合成；允许以 `8 HV → 1 EHV` 替代）* 与 <ItemLink id="sakuramemorial:permafrost_pantheon_multiplication_unit" /> *（安装 `Data Energistics` 时可用，满配溟瀚圣殿合成；对应配方 `2×` 产出／`1.5×` 耗电）*；未使用时保持**永冻圣殿外壳**即可，不会影响满配判定：
+- **核心正上方（6 格可互换核心功能槽）**：专用于放置**速度、并行、线程、上传、链结、锚点单元**（同一类别上限 **1 颗**），空位可填**空白单元**。
+- **前排 I/O 最外侧左右（2 格可互换联动扩展槽）**：未使用时保持**永冻圣殿外壳**即可（不影响满配判定），安装对应联动模组时可换上：
+  - <ItemLink id="sakuramemorial:permafrost_pantheon_lightning_collapse_matrix_unit" /> *（安装 AE2 闪电科技时可用，幻忆阶圣殿合成；允许以 `8 高压 → 1 极高压` 闪电替代）*
+  - <ItemLink id="sakuramemorial:permafrost_pantheon_multiplication_unit" /> *（安装数据能源时可用，满配溟瀚圣殿合成；对应配方 `2×` 产出／`1.5×` 耗电）*
 
 - **联网方式（成型非必填，联网必填）**：右键 <ItemLink id="sakuramemorial:permafrost_pantheon_link_unit" /> 放入配对好的**量子纠缠奇点**（可与 AE2 量子桥或其他多方块的链结单元配对；占 **1 个 AE 频道**、`22 AE/t`）。
 - **区块加载（选填）**：安装 <ItemLink id="sakuramemorial:permafrost_pantheon_anchor_unit" />，成型且在线时仅强制加载圣殿所占区块（`80 + n(n+1)/2 AE/t`，短暂断电保有 10 秒缓冲）。

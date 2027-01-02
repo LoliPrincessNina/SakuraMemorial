@@ -572,6 +572,10 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
         }
 
         Item casing = ModBlocks.PERMAFROST_PANTHEON_CASING.get().asItem();
+        int addonPerfSlots = base.role(PermafrostPantheonBlueprint.ROLE_ADDON_PERF_SLOT);
+        if (addonPerfSlots > 0) {
+            out.merge(casing, addonPerfSlots, Integer::sum);
+        }
         out.merge(e.pantheonItemIn ? ModBlocks.PERMAFROST_PANTHEON_ITEM_INPUT_UNIT.get().asItem() : casing, 1, Integer::sum);
         out.merge(e.pantheonItemOut ? ModBlocks.PERMAFROST_PANTHEON_ITEM_OUTPUT_UNIT.get().asItem() : casing, 1, Integer::sum);
         out.merge(e.pantheonFluidIn ? ModBlocks.PERMAFROST_PANTHEON_FLUID_INPUT_UNIT.get().asItem() : casing, 1, Integer::sum);
@@ -1195,7 +1199,7 @@ public final class MultiblocksJeiCategory implements IRecipeCategory<Multiblocks
 
         // Row 1: Storage Type, Storage Tier, Storage Count (0..128)
         out.add(unitChip(6, 22, 92, 16,
-                tr("jei.sakuramemorial.multiblocks.lbl.storage") + ":" + mnemosyneStorageLabel(e.mnemosyneStorageType),
+                tr("jei.sakuramemorial.multiblocks.lbl.mnemosyne_storage") + ":" + mnemosyneStorageLabel(e.mnemosyneStorageType),
                 e.mnemosyneStorageType > 0, 0xFF7CEBFF, "jei.sakuramemorial.multiblocks.tip.tier", (btn, sh) -> {
                     int delta = btn == 0 ? 1 : -1;
                     int next = cycle(e.mnemosyneStorageType, 0, 8, delta);

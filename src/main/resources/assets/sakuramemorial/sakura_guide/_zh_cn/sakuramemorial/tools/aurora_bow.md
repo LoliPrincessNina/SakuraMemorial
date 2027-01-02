@@ -5,7 +5,7 @@ navigation:
   icon_components:
     sakuramemorial:stored_energy: 8192000.0
   parent: sakuramemorial/tools/index.md
-  position: 4
+  position: 5
 item_ids:
   - sakuramemorial:aurora_bow
 ---

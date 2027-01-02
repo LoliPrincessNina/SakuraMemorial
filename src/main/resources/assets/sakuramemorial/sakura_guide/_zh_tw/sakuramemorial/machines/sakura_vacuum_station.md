@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻真空站
   icon: sakuramemorial:sakura_vacuum_station
   parent: sakuramemorial/machines/index.md
-  position: 4
+  position: 18
 item_ids:
   - sakuramemorial:sakura_vacuum_station
 ---

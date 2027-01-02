@@ -19,6 +19,35 @@ item_ids:
   - sakuramemorial:wonderland_red_rose
   - sakuramemorial:ivory_chess_tile
   - sakuramemorial:onyx_chess_tile
+  - sakuramemorial:wonderland_grass_block
+  - sakuramemorial:wonderland_soil
+  - sakuramemorial:wonderland_stone
+  - sakuramemorial:wonderland_cobblestone
+  - sakuramemorial:wonderland_stone_bricks
+  - sakuramemorial:wonderland_stone_brick_stairs
+  - sakuramemorial:wonderland_stone_brick_slab
+  - sakuramemorial:wonderland_stone_brick_wall
+  - sakuramemorial:tumtum_log
+  - sakuramemorial:tumtum_wood
+  - sakuramemorial:stripped_tumtum_log
+  - sakuramemorial:stripped_tumtum_wood
+  - sakuramemorial:tumtum_planks
+  - sakuramemorial:tumtum_stairs
+  - sakuramemorial:tumtum_slab
+  - sakuramemorial:tumtum_fence
+  - sakuramemorial:tumtum_fence_gate
+  - sakuramemorial:tumtum_door
+  - sakuramemorial:tumtum_trapdoor
+  - sakuramemorial:tumtum_leaves
+  - sakuramemorial:tumtum_sapling
+  - sakuramemorial:tea_blossom_leaves
+  - sakuramemorial:tea_blossom_sapling
+  - sakuramemorial:wonderland_blue_mushroom
+  - sakuramemorial:wonderland_blue_mushroom_block
+  - sakuramemorial:wonderland_pink_mushroom
+  - sakuramemorial:wonderland_pink_mushroom_block
+  - sakuramemorial:wonderland_mushroom_stem
+  - sakuramemorial:wonderland_spore_lantern
 ---
 # 入夢儀式、生態域與礦脈
 

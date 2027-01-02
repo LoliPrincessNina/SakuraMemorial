@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:white_wool"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:sakura_crystal"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:edith_fumo"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

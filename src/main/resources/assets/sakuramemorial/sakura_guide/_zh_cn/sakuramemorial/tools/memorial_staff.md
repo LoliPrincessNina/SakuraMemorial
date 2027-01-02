@@ -3,7 +3,7 @@ navigation:
   title: 幻忆手杖
   icon: sakuramemorial:memorial_staff
   parent: sakuramemorial/tools/index.md
-  position: 2
+  position: 3
 item_ids:
   - sakuramemorial:memorial_staff
 ---

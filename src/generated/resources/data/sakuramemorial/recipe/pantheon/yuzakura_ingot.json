@@ -1,0 +1,26 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 1.31072E8,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:hizakura_ingot"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:dream_ashes"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:exo_prism"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:yuzakura_ingot"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

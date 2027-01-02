@@ -125,6 +125,8 @@ public class WonderlandSpawnEggItem<T extends Mob> extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(this.tooltipKey).withStyle(ChatFormatting.GRAY));
+        if (this.tooltipKey != null && !this.tooltipKey.isEmpty()) {
+            tooltip.add(Component.translatable(this.tooltipKey).withStyle(ChatFormatting.GRAY));
+        }
     }
 }

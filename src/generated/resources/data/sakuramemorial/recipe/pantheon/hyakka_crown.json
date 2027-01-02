@@ -1,0 +1,110 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:dandelion"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:poppy"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:blue_orchid"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:allium"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:azure_bluet"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:red_tulip"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:orange_tulip"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:white_tulip"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:pink_tulip"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:oxeye_daisy"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:cornflower"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:lily_of_the_valley"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:wither_rose"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sunflower"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:lilac"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:rose_bush"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:peony"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:pink_petals"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:spore_blossom"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:torchflower"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:pitcher_plant"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_red_rose"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_painted_rose"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_white_rose"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:hyakka_crown"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻幻憶驅動器
   icon: sakuramemorial:sakura_memorial_drive
   parent: sakuramemorial/machines/index.md
-  position: 22
+  position: 4
 item_ids:
   - sakuramemorial:sakura_memorial_drive
 ---
@@ -21,13 +21,13 @@ item_ids:
 | 待機耗電 | 2 AE/t + 每個磁盤的待機耗電 |
 | 升級卡／六面 IO | 無 |
 
-## 優先級設定
-點擊介面左側的 **四方格按鈕** 打開優先級面板：
+## 優先權設定
+點擊介面左側的 **四方格按鈕** 打開優先權面板：
 - 上排：**+1 / +10 / +100 / +1000**
 - 中間：可以直接輸入數字（可為負數），按 Enter 套用
 - 下排：**-1 / -10 / -100 / -1000**
 
-優先級越高，ME 網路越優先把東西存進這個驅動器。
+優先權越高，ME 網路越優先把東西存進這個驅動器。
 
 ## 注意
 - ⚠️ **拆掉驅動器時，裡面的磁盤會掉出來**（和加工機器不同）。

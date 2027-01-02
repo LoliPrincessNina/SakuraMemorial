@@ -3,7 +3,7 @@ navigation:
   title: Creative Sakura Memorial Cell
   icon: sakuramemorial:creative_sakura_memorial_cell
   parent: sakuramemorial/tools/index.md
-  position: 10
+  position: 11
 item_ids:
   - sakuramemorial:creative_sakura_memorial_cell
 ---

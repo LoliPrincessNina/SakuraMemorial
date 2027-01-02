@@ -21,6 +21,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:looking_glass_pattern_provider" />
   <RecipeFor id="sakuramemorial:looking_glass_binding_mirror" />
+</Row>
+
+<Row gap="6">
   <RecipeFor id="sakuramemorial:cheshire_phase_connector" />
   <RecipeFor id="sakuramemorial:cheshire_phase_linker" />
 </Row>
@@ -34,8 +37,9 @@ item_ids:
 <Row gap="6">
   <RecipeFor id="sakuramemorial:chrono_watch_accelerator" />
   <RecipeFor id="sakuramemorial:chrono_weather_staff" />
-  <RecipeFor id="sakuramemorial:four_suit_celestial_anchor" />
 </Row>
+
+<RecipeFor id="sakuramemorial:four_suit_celestial_anchor" />
 
 - **白兔发条催熟星盘**：同时支持所有芽生水晶（赛特斯石英、繁樱水晶、紫水晶与其他附属芽生块）、农作物、树苗与植物！放入**容量卡**可将催熟范围从 **3×3×3** 扩展至 **17×17×17**；放入**加速卡**可提升脉冲频率与单次多阶段生长；放入**能量卡**可降低耗电。
 - **白兔天象怀表杖**：可充能随身工具（容量 320 万 AE，支持绑定无线访问点），右键开启天象菜单，消耗 AE 与一次性四花色方块（优先从背包扣除，不足时从无线 ME 网络抽取）切换时间或天气。

@@ -3,7 +3,7 @@ navigation:
   title: AE Output Card
   icon: sakuramemorial:ae_output_card
   parent: sakuramemorial/upgrades/index.md
-  position: 5
+  position: 60
 item_ids:
   - sakuramemorial:ae_output_card
 ---

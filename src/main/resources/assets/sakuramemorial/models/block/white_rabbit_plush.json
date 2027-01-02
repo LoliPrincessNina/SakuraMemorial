@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "render_type": "cutout",
-  "texture_size": [32, 32],
+  "texture_size": [64, 64],
   "textures": {
     "tex": "sakuramemorial:block/white_rabbit_plush",
     "particle": "sakuramemorial:block/white_rabbit_plush"

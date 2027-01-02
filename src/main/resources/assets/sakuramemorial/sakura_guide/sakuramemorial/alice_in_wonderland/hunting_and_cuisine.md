@@ -54,10 +54,14 @@ Creatures across Wonderland drop fresh game meats that can be cooked in a **Furn
 <Row gap="6">
   <RecipeFor id="sakuramemorial:beautiful_soup" />
   <RecipeFor id="sakuramemorial:queen_stolen_berry_tart" />
-  <RecipeFor id="sakuramemorial:mad_tea_glazed_hare" />
 </Row>
+
 <Row gap="6">
+  <RecipeFor id="sakuramemorial:mad_tea_glazed_hare" />
   <RecipeFor id="sakuramemorial:caucus_herb_roast_dodo" />
+</Row>
+
+<Row gap="6">
   <RecipeFor id="sakuramemorial:tulgey_mushroom_gryphon_stew" />
   <RecipeFor id="sakuramemorial:royal_jabberwock_banquet" />
 </Row>

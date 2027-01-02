@@ -3,7 +3,7 @@ navigation:
   title: Parallel Cards
   parent: sakuramemorial/upgrades/index.md
   icon: sakuramemorial:genesis_parallel_card
-  position: 20
+  position: 30
 item_ids:
   - sakuramemorial:sakura_parallel_card
   - sakuramemorial:glacial_parallel_card

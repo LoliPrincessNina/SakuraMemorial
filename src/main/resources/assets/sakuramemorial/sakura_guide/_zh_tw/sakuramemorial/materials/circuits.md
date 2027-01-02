@@ -43,6 +43,7 @@ item_ids:
 ## 3. 組裝處理器
 在 **AE2 壓印器**，或 [繁櫻匯鑄儀](../machines/sakura_polymerizer.md) + <ModuleLink group="ae2:processor" />：
 - 印刷繁櫻幻憶電路 + <ItemLink id="sakuramemorial:glacial_prism" /> + 印刷輝光星宇電路 → **繁櫻幻憶處理器**
+
 ## 4. 奇蹟晶圓與奇蹟處理器（T5 終局電路）
 <Row gap="6">
   <ItemImage id="sakuramemorial:miracle_wafer" scale="2" />

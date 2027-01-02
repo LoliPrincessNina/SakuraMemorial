@@ -3,7 +3,7 @@ navigation:
   title: 加速卡
   parent: sakuramemorial/upgrades/index.md
   icon: sakuramemorial:genesis_acceleration_card
-  position: 10
+  position: 20
 item_ids:
   - sakuramemorial:sakura_acceleration_card
   - sakuramemorial:glacial_acceleration_card

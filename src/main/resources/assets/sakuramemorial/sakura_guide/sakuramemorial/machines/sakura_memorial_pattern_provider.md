@@ -3,7 +3,7 @@ navigation:
   title: Sakura Memorial Pattern Provider
   icon: sakuramemorial:sakura_memorial_pattern_provider
   parent: sakuramemorial/machines/index.md
-  position: 23
+  position: 5
 item_ids:
   - sakuramemorial:sakura_memorial_pattern_provider
 ---

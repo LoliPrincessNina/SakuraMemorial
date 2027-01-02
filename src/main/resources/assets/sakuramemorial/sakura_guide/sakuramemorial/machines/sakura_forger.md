@@ -3,7 +3,7 @@ navigation:
   title: Sakura Forger
   icon: sakuramemorial:sakura_forger
   parent: sakuramemorial/machines/index.md
-  position: 3
+  position: 7
 item_ids:
   - sakuramemorial:sakura_forger
 ---
@@ -29,7 +29,6 @@ Most cross-mod Modules require "**16 copies of that mod's original machine**"—
 
 For materials used in this mod's built-in Modules, see [Modules & Molds](../upgrades/modules_and_molds.md).
 
-> 💡 This is also the machine modpack authors customize most often with KubeJS—see [Custom Modules](../kubejs/custom_modules.md).
 
 ## Crafting
 <RecipeFor id="sakuramemorial:sakura_forger" />

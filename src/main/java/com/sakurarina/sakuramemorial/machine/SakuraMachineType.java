@@ -940,6 +940,7 @@ public enum SakuraMachineType implements StringRepresentable {
             case SAKURA_REFLUENTOR -> isTinyTnt(item) || isAe2LtOverloadTnt(item);
             case SAKURA_EMPORIUM -> com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isWorkstationItem(stack)
                     || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isBrushItem(stack)
+                    || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isFrogspawnItem(stack)
                     || stack.is(ModItems.FATHOMLESS_SIGIL.get());
             default -> false;
         };
@@ -1082,7 +1083,8 @@ public enum SakuraMachineType implements StringRepresentable {
         if (this == SAKURA_EMPORIUM) {
             if (!functionStack.isEmpty() && (ModuleRecipeGroups.isBlank(functionStack)
                     || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isWorkstationItem(functionStack)
-                    || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isBrushItem(functionStack))) {
+                    || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isBrushItem(functionStack)
+                    || com.sakurarina.sakuramemorial.recipe.SakuraEmporiumRegistry.isFrogspawnItem(functionStack))) {
                 return SakuraMachineMode.TRADING;
             }
             return null;

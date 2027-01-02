@@ -3,7 +3,7 @@ navigation:
   title: 繁樱幻忆驱动器
   icon: sakuramemorial:sakura_memorial_drive
   parent: sakuramemorial/machines/index.md
-  position: 22
+  position: 4
 item_ids:
   - sakuramemorial:sakura_memorial_drive
 ---

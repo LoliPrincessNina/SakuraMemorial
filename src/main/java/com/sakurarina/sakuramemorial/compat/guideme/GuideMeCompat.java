@@ -57,8 +57,7 @@ public final class GuideMeCompat {
                     .extension(RecipeTypeMappingSupplier.EXTENSION_POINT, new SakuraMachineRecipeMappingSupplier())
                     .itemSettings(new GuideItemSettings(
                             Optional.of(Component.translatable("item.sakuramemorial.guide")),
-                            List.of(Component.translatable("tooltip.sakuramemorial.guide")
-                                    .withStyle(ChatFormatting.GRAY)),
+                            List.of(),
                             Optional.empty()
                     ))
                     .build();

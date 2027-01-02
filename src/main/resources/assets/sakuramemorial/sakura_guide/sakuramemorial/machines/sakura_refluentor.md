@@ -3,7 +3,7 @@ navigation:
   title: Sakura Refluentor
   icon: sakuramemorial:sakura_refluentor
   parent: sakuramemorial/machines/index.md
-  position: 12
+  position: 8
 item_ids:
   - sakuramemorial:sakura_refluentor
 ---
@@ -29,7 +29,7 @@ item_ids:
 | <ModuleLink group="ae2:charger" /> | AE2 Charger | Sakura Ingot → Galvanized Sakura Ingot |
 | **Filled fluid container** (Water Bucket, etc.) | AE2 In-World Transform | AE2 recipes made by dropping items into that fluid |
 | AE2 **Tiny TNT** | AE2 In-World Transform & Mob Heads | Explosion transforms, plus crafting **Skeleton / Zombie / Creeper / Piglin Heads** with a Lightning Rod + Gunpowder + mob materials (and **Wither Skeleton Skull** from a Skeleton Skull + Coal Blocks + Wither Rose) |
-| AE2LT **Overload TNT** | Lightning Transform | 1,000 Lightning Collapse Matrices → Research Notes (older AE2LT, or 2.1.5+ requires Pigmee Craft) |
+| AE2LT **Overload TNT** | Lightning Transform | 1,000 Lightning Collapse Matrices → Research Notes (when supported by AE2LT / Pigmee Craft) |
 
 ## Cross-Mod Modules
 | Module | Purpose | Required Mod |

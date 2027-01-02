@@ -1,0 +1,152 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sakuramemorial:block/queen_trial_altar_side",
+    "top": "sakuramemorial:block/queen_trial_altar_top",
+    "side": "sakuramemorial:block/queen_trial_altar_side",
+    "gold": "sakuramemorial:block/queen_trophy_gold",
+    "velvet": "sakuramemorial:block/queen_trophy_velvet",
+    "marble": "sakuramemorial:block/onyx_chess_tile"
+  },
+  "elements": [
+    {
+      "name": "base_plinth_lower",
+      "from": [0.5, 0, 0.5],
+      "to": [15.5, 2, 15.5],
+      "faces": {
+        "north": {"uv": [0.5, 14, 15.5, 16], "texture": "#marble"},
+        "south": {"uv": [0.5, 14, 15.5, 16], "texture": "#marble"},
+        "west":  {"uv": [0.5, 14, 15.5, 16], "texture": "#marble"},
+        "east":  {"uv": [0.5, 14, 15.5, 16], "texture": "#marble"},
+        "up":    {"uv": [0.5, 0.5, 15.5, 15.5], "texture": "#gold"},
+        "down":  {"uv": [0.5, 0.5, 15.5, 15.5], "texture": "#marble", "cullface": "down"}
+      }
+    },
+    {
+      "name": "base_plinth_gold_step",
+      "from": [1.5, 2, 1.5],
+      "to": [14.5, 3.5, 14.5],
+      "faces": {
+        "north": {"uv": [1.5, 12.5, 14.5, 14], "texture": "#gold"},
+        "south": {"uv": [1.5, 12.5, 14.5, 14], "texture": "#gold"},
+        "west":  {"uv": [1.5, 12.5, 14.5, 14], "texture": "#gold"},
+        "east":  {"uv": [1.5, 12.5, 14.5, 14], "texture": "#gold"},
+        "up":    {"uv": [1.5, 1.5, 14.5, 14.5], "texture": "#side"}
+      }
+    },
+    {
+      "name": "pedestal_core",
+      "from": [3.5, 3.5, 3.5],
+      "to": [12.5, 12, 12.5],
+      "faces": {
+        "north": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#side"},
+        "south": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#side"},
+        "west":  {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#side"},
+        "east":  {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#side"}
+      }
+    },
+    {
+      "name": "corner_pillar_nw",
+      "from": [2.2, 3.5, 2.2],
+      "to": [4.2, 12, 4.2],
+      "faces": {
+        "north": {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "south": {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "west":  {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "east":  {"uv": [2, 3, 4, 12], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "corner_pillar_ne",
+      "from": [11.8, 3.5, 2.2],
+      "to": [13.8, 12, 4.2],
+      "faces": {
+        "north": {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "south": {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "west":  {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "east":  {"uv": [12, 3, 14, 12], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "corner_pillar_sw",
+      "from": [2.2, 3.5, 11.8],
+      "to": [4.2, 12, 13.8],
+      "faces": {
+        "north": {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "south": {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "west":  {"uv": [2, 3, 4, 12], "texture": "#gold"},
+        "east":  {"uv": [2, 3, 4, 12], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "corner_pillar_se",
+      "from": [11.8, 3.5, 11.8],
+      "to": [13.8, 12, 13.8],
+      "faces": {
+        "north": {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "south": {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "west":  {"uv": [12, 3, 14, 12], "texture": "#gold"},
+        "east":  {"uv": [12, 3, 14, 12], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "front_velvet_banner",
+      "from": [5.5, 4.5, 3.1],
+      "to": [10.5, 11.5, 3.6],
+      "faces": {
+        "north": {"uv": [2, 2, 14, 14], "texture": "#velvet"},
+        "west":  {"uv": [0, 2, 1, 14], "texture": "#gold"},
+        "east":  {"uv": [15, 2, 16, 14], "texture": "#gold"},
+        "down":  {"uv": [2, 15, 14, 16], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "back_velvet_banner",
+      "from": [5.5, 4.5, 12.4],
+      "to": [10.5, 11.5, 12.9],
+      "faces": {
+        "south": {"uv": [2, 2, 14, 14], "texture": "#velvet"},
+        "west":  {"uv": [0, 2, 1, 14], "texture": "#gold"},
+        "east":  {"uv": [15, 2, 16, 14], "texture": "#gold"},
+        "down":  {"uv": [2, 15, 14, 16], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "upper_cornice_gold",
+      "from": [1.5, 12, 1.5],
+      "to": [14.5, 13.5, 14.5],
+      "faces": {
+        "north": {"uv": [1.5, 2.5, 14.5, 4], "texture": "#gold"},
+        "south": {"uv": [1.5, 2.5, 14.5, 4], "texture": "#gold"},
+        "west":  {"uv": [1.5, 2.5, 14.5, 4], "texture": "#gold"},
+        "east":  {"uv": [1.5, 2.5, 14.5, 4], "texture": "#gold"},
+        "down":  {"uv": [1.5, 1.5, 14.5, 14.5], "texture": "#marble"}
+      }
+    },
+    {
+      "name": "altar_tabletop",
+      "from": [0.5, 13.5, 0.5],
+      "to": [15.5, 15.5, 15.5],
+      "faces": {
+        "north": {"uv": [0.5, 0.5, 15.5, 2.5], "texture": "#side"},
+        "south": {"uv": [0.5, 0.5, 15.5, 2.5], "texture": "#side"},
+        "west":  {"uv": [0.5, 0.5, 15.5, 2.5], "texture": "#side"},
+        "east":  {"uv": [0.5, 0.5, 15.5, 2.5], "texture": "#side"},
+        "up":    {"uv": [0.5, 0.5, 15.5, 15.5], "texture": "#top"},
+        "down":  {"uv": [0.5, 0.5, 15.5, 15.5], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "top_velvet_inlay",
+      "from": [2.5, 15.5, 2.5],
+      "to": [13.5, 16, 13.5],
+      "faces": {
+        "north": {"uv": [2.5, 0, 13.5, 1], "texture": "#gold"},
+        "south": {"uv": [2.5, 0, 13.5, 1], "texture": "#gold"},
+        "west":  {"uv": [2.5, 0, 13.5, 1], "texture": "#gold"},
+        "east":  {"uv": [2.5, 0, 13.5, 1], "texture": "#gold"},
+        "up":    {"uv": [1.5, 1.5, 14.5, 14.5], "texture": "#top", "cullface": "up"}
+      }
+    }
+  ]
+}

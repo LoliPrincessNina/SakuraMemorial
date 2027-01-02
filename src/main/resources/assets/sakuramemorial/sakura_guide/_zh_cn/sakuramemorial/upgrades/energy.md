@@ -3,7 +3,7 @@ navigation:
   title: 能量卡
   parent: sakuramemorial/upgrades/index.md
   icon: sakuramemorial:genesis_energy_card
-  position: 30
+  position: 40
 item_ids:
   - sakuramemorial:sakura_energy_card
   - sakuramemorial:glacial_energy_card

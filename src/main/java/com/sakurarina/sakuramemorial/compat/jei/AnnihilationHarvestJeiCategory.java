@@ -101,7 +101,10 @@ public final class AnnihilationHarvestJeiCategory implements IRecipeCategory<Ann
                 boolean nonAirPlaneEnabled = SakuraServerConfig.isAnnihilationEnableNonAirHarvest();
                 ItemStack nonAirTool = nonAirPlaneEnabled ? plane : new ItemStack(ModBlocks.SAKURA_STARBREAKER.get());
                 int airTicks = Math.max(1, SakuraServerConfig.getAnnihilationAirHarvestIntervalTicks());
-                String airSec = (airTicks / 20) + "s";
+                String airSecNum = (airTicks % 20 == 0)
+                        ? Integer.toString(airTicks / 20)
+                        : String.format(java.util.Locale.ROOT, "%.1f", airTicks / 20.0);
+                String airSec = airSecNum + "s";
 
                 // 1. AE2 Sky Stone Dust (Overworld top)
                 list.add(new Entry(
@@ -225,7 +228,7 @@ public final class AnnihilationHarvestJeiCategory implements IRecipeCategory<Ann
                                                                 .withStyle(ChatFormatting.GRAY),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.ethereal_haze.desc2",
-                                                                hazeYield, airTicks)
+                                                                hazeYield, airSecNum)
                                                                 .withStyle(ChatFormatting.YELLOW),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.env_card_hint")
@@ -248,10 +251,10 @@ public final class AnnihilationHarvestJeiCategory implements IRecipeCategory<Ann
                                                                 .withStyle(ChatFormatting.DARK_PURPLE),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.abyssal_dread.desc1",
-                                                                dreadDeep, airTicks).withStyle(ChatFormatting.GRAY),
+                                                                dreadDeep, airSecNum).withStyle(ChatFormatting.GRAY),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.abyssal_dread.desc2",
-                                                                dreadSoul, airTicks)
+                                                                dreadSoul, airSecNum)
                                                                 .withStyle(ChatFormatting.YELLOW),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.env_card_hint")
@@ -276,7 +279,7 @@ public final class AnnihilationHarvestJeiCategory implements IRecipeCategory<Ann
                                                                 .withStyle(ChatFormatting.GRAY),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.blight_ichor.desc2",
-                                                                blightYield, airTicks)
+                                                                blightYield, airSecNum)
                                                                 .withStyle(ChatFormatting.YELLOW),
                                                 Component.translatable(
                                                                 "gui.sakuramemorial.jei.annihilation.env_card_hint")

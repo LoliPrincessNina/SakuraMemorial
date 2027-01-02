@@ -34,7 +34,7 @@ item_ids:
 | <ModuleLink group="sakuramemorial:medium_crystal_bud" /> | 中型水晶芽 | ❌ | 1 个 |
 | <ModuleLink group="sakuramemorial:small_crystal_bud" /> | 小型水晶芽 | ❌ | 1 个 |
 
-每次培育消耗 1,500 AE、100 tick。除了繁樱水晶，也 **自动支持** 紫水晶、AE2 赛特斯石英，以及许多 AE2 附属模组的水晶（AE2 Gravity Tech、Data Energistics、AE2 Lightning Tech、AE2 Crystal Science、Applied Generators、ExtendedAE、ECO、Time Tech、Molecular Manipulator……）。
+每次培育消耗 1,500 AE、5 秒。除了繁樱水晶，也 **自动支持** 紫水晶、AE2 赛特斯石英，以及许多 AE2 附属模组的水晶（AE2 Gravity Tech、Data Energistics、AE2 Lightning Tech、AE2 Crystal Science、Applied Generators、ExtendedAE、ECO、Time Tech、Molecular Manipulator……）。
 
 ## 植物种植
 | 模块 | 用途 | 需要模组 |

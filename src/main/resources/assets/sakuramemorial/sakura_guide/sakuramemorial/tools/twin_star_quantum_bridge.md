@@ -1,17 +1,13 @@
 ---
 navigation:
-  title: Twin-Star Quantum Bridge & Fumos
+  title: Twin-Star Quantum Bridge
   icon: sakuramemorial:twin_star_quantum_bridge
   parent: sakuramemorial/tools/index.md
-  position: 11
+  position: 12
 item_ids:
   - sakuramemorial:twin_star_quantum_bridge
-  - sakuramemorial:riuri_fumo
-  - sakuramemorial:shiori_fumo
-  - sakuramemorial:vivian_fumo
-  - sakuramemorial:frostella_fumo
 ---
-# Twin-Star Quantum Bridge & Character Fumos
+# Twin-Star Quantum Bridge
 
 <ItemImage id="sakuramemorial:twin_star_quantum_bridge" scale="3" />
 
@@ -36,17 +32,4 @@ Combine the following ingredients inside the [Sakura Forger](../machines/sakura_
 
 > 💡 **Tip**: A Twin-Star Quantum Bridge pair **only connects when the two halves are in different dimensions**. Placing both in the same dimension will show a reminder when you right-click it!
 
----
-
-## Collectible Character Fumos
-
-Alongside the Author Fumo, you can craft 4 adorable sitting character Fumos inside the [Sakura Forger](../machines/sakura_forger.md) using matching wool and crystals:
-
-- <ItemLink id="sakuramemorial:riuri_fumo" />
-- <ItemLink id="sakuramemorial:shiori_fumo" />
-- <ItemLink id="sakuramemorial:vivian_fumo" /> (complete with her witch hat!)
-- <ItemLink id="sakuramemorial:frostella_fumo" />
-
-### Fun Things to Do with Fumos
-- **Display & Pat**: Place a Fumo anywhere as a decoration, then **right-click** it to give it a bouncy pat and toggle spinning!
-- **Wear as a Hat**: Equip any Fumo in your helmet slot to carry it on top of your head wherever you go!
+Want to meet Riuri, Shiori, and the rest of the adorable plushie cast? Head over to the dedicated [Fumo Collection](../fumo/index.md)!

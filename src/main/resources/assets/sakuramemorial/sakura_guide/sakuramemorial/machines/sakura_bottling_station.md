@@ -3,7 +3,7 @@ navigation:
   title: Sakura Bottling Station
   icon: sakuramemorial:sakura_bottling_station
   parent: sakuramemorial/machines/index.md
-  position: 5
+  position: 19
 item_ids:
   - sakuramemorial:sakura_bottling_station
 ---

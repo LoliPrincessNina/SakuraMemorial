@@ -3,7 +3,7 @@ navigation:
   title: 無限磁盤
   icon: sakuramemorial:infinite_cell_water
   parent: sakuramemorial/tools/index.md
-  position: 9
+  position: 10
 item_ids:
   - sakuramemorial:infinite_cell_water
   - sakuramemorial:infinite_cell_lava
@@ -111,5 +111,5 @@ item_ids:
 
 > 💡 **無限染料磁盤** 與 **無限混凝土磁盤** 各自為獨立的多資源磁盤，單盤即可供應全部 16 種原版顏色！將滑鼠停在任意無限磁盤或秘閣無限單元上按住 **Shift**，還能多行展開查看全部資源圖案。
 
-## 自訂無限磁盤（整合包擴展）
-<ItemLink id="sakuramemorial:custom_infinite_cell" /> 預設沒有生存配方，是留給整合包作者自由配置的空白範本，可在單盤內混寫任意物品、流體、化學品、繁櫻概念鍵或能量。設定方式請見 [自訂無限磁盤與單元（KubeJS）](../kubejs/custom_infinite.md)。
+## 自訂無限磁盤
+<ItemLink id="sakuramemorial:custom_infinite_cell" /> 預設沒有生存配方，屬於可由整合包自行定義內容的特殊無限磁盤範本，可在單一磁盤中同時供應多種自訂資源。

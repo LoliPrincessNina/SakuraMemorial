@@ -3,7 +3,7 @@ navigation:
   title: Sakura Disintegrator
   icon: sakuramemorial:sakura_disintegrator
   parent: sakuramemorial/machines/index.md
-  position: 15
+  position: 11
 item_ids:
   - sakuramemorial:sakura_disintegrator
 ---

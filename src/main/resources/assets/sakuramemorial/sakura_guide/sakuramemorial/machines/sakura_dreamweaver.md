@@ -3,7 +3,7 @@ navigation:
   title: Sakura Dreamweaver
   icon: sakuramemorial:sakura_dreamweaver
   parent: sakuramemorial/machines/index.md
-  position: 19
+  position: 16
 item_ids:
   - sakuramemorial:sakura_dreamweaver
 ---
@@ -33,7 +33,7 @@ You can click AE Key slots directly with fluid containers or Mekanism chemical t
 - 1 Sakura Ingot + 1,000 [Sakura Memorial](../materials/special_materials.md) → 1 Sakura Memorial Alloy
 - 1 Sakura Block + 8,000 Sakura Memorial → 1 Sakura Memorial Block
 - **Forbidden & Arcanus** essence items / containers → **Radiant Gleam** (1:1 Aureal), **Abyssal Dread** (1:10 Souls), **Chrono Echo** (1:1 Experience), **Vitality Prima** (1:1 Blood)
-- **Ars Énergistique** `SourceKey` → **Genesis Quintessence** (1:1, when `arseng` is installed)
+- **Ars Énergistique** Source AE Key → **Genesis Quintessence** (1:1, when Ars Énergistique is installed)
 
 ## Supported Modules
 | Category | Modules |
@@ -49,7 +49,7 @@ You can click AE Key slots directly with fluid containers or Mekanism chemical t
 | **NuclearCraft** | <ModuleLink group="nuclearcraft:chemical_reactor" />, <ModuleLink group="nuclearcraft:centrifuge" />, <ModuleLink group="nuclearcraft:electrolyzer" />, <ModuleLink group="nuclearcraft:leacher" />, <ModuleLink group="nuclearcraft:fusion_reactor" />, <ModuleLink group="nuclearcraft:heat_exchanger" /> |
 | **Forbidden & Arcanus** | <ModuleLink group="forbidden_arcanus:hephaestus_forge_tier_1" /> – <ModuleLink group="forbidden_arcanus:hephaestus_forge_tier_5" /> (consumes Radiant Gleam / Abyssal Dread / Chrono Echo / Vitality Prima) |
 | **Ars Nouveau** | <ModuleLink group="ars_nouveau:imbuement" />, <ModuleLink group="ars_nouveau:enchanting_apparatus" /> (consumes Genesis Quintessence 1:1 for Source) |
-| **Apotheosis** | <ModuleLink group="apotheosis:infusion" /> (Enchantment Infusion; consumes `#c:experience` liquid XP or Chrono Echo) |
+| **Apotheosis** | <ModuleLink group="apotheosis:infusion" /> (Enchantment Infusion; consumes Liquid Experience or Chrono Echo) |
 
 > 💡 Create heat levels **do not downgrade**: Heated Modules only run heated recipes, and Superheated Modules only run superheated recipes.
 > 💡 The ECO Large Integrated Working Station Module is **backward-compatible** with regular Integrated Working Station recipes.

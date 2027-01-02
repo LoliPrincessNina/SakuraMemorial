@@ -43,6 +43,7 @@ In an **AE2 Inscriber** or [Sakura Synthesizer](../machines/sakura_synthesizer.m
 ## 3. Assemble the Processor
 In an **AE2 Inscriber**, or a [Sakura Polymerizer](../machines/sakura_polymerizer.md) with <ModuleLink group="ae2:processor" />:
 - Printed Sakura Memorial Circuit + <ItemLink id="sakuramemorial:glacial_prism" /> + Printed Enlightened Astral Circuit → **Sakura Memorial Processor**
+
 ## 4. Miracle Wafer & Miracle Processor (Tier 5)
 <Row gap="6">
   <ItemImage id="sakuramemorial:miracle_wafer" scale="2" />

@@ -31,7 +31,15 @@
     },
     {
       "count": 1,
-      "item": "sakuramemorial:heart_sovereign_core"
+      "item": "sakuramemorial:the_community"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:yuzakura_ingot"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:shinra_essence"
     }
   ],
   "item_outputs": [

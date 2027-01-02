@@ -106,12 +106,6 @@ public class AstralSpireEnergyCellBlockItem extends BlockItem implements IDynami
                     tier.getUnitSuffix(),
                     AstralSpireEnergyFormat.formatPercent(storedBig, maxBig)
             ).withStyle(tier.isAe() ? ChatFormatting.AQUA : ChatFormatting.GOLD));
-            if (tier.isFathomless()) {
-                tooltipComponents.add(Component.translatable("tooltip.sakuramemorial.spire_cell.long_exact",
-                        String.format(java.util.Locale.ROOT, "%,d", Long.MAX_VALUE),
-                        tier.getUnitSuffix())
-                        .withStyle(ChatFormatting.DARK_GRAY));
-            }
         }
         if (tier.isGenesis()) {
             tooltipComponents.add(Component.translatable("tooltip.sakuramemorial.spire_cell.exclusive_hint",

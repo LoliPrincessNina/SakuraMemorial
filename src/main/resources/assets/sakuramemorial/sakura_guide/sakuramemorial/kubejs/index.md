@@ -3,7 +3,7 @@ navigation:
   title: KubeJS Guide
   icon: sakuramemorial:filled_module
   max_depth: 2
-  position: 90
+  position: 95
 ---
 # KubeJS Guide
 

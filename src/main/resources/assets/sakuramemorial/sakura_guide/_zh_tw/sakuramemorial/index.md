@@ -19,14 +19,15 @@ navigation:
 | 你是…… | 建議閱讀 |
 | :--- | :--- |
 | 🌱 **完全新手** | 依序閱讀 [新手入門](getting_started/index.md) 的每一頁 |
-| 🔧 **想找某台機器的用法** | 前往 [機器圖鑑](machines/index.md) |
 | 🧪 **想知道某個材料怎麼來** | 前往 [材料圖鑑](materials/index.md) |
+| 🔧 **想找某台機器的用法** | 前往 [機器圖鑑](machines/index.md) |
 | ⚡ **想讓機器更快、更強** | 前往 [升級卡與模塊](upgrades/index.md) |
 | 🤖 **想做全自動化** | 前往 [自動化與機器介面](automation/index.md) |
 | 🧰 **想找工具與儲存元件** | 前往 [工具與儲存](tools/index.md) |
 | 🗺️ **探索世界生成建築與地標** | 前往 [結構與地標](structures/index.md) |
 | 🚀 **建造終局大型多方塊巨構** | 前往 [大型多方塊結構](multiblocks/index.md) |
 | 🐇 **探索愛麗絲夢遊仙境** | 前往 [愛麗絲夢遊仙境](alice_in_wonderland/index.md) |
+| 🧸 **收藏可愛角色玩偶（Fumo）** | 前往 [角色玩偶圖鑑](fumo/index.md) |
 | 💻 **整合包作者／魔改新手** | 前往 [KubeJS 教學](kubejs/index.md) |
 
 ## 模組特色一覽

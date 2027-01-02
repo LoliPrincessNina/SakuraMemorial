@@ -1,0 +1,30 @@
+{
+  "type": "sakuramemorial:machine_processing",
+  "energy": 2000.0,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:light_blue_wool"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:white_wool"
+    },
+    {
+      "count": 4,
+      "item": "sakuramemorial:glacial_prism"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:packed_ice"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:icy_fumo"
+    }
+  ],
+  "machine": "sakura_forger",
+  "time": 60
+}

@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻匯鑄儀
   icon: sakuramemorial:sakura_polymerizer
   parent: sakuramemorial/machines/index.md
-  position: 11
+  position: 9
 item_ids:
   - sakuramemorial:sakura_polymerizer
 ---

@@ -3,7 +3,7 @@ navigation:
   title: 繁樱幻忆接口
   icon: sakuramemorial:sakura_memorial_interface
   parent: sakuramemorial/machines/index.md
-  position: 24
+  position: 6
 item_ids:
   - sakuramemorial:sakura_memorial_interface
 ---
@@ -23,7 +23,7 @@ item_ids:
 | 扳手操作 | 潜行 + 扳手右键拆除 |
 
 ## 核心功能
-- **CPU 优先回流**：外部机器或管道推入产物时，会优先送往等待中的 AE2 合成 CPU 与梦境星盘子 CPU，剩余数量再存入 ME 网络或本地缓存。
+- **CPU 优先回流**：外部机器或管道推入产物时，会优先送往等待中的 AE2 合成 CPU 与织梦星盘子 CPU，剩余数量再存入 ME 网络或本地缓存。
 - **多余物品自动回存**：定期将缓存槽与设定目标对齐，自动把超出设定量的物品／流体送回 CPU 或 ME 存储。
 - **槽位操作**：
   - 手持物品或流体容器点击设定槽（或直接从 JEI 拖入）即可设定目标；空手点击清空。

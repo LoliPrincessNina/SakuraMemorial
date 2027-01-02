@@ -34,7 +34,7 @@ item_ids:
 
 繁樱硬币与繁樱幻忆硬币也可分别用 **30 mB** 熔融繁樱／熔融繁樱幻忆在 [繁樱嬗变仪](../machines/sakura_phasor.md) 倒模。
 
-**用途**：8 枚任意硬币（`#c:coins`）围绕 1 个繁樱块 → 16 个 [繁樱占位符](../tools/placeholder.md)，也适合整合包商店体系使用。
+**用途**：8 枚任意硬币围绕 1 个繁樱块 → 16 个 [繁樱占位符](../tools/placeholder.md)。
 
 ## 细雪流体与特化流体
 - **<ItemLink id="sakuramemorial:powder_snow_bucket" />（细雪流体）**：在 [繁樱织梦仪](../machines/sakura_dreamweaver.md)（空白模块）用 `1,000 mB 水` + `4× 雪块` + `2× 浮冰` 制成 **1,000 mB**。作为酿造 [永冻星霜](stellar_permafrost.md) 的纯流体原料，无需额外消耗铁桶。你也可以在工作台将 **本模组细雪桶** 与 **原版细雪桶** 双向 `1:1` 无损互转，或在 [繁樱嬗变仪](../machines/sakura_phasor.md) 将原版细雪桶熔回 `1,000 mB` 细雪流体与空铁桶；同时也是星界聚能塔的一阶 **`×4`** 冷却液。

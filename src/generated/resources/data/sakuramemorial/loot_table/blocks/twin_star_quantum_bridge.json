@@ -1,4 +1,21 @@
 {
   "type": "minecraft:block",
-  "pools": []
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sakuramemorial:twin_star_quantum_bridge"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sakuramemorial:blocks/twin_star_quantum_bridge"
 }

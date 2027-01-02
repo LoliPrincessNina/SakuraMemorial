@@ -34,7 +34,7 @@ item_ids:
 | <ModuleLink group="sakuramemorial:medium_crystal_bud" /> | 中型水晶芽 | ❌ | 1 個 |
 | <ModuleLink group="sakuramemorial:small_crystal_bud" /> | 小型水晶芽 | ❌ | 1 個 |
 
-每次培育消耗 1,500 AE、100 tick。除了繁櫻水晶，也 **自動支援** 紫水晶、AE2 賽特斯石英，以及許多 AE2 附屬模組的水晶（AE2 Gravity Tech、Data Energistics、AE2 Lightning Tech、AE2 Crystal Science、Applied Generators、ExtendedAE、ECO、Time Tech、Molecular Manipulator……）。
+每次培育消耗 1,500 AE、5 秒。除了繁櫻水晶，也 **自動支援** 紫水晶、AE2 賽特斯石英，以及許多 AE2 附屬模組的水晶（AE2 Gravity Tech、Data Energistics、AE2 Lightning Tech、AE2 Crystal Science、Applied Generators、ExtendedAE、ECO、Time Tech、Molecular Manipulator……）。
 
 ## 植物種植
 | 模塊 | 用途 | 需要模組 |
@@ -45,7 +45,7 @@ item_ids:
 - 樹苗會產出原木、樹葉等；種子會產出作物。
 - **櫻花樹苗** 會額外產出 **繁櫻染料**！
 - **苔蘚方塊** 會長出原版對苔蘚使用骨粉的所有產物（包含苔蘚方塊、苔蘚地毯、芒草、高草、杜鵑叢與開花的杜鵑叢）。
-- **幽匿方塊** 會長出幽匿系列方塊（幽匿方塊、幽匿脈絡、幽匿感測器、幽匿催發體與幽匿尖嘯體）。
+- **伏聆方塊** 會長出伏聆系列方塊（伏聆方塊、伏聆脈絡、伏聆感測器、伏聆催發體與伏聆尖嘯體）。
 - 也支援 Mystical Agriculture 的種子（產出精華）。
 
 ## 催化劑與升級卡

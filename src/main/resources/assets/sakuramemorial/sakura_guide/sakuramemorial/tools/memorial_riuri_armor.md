@@ -5,7 +5,7 @@ navigation:
   icon_components:
     sakuramemorial:stored_energy: 104857600000.0
   parent: sakuramemorial/tools/index.md
-  position: 6
+  position: 7
 item_ids:
   - sakuramemorial:memorial_riuri_veil
   - sakuramemorial:memorial_riuri_plume

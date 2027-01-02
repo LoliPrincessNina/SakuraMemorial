@@ -3,7 +3,7 @@ navigation:
   title: Sakura Starbreaker
   icon: sakuramemorial:sakura_starbreaker
   parent: sakuramemorial/machines/index.md
-  position: 10
+  position: 24
 item_ids:
   - sakuramemorial:sakura_starbreaker
 ---

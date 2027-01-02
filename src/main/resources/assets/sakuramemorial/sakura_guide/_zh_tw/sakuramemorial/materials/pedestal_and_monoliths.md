@@ -3,7 +3,7 @@ navigation:
   title: 星空展示台與氛圍塔柱
   icon: sakuramemorial:astral_pedestal
   parent: sakuramemorial/materials/index.md
-  position: 13
+  position: 14
 item_ids:
   - sakuramemorial:astral_pedestal
   - sakuramemorial:sakura_monolith
@@ -39,7 +39,7 @@ item_ids:
 3. **空桶、空罐或普通物品**：
    照常懸浮展示物品本身，同樣可以用 **潛行 + 空手右鍵** 自由開關旋轉。
 
-> 💡 **紅石小貼士**：在星空展示台旁邊放一個 **紅石比較器**，放有物品時會輸出滿格訊號 **`15`**，空置時輸出 **`0`**，非常適合做密室機關或展示櫃聯動燈！
+> 💡 **紅石小提示**：在星空展示台旁邊放一個 **紅石比較器**，放有物品時會輸出滿格訊號 **`15`**，空置時輸出 **`0`**，非常適合做密室機關或展示櫃聯動燈！
 
 <RecipeFor id="sakuramemorial:astral_pedestal" />
 
@@ -47,9 +47,11 @@ item_ids:
 
 ## 三格高氛圍塔柱（Monolith）
 
+<Row>
 <ItemImage id="sakuramemorial:sakura_monolith" scale="2" />
 <ItemImage id="sakuramemorial:frost_monolith" scale="2" />
 <ItemImage id="sakuramemorial:stardust_monolith" scale="2" />
+</Row>
 
 能夠讓整片基地飄滿花瓣、雪花或星塵的 **3 格高** 景觀柱！**純裝飾、零耗電**，一共有 3 款：
 

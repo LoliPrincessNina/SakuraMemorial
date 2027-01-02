@@ -1,6 +1,5 @@
 {
   "type": "sakuramemorial:machine_processing",
-  "energy": 16000.0,
   "item_inputs": [
     {
       "count": 1,

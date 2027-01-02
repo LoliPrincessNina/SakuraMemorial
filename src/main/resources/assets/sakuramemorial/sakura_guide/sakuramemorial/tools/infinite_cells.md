@@ -3,7 +3,7 @@ navigation:
   title: Infinite Storage Cells
   icon: sakuramemorial:infinite_cell_water
   parent: sakuramemorial/tools/index.md
-  position: 9
+  position: 10
 item_ids:
   - sakuramemorial:infinite_cell_water
   - sakuramemorial:infinite_cell_lava
@@ -112,4 +112,4 @@ Once you collect every Infinite Cell in a theme, you can fuse them in a **Fathom
 > 💡 **Infinite Dyes Cell** and **Infinite Concretes Cell** are standalone multi-resource cells—each supplies all 16 vanilla colors in one disk! Hold **Shift** while hovering over any Infinite Cell or Athenaeum Infinite Unit to expand all resource icons.
 
 ## Custom Infinite Cell (Modpacks)
-The <ItemLink id="sakuramemorial:custom_infinite_cell" /> has no default survival recipe—it is a blank template that modpack authors can fill with any custom combination of items, fluids, chemicals, Sakura Aspects, or energy. See the [Custom Infinite Cells & Units (KubeJS)](../kubejs/custom_infinite.md) guide for setup instructions.
+The <ItemLink id="sakuramemorial:custom_infinite_cell" /> has no default survival recipe — it is a special blank template that can be customized in modpacks to supply any combination of items, fluids, chemicals, or AE Keys.

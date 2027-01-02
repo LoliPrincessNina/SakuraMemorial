@@ -43,6 +43,7 @@ item_ids:
 ## 3. 组装处理器
 在 **AE2 压印器**，或 [繁樱汇铸仪](../machines/sakura_polymerizer.md) + <ModuleLink group="ae2:processor" />：
 - 印刷繁樱幻忆电路 + <ItemLink id="sakuramemorial:glacial_prism" /> + 印刷辉光星宇电路 → **繁樱幻忆处理器**
+
 ## 4. 奇迹晶圆与奇迹处理器（T5 终局电路）
 <Row gap="6">
   <ItemImage id="sakuramemorial:miracle_wafer" scale="2" />

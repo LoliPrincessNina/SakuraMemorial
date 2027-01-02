@@ -1,0 +1,86 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:short_grass"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:tall_grass"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:fern"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:large_fern"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dead_bush"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:seagrass"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:vine"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:weeping_vines"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:twisting_vines"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:glow_lichen"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:hanging_roots"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:moss_carpet"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:lily_pad"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:big_dripleaf"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:small_dripleaf"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:crimson_roots"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:warped_roots"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:nether_sprouts"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:calabash_vine"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

@@ -3,7 +3,7 @@ navigation:
   title: Astral Pedestal & Monoliths
   icon: sakuramemorial:astral_pedestal
   parent: sakuramemorial/materials/index.md
-  position: 13
+  position: 14
 item_ids:
   - sakuramemorial:astral_pedestal
   - sakuramemorial:sakura_monolith
@@ -47,9 +47,11 @@ The Astral Pedestal automatically inspects containers in the following priority 
 
 ## 3-Block-Tall Ambient Monoliths
 
+<Row>
 <ItemImage id="sakuramemorial:sakura_monolith" scale="2" />
 <ItemImage id="sakuramemorial:frost_monolith" scale="2" />
 <ItemImage id="sakuramemorial:stardust_monolith" scale="2" />
+</Row>
 
 3-block-tall architectural pillars that fill the surrounding sky with drifting petals, snow, or stardust — **purely decorative and zero power cost**:
 

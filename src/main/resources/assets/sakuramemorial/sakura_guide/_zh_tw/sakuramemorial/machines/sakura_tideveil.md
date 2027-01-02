@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻汐影儀
   icon: sakuramemorial:sakura_tideveil
   parent: sakuramemorial/machines/index.md
-  position: 7
+  position: 21
 item_ids:
   - sakuramemorial:sakura_tideveil
 ---
@@ -20,7 +20,7 @@ item_ids:
 | 輸出空間 | 32 格（8×4 排列） |
 | 流體槽 | 水 |
 | 功能槽 | 無 |
-| 每次拋竿 | **100 mB 水 + 400 AE**，基礎 80 tick（4 秒） |
+| 每次拋竿 | **100 mB 水 + 400 AE**，基礎 **4 秒** |
 
 ## 釣竿附魔有效！
 - **海洋的祝福**：提高寶藏機率、降低垃圾機率（和原版公式相同）。
@@ -28,7 +28,7 @@ item_ids:
 - 沒放釣竿也能釣，只是沒有附魔加成。
 
 ## 掉落物
-使用原版的 **釣魚戰利品表**（魚、垃圾、寶藏），因此也支援資料包與其他模組加入的釣魚物品。安裝 **資源蜜蜂（Productive Bees）** 時，還會自動適配 `bee_fishing` 機制，可直接釣出對應蜜蜂刷怪蛋。不會生成任何實體。
+使用原版的 **釣魚戰利品表**（魚、垃圾、寶藏），因此也支援資料包與其他模組加入的釣魚物品。安裝 **資源蜜蜂（Productive Bees）** 時，還能直接釣出對應的蜜蜂生怪蛋。不會生成任何實體。
 
 ## 升級建議
 - **並行卡**：一次拋好幾竿。

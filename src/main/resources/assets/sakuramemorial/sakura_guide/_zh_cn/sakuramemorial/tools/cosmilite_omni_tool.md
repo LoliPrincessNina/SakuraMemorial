@@ -5,7 +5,7 @@ navigation:
   icon_components:
     sakuramemorial:stored_energy: 32768000.0
   parent: sakuramemorial/tools/index.md
-  position: 5
+  position: 6
 item_ids:
   - sakuramemorial:cosmilite_omni_tool
 ---

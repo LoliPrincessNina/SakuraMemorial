@@ -3,7 +3,7 @@ navigation:
   title: AE 输出卡
   icon: sakuramemorial:ae_output_card
   parent: sakuramemorial/upgrades/index.md
-  position: 5
+  position: 60
 item_ids:
   - sakuramemorial:ae_output_card
 ---
@@ -14,7 +14,7 @@ item_ids:
 安装在升级栏**顶部专属槽位**。装入后，机器产物会**直接送入 ME 网络**，无需铺设管道！
 
 ## 效果
-- **自动回流**：物品、流体与化学品（需安装 Applied Mekanistics）会**优先注入正在等待的 AE2 合成 CPU**（包括梦境星盘子 CPU），其余自动存入 ME 网络。
+- **自动回流**：物品、流体与化学品（需安装 Applied Mekanistics）会**优先注入正在等待的 AE2 合成 CPU**（包括织梦星盘子 CPU），其余自动存入 ME 网络。
 - **永不堵塞**：只要 ME 网络还有空间，即使机器输出槽已满也能持续运转。
 - **繁樱凝能仪**：充满电的物品会自动送回 ME 网络。
 

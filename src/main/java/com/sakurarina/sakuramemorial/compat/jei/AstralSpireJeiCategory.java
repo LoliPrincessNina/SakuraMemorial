@@ -121,7 +121,8 @@ public final class AstralSpireJeiCategory implements IRecipeCategory<AstralSpire
                     continue;
                 }
                 inSolid = new ItemStack(coolant.item(), Math.max(1, coolant.mbPerInterval()));
-                costComponent = Component.literal(coolant.mbPerInterval() + " / " + coolant.intervalTicks() + "t");
+                costComponent = Component.translatable("gui.sakuramemorial.spire.jei.cost_solid_coolant",
+                        coolant.mbPerInterval(), RATE_FMT.format(coolant.intervalTicks() / 20.0));
                 prefix = "solid_coolant";
             } else if (coolant.isChemical()) {
                 if (!PhasorChemicalBridge.isMekanismLoaded()) {

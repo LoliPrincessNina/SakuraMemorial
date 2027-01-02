@@ -3,7 +3,7 @@ navigation:
   title: KubeJS 教學
   icon: sakuramemorial:filled_module
   max_depth: 2
-  position: 90
+  position: 95
 ---
 # KubeJS 教學
 

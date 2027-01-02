@@ -3,7 +3,7 @@ navigation:
   title: 星空展示台与氛围塔柱
   icon: sakuramemorial:astral_pedestal
   parent: sakuramemorial/materials/index.md
-  position: 13
+  position: 14
 item_ids:
   - sakuramemorial:astral_pedestal
   - sakuramemorial:sakura_monolith
@@ -47,9 +47,11 @@ item_ids:
 
 ## 三格高氛围塔柱（Monolith）
 
+<Row>
 <ItemImage id="sakuramemorial:sakura_monolith" scale="2" />
 <ItemImage id="sakuramemorial:frost_monolith" scale="2" />
 <ItemImage id="sakuramemorial:stardust_monolith" scale="2" />
+</Row>
 
 能够让整片基地飘满花瓣、雪花或星尘的 **3 格高** 景观柱！**纯装饰、零耗电**，一共有 3 款：
 

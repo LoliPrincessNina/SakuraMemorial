@@ -3,7 +3,7 @@ navigation:
   title: Modules & Molds
   icon: sakuramemorial:blank_module
   parent: sakuramemorial/upgrades/index.md
-  position: 6
+  position: 10
 item_ids:
   - sakuramemorial:blank_module
   - sakuramemorial:filled_module

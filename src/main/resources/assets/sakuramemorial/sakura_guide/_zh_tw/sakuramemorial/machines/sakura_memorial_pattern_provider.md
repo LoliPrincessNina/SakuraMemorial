@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻幻憶樣板供應器
   icon: sakuramemorial:sakura_memorial_pattern_provider
   parent: sakuramemorial/machines/index.md
-  position: 23
+  position: 5
 item_ids:
   - sakuramemorial:sakura_memorial_pattern_provider
 ---
@@ -11,7 +11,7 @@ item_ids:
 
 <ItemImage id="sakuramemorial:sakura_memorial_pattern_provider" scale="3" />
 
-**54 槽（9×6）** ME 樣板供應器，專為繁櫻幻憶機器、超大堆疊配方、繁櫻幻憶特殊材料與夢境星盤子 CPU 打造。
+**54 槽（9×6）** ME 樣板供應器，專為繁櫻幻憶機器、超大堆疊配方、繁櫻幻憶特殊材料與織夢星盤子 CPU 打造。
 
 ## 規格一覽
 | 項目 | 說明 |
@@ -32,7 +32,7 @@ item_ids:
   - **阻擋模式** — 目標容器已含原料時暫停發配
   - **鎖定模式** — 關閉 / 等待主產物返回 / 紅石高電平鎖定 / 紅石低電平鎖定
   - **樣板管理終端可見性** — 控制是否在樣板管理終端中顯示
-  - **優先級** — 開啟優先級面板（`±1 / ±10 / ±100 / ±1000` 或直接輸入）
+  - **優先權** — 開啟優先權面板（`±1 / ±10 / ±100 / ±1000` 或直接輸入）
   - **解除鎖定** — 處於鎖定狀態時出現，可手動立即解鎖
 
 ## 合成

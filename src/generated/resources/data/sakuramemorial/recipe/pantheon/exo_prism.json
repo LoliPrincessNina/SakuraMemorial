@@ -1,0 +1,134 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_generator"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_galvanizer"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_forger"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_vacuum_station"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_bottling_station"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_mixer"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_tideveil"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_harmonizer"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_emporium"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_starbreaker"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_polymerizer"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_refluentor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_calciner"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_germinator"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_disintegrator"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_phasor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_synthesizer"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_collapsor"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_dreamweaver"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_fabricator"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_drive"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_pattern_provider"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:sakura_memorial_interface"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:energy_cell_memorial"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:mnemosyne_node"
+    },
+    {
+      "count": 64,
+      "item": "sakuramemorial:sakura_memorial_cable"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:looking_glass_pattern_provider"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:cheshire_phase_connector"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:chrono_watch_accelerator"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:four_suit_celestial_anchor"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:exo_prism"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 38
+}

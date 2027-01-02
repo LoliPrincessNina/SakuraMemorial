@@ -3,7 +3,7 @@ navigation:
   title: 繁樱回流仪
   icon: sakuramemorial:sakura_refluentor
   parent: sakuramemorial/machines/index.md
-  position: 12
+  position: 8
 item_ids:
   - sakuramemorial:sakura_refluentor
 ---
@@ -29,7 +29,7 @@ item_ids:
 | <ModuleLink group="ae2:charger" /> | AE2 充能器 | 繁樱锭 → 凝能繁樱锭 |
 | **装了流体的容器**（水桶等） | AE2 世界交互 | 把物品“丢进”那种流体的 AE2 配方 |
 | AE2 **小型 TNT** | AE2 世界交互与头颅制作 | 爆炸转化配方，以及搭配避雷针、火药与怪物材料制作 **骷髅／僵尸／苦力怕／猪灵头颅**（也可用骷髅头颅＋煤炭块＋凋零玫瑰转化为 **凋灵骷髅头颅**） |
-| AE2LT **过载 TNT** | 闪电交互 | 1,000 闪电坍缩矩阵 → 研究笔记（AE2LT 旧版，或 2.1.5 以上需搭配 Pigmee Craft） |
+| AE2LT **过载 TNT** | 闪电交互 | 1,000 闪电坍缩矩阵 → 研究笔记（搭配闪电科技／Pigmee Craft 支持时可用） |
 
 ## 跨模组模块
 | 模块 | 用途 | 需要模组 |

@@ -23,10 +23,10 @@ item_ids:
 <ItemLink id="sakuramemorial:glacial_prism" /> 是凝聚極寒霜華的冰晶核心，既是組裝 <ItemLink id="sakuramemorial:sakura_memorial_processor" /> 的核心材料，也能熔化為高效發電機冷卻液。
 
 **取得方式**：在 [繁櫻匯鑄儀](../machines/sakura_polymerizer.md) 中裝入 <ItemLink id="sakuramemorial:blank_module" />：
-- 1× 藍冰 + 8× 雪塊 + 2× 海晶燈 + 8× 紅石粉（`#c:dusts/redstone`）→ **1× 霜華靈髓**
+- 1× 藍冰 + 8× 雪塊 + 2× 海燈籠 + 8× 紅石粉→ **1× 霜華靈髓**
 
 ## 霜華靈髓粉
-<ItemLink id="sakuramemorial:glacial_dust" /> 是 <ItemLink id="sakuramemorial:glacial_prism" /> 經粉碎後得到的細碎冰晶粉末（帶有 `#c:dusts`、`#c:dusts/glacial` 與 `#c:dusts/glacial_prism` 標籤）。
+<ItemLink id="sakuramemorial:glacial_dust" /> 是 <ItemLink id="sakuramemorial:glacial_prism" /> 經粉碎後得到的細碎冰晶粉末。
 
 - **粉碎取得**：在 [繁櫻解絡儀](../machines/sakura_disintegrator.md) 中裝入 <ModuleLink group="ae2:crushing" />（或使用通用機械粉碎機）粉碎 1× 霜華靈髓 → **1× 霜華靈髓粉**。
 - **重凝還原**：在 [繁櫻嬗變儀](../machines/sakura_phasor.md) 中裝入 <ModuleLink group="sakuramemorial:solidification" />，消耗 1× 霜華靈髓粉 + **250 mB 水**（或使用通用機械富集倉）→ **1× 霜華靈髓**。
@@ -47,6 +47,7 @@ item_ids:
 ### 特殊效果與用途
 - **細雪級冷凍特性**：實體站在霜華靈液中時，會像陷入**原版細雪（Powder Snow）**一樣持續累積冰凍值，並受到減速、冰霜視野與凍傷效果。
 - **發電機 16 倍增效冷卻液**：將霜華靈液導入 [繁櫻聚能儀](../machines/sakura_generator.md) 的**冷卻液槽**中，可使發電機的工作效率提升至 **16 倍**（使用水作為冷卻液時為 **1.5 倍**）。
+
 ## 星輝碎晶
 <ItemImage id="sakuramemorial:stardust_shard" scale="2" />
 

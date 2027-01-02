@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻嬗變儀
   icon: sakuramemorial:sakura_phasor
   parent: sakuramemorial/machines/index.md
-  position: 16
+  position: 13
 item_ids:
   - sakuramemorial:sakura_phasor
 ---

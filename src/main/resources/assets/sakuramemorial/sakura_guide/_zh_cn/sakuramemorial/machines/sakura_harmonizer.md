@@ -3,7 +3,7 @@ navigation:
   title: 繁樱共鸣仪
   icon: sakuramemorial:sakura_harmonizer
   parent: sakuramemorial/machines/index.md
-  position: 8
+  position: 22
 item_ids:
   - sakuramemorial:sakura_harmonizer
 ---
@@ -18,7 +18,7 @@ item_ids:
 | :--- | :--- |
 | 输入／输出 | 16 格 ／ 16 格 |
 | 功能槽 | 无 |
-| 耗能 | 每个物品 100 AE、20 tick |
+| 耗能 | 每个物品 100 AE、1 秒 |
 | 自动平均分配 | ✅ 支持 |
 
 ## 怎么用？
@@ -27,10 +27,10 @@ item_ids:
 3. 机器会把它们 **1 换 1** 变成白名单中的目标物品。
 
 ## 判断规则
-两个物品必须拥有 **相同的“材料标签”** 才会转换，例如 `#c:ingots/steel`、`#c:dusts/iron`、`#c:raw_materials/tin`、`#c:plates/steel`。
+两个物品必须属于**完全相同的材料种类**才会转换——例如不同模组的钢锭、铁粉、粗锡或钢板。
 
 - 支持的类别：锭、粒、粉（含小撮／细粉／脏粉）、矿石、粗矿、粗矿块、存储方块、宝石、板、齿轮、棒、线、片、水晶、碎片、矿簇、碾碎矿、颗粒、螺栓、螺丝、环、弹簧等。
-- 为了防止作弊，像 `#c:ingots`（所有锭）这种 **太广泛的标签不算数**。
+- 像“任意金属锭”这种过于宽泛的分类**不会转换**，确保只能统一真正相同的材料。
 - **受损** 或 **有附魔** 的物品不会被转换。
 - 已经是目标物品的东西会被跳过。
 

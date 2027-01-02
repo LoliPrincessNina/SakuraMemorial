@@ -1,0 +1,138 @@
+{
+  "type": "sakuramemorial:permafrost_pantheon",
+  "energy": 6.5536E7,
+  "item_inputs": [
+    {
+      "count": 1,
+      "item": "minecraft:grass_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dirt"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:coarse_dirt"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:rooted_dirt"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:podzol"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:mycelium"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:mud"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:muddy_mangrove_roots"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:moss_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:crimson_nylium"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:warped_nylium"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dirt_path"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:farmland"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:netherrack"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:end_stone"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_grass_block"
+    },
+    {
+      "count": 1,
+      "item": "sakuramemorial:wonderland_soil"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:clay"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sand"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:red_sand"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gravel"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:soul_soil"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:suspicious_sand"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:suspicious_gravel"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:snow_block"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:ice"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sculk"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sculk_catalyst"
+    }
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "id": "sakuramemorial:evergrowing_soil"
+    }
+  ],
+  "min_tier": "memorial",
+  "order": 39
+}

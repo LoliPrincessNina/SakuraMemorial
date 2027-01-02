@@ -3,7 +3,7 @@ navigation:
   title: 繁樱匠作站
   icon: sakuramemorial:sakura_forger
   parent: sakuramemorial/machines/index.md
-  position: 3
+  position: 7
 item_ids:
   - sakuramemorial:sakura_forger
 ---
@@ -18,7 +18,7 @@ item_ids:
 | :--- | :--- |
 | 输入／输出 | 16 格 ／ 16 格 |
 | 功能槽 | 无（放了原料就会动） |
-| 默认耗能 | 每个模块 16,000 AE、200 tick（10 秒）；卡片视等级而定 |
+| 默认耗能 | 每个模块 16,000 AE、10 秒；卡片视等级而定 |
 
 ## 怎么用？
 1. 在 JEI 中查询你想要的模块或卡片（对它按 **`R`**）。
@@ -29,7 +29,6 @@ item_ids:
 
 本模组自带模块的材料请看 [模块与模具](../upgrades/modules_and_molds.md)。
 
-> 💡 这台机器也是整合包作者最常用 KubeJS 新增配方的地方，见 [自订模块](../kubejs/custom_modules.md)。
 
 ## 合成
 <RecipeFor id="sakuramemorial:sakura_forger" />

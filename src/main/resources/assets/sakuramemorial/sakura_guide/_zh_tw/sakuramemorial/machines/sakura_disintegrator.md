@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻解絡儀
   icon: sakuramemorial:sakura_disintegrator
   parent: sakuramemorial/machines/index.md
-  position: 15
+  position: 11
 item_ids:
   - sakuramemorial:sakura_disintegrator
 ---
@@ -52,11 +52,11 @@ item_ids:
 - **支援輸入**：
   - **裝有蜜蜂的普通蜜蜂籠**（Bee Cage）
   - **裝有蜜蜂的堅固蜜蜂籠**（Sturdy Bee Cage）
-  - **任意蜜蜂刷怪蛋**（原版與資源蜜蜂皆可）
+  - **任意蜜蜂生怪蛋**（原版與資源蜜蜂皆可）
 - **產出規則**：執行時會動態檢索該蜜蜂的所有基因屬性（種類、生產力、耐力、脾氣、作息、天氣耐受等），並將**每一條基因全部拆解產出為 100% 純度**的對應基因物品。
 - **容器返還規則**：
   - **堅固蜜蜂籠（Sturdy Bee Cage）**：因堅固蜜蜂籠不會損壞，拆解完成後會**返還一個空的堅固蜜蜂籠**。
-  - **普通蜜蜂籠與蜜蜂刷怪蛋**：拆解時正常消耗，不返還容器。
+  - **普通蜜蜂籠與蜜蜂生怪蛋**：拆解時正常消耗，不返還容器。
 
 ## 合成
 <RecipeFor id="sakuramemorial:sakura_disintegrator" />

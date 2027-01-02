@@ -3,7 +3,7 @@ navigation:
   title: 繁櫻混合儀
   icon: sakuramemorial:sakura_mixer
   parent: sakuramemorial/machines/index.md
-  position: 6
+  position: 20
 item_ids:
   - sakuramemorial:sakura_mixer
 ---

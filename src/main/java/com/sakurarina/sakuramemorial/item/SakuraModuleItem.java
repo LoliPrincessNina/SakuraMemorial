@@ -74,8 +74,10 @@ public class SakuraModuleItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         if (!filled) {
-            tooltip.add(Component.translatable("tooltip.sakuramemorial.module.creative_edit_hint")
-                    .withStyle(ChatFormatting.GRAY));
+            if (FMLEnvironment.dist == Dist.CLIENT && ClientModuleNameResolver.isLocalPlayerCreative()) {
+                tooltip.add(Component.translatable("tooltip.sakuramemorial.module.creative_edit_hint")
+                        .withStyle(ChatFormatting.GRAY));
+            }
             return;
         }
         ResourceLocation group = stack.get(ModDataComponents.RECIPE_GROUP.get());
